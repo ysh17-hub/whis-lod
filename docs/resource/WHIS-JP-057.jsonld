@@ -36,13 +36,18 @@
   "http://www.w3.org/2000/01/rdf-schema#comment": [
    {
     "@language": "ja",
-    "@value": "事業開始1590年。19世紀最大14,000ha、現在6,800ha。幹線有効延長約80km"
+    "@value": "事業開始1590年。19世紀最大14,000ha、現在6,800ha。幹線有効延長約80km。Wikidata の「葛西用水路」（Q11621007）と同じ施設としてつないだ（2026年11月29日。遺産を申請・管理する団体の名前「葛西用水路土地改良区」と一致し、農林水産省の施設概要は1660年に用水路の体系が完成したと説明している。Wikidata の項目は東京都内の区間も含む用水路全体）"
    }
   ],
   "http://www.w3.org/2000/01/rdf-schema#label": [
    {
     "@language": "ja",
     "@value": "葛西用水"
+   }
+  ],
+  "http://www.w3.org/2002/07/owl#sameAs": [
+   {
+    "@id": "http://www.wikidata.org/entity/Q11621007"
    }
   ],
   "http://www.w3.org/2003/01/geo/wgs84_pos#lat": [

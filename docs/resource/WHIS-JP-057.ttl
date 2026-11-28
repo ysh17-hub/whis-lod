@@ -1,5 +1,6 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix res: <https://w3id.org/whis-lod/resource/> .
 @prefix schema: <https://schema.org/> .
@@ -17,7 +18,8 @@ res:WHIS-JP-057 a whis:HeritageIrrigationStructure ;
         <https://www.maff.go.jp/j/press/nousin/sekkei/attach/pdf/260821-8.pdf>,
         <https://www.pref.saitama.lg.jp/a0906/news/page/news2026082103.html> ;
     geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-057/geometry> ;
-    rdfs:comment "事業開始1590年。19世紀最大14,000ha、現在6,800ha。幹線有効延長約80km"@ja ;
+    rdfs:comment "事業開始1590年。19世紀最大14,000ha、現在6,800ha。幹線有効延長約80km。Wikidata の「葛西用水路」（Q11621007）と同じ施設としてつないだ（2026年11月29日。遺産を申請・管理する団体の名前「葛西用水路土地改良区」と一致し、農林水産省の施設概要は1660年に用水路の体系が完成したと説明している。Wikidata の項目は東京都内の区間も含む用水路全体）"@ja ;
+    owl:sameAs wd:Q11621007 ;
     wgs84:lat 35.918702 ;
     wgs84:long 139.804845 ;
     schema:addressLocality "羽生市他"@ja ;

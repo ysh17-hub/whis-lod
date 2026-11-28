@@ -25,6 +25,9 @@
     "@id": "https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf"
    },
    {
+    "@id": "https://www.maff.go.jp/j/nousin/kantai/giahs_7/see.html"
+   },
+   {
     "@id": "https://www.pref.miyagi.jp/soshiki/nosonshin/uchikawa.html"
    }
   ],
@@ -36,7 +39,7 @@
   "http://www.w3.org/2000/01/rdf-schema#comment": [
    {
     "@language": "ja",
-    "@value": "伊達政宗が開削。かんがい面積は3,300ha超"
+    "@value": "伊達政宗が開削。かんがい面積は3,300ha超。登録年は、宮城県の発表（2016年11月8日に認定・登録）と、農林水産省の世界農業遺産のページ（2016年に認定）による。農林水産省の「登録施設の概要」ページ（2026年11月24日更新）は「平成27年登録」と書いているが、ほかの資料と合わないため採らなかった"
    }
   ],
   "http://www.w3.org/2000/01/rdf-schema#label": [

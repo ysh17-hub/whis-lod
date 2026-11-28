@@ -67,6 +67,12 @@ whis:metric-source-coverage a dqv:Metric ;
     dqv:expectedDataType xsd:decimal ;
     dqv:inDimension whis:dimension-provenance .
 
+whis:metric-wikidata-backlinks a dqv:Metric ;
+    skos:definition "Wikidata の項目の詳細情報URL（P973）からこのデータの施設ページにリンクされている施設の数÷施設の数"@ja ;
+    skos:prefLabel "Wikidata からリンクされている施設の割合"@ja ;
+    dqv:expectedDataType xsd:decimal ;
+    dqv:inDimension whis:dimension-linkability .
+
 whis:metric-wikidata-point-agreement a dqv:Metric ;
     skos:definition "ため池・堰・揚水機場で、Wikidata の座標（P625）から1km以内にある施設の数÷比べた施設の数"@ja ;
     skos:prefLabel "点の施設の座標が Wikidata と1km以内の割合"@ja ;
@@ -80,82 +86,88 @@ whis:metric-wikidata-same-coverage a dqv:Metric ;
     dqv:inDimension whis:dimension-linkability .
 
 <https://w3id.org/whis-lod/quality.ttl#address-link-coverage> a dqv:QualityMeasurement ;
-    dcterms:date "2026-11-27"^^xsd:date ;
+    dcterms:date "2026-11-29"^^xsd:date ;
     dqv:computedOn <https://w3id.org/whis-lod/dataset> ;
     dqv:isMeasurementOf whis:metric-address-link-coverage ;
     dqv:value 1.0000 .
 
 <https://w3id.org/whis-lod/quality.ttl#completeness-built_year> a dqv:QualityMeasurement ;
-    dcterms:date "2026-11-27"^^xsd:date ;
+    dcterms:date "2026-11-29"^^xsd:date ;
     dqv:computedOn <https://w3id.org/whis-lod/dataset> ;
     dqv:isMeasurementOf whis:metric-completeness-built_year ;
     dqv:value 0.6333 .
 
 <https://w3id.org/whis-lod/quality.ttl#completeness-built_year_or_period> a dqv:QualityMeasurement ;
-    dcterms:date "2026-11-27"^^xsd:date ;
+    dcterms:date "2026-11-29"^^xsd:date ;
     dqv:computedOn <https://w3id.org/whis-lod/dataset> ;
     dqv:isMeasurementOf whis:metric-completeness-built_year_or_period ;
     dqv:value 0.8333 .
 
 <https://w3id.org/whis-lod/quality.ttl#completeness-irrigated_area_ha> a dqv:QualityMeasurement ;
-    dcterms:date "2026-11-27"^^xsd:date ;
+    dcterms:date "2026-11-29"^^xsd:date ;
     dqv:computedOn <https://w3id.org/whis-lod/dataset> ;
     dqv:isMeasurementOf whis:metric-completeness-irrigated_area_ha ;
     dqv:value 0.3333 .
 
 <https://w3id.org/whis-lod/quality.ttl#completeness-lat> a dqv:QualityMeasurement ;
-    dcterms:date "2026-11-27"^^xsd:date ;
+    dcterms:date "2026-11-29"^^xsd:date ;
     dqv:computedOn <https://w3id.org/whis-lod/dataset> ;
     dqv:isMeasurementOf whis:metric-completeness-lat ;
     dqv:value 1.0000 .
 
 <https://w3id.org/whis-lod/quality.ttl#completeness-managing_org> a dqv:QualityMeasurement ;
-    dcterms:date "2026-11-27"^^xsd:date ;
+    dcterms:date "2026-11-29"^^xsd:date ;
     dqv:computedOn <https://w3id.org/whis-lod/dataset> ;
     dqv:isMeasurementOf whis:metric-completeness-managing_org ;
     dqv:value 0.5833 .
 
 <https://w3id.org/whis-lod/quality.ttl#completeness-name_en> a dqv:QualityMeasurement ;
-    dcterms:date "2026-11-27"^^xsd:date ;
+    dcterms:date "2026-11-29"^^xsd:date ;
     dqv:computedOn <https://w3id.org/whis-lod/dataset> ;
     dqv:isMeasurementOf whis:metric-completeness-name_en ;
     dqv:value 0.9833 .
 
 <https://w3id.org/whis-lod/quality.ttl#elevation-agreement> a dqv:QualityMeasurement ;
-    dcterms:date "2026-11-27"^^xsd:date ;
+    dcterms:date "2026-11-29"^^xsd:date ;
     dqv:computedOn <https://w3id.org/whis-lod/dataset> ;
     dqv:isMeasurementOf whis:metric-elevation-agreement ;
     dqv:value 1.0000 .
 
 <https://w3id.org/whis-lod/quality.ttl#link-health> a dqv:QualityMeasurement ;
-    dcterms:date "2026-11-27"^^xsd:date ;
+    dcterms:date "2026-11-29"^^xsd:date ;
     dqv:computedOn <https://w3id.org/whis-lod/dataset> ;
     dqv:isMeasurementOf whis:metric-link-health ;
     dqv:value 1.0000 .
 
 <https://w3id.org/whis-lod/quality.ttl#source-coverage> a dqv:QualityMeasurement ;
-    dcterms:date "2026-11-27"^^xsd:date ;
+    dcterms:date "2026-11-29"^^xsd:date ;
     dqv:computedOn <https://w3id.org/whis-lod/dataset> ;
     dqv:isMeasurementOf whis:metric-source-coverage ;
     dqv:value 1.0000 .
 
+<https://w3id.org/whis-lod/quality.ttl#wikidata-backlinks> a dqv:QualityMeasurement ;
+    dcterms:date "2026-11-29"^^xsd:date ;
+    dqv:computedOn <https://w3id.org/whis-lod/dataset> ;
+    dqv:isMeasurementOf whis:metric-wikidata-backlinks ;
+    dqv:value 0.0000 .
+
 <https://w3id.org/whis-lod/quality.ttl#wikidata-point-agreement> a dqv:QualityMeasurement ;
-    dcterms:date "2026-11-27"^^xsd:date ;
+    dcterms:date "2026-11-29"^^xsd:date ;
     dqv:computedOn <https://w3id.org/whis-lod/dataset> ;
     dqv:isMeasurementOf whis:metric-wikidata-point-agreement ;
     dqv:value 1.0000 .
 
 <https://w3id.org/whis-lod/quality.ttl#wikidata-same-coverage> a dqv:QualityMeasurement ;
-    dcterms:date "2026-11-27"^^xsd:date ;
+    dcterms:date "2026-11-29"^^xsd:date ;
     dqv:computedOn <https://w3id.org/whis-lod/dataset> ;
     dqv:isMeasurementOf whis:metric-wikidata-same-coverage ;
-    dqv:value 0.4667 .
-
-whis:dimension-linkability a dqv:Dimension ;
-    skos:prefLabel "つながり"@ja .
+    dqv:value 0.4833 .
 
 whis:dimension-accuracy a dqv:Dimension ;
     skos:prefLabel "正確さ"@ja .
+
+whis:dimension-linkability a dqv:Dimension ;
+    skos:prefLabel "つながり"@ja .
 
 whis:dimension-completeness a dqv:Dimension ;
     skos:prefLabel "完全性"@ja .
@@ -170,6 +182,7 @@ whis:dimension-completeness a dqv:Dimension ;
         <https://w3id.org/whis-lod/quality.ttl#elevation-agreement>,
         <https://w3id.org/whis-lod/quality.ttl#link-health>,
         <https://w3id.org/whis-lod/quality.ttl#source-coverage>,
+        <https://w3id.org/whis-lod/quality.ttl#wikidata-backlinks>,
         <https://w3id.org/whis-lod/quality.ttl#wikidata-point-agreement>,
         <https://w3id.org/whis-lod/quality.ttl#wikidata-same-coverage> .
 

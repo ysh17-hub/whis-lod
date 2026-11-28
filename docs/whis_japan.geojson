@@ -492,8 +492,8 @@
     "wikidata_related": "",
     "water_source_river_qid": "",
     "verified": "1",
-    "source_url": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html | https://www.pref.miyagi.jp/soshiki/nosonshin/uchikawa.html | https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-27.pdf | https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf",
-    "note": "伊達政宗が開削。かんがい面積は3,300ha超"
+    "source_url": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html | https://www.pref.miyagi.jp/soshiki/nosonshin/uchikawa.html | https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-27.pdf | https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf | https://www.maff.go.jp/j/nousin/kantai/giahs_7/see.html",
+    "note": "伊達政宗が開削。かんがい面積は3,300ha超。登録年は、宮城県の発表（2016年11月8日に認定・登録）と、農林水産省の世界農業遺産のページ（2016年に認定）による。農林水産省の「登録施設の概要」ページ（2026年11月24日更新）は「平成27年登録」と書いているが、ほかの資料と合わないため採らなかった"
    }
   },
   {
@@ -1813,7 +1813,7 @@
     "water_source_river_qid": "",
     "verified": "0",
     "source_url": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html | https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-61.pdf",
-    "note": "名称は、農林水産省のプレスリリース（2025年7月23日）と施設概要PDFの表記「湯の口ため池・井手」による。同省の「登録施設の概要」ページの一覧では「井出」と書かれている。施設概要に「500haもの地域を支える施設」とある"
+    "note": "名称は、農林水産省のプレスリリース（2025年7月23日）、施設概要PDF、「登録施設の概要」ページ（2026年11月27日に確認）の表記「湯の口ため池・井手」による。施設概要に「500haもの地域を支える施設」とある"
    }
   },
   {
@@ -1874,12 +1874,12 @@
     "irrigated_area_ha": "6800",
     "representative_point": "松伏溜井",
     "point_address": "埼玉県越谷市大字大吉",
-    "wikidata_qid": "",
+    "wikidata_qid": "Q11621007",
     "wikidata_related": "Q22124737",
     "water_source_river_qid": "Q177452",
-    "verified": "0",
+    "verified": "1",
     "source_url": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html | https://www.maff.go.jp/j/press/nousin/sekkei/attach/pdf/260821-8.pdf | https://www.pref.saitama.lg.jp/a0906/news/page/news2026082103.html | https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-57.pdf",
-    "note": "事業開始1590年。19世紀最大14,000ha、現在6,800ha。幹線有効延長約80km"
+    "note": "事業開始1590年。19世紀最大14,000ha、現在6,800ha。幹線有効延長約80km。Wikidata の「葛西用水路」（Q11621007）と同じ施設としてつないだ（2026年11月29日。遺産を申請・管理する団体の名前「葛西用水路土地改良区」と一致し、農林水産省の施設概要は1660年に用水路の体系が完成したと説明している。Wikidata の項目は東京都内の区間も含む用水路全体）"
    }
   },
   {

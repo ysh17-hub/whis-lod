@@ -633,9 +633,10 @@ res:WHIS-JP-015 a whis:HeritageIrrigationStructure ;
     dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html>,
         <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-27.pdf>,
         <https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf>,
+        <https://www.maff.go.jp/j/nousin/kantai/giahs_7/see.html>,
         <https://www.pref.miyagi.jp/soshiki/nosonshin/uchikawa.html> ;
     geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-015/geometry> ;
-    rdfs:comment "伊達政宗が開削。かんがい面積は3,300ha超"@ja ;
+    rdfs:comment "伊達政宗が開削。かんがい面積は3,300ha超。登録年は、宮城県の発表（2016年11月8日に認定・登録）と、農林水産省の世界農業遺産のページ（2016年に認定）による。農林水産省の「登録施設の概要」ページ（2026年11月24日更新）は「平成27年登録」と書いているが、ほかの資料と合わないため採らなかった"@ja ;
     rdfs:seeAlso <https://ja.wikipedia.org/wiki/%E5%86%85%E5%B7%9D_%28%E5%A4%A7%E5%B4%8E%E5%B8%82%29> ;
     owl:sameAs wd:Q24867232 ;
     wgs84:lat 38.684053 ;
@@ -2041,7 +2042,7 @@ res:WHIS-JP-055 a whis:HeritageIrrigationStructure ;
     dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html>,
         <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-61.pdf> ;
     geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-055/geometry> ;
-    rdfs:comment "名称は、農林水産省のプレスリリース（2025年7月23日）と施設概要PDFの表記「湯の口ため池・井手」による。同省の「登録施設の概要」ページの一覧では「井出」と書かれている。施設概要に「500haもの地域を支える施設」とある"@ja ;
+    rdfs:comment "名称は、農林水産省のプレスリリース（2025年7月23日）、施設概要PDF、「登録施設の概要」ページ（2026年11月27日に確認）の表記「湯の口ため池・井手」による。施設概要に「500haもの地域を支える施設」とある"@ja ;
     wgs84:lat 33.018922 ;
     wgs84:long 130.746136 ;
     schema:addressLocality "山鹿市"@ja ;
@@ -2098,7 +2099,8 @@ res:WHIS-JP-057 a whis:HeritageIrrigationStructure ;
         <https://www.maff.go.jp/j/press/nousin/sekkei/attach/pdf/260821-8.pdf>,
         <https://www.pref.saitama.lg.jp/a0906/news/page/news2026082103.html> ;
     geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-057/geometry> ;
-    rdfs:comment "事業開始1590年。19世紀最大14,000ha、現在6,800ha。幹線有効延長約80km"@ja ;
+    rdfs:comment "事業開始1590年。19世紀最大14,000ha、現在6,800ha。幹線有効延長約80km。Wikidata の「葛西用水路」（Q11621007）と同じ施設としてつないだ（2026年11月29日。遺産を申請・管理する団体の名前「葛西用水路土地改良区」と一致し、農林水産省の施設概要は1660年に用水路の体系が完成したと説明している。Wikidata の項目は東京都内の区間も含む用水路全体）"@ja ;
+    owl:sameAs wd:Q11621007 ;
     wgs84:lat 35.918702 ;
     wgs84:long 139.804845 ;
     schema:addressLocality "羽生市他"@ja ;
@@ -2532,9 +2534,9 @@ wd:Q999162 rdfs:label "大阪湾"@ja .
 
 <https://w3id.org/whis-lod/dataset#build> a prov:Activity ;
     rdfs:label "CSV から RDF・サイトを作り、SHACL でチェックする処理（lod.py build）"@ja ;
-    prov:endedAtTime "2026-11-27"^^xsd:date ;
+    prov:endedAtTime "2026-11-29"^^xsd:date ;
     prov:used <https://github.com/ysh17-hub/whis-lod>,
-        <https://github.com/ysh17-hub/whis-lod/commit/7c9e73bdd614af31a3d0c980673b088bc15dc360> .
+        <https://github.com/ysh17-hub/whis-lod/commit/725bc0abf4faf9663a96df389ea286b91044f3f5> .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-001/geometry> a geo:Geometry ;
     geo:asWKT "POINT(141.097605 40.592154)"^^geo:wktLiteral .
@@ -2823,7 +2825,7 @@ whis:type-canal a skos:Concept ;
     dcterms:creator "abe" ;
     dcterms:language <http://id.loc.gov/vocabulary/iso639-1/ja> ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
-    dcterms:modified "2026-11-27"^^xsd:date ;
+    dcterms:modified "2026-11-29"^^xsd:date ;
     dcterms:source <https://www.cgr.mlit.go.jp/okakawa/kouhou/hyakenkaitiku/history/pdf/tsuda_nagatada.pdf>,
         <https://www.city.kobe.lg.jp/a83166/kanko/bunka/bunkazai/history/isan/ougososui.html>,
         <https://www.city.kumamoto.jp/kiji00319258/5_19258_313287_up_3YT166OX.pdf>,
@@ -2896,6 +2898,7 @@ whis:type-canal a skos:Concept ;
         <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/his-5.pdf>,
         <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/his-8.pdf>,
         <https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf>,
+        <https://www.maff.go.jp/j/nousin/kantai/giahs_7/see.html>,
         <https://www.maff.go.jp/j/nousin/keityo/kikaku/k_panf2002/pdf/15.pdf>,
         <https://www.maff.go.jp/j/nousin/sekkei/museum/m_bunka/yuukei7/index.html>,
         <https://www.maff.go.jp/j/nousin/sekkei/museum/m_bunka/yuukei8/index.html>,
@@ -2952,7 +2955,7 @@ whis:type-canal a skos:Concept ;
         "世界かんがい施設遺産"@ja,
         "農業水利"@ja ;
     dcat:landingPage <https://w3id.org/whis-lod/> ;
-    dcat:version "2026-11-27" ;
+    dcat:version "2026-11-29" ;
     prov:wasDerivedFrom <https://agrovoc.fao.org/>,
         <https://commons.wikimedia.org/>,
         <https://data.e-stat.go.jp/lodw/>,

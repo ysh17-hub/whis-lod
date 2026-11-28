@@ -1546,7 +1546,7 @@
   "http://purl.org/dc/terms/modified": [
    {
     "@type": "http://www.w3.org/2001/XMLSchema#date",
-    "@value": "2026-11-27"
+    "@value": "2026-11-29"
    }
   ],
   "http://purl.org/dc/terms/source": [
@@ -1767,6 +1767,9 @@
     "@id": "https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf"
    },
    {
+    "@id": "https://www.maff.go.jp/j/nousin/kantai/giahs_7/see.html"
+   },
+   {
     "@id": "https://www.maff.go.jp/j/nousin/keityo/kikaku/k_panf2002/pdf/15.pdf"
    },
    {
@@ -1954,7 +1957,7 @@
   ],
   "http://www.w3.org/ns/dcat#version": [
    {
-    "@value": "2026-11-27"
+    "@value": "2026-11-29"
    }
   ],
   "http://www.w3.org/ns/prov#wasDerivedFrom": [
@@ -2000,7 +2003,7 @@
   "http://www.w3.org/ns/prov#endedAtTime": [
    {
     "@type": "http://www.w3.org/2001/XMLSchema#date",
-    "@value": "2026-11-27"
+    "@value": "2026-11-29"
    }
   ],
   "http://www.w3.org/ns/prov#used": [
@@ -2008,7 +2011,7 @@
     "@id": "https://github.com/ysh17-hub/whis-lod"
    },
    {
-    "@id": "https://github.com/ysh17-hub/whis-lod/commit/7c9e73bdd614af31a3d0c980673b088bc15dc360"
+    "@id": "https://github.com/ysh17-hub/whis-lod/commit/725bc0abf4faf9663a96df389ea286b91044f3f5"
    }
   ]
  },
@@ -5433,6 +5436,9 @@
     "@id": "https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf"
    },
    {
+    "@id": "https://www.maff.go.jp/j/nousin/kantai/giahs_7/see.html"
+   },
+   {
     "@id": "https://www.pref.miyagi.jp/soshiki/nosonshin/uchikawa.html"
    }
   ],
@@ -5444,7 +5450,7 @@
   "http://www.w3.org/2000/01/rdf-schema#comment": [
    {
     "@language": "ja",
-    "@value": "伊達政宗が開削。かんがい面積は3,300ha超"
+    "@value": "伊達政宗が開削。かんがい面積は3,300ha超。登録年は、宮城県の発表（2016年11月8日に認定・登録）と、農林水産省の世界農業遺産のページ（2016年に認定）による。農林水産省の「登録施設の概要」ページ（2026年11月24日更新）は「平成27年登録」と書いているが、ほかの資料と合わないため採らなかった"
    }
   ],
   "http://www.w3.org/2000/01/rdf-schema#label": [
@@ -13001,7 +13007,7 @@
   "http://www.w3.org/2000/01/rdf-schema#comment": [
    {
     "@language": "ja",
-    "@value": "名称は、農林水産省のプレスリリース（2025年7月23日）と施設概要PDFの表記「湯の口ため池・井手」による。同省の「登録施設の概要」ページの一覧では「井出」と書かれている。施設概要に「500haもの地域を支える施設」とある"
+    "@value": "名称は、農林水産省のプレスリリース（2025年7月23日）、施設概要PDF、「登録施設の概要」ページ（2026年11月27日に確認）の表記「湯の口ため池・井手」による。施設概要に「500haもの地域を支える施設」とある"
    }
   ],
   "http://www.w3.org/2000/01/rdf-schema#label": [
@@ -13315,13 +13321,18 @@
   "http://www.w3.org/2000/01/rdf-schema#comment": [
    {
     "@language": "ja",
-    "@value": "事業開始1590年。19世紀最大14,000ha、現在6,800ha。幹線有効延長約80km"
+    "@value": "事業開始1590年。19世紀最大14,000ha、現在6,800ha。幹線有効延長約80km。Wikidata の「葛西用水路」（Q11621007）と同じ施設としてつないだ（2026年11月29日。遺産を申請・管理する団体の名前「葛西用水路土地改良区」と一致し、農林水産省の施設概要は1660年に用水路の体系が完成したと説明している。Wikidata の項目は東京都内の区間も含む用水路全体）"
    }
   ],
   "http://www.w3.org/2000/01/rdf-schema#label": [
    {
     "@language": "ja",
     "@value": "葛西用水"
+   }
+  ],
+  "http://www.w3.org/2002/07/owl#sameAs": [
+   {
+    "@id": "http://www.wikidata.org/entity/Q11621007"
    }
   ],
   "http://www.w3.org/2003/01/geo/wgs84_pos#lat": [

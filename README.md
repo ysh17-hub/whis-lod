@@ -9,6 +9,7 @@
 - SPARQL（ブラウザの中で問い合わせ）：https://w3id.org/whis-lod/sparql.html
 - データ：[Turtle](docs/whis_japan.ttl)／[JSON-LD](docs/whis_japan.jsonld)／[N-Triples](docs/whis_japan.nt)／[GeoJSON](docs/whis_japan.geojson)／[CSV](data/whis_japan.csv)
 - ライセンス：データは CC BY 4.0、プログラムは MIT（[LICENSE](LICENSE)）
+- 恒久URI：施設などの URI は w3id.org の恒久URL です（例：<https://w3id.org/whis-lod/resource/WHIS-JP-026>）
 
 ---
 
@@ -38,11 +39,12 @@
 | 管理者 | 35 | 土地改良区など |
 | 英語名 | 59 | 農林水産省の英語の紹介資料にある施設一覧（World Heritage Irrigation Structures）と、各施設の施設概要PDFにある英語表記。どちらにも英語表記がない施設は空欄 |
 | かんがい面積 | 20 | 資料によって値が違うものは空欄にし、注記に両方の値を書いた |
-| Wikidata へのリンク（同じ施設） | 28 | 遺産と同じ範囲の項目だと確認できたものだけ。60施設を確認し、同じ範囲の項目が見つからなかったのは32施設 |
+| Wikidata へのリンク（同じ施設） | 29 | 遺産と同じ範囲の項目だと確認できたものだけ。60施設を確認し、同じ範囲の項目が見つからなかったのは31施設 |
 | Wikidata へのリンク（構成施設） | 12 | 遺産の一部分（用水群の中の水路、水路橋、水門など）だけが Wikidata にある場合は、「同じ」とせず構成施設として結んだ |
+| Wikidata からこのデータへのリンク | 0 | Wikidata の項目の「詳細情報URL」（P973）から、このデータの施設ページにリンクしている施設。Wikidata で日本の世界かんがい施設遺産として記録されている項目は9件（2026-11-27に確認。毎月確認し、検証レポートに出す） |
 | 写真 | 17 | つながっている Wikidata の項目に登録されている Wikimedia Commons の写真（22枚）。撮影者とライセンスを一緒に記録し、ページでは押すと大きく表示される |
 | ほかのデータベース・百科事典 | 37 | つながっている Wikidata の項目にある外部ID・記事（ウィキペディア日本語版、OpenStreetMap、GeoNames、国立国会図書館典拠、国指定文化財等データベース、文化遺産オンライン。73件） |
-| 出典URL | 60 | すべての施設に1つ以上。重複を除くと115の資料 |
+| 出典URL | 60 | すべての施設に1つ以上。重複を除くと116の資料 |
 
 ### このデータでわかること（例）
 
@@ -74,7 +76,7 @@
 | データの品質と来歴 | W3C Data Quality Vocabulary（<https://w3id.org/whis-lod/quality.ttl>。出典のある割合、項目ごとの値がある割合、標高の一致率、Wikidata との座標の一致率、リンクが開ける割合など）、PROV-O（`prov:wasDerivedFrom`・`prov:wasGeneratedBy`）、`dcat:version`。変更は [CHANGELOG.md](CHANGELOG.md) |
 | データセット全体の説明 | DCAT（`dcat:Dataset`、`dcat:Distribution`）、`dcterms:license`、`dcterms:creator`、`dcterms:modified`。ほかのデータとのつながりの数は VoID（<https://w3id.org/whis-lod/void.ttl>、`void:Linkset`）で、地図のページには検索エンジン向けに schema.org の `Dataset` を埋め込んでいる |
 
-施設ごとのURL（例：https://w3id.org/whis-lod/resource/WHIS-JP-026 ＝満濃池）をブラウザで開くと、その施設の説明ページが表示されます。ページには、検索エンジンなどが読み取れる形（schema.org の JSON-LD）でもデータを埋め込んでいます。施設ごとの Turtle・JSON-LD ファイル（例：<https://w3id.org/whis-lod/resource/WHIS-JP-026.ttl>）もあり、ページの `<link rel="alternate">` からたどれます。
+施設ごとのURL（例：https://w3id.org/whis-lod/resource/WHIS-JP-026 ＝満濃池）は w3id.org の恒久URLで、GitHub Pages のページに転送されます。ブラウザで開くと、その施設の説明ページが表示されます。プログラムから `Accept: text/turtle` や `Accept: application/ld+json` を付けて開くと、Turtle や JSON-LD が返ります（例：`curl -L -H "Accept: text/turtle" https://w3id.org/whis-lod/resource/WHIS-JP-026`）。ページには、検索エンジンなどが読み取れる形（schema.org の JSON-LD）でもデータを埋め込んでいます。施設ごとの Turtle・JSON-LD ファイル（例：<https://w3id.org/whis-lod/resource/WHIS-JP-026.ttl>）もあり、ページの `<link rel="alternate">` からたどれます。
 
 ### データの形のチェック（SHACL）
 
@@ -138,7 +140,7 @@ for row in g.query("""PREFIX schema: <https://schema.org/> PREFIX whis: <https:/
 | いつ | 何をするか | どうやって |
 |---|---|---|
 | 毎年、新しい認定が発表されたとき（2026年は8月21日に農林水産省が発表） | 新しい施設を追加する | 下の「更新手順」。座標・標高・空中写真の確認・ページ作成・チェックは自動 |
-| 毎月1日 | 出典URL・外部リンク・写真・住所LODが開けるかを確かめる | GitHub Actions（`.github/workflows/linkcheck.yml`）が `scripts/check_links.py` を実行し、結果を検証レポート（<https://w3id.org/whis-lod/quality.html>）に出す |
+| 毎月1日 | 出典URL・外部リンク・写真・住所LODが開けるかと、Wikidata 側の記録（日本の遺産の項目数・このデータへのリンク）を確かめる | GitHub Actions（`.github/workflows/linkcheck.yml`）が `scripts/check_links.py`（と `scripts/wikidata_sync.py`）を実行し、結果を検証レポート（<https://w3id.org/whis-lod/quality.html>）に出す |
 | データを直すたび | データの形のチェック（SHACL）、自動テスト（データの決まり・ページのリンク切れ・出力の並び順など）、座標を直した施設の標高の計算し直し | GitHub Actions が、版を固定したライブラリ（`requirements.txt`）で自動で行い、誤りがあれば公開しない |
 | 少なくとも2027年3月31日まで | このURLで公開し続ける（リポジトリ名を変えない・非公開にしない） | — |
 
@@ -186,6 +188,7 @@ tools/pick_coords.html     座標を確かめて入力するためのツール�
 shapes/whis_shapes.ttl     データの形の決まり（SHACL）
 templates/                 README・LICENSE のひな形（lod.py build が README.md と LICENSE を作る）
 tests/test_whis.py         自動テスト（python -m unittest discover -s tests）
+scripts/wikidata_sync.py   Wikidata 側の記録を確かめる（毎月。結果は docs/wikidata_backlinks.csv）
 requirements.txt           使うライブラリと版（固定）
 .github/workflows/build.yml  データを更新すると自動でチェック・テストしてサイトを作り直す設定（テストに通らなければ公開しない）
 .github/workflows/linkcheck.yml  毎月1日にリンクを確かめる設定
@@ -212,7 +215,7 @@ abe
 
 代表地点の座標と Wikidata とのつながりは、作成者が航空写真と Wikidata のページを見て1件ずつ確認しました。数値は、各行の出典URLの資料にもとづいています。
 
-（最終更新：2026-11-27）
+（最終更新：2026-11-29）
 
 ---
 

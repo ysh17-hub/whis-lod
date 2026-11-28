@@ -1,4 +1,4 @@
-SHACL validation (2026-11-27)
+SHACL validation (2026-11-29)
 shapes: shapes.ttl
 data: whis_japan.ttl
 conforms: True
