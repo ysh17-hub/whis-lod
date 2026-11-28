@@ -87,6 +87,11 @@ def main(opener=urllib.request.urlopen, sleep=0.5):
     print(f"リンク {len(rows)} 件を確認：開けた {len(rows) - len(bad)} 件、開けなかった {len(bad)} 件 → {out}")
     for r in bad:
         print(f"  {r['status']} {r['kind']} {r['id']} {r['url']} {r['note']}")
+    try:   # Wikidata 側の記録（日本の遺産の項目数・このデータへのリンク）も、毎月あわせて確かめる
+        import wikidata_sync
+        wikidata_sync.main()
+    except Exception as e:
+        print(f"（Wikidata の確認はできませんでした：{e}）")
     return 0
 
 

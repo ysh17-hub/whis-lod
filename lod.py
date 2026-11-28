@@ -72,6 +72,12 @@ def counts(rows):
         "N_CHECKED": sum(1 for r in rows if r.get("wikidata_checked") == "1" or r.get("verified") == "1"),
     }
     c["N_NO_WD"] = sum(1 for r in rows if r.get("wikidata_checked") == "1" and r.get("verified") != "1")
+    # Wikidata 側の記録（scripts/wikidata_sync.py が毎月 docs/wikidata_backlinks.csv に書く）
+    wd = ROOT / "docs" / "wikidata_backlinks.csv"
+    wrows = list(csv.DictReader(open(wd, encoding="utf-8", newline=""))) if wd.exists() else []
+    c["N_WD_JP_WHIS"] = sum(1 for r in wrows if r["whis"] == "1" and r["japan"] == "1")
+    c["N_WD_BACKLINK"] = len({f for r in wrows for f in r["facility_id"].split(";") if f})
+    c["WD_CHECKED"] = max((r["retrieved"] for r in wrows), default="未確認")
     c["N_RELATED"] = sum(1 for r in rows if (r.get("wikidata_related") or "").strip())
     c["N_RIVER_QID"] = sum(1 for r in rows if (r.get("water_source_river_qid") or "").strip())
     c["N_RIVER_DISTINCT"] = len({q.strip() for r in rows for q in (r.get("water_source_river_qid") or "").split(";") if q.strip()})
@@ -294,7 +300,7 @@ def cmd_build():
             print(f"標高・空中写真：{n} 施設を新しく計算しました（data/point_terrain.csv）")
     except Exception as e:  # ネットにつながらないときなど。前の値のまま進める
         print(f"（標高・空中写真の計算はできませんでした：{e}。前の値を使います）")
-    build_site.main(["--base", base_url(cfg), "--creator", cfg["creator"], "--modified", today,
+    build_site.main(["--base", base_url(cfg), "--creator", cfg["creator"], "--modified", today, "--doi", cfg.get("doi", ""),
                      "--csv", str(DATA), "--prefqid", str(ROOT / "data" / "prefecture_qid.csv"),
                      "--docs", str(ROOT / "docs")])
     conforms = run_shacl(ROOT / "docs", today)
@@ -306,8 +312,11 @@ def cmd_build():
         print("SHACL のチェックで誤りが見つかりました。直してから、もう一度 build してください。")
         sys.exit(1)
     c = counts(rows)
+    doi = (cfg.get("doi") or "").strip()
     values = dict(c, BASE=base_url(cfg), SHACL=("合格" if conforms else "未実施"), REPO_URL=repo_url(cfg), CREATOR=cfg["creator"], TODAY=today,
                   YEAR=today[:4],
+                  DOI_LINE=(f"- 長期保存：Zenodo（DOI：[{doi}](https://doi.org/{doi})）\n" if doi else ""),
+                  DOI_CITE=(f"Zenodo にも保存しています（DOI：https://doi.org/{doi} ）。" if doi else ""),
                   CREATOR_LINE=cfg["creator"] + (f"（{cfg['affiliation']}）" if cfg.get("affiliation") else ""))
     for name in ["README.md", "LICENSE"]:
         t = (ROOT / "templates" / f"{name}.tmpl").read_text(encoding="utf-8")

@@ -280,6 +280,9 @@ def build_graph(rows, base, pref_qids, dataset_meta, images=None, extlinks=None,
     for s in dataset_meta["sources"]:
         g.add((ds, DCTERMS.source, URIRef(s)))
     g.add((ds, DCAT.landingPage, URIRef(base)))
+    if dataset_meta.get("doi"):   # 長期保存先（Zenodo）の DOI
+        g.add((ds, DCTERMS.identifier, Literal("https://doi.org/" + dataset_meta["doi"])))
+        g.add((ds, RDFS.seeAlso, URIRef("https://doi.org/" + dataset_meta["doi"])))
     # 版と来歴（W3C PROV-O）：このデータが何から、いつ、どのプログラムで作られたか
     PROV = Namespace("http://www.w3.org/ns/prov#")
     g.bind("prov", PROV)
@@ -460,6 +463,7 @@ def main(argv=None):
     ap.add_argument("--addrlinks", default=None)
     ap.add_argument("--riverflow", default=None)
     ap.add_argument("--wdlabels", default=None)
+    ap.add_argument("--doi", default="", help="Zenodo などで付いた DOI（例：10.5281/zenodo.1234567）")
     a = ap.parse_args(argv)
 
     with open(a.csv, encoding="utf-8-sig") as f:
@@ -479,6 +483,7 @@ def main(argv=None):
         "creator": a.creator,
         "modified": a.modified,
         "sources": sorted({u for r in rows for u in split_urls(r.get("source_url"))}),
+        "doi": (a.doi or "").strip(),
     }
     g = build_graph(rows, a.base, load_pref_qids(a.prefqid), meta,
                     load_optional_csv(a.images), load_optional_csv(a.extlinks), load_optional_csv(a.terrain),

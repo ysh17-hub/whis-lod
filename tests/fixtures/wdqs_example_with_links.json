@@ -1,0 +1,81 @@
+{
+ "head": {
+  "vars": [
+   "item",
+   "label",
+   "p973",
+   "whis",
+   "japan"
+  ]
+ },
+ "results": {
+  "bindings": [
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q20983084"
+    },
+    "label": {
+     "xml:lang": "ja",
+     "type": "literal",
+     "value": "満濃池"
+    },
+    "p973": {
+     "type": "uri",
+     "value": "https://w3id.org/whis-lod/resource/WHIS-JP-026"
+    },
+    "whis": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+     "type": "literal",
+     "value": "true"
+    },
+    "japan": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+     "type": "literal",
+     "value": "true"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q20983084"
+    },
+    "label": {
+     "xml:lang": "ja",
+     "type": "literal",
+     "value": "満濃池"
+    },
+    "whis": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+     "type": "literal",
+     "value": "true"
+    },
+    "japan": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+     "type": "literal",
+     "value": "true"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q99999999"
+    },
+    "p973": {
+     "type": "uri",
+     "value": "https://ysh17-hub.github.io/whis-lod/resource/WHIS-JP-002"
+    },
+    "whis": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+     "type": "literal",
+     "value": "false"
+    },
+    "japan": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+     "type": "literal",
+     "value": "true"
+    }
+   }
+  ]
+ }
+}

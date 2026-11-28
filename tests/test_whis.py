@@ -91,6 +91,37 @@ class TestData(unittest.TestCase):
                     self.assertTrue(20 <= float(r["lat"]) <= 46 and 122 <= float(r["lon"]) <= 154)
 
 
+class TestWikidataSync(unittest.TestCase):
+    """Wikidata 側の記録の読み取り（scripts/wikidata_sync.py）。ネットにはつながず、保存した結果で確かめる。"""
+    PREFIXES = ["https://w3id.org/whis-lod/resource/", "https://ysh17-hub.github.io/whis-lod/resource/"]
+
+    def test_parse_saved_response(self):
+        import wikidata_sync as w
+        # 2026-11-27 に Wikidata Query Service で実際に得た結果（日本の遺産の項目9件、このデータへのリンクなし）
+        res = json.loads((ROOT / "tests" / "fixtures" / "wdqs_20261127.json").read_text(encoding="utf-8"))
+        rows = w.parse(res, self.PREFIXES, "2026-11-27")
+        self.assertEqual(len(rows), 9)
+        self.assertTrue(all(r["whis"] == "1" and r["japan"] == "1" and r["facility_id"] == "" for r in rows))
+
+    def test_parse_links_from_both_url_forms(self):
+        import wikidata_sync as w
+        # P973 が w3id.org の URI のものと GitHub Pages の URL のものを、どちらも施設に結びつける（テスト用に作った結果）
+        res = json.loads((ROOT / "tests" / "fixtures" / "wdqs_example_with_links.json").read_text(encoding="utf-8"))
+        rows = {r["qid"]: r for r in w.parse(res, self.PREFIXES, "2026-11-27")}
+        self.assertEqual(rows["Q20983084"]["facility_id"], "WHIS-JP-026")
+        self.assertEqual(rows["Q20983084"]["whis"], "1")
+        self.assertEqual(rows["Q99999999"]["facility_id"], "WHIS-JP-002")
+        self.assertEqual(rows["Q99999999"]["whis"], "0")
+
+    def test_query_looks_up_every_facility_page(self):
+        import wikidata_sync as w
+        ids = [r["id"] for r in load_rows()]
+        q = w.query(ids, self.PREFIXES)
+        for i in ids:
+            for p in self.PREFIXES:
+                self.assertIn(f"<{p}{i}>", q)
+
+
 @unittest.skipUnless(built(), "先に python lod.py build を実行してください")
 class TestSite(unittest.TestCase):
     """作ったサイト（docs/）が壊れていないか。"""
@@ -159,6 +190,9 @@ class TestSite(unittest.TestCase):
                         or Path(str(target) + ".html").exists()):
                     broken.append(f"{page.relative_to(DOCS)} → {link}")
         self.assertEqual(broken, [])
+
+    def test_readme_has_no_unfilled_placeholders(self):
+        self.assertNotIn("%%", (ROOT / "README.md").read_text(encoding="utf-8"))
 
     def test_scripts_and_styles_are_served_with_the_site(self):
         # 地図などのライブラリを外部の配信サイトから読み込まない（配信サイトが止まっても表示できるように）

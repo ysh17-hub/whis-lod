@@ -2,12 +2,22 @@ cff-version: 1.2.0
 message: "このデータを使うときは、次のように引用してください。 If you use this dataset, please cite it as below."
 type: dataset
 title: "世界かんがい施設遺産（日本）Linked Open Data / World Heritage Irrigation Structures in Japan as Linked Open Data"
+abstract: >-
+  Linked Open Data on the 60 World Heritage Irrigation Structures (WHIS) in Japan recognized by the
+  International Commission on Irrigation and Drainage (ICID) from 2014 to 2026. Each facility was checked
+  against official sources, and every record carries its source URLs. The dataset provides persistent URIs
+  (w3id.org), Turtle, JSON-LD, N-Triples, GeoJSON and CSV, SHACL shapes, and links to Wikidata, AGROVOC,
+  the Japanese address LOD and the e-Stat statistical LOD.
+  日本の世界かんがい施設遺産60施設を、公的資料で1施設ずつ確かめ、出典付きでまとめた Linked Open Data です。
 authors:
   - name: "abe"
 license: CC-BY-4.0
-url: "https://ysh17-hub.github.io/whis-lod/"
+url: "https://w3id.org/whis-lod/"
 repository-code: "https://github.com/ysh17-hub/whis-lod"
-date-released: 2026-11-23
+identifiers:
+  - type: url
+    value: "https://w3id.org/whis-lod/"
+    description: "Persistent URL of the dataset (w3id.org)"
 keywords:
   - "World Heritage Irrigation Structures"
   - "世界かんがい施設遺産"
@@ -15,3 +25,5 @@ keywords:
   - "Linked Open Data"
   - "Wikidata"
   - "irrigation"
+  - "agricultural heritage"
+  - "Japan"

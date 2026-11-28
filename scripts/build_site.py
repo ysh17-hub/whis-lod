@@ -72,6 +72,21 @@ def wikidata_crosscheck_current(rows):
     return out
 
 
+def wikidata_status(rows):
+    """docs/wikidata_backlinks.csv（scripts/wikidata_sync.py が毎月書く）を読み、件数と、まだつないでいない項目を返す。"""
+    wd = ROOT / "docs" / "wikidata_backlinks.csv"
+    if not wd.exists():
+        return None
+    xs = conv.load_rows(str(wd))
+    ours = {r["id"]: (r.get("wikidata_qid") or "").strip() for r in rows}
+    back = [x for x in xs if x.get("facility_id")]
+    pending = [x for x in back for f in x["facility_id"].split(";") if f in ours and ours[f] != x["qid"]]
+    return {"jp_whis": sum(1 for x in xs if x.get("whis") == "1" and x.get("japan") == "1"),
+            "facilities": len({f for x in back for f in x["facility_id"].split(";") if f}),
+            "items": len(back), "pending": pending,
+            "checked": max((x.get("retrieved", "") for x in xs), default="")}
+
+
 def link_report_current():
     """リンク健康診断の結果（docs/link_report.csv）のうち、いまのデータにあるURLだけを返す。
     あわせて、いまのデータにあるのに診断結果にないURL（診断のあとに加えたもの）の数も返す。
@@ -523,6 +538,14 @@ def quality_page(rows, base, terrain, addr, imgs, g, today):
                        + ("（" + "、".join(f"{x['id'].replace('WHIS-JP-', '')}：このデータ {x['our_built_year']}・Wikidata {x['wd_inception_year']}" for x in diff_y) + "）" if diff_y else "")
                        + f"（{when}）",
                        "「同じ施設」とした Wikidata 項目の座標（P625）と開始年（P571）を、このデータと自動で比べた（data/wikidata_crosscheck.csv）。年の差は、何の年（着工・完成など）を採ったかの違いもありうるので、このデータでは「建設年の根拠」欄に何の年かを書いている"))
+    ws = wikidata_status(rows)
+    if ws is not None:
+        checks.append(("Wikidata 側の記録",
+                       f"日本の世界かんがい施設遺産として記録された項目 {ws['jp_whis']} 件。"
+                       f"このデータの施設ページにリンク（P973）している項目 {ws['items']} 件・{ws['facilities']} 施設（{ws['checked']}）"
+                       + ("。まだこのデータでつないでいない項目：" + "、".join(f"{x['qid']}（{x['facility_id']}）" for x in ws["pending"][:10])
+                          if ws["pending"] else ""),
+                       "毎月 Wikidata Query Service で確かめる（scripts/wikidata_sync.py）。「同じ施設」としてつなぐかは作成者が確かめて決める"))
     rep, n_new = link_report_current()
     if rep is not None:
         okn = sum(1 for x in rep if x.get("ok") == "1")
@@ -670,6 +693,11 @@ def quality_ttl(rows, base, terrain, addr, imgs, today):
             sum(1 for r in rows if (addr.get(r["id"]) or [{}])[0].get("loa_uri")) / n, "linkability")
     measure("wikidata-same-coverage", "Wikidata と「同じ施設」でつないだ施設の割合", "owl:sameAs がある施設の数÷施設の数",
             sum(1 for r in rows if r.get("verified") == "1" and r.get("wikidata_qid")) / n, "linkability")
+    ws = wikidata_status(rows)
+    if ws is not None:
+        measure("wikidata-backlinks", "Wikidata からリンクされている施設の割合",
+                "Wikidata の項目の詳細情報URL（P973）からこのデータの施設ページにリンクされている施設の数÷施設の数",
+                ws["facilities"] / n, "linkability")
     rep, _ = link_report_current()
     if rep:
         measure("link-health", "開けたリンクの割合", "毎月のリンク健康診断で開けたURLの数÷確かめたURLの数",
@@ -681,6 +709,7 @@ def main(argv=None):
     ap.add_argument("--base", required=True)
     ap.add_argument("--creator", default="【氏名またはハンドルネーム】")
     ap.add_argument("--modified", default="2026-12-31")
+    ap.add_argument("--doi", default="")
     ap.add_argument("--csv", default=str(ROOT / "data" / "whis_japan.csv"))
     ap.add_argument("--prefqid", default=str(ROOT / "data" / "prefecture_qid.csv"))
     ap.add_argument("--docs", default=str(ROOT / "docs"))
@@ -696,7 +725,7 @@ def main(argv=None):
 
     rc = conv.main(["--csv", a.csv, "--base", base, "--prefqid", a.prefqid,
                     "--out-ttl", str(docs / "whis_japan.ttl"), "--out-geojson", str(docs / "whis_japan.geojson"),
-                    "--creator", a.creator, "--modified", a.modified,
+                    "--creator", a.creator, "--modified", a.modified, "--doi", a.doi,
                     "--images", a.images, "--extlinks", a.extlinks, "--terrain", a.terrain, "--addrlinks", a.addrlinks,
                     "--riverflow", a.riverflow, "--wdlabels", str(ROOT / "data" / "wikidata_labels.csv")])
     from rdflib import Graph, URIRef
