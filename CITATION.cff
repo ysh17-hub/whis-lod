@@ -12,9 +12,13 @@ abstract: >-
 authors:
   - name: "abe"
 license: CC-BY-4.0
+doi: "10.5281/zenodo.24633762"
 url: "https://w3id.org/whis-lod/"
 repository-code: "https://github.com/ysh17-hub/whis-lod"
 identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24633762"
+    description: "Zenodo concept DOI (all versions)"
   - type: url
     value: "https://w3id.org/whis-lod/"
     description: "Persistent URL of the dataset (w3id.org)"
