@@ -17,9 +17,10 @@ res:WHIS-JP-009 a whis:HeritageIrrigationStructure ;
     dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html>,
         <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-54.pdf>,
         <https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf>,
+        <https://www.maff.go.jp/j/nousin/sekkei/museum/m_bunka/jyuuyou1/index.html>,
         <https://www.maff.go.jp/j/pr/aff/1608/mf_topics03.html> ;
     geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-009/geometry> ;
-    rdfs:comment "日本最大の石造アーチ水路橋『通潤橋』を含む"@ja ;
+    rdfs:comment "日本最大の石造アーチ水路橋『通潤橋』を含む。通潤橋は170haの農地を潤す（農林水産省）。用水全体のかんがい面積は公的資料で確認できないため空欄"@ja ;
     rdfs:seeAlso <https://ja.wikipedia.org/wiki/%E9%80%9A%E6%BD%A4%E7%94%A8%E6%B0%B4> ;
     owl:sameAs wd:Q17238532 ;
     wgs84:lat 32.681667 ;

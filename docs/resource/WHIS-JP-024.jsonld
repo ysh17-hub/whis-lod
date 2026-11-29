@@ -26,6 +26,9 @@
    },
    {
     "@id": "https://www.maff.go.jp/tokai/noson/nn/isan/index.html"
+   },
+   {
+    "@id": "https://www.pref.mie.lg.jp/TOPICS/m0023900007.htm"
    }
   ],
   "http://www.opengis.net/ont/geosparql#hasGeometry": [
@@ -36,7 +39,7 @@
   "http://www.w3.org/2000/01/rdf-schema#comment": [
    {
     "@language": "ja",
-    "@value": "全長7km。1729年に南家城井と川口井が統合。かんがい面積は約360ha（農林水産省の施設概要）"
+    "@value": "全長7km。1729年に南家城井と川口井が統合。かんがい面積は約360ha（農林水産省の施設概要）。管理者は三重県の発表（登録施設の所有者（管理者））による"
    }
   ],
   "http://www.w3.org/2000/01/rdf-schema#label": [
@@ -123,6 +126,12 @@
    {
     "@type": "http://www.w3.org/2001/XMLSchema#decimal",
     "@value": "360.0"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#managedBy": [
+   {
+    "@language": "ja",
+    "@value": "白山町土地改良区"
    }
   ],
   "https://w3id.org/whis-lod/ontology#pointAddress": [

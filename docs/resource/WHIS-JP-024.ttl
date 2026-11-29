@@ -17,9 +17,10 @@ res:WHIS-JP-024 a whis:HeritageIrrigationStructure ;
     dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html>,
         <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-45.pdf>,
         <https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf>,
-        <https://www.maff.go.jp/tokai/noson/nn/isan/index.html> ;
+        <https://www.maff.go.jp/tokai/noson/nn/isan/index.html>,
+        <https://www.pref.mie.lg.jp/TOPICS/m0023900007.htm> ;
     geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-024/geometry> ;
-    rdfs:comment "全長7km。1729年に南家城井と川口井が統合。かんがい面積は約360ha（農林水産省の施設概要）"@ja ;
+    rdfs:comment "全長7km。1729年に南家城井と川口井が統合。かんがい面積は約360ha（農林水産省の施設概要）。管理者は三重県の発表（登録施設の所有者（管理者））による"@ja ;
     owl:sameAs wd:Q142328477 ;
     wgs84:lat 34.614791 ;
     wgs84:long 136.318668 ;
@@ -34,6 +35,7 @@ res:WHIS-JP-024 a whis:HeritageIrrigationStructure ;
     whis:facilityCategory whis:type-canal ;
     whis:facilityType "水路"@ja ;
     whis:irrigatedArea 360.0 ;
+    whis:managedBy "白山町土地改良区"@ja ;
     whis:pointAddress "三重県津市白山町真見"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/三重県津市白山町真見> ;
     whis:pointElevation 70.1 ;

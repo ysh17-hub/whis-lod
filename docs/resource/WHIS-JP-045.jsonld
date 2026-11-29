@@ -16,6 +16,9 @@
   ],
   "http://purl.org/dc/terms/source": [
    {
+    "@id": "https://www.city.numazu.shizuoka.jp/shisei/pr/press/pdf/2022/20221006_4.pdf"
+   },
+   {
     "@id": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html"
    },
    {
@@ -30,7 +33,7 @@
   "http://www.w3.org/2000/01/rdf-schema#comment": [
    {
     "@language": "ja",
-    "@value": "1620年代完成（農水省概要）"
+    "@value": "1620年代完成（農水省概要）。かんがい面積は7ha（沼津市・静岡県）"
    }
   ],
   "http://www.w3.org/2000/01/rdf-schema#label": [
@@ -100,6 +103,12 @@
    {
     "@language": "ja",
     "@value": "水路"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#irrigatedArea": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#decimal",
+    "@value": "7.0"
    }
   ],
   "https://w3id.org/whis-lod/ontology#managedBy": [

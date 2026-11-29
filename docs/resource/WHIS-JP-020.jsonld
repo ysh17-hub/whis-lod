@@ -26,6 +26,12 @@
    },
    {
     "@id": "https://www.maff.go.jp/kanto/syo_an/seikatsu/tenji/attach/pdf/tokubetutennji-22.pdf"
+   },
+   {
+    "@id": "https://www.pref.nagano.lg.jp/nochi/documents/20161109press.pdf"
+   },
+   {
+    "@id": "https://www.pref.nagano.lg.jp/seisaku-hyoka/koukyoujigyouhyouka/h28shinki/documents/documents/y2-1_ogawara.pdf"
    }
   ],
   "http://www.opengis.net/ont/geosparql#hasGeometry": [
@@ -36,7 +42,7 @@
   "http://www.w3.org/2000/01/rdf-schema#comment": [
    {
     "@language": "ja",
-    "@value": "1700年代後期に坂本養川が開削（関東農政局資料）"
+    "@value": "1700年代後期に坂本養川が開削（関東農政局資料）。かんがい面積は滝之湯堰456ha＋大河原堰315ha（長野県の発表、2016年）の合計。大河原堰は長野県の公共事業評価（2016年）では受益面積314ha。管理者は同発表による"
    }
   ],
   "http://www.w3.org/2000/01/rdf-schema#label": [
@@ -111,6 +117,18 @@
    {
     "@language": "ja",
     "@value": "水路"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#irrigatedArea": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#decimal",
+    "@value": "771.0"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#managedBy": [
+   {
+    "@language": "ja",
+    "@value": "茅野市滝之湯堰土地改良区（滝之湯堰）・茅野市大河原堰土地改良区（大河原堰）"
    }
   ],
   "https://w3id.org/whis-lod/ontology#pointAddress": [

@@ -30,6 +30,12 @@
     "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-044/geometry"
    }
   ],
+  "http://www.w3.org/2000/01/rdf-schema#comment": [
+   {
+    "@language": "ja",
+    "@value": "かんがい面積は九州農政局の資料の「併せて約240haの水田開発」による"
+   }
+  ],
   "http://www.w3.org/2000/01/rdf-schema#label": [
    {
     "@language": "en",

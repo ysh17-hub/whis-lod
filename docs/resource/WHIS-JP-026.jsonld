@@ -90,6 +90,9 @@
     "@id": "https://www.maff.go.jp/j/nousin/sekkei/museum/m_kakuti/46_manno/index.html"
    },
    {
+    "@id": "https://www.mlit.go.jp/sogoseisaku/region/infratourism/assets/pdf/meiji/shikoku08.pdf"
+   },
+   {
     "@id": "https://www.pref.kagawa.lg.jp/tochikai/about_tameike/introduction/mannouike.html"
    }
   ],
@@ -101,7 +104,7 @@
   "http://www.w3.org/2000/01/rdf-schema#comment": [
    {
     "@language": "ja",
-    "@value": "821年に空海が修築。貯水量1,540万m3"
+    "@value": "821年に空海が修築。貯水量1,540万m3。管理者は国土交通省の資料による"
    }
   ],
   "http://www.w3.org/2000/01/rdf-schema#label": [
@@ -203,6 +206,12 @@
    {
     "@type": "http://www.w3.org/2001/XMLSchema#decimal",
     "@value": "3239.0"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#managedBy": [
+   {
+    "@language": "ja",
+    "@value": "満濃池土地改良区"
    }
   ],
   "https://w3id.org/whis-lod/ontology#pointAddress": [

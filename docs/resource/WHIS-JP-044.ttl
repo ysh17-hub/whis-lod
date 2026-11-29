@@ -17,6 +17,7 @@ res:WHIS-JP-044 a whis:HeritageIrrigationStructure ;
         <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-4.pdf>,
         <https://www.maff.go.jp/kyusyu/syohianzen/attach/pdf/Heya250609-2.pdf> ;
     geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-044/geometry> ;
+    rdfs:comment "かんがい面積は九州農政局の資料の「併せて約240haの水田開発」による"@ja ;
     wgs84:lat 33.512209 ;
     wgs84:long 131.336822 ;
     schema:addressLocality "宇佐市"@ja ;

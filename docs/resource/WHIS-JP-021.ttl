@@ -17,9 +17,10 @@ res:WHIS-JP-021 a whis:HeritageIrrigationStructure ;
     dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html>,
         <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/his-15.pdf>,
         <https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf>,
-        <https://www.maff.go.jp/kanto/syo_an/seikatsu/tenji/attach/pdf/tokubetutennji-22.pdf> ;
+        <https://www.maff.go.jp/kanto/syo_an/seikatsu/tenji/attach/pdf/tokubetutennji-22.pdf>,
+        <https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/052/570/pamphlet.pdf> ;
     geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-021/geometry> ;
-    rdfs:comment "16世紀に寺尾源兵衛が整備（関東農政局資料）"@ja ;
+    rdfs:comment "16世紀に寺尾源兵衛が整備（関東農政局資料）。かんがい面積は142ha（静岡県「もっと知りたい農業用水ガイドブック」）"@ja ;
     owl:sameAs wd:Q142328476 ;
     wgs84:lat 35.122702 ;
     wgs84:long 138.912103 ;
@@ -31,6 +32,7 @@ res:WHIS-JP-021 a whis:HeritageIrrigationStructure ;
         "源兵衛川"@ja ;
     whis:facilityCategory whis:type-canal ;
     whis:facilityType "水路"@ja ;
+    whis:irrigatedArea 142.0 ;
     whis:pointAddress "静岡県三島市一番町"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/静岡県三島市一番町> ;
     whis:pointElevation 24.6 ;

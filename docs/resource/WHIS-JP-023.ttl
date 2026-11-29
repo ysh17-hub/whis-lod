@@ -18,9 +18,10 @@ res:WHIS-JP-023 a whis:HeritageIrrigationStructure ;
         <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-42.pdf>,
         <https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf>,
         <https://www.mlit.go.jp/river/basic_info/jigyo_keikaku/gaiyou/seibi/pdf/yahagigawa-5-05.pdf>,
+        <https://www.pref.aichi.jp/soshiki/nochi-keikaku/meijiyousui-sekaikanngaisisetuisan.html>,
         <https://www.pref.aichi.jp/uploaded/attachment/489986.pdf> ;
     geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-023/geometry> ;
-    rdfs:comment "都築弥厚の計画。現頭首工は1958年完成"@ja ;
+    rdfs:comment "都築弥厚の計画。現頭首工は1958年完成。かんがい面積は約4,500ha（愛知県）"@ja ;
     rdfs:seeAlso <https://ja.wikipedia.org/wiki/%E6%98%8E%E6%B2%BB%E7%94%A8%E6%B0%B4> ;
     owl:sameAs wd:Q11512382 ;
     wgs84:lat 35.045993 ;
@@ -35,6 +36,7 @@ res:WHIS-JP-023 a whis:HeritageIrrigationStructure ;
     whis:builtYearBasis "完成"@ja ;
     whis:facilityCategory whis:type-canal ;
     whis:facilityType "水路"@ja ;
+    whis:irrigatedArea 4500.0 ;
     whis:managedBy "明治用水土地改良区"@ja ;
     whis:pointAddress "愛知県豊田市水源町六丁目"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/愛知県豊田市水源町6丁目> ;

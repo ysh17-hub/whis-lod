@@ -18,9 +18,10 @@ res:WHIS-JP-008 a whis:HeritageIrrigationStructure ;
         <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-53.pdf>,
         <https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf>,
         <https://www.maff.go.jp/j/nousin/sekkei/museum/m_siki/64_yamada/>,
-        <https://www.maff.go.jp/j/pr/aff/2409/spe1_03.html> ;
+        <https://www.maff.go.jp/j/pr/aff/2409/spe1_03.html>,
+        <https://www.qsr.mlit.go.jp/chikugo/gaiyou/hashichisui/chhikugo/yamada.html> ;
     geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-008/geometry> ;
-    rdfs:comment "山田堰（傾斜堰床式石張堰）は1790年古賀百工により完成。かんがい面積は約652ha（aff 2024年9月号）"@ja ;
+    rdfs:comment "山田堰（傾斜堰床式石張堰）は1790年古賀百工により完成。かんがい面積は約652ha（aff 2024年9月号）。管理者は山田堰の管理者（国土交通省筑後川河川事務所）"@ja ;
     owl:sameAs wd:Q142328466 ;
     wgs84:lat 33.365371 ;
     wgs84:long 130.759267 ;
@@ -37,6 +38,7 @@ res:WHIS-JP-008 a whis:HeritageIrrigationStructure ;
     whis:facilityCategory whis:type-irrigation-system ;
     whis:facilityType "用水群"@ja ;
     whis:irrigatedArea 652.0 ;
+    whis:managedBy "朝倉郡山田堰土地改良区（山田堰）"@ja ;
     whis:pointAddress "福岡県朝倉市山田"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/福岡県朝倉市山田> ;
     whis:pointElevation 30.1 ;

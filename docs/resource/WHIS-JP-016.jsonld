@@ -78,6 +78,9 @@
   ],
   "http://purl.org/dc/terms/source": [
    {
+    "@id": "https://www.maff.go.jp/j/meiji150/toti/10.html"
+   },
+   {
     "@id": "https://www.maff.go.jp/j/meiji150/toti/index.html"
    },
    {
@@ -98,7 +101,7 @@
   "http://www.w3.org/2000/01/rdf-schema#comment": [
    {
     "@language": "ja",
-    "@value": "日本初の国直轄農業水利事業。水路約127km"
+    "@value": "日本初の国直轄農業水利事業。水路約127km。かんがい面積は約9,570ha（農林水産省「明治150年」安積疏水のページ）"
    }
   ],
   "http://www.w3.org/2000/01/rdf-schema#label": [
@@ -200,6 +203,12 @@
    {
     "@language": "ja",
     "@value": "水路"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#irrigatedArea": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#decimal",
+    "@value": "9570.0"
    }
   ],
   "https://w3id.org/whis-lod/ontology#managedBy": [

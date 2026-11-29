@@ -14,12 +14,14 @@ res:WHIS-JP-018 a whis:HeritageIrrigationStructure ;
         "村山六ヶ村堰疏水"@ja ;
     dcterms:identifier "WHIS-JP-018" ;
     dcterms:isPartOf <https://w3id.org/whis-lod/dataset> ;
-    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html>,
+    dcterms:source <https://www.city.hokuto.yamanashi.jp/fs/1/0/7/3/8/_/rokkamura_siryou2.pdf>,
+        <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html>,
         <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/his-16.pdf>,
         <https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf>,
-        <https://www.maff.go.jp/kanto/syo_an/seikatsu/tenji/attach/pdf/tokubetutennji-22.pdf> ;
+        <https://www.maff.go.jp/kanto/syo_an/seikatsu/tenji/attach/pdf/tokubetutennji-22.pdf>,
+        <https://www.pref.yamanashi.jp/documents/63240/kouki3_p2-3.pdf> ;
     geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-018/geometry> ;
-    rdfs:comment "関東農政局資料に約1,000年前とある"@ja ;
+    rdfs:comment "関東農政局資料に約1,000年前とある。かんがい面積は資料で異なる（山梨県「月見里農業紀行」：約480ha／北杜市の資料：約550ha）ため空欄"@ja ;
     owl:sameAs wd:Q142328467 ;
     wgs84:lat 35.911329 ;
     wgs84:long 138.419575 ;

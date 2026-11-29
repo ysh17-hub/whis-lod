@@ -15,8 +15,10 @@ res:WHIS-JP-048 a whis:HeritageIrrigationStructure ;
     dcterms:identifier "WHIS-JP-048" ;
     dcterms:isPartOf <https://w3id.org/whis-lod/dataset> ;
     dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html>,
-        <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-1.pdf> ;
+        <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-1.pdf>,
+        <https://www.pref.yamagata.jp/documents/3770/p10-p11sekaikanngaiisan.pdf> ;
     geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-048/geometry> ;
+    rdfs:comment "かんがい面積は農林水産省の施設概要の「約2,400haの水田を潤してきた」による（山形県の資料には「100ha以上の農地に水を供給」とある）"@ja ;
     rdfs:seeAlso <https://ja.wikipedia.org/wiki/%E5%B1%B1%E5%BD%A2%E4%BA%94%E5%A0%B0> ;
     owl:sameAs wd:Q11468370 ;
     wgs84:lat 38.242763 ;

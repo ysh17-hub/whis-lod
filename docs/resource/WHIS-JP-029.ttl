@@ -14,11 +14,14 @@ res:WHIS-JP-029 a whis:HeritageIrrigationStructure ;
         "那須疏水"@ja ;
     dcterms:identifier "WHIS-JP-029" ;
     dcterms:isPartOf <https://w3id.org/whis-lod/dataset> ;
-    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html>,
+    dcterms:source <https://www.env.go.jp/water/junkan/case2/pdf/42.pdf>,
+        <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html>,
         <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-5.pdf>,
-        <https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf> ;
+        <https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf>,
+        <https://www.maff.go.jp/j/nousin/sekkei/museum/m_bunka/jyuuyou5/index.html>,
+        <https://www.pref.tochigi.lg.jp/g07/sekaikangaishisetuisan.html> ;
     geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-029/geometry> ;
-    rdfs:comment "英語名は、農林水産省の英語の紹介資料では「Nasu Irrigation System」"@ja ;
+    rdfs:comment "英語名は、農林水産省の英語の紹介資料では「Nasu Irrigation System」。かんがい面積は約2,600ha（栃木県）。農林水産省の疏水・水利遺産のページにある「那須野ヶ原4万ha」は那須野ヶ原（扇状地）全体の面積（環境省資料：約4万haの複合扇状地）"@ja ;
     rdfs:seeAlso <https://ja.wikipedia.org/wiki/%E9%82%A3%E9%A0%88%E7%96%8F%E6%B0%B4>,
         <https://www.openstreetmap.org/relation/18949446> ;
     owl:sameAs wd:Q11642949 ;
@@ -34,6 +37,7 @@ res:WHIS-JP-029 a whis:HeritageIrrigationStructure ;
     whis:builtYearBasis "完成"@ja ;
     whis:facilityCategory whis:type-canal ;
     whis:facilityType "水路"@ja ;
+    whis:irrigatedArea 2600.0 ;
     whis:managedBy "那須野ヶ原土地改良区連合"@ja ;
     whis:pointAddress "栃木県那須町大字高久乙"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/栃木県那須郡那須町高久乙> ;

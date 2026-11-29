@@ -16,6 +16,9 @@
   ],
   "http://purl.org/dc/terms/source": [
    {
+    "@id": "https://www.env.go.jp/water/junkan/case2/pdf/42.pdf"
+   },
+   {
     "@id": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html"
    },
    {
@@ -23,6 +26,12 @@
    },
    {
     "@id": "https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf"
+   },
+   {
+    "@id": "https://www.maff.go.jp/j/nousin/sekkei/museum/m_bunka/jyuuyou5/index.html"
+   },
+   {
+    "@id": "https://www.pref.tochigi.lg.jp/g07/sekaikangaishisetuisan.html"
    }
   ],
   "http://www.opengis.net/ont/geosparql#hasGeometry": [
@@ -33,7 +42,7 @@
   "http://www.w3.org/2000/01/rdf-schema#comment": [
    {
     "@language": "ja",
-    "@value": "英語名は、農林水産省の英語の紹介資料では「Nasu Irrigation System」"
+    "@value": "英語名は、農林水産省の英語の紹介資料では「Nasu Irrigation System」。かんがい面積は約2,600ha（栃木県）。農林水産省の疏水・水利遺産のページにある「那須野ヶ原4万ha」は那須野ヶ原（扇状地）全体の面積（環境省資料：約4万haの複合扇状地）"
    }
   ],
   "http://www.w3.org/2000/01/rdf-schema#label": [
@@ -122,6 +131,12 @@
    {
     "@language": "ja",
     "@value": "水路"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#irrigatedArea": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#decimal",
+    "@value": "2600.0"
    }
   ],
   "https://w3id.org/whis-lod/ontology#managedBy": [

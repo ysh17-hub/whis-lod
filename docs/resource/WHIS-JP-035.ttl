@@ -14,12 +14,13 @@ res:WHIS-JP-035 a whis:HeritageIrrigationStructure ;
     dcterms:identifier "WHIS-JP-035" ;
     dcterms:isPartOf <https://w3id.org/whis-lod/dataset> ;
     dcterms:source <https://www.city.kumamoto.jp/kiji00319258/5_19258_313287_up_3YT166OX.pdf>,
+        <https://www.city.kumamoto.jp/kiji00319258/index.html>,
         <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html>,
         <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-56.pdf>,
         <https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf>,
         <https://www.maff.go.jp/kyusyu/syohianzen/attach/pdf/Heya250609-2.pdf> ;
     geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-035/geometry> ;
-    rdfs:comment "加藤清正の時代に築造と伝わる。約1,800haの水田が生まれた（熊本市）"@ja ;
+    rdfs:comment "加藤清正の時代に築造と伝わる。約1,800haの水田が生まれた（熊本市）。かんがい面積は4用水の現在のかんがい面積（上井手390ha・下井手430ha・馬場楠井手160ha・渡鹿250ha、熊本市）の合計。管理者も同資料による"@ja ;
     wgs84:lat 32.812628 ;
     wgs84:long 130.736887 ;
     schema:addressLocality "熊本市他"@ja ;
@@ -32,6 +33,8 @@ res:WHIS-JP-035 a whis:HeritageIrrigationStructure ;
     whis:builtPeriod "約400年前"@ja ;
     whis:facilityCategory whis:type-irrigation-system ;
     whis:facilityType "用水群"@ja ;
+    whis:irrigatedArea 1230.0 ;
+    whis:managedBy "おおきく土地改良区（上井手用水・下井手用水）・馬場楠堰土地改良区（馬場楠井手用水）・渡鹿堰土地改良区（渡鹿用水）"@ja ;
     whis:pointAddress "熊本県熊本市中央区黒髪六丁目"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/熊本県熊本市中央区黒髪6丁目> ;
     whis:pointElevation 18.6 ;

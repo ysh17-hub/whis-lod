@@ -26,6 +26,9 @@
    },
    {
     "@id": "https://www.maff.go.jp/kanto/syo_an/seikatsu/tenji/attach/pdf/tokubetutennji-22.pdf"
+   },
+   {
+    "@id": "https://www.pref.ibaraki.jp/nourinsuisan/nokeikaku/kikaku/20190904zikkokubori.html"
    }
   ],
   "http://www.opengis.net/ont/geosparql#hasGeometry": [
@@ -36,7 +39,7 @@
   "http://www.w3.org/2000/01/rdf-schema#comment": [
    {
     "@language": "ja",
-    "@value": "約13km"
+    "@value": "約13km。かんがい面積は約78ha（茨城県）"
    }
   ],
   "http://www.w3.org/2000/01/rdf-schema#label": [
@@ -112,6 +115,12 @@
    {
     "@language": "ja",
     "@value": "水路"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#irrigatedArea": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#decimal",
+    "@value": "78.0"
    }
   ],
   "https://w3id.org/whis-lod/ontology#managedBy": [

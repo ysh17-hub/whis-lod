@@ -19,6 +19,9 @@
     "@id": "https://www.city.kumamoto.jp/kiji00319258/5_19258_313287_up_3YT166OX.pdf"
    },
    {
+    "@id": "https://www.city.kumamoto.jp/kiji00319258/index.html"
+   },
+   {
     "@id": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html"
    },
    {
@@ -39,7 +42,7 @@
   "http://www.w3.org/2000/01/rdf-schema#comment": [
    {
     "@language": "ja",
-    "@value": "加藤清正の時代に築造と伝わる。約1,800haの水田が生まれた（熊本市）"
+    "@value": "加藤清正の時代に築造と伝わる。約1,800haの水田が生まれた（熊本市）。かんがい面積は4用水の現在のかんがい面積（上井手390ha・下井手430ha・馬場楠井手160ha・渡鹿250ha、熊本市）の合計。管理者も同資料による"
    }
   ],
   "http://www.w3.org/2000/01/rdf-schema#label": [
@@ -114,6 +117,18 @@
    {
     "@language": "ja",
     "@value": "用水群"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#irrigatedArea": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#decimal",
+    "@value": "1230.0"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#managedBy": [
+   {
+    "@language": "ja",
+    "@value": "おおきく土地改良区（上井手用水・下井手用水）・馬場楠堰土地改良区（馬場楠井手用水）・渡鹿堰土地改良区（渡鹿用水）"
    }
   ],
   "https://w3id.org/whis-lod/ontology#pointAddress": [

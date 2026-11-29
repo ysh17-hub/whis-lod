@@ -16,9 +16,10 @@ res:WHIS-JP-036 a whis:HeritageIrrigationStructure ;
     dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html>,
         <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-29.pdf>,
         <https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf>,
-        <https://www.maff.go.jp/kanto/syo_an/seikatsu/tenji/attach/pdf/tokubetutennji-22.pdf> ;
+        <https://www.maff.go.jp/kanto/syo_an/seikatsu/tenji/attach/pdf/tokubetutennji-22.pdf>,
+        <https://www.pref.ibaraki.jp/nourinsuisan/nokeikaku/kikaku/20190904zikkokubori.html> ;
     geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-036/geometry> ;
-    rdfs:comment "約13km"@ja ;
+    rdfs:comment "約13km。かんがい面積は約78ha（茨城県）"@ja ;
     wgs84:lat 36.773771 ;
     wgs84:long 140.688412 ;
     schema:addressLocality "北茨城市"@ja ;
@@ -31,6 +32,7 @@ res:WHIS-JP-036 a whis:HeritageIrrigationStructure ;
     whis:builtYearBasis "建設（農林水産省の資料に記載）"@ja ;
     whis:facilityCategory whis:type-canal ;
     whis:facilityType "水路"@ja ;
+    whis:irrigatedArea 78.0 ;
     whis:managedBy "十石堀維持管理協議会"@ja ;
     whis:pointAddress "茨城県北茨城市中郷町松井"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/茨城県北茨城市中郷町松井> ;

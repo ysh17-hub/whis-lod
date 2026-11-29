@@ -16,6 +16,9 @@
   ],
   "http://purl.org/dc/terms/source": [
    {
+    "@id": "https://www.city.hokuto.yamanashi.jp/fs/1/0/7/3/8/_/rokkamura_siryou2.pdf"
+   },
+   {
     "@id": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html"
    },
    {
@@ -26,6 +29,9 @@
    },
    {
     "@id": "https://www.maff.go.jp/kanto/syo_an/seikatsu/tenji/attach/pdf/tokubetutennji-22.pdf"
+   },
+   {
+    "@id": "https://www.pref.yamanashi.jp/documents/63240/kouki3_p2-3.pdf"
    }
   ],
   "http://www.opengis.net/ont/geosparql#hasGeometry": [
@@ -36,7 +42,7 @@
   "http://www.w3.org/2000/01/rdf-schema#comment": [
    {
     "@language": "ja",
-    "@value": "関東農政局資料に約1,000年前とある"
+    "@value": "関東農政局資料に約1,000年前とある。かんがい面積は資料で異なる（山梨県「月見里農業紀行」：約480ha／北杜市の資料：約550ha）ため空欄"
    }
   ],
   "http://www.w3.org/2000/01/rdf-schema#label": [

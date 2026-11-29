@@ -368,9 +368,10 @@ res:WHIS-JP-008 a whis:HeritageIrrigationStructure ;
         <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-53.pdf>,
         <https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf>,
         <https://www.maff.go.jp/j/nousin/sekkei/museum/m_siki/64_yamada/>,
-        <https://www.maff.go.jp/j/pr/aff/2409/spe1_03.html> ;
+        <https://www.maff.go.jp/j/pr/aff/2409/spe1_03.html>,
+        <https://www.qsr.mlit.go.jp/chikugo/gaiyou/hashichisui/chhikugo/yamada.html> ;
     geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-008/geometry> ;
-    rdfs:comment "山田堰（傾斜堰床式石張堰）は1790年古賀百工により完成。かんがい面積は約652ha（aff 2024年9月号）"@ja ;
+    rdfs:comment "山田堰（傾斜堰床式石張堰）は1790年古賀百工により完成。かんがい面積は約652ha（aff 2024年9月号）。管理者は山田堰の管理者（国土交通省筑後川河川事務所）"@ja ;
     owl:sameAs wd:Q142328466 ;
     wgs84:lat 33.365371 ;
     wgs84:long 130.759267 ;
@@ -387,6 +388,7 @@ res:WHIS-JP-008 a whis:HeritageIrrigationStructure ;
     whis:facilityCategory whis:type-irrigation-system ;
     whis:facilityType "用水群"@ja ;
     whis:irrigatedArea 652.0 ;
+    whis:managedBy "朝倉郡山田堰土地改良区（山田堰）"@ja ;
     whis:pointAddress "福岡県朝倉市山田"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/福岡県朝倉市山田> ;
     whis:pointElevation 30.1 ;
@@ -406,9 +408,10 @@ res:WHIS-JP-009 a whis:HeritageIrrigationStructure ;
     dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html>,
         <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-54.pdf>,
         <https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf>,
+        <https://www.maff.go.jp/j/nousin/sekkei/museum/m_bunka/jyuuyou1/index.html>,
         <https://www.maff.go.jp/j/pr/aff/1608/mf_topics03.html> ;
     geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-009/geometry> ;
-    rdfs:comment "日本最大の石造アーチ水路橋『通潤橋』を含む"@ja ;
+    rdfs:comment "日本最大の石造アーチ水路橋『通潤橋』を含む。通潤橋は170haの農地を潤す（農林水産省）。用水全体のかんがい面積は公的資料で確認できないため空欄"@ja ;
     rdfs:seeAlso <https://ja.wikipedia.org/wiki/%E9%80%9A%E6%BD%A4%E7%94%A8%E6%B0%B4> ;
     owl:sameAs wd:Q17238532 ;
     wgs84:lat 32.681667 ;
@@ -672,12 +675,13 @@ res:WHIS-JP-016 a whis:HeritageIrrigationStructure ;
         "安積疏水"@ja ;
     dcterms:identifier "WHIS-JP-016" ;
     dcterms:isPartOf <https://w3id.org/whis-lod/dataset> ;
-    dcterms:source <https://www.maff.go.jp/j/meiji150/toti/index.html>,
+    dcterms:source <https://www.maff.go.jp/j/meiji150/toti/10.html>,
+        <https://www.maff.go.jp/j/meiji150/toti/index.html>,
         <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html>,
         <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-6.pdf>,
         <https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf> ;
     geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-016/geometry> ;
-    rdfs:comment "日本初の国直轄農業水利事業。水路約127km"@ja ;
+    rdfs:comment "日本初の国直轄農業水利事業。水路約127km。かんがい面積は約9,570ha（農林水産省「明治150年」安積疏水のページ）"@ja ;
     rdfs:seeAlso <https://id.ndl.go.jp/auth/ndlna/001267172>,
         <https://ja.wikipedia.org/wiki/%E5%AE%89%E7%A9%8D%E7%96%8F%E6%B0%B4> ;
     owl:sameAs wd:Q11451162 ;
@@ -696,6 +700,7 @@ res:WHIS-JP-016 a whis:HeritageIrrigationStructure ;
     whis:builtYearBasis "着工（3年で完成）"@ja ;
     whis:facilityCategory whis:type-canal ;
     whis:facilityType "水路"@ja ;
+    whis:irrigatedArea 9570.0 ;
     whis:managedBy "安積疏水土地改良区"@ja ;
     whis:pointAddress "福島県猪苗代町大字翁沢"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/福島県耶麻郡猪苗代町翁沢> ;
@@ -749,12 +754,14 @@ res:WHIS-JP-018 a whis:HeritageIrrigationStructure ;
         "村山六ヶ村堰疏水"@ja ;
     dcterms:identifier "WHIS-JP-018" ;
     dcterms:isPartOf <https://w3id.org/whis-lod/dataset> ;
-    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html>,
+    dcterms:source <https://www.city.hokuto.yamanashi.jp/fs/1/0/7/3/8/_/rokkamura_siryou2.pdf>,
+        <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html>,
         <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/his-16.pdf>,
         <https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf>,
-        <https://www.maff.go.jp/kanto/syo_an/seikatsu/tenji/attach/pdf/tokubetutennji-22.pdf> ;
+        <https://www.maff.go.jp/kanto/syo_an/seikatsu/tenji/attach/pdf/tokubetutennji-22.pdf>,
+        <https://www.pref.yamanashi.jp/documents/63240/kouki3_p2-3.pdf> ;
     geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-018/geometry> ;
-    rdfs:comment "関東農政局資料に約1,000年前とある"@ja ;
+    rdfs:comment "関東農政局資料に約1,000年前とある。かんがい面積は資料で異なる（山梨県「月見里農業紀行」：約480ha／北杜市の資料：約550ha）ため空欄"@ja ;
     owl:sameAs wd:Q142328467 ;
     wgs84:lat 35.911329 ;
     wgs84:long 138.419575 ;
@@ -822,9 +829,11 @@ res:WHIS-JP-020 a whis:HeritageIrrigationStructure ;
     dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html>,
         <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-34.pdf>,
         <https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf>,
-        <https://www.maff.go.jp/kanto/syo_an/seikatsu/tenji/attach/pdf/tokubetutennji-22.pdf> ;
+        <https://www.maff.go.jp/kanto/syo_an/seikatsu/tenji/attach/pdf/tokubetutennji-22.pdf>,
+        <https://www.pref.nagano.lg.jp/nochi/documents/20161109press.pdf>,
+        <https://www.pref.nagano.lg.jp/seisaku-hyoka/koukyoujigyouhyouka/h28shinki/documents/documents/y2-1_ogawara.pdf> ;
     geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-020/geometry> ;
-    rdfs:comment "1700年代後期に坂本養川が開削（関東農政局資料）"@ja ;
+    rdfs:comment "1700年代後期に坂本養川が開削（関東農政局資料）。かんがい面積は滝之湯堰456ha＋大河原堰315ha（長野県の発表、2016年）の合計。大河原堰は長野県の公共事業評価（2016年）では受益面積314ha。管理者は同発表による"@ja ;
     owl:sameAs wd:Q142328475 ;
     wgs84:lat 36.036036 ;
     wgs84:long 138.271034 ;
@@ -837,6 +846,8 @@ res:WHIS-JP-020 a whis:HeritageIrrigationStructure ;
     whis:builtPeriod "1700年代後期に開削"@ja ;
     whis:facilityCategory whis:type-canal ;
     whis:facilityType "水路"@ja ;
+    whis:irrigatedArea 771.0 ;
+    whis:managedBy "茅野市滝之湯堰土地改良区（滝之湯堰）・茅野市大河原堰土地改良区（大河原堰）"@ja ;
     whis:pointAddress "長野県茅野市北山"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/長野県茅野市北山> ;
     whis:pointElevation 1217.9 ;
@@ -854,9 +865,10 @@ res:WHIS-JP-021 a whis:HeritageIrrigationStructure ;
     dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html>,
         <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/his-15.pdf>,
         <https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf>,
-        <https://www.maff.go.jp/kanto/syo_an/seikatsu/tenji/attach/pdf/tokubetutennji-22.pdf> ;
+        <https://www.maff.go.jp/kanto/syo_an/seikatsu/tenji/attach/pdf/tokubetutennji-22.pdf>,
+        <https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/052/570/pamphlet.pdf> ;
     geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-021/geometry> ;
-    rdfs:comment "16世紀に寺尾源兵衛が整備（関東農政局資料）"@ja ;
+    rdfs:comment "16世紀に寺尾源兵衛が整備（関東農政局資料）。かんがい面積は142ha（静岡県「もっと知りたい農業用水ガイドブック」）"@ja ;
     owl:sameAs wd:Q142328476 ;
     wgs84:lat 35.122702 ;
     wgs84:long 138.912103 ;
@@ -868,6 +880,7 @@ res:WHIS-JP-021 a whis:HeritageIrrigationStructure ;
         "源兵衛川"@ja ;
     whis:facilityCategory whis:type-canal ;
     whis:facilityType "水路"@ja ;
+    whis:irrigatedArea 142.0 ;
     whis:pointAddress "静岡県三島市一番町"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/静岡県三島市一番町> ;
     whis:pointElevation 24.6 ;
@@ -925,9 +938,10 @@ res:WHIS-JP-023 a whis:HeritageIrrigationStructure ;
         <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-42.pdf>,
         <https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf>,
         <https://www.mlit.go.jp/river/basic_info/jigyo_keikaku/gaiyou/seibi/pdf/yahagigawa-5-05.pdf>,
+        <https://www.pref.aichi.jp/soshiki/nochi-keikaku/meijiyousui-sekaikanngaisisetuisan.html>,
         <https://www.pref.aichi.jp/uploaded/attachment/489986.pdf> ;
     geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-023/geometry> ;
-    rdfs:comment "都築弥厚の計画。現頭首工は1958年完成"@ja ;
+    rdfs:comment "都築弥厚の計画。現頭首工は1958年完成。かんがい面積は約4,500ha（愛知県）"@ja ;
     rdfs:seeAlso <https://ja.wikipedia.org/wiki/%E6%98%8E%E6%B2%BB%E7%94%A8%E6%B0%B4> ;
     owl:sameAs wd:Q11512382 ;
     wgs84:lat 35.045993 ;
@@ -942,6 +956,7 @@ res:WHIS-JP-023 a whis:HeritageIrrigationStructure ;
     whis:builtYearBasis "完成"@ja ;
     whis:facilityCategory whis:type-canal ;
     whis:facilityType "水路"@ja ;
+    whis:irrigatedArea 4500.0 ;
     whis:managedBy "明治用水土地改良区"@ja ;
     whis:pointAddress "愛知県豊田市水源町六丁目"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/愛知県豊田市水源町6丁目> ;
@@ -962,9 +977,10 @@ res:WHIS-JP-024 a whis:HeritageIrrigationStructure ;
     dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html>,
         <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-45.pdf>,
         <https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf>,
-        <https://www.maff.go.jp/tokai/noson/nn/isan/index.html> ;
+        <https://www.maff.go.jp/tokai/noson/nn/isan/index.html>,
+        <https://www.pref.mie.lg.jp/TOPICS/m0023900007.htm> ;
     geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-024/geometry> ;
-    rdfs:comment "全長7km。1729年に南家城井と川口井が統合。かんがい面積は約360ha（農林水産省の施設概要）"@ja ;
+    rdfs:comment "全長7km。1729年に南家城井と川口井が統合。かんがい面積は約360ha（農林水産省の施設概要）。管理者は三重県の発表（登録施設の所有者（管理者））による"@ja ;
     owl:sameAs wd:Q142328477 ;
     wgs84:lat 34.614791 ;
     wgs84:long 136.318668 ;
@@ -979,6 +995,7 @@ res:WHIS-JP-024 a whis:HeritageIrrigationStructure ;
     whis:facilityCategory whis:type-canal ;
     whis:facilityType "水路"@ja ;
     whis:irrigatedArea 360.0 ;
+    whis:managedBy "白山町土地改良区"@ja ;
     whis:pointAddress "三重県津市白山町真見"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/三重県津市白山町真見> ;
     whis:pointElevation 70.1 ;
@@ -1035,9 +1052,10 @@ res:WHIS-JP-026 a whis:HeritageIrrigationStructure ;
         <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-52.pdf>,
         <https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf>,
         <https://www.maff.go.jp/j/nousin/sekkei/museum/m_kakuti/46_manno/index.html>,
+        <https://www.mlit.go.jp/sogoseisaku/region/infratourism/assets/pdf/meiji/shikoku08.pdf>,
         <https://www.pref.kagawa.lg.jp/tochikai/about_tameike/introduction/mannouike.html> ;
     geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-026/geometry> ;
-    rdfs:comment "821年に空海が修築。貯水量1,540万m3"@ja ;
+    rdfs:comment "821年に空海が修築。貯水量1,540万m3。管理者は国土交通省の資料による"@ja ;
     rdfs:seeAlso <https://ja.wikipedia.org/wiki/%E6%BA%80%E6%BF%83%E6%B1%A0>,
         <https://www.openstreetmap.org/relation/2304882> ;
     owl:sameAs wd:Q20983084 ;
@@ -1056,6 +1074,7 @@ res:WHIS-JP-026 a whis:HeritageIrrigationStructure ;
     whis:facilityCategory whis:type-tameike ;
     whis:facilityType "ため池"@ja ;
     whis:irrigatedArea 3239.0 ;
+    whis:managedBy "満濃池土地改良区"@ja ;
     whis:pointAddress "香川県まんのう町神野"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/香川県仲多度郡まんのう町神野> ;
     whis:pointElevation 145.0 ;
@@ -1146,11 +1165,14 @@ res:WHIS-JP-029 a whis:HeritageIrrigationStructure ;
         "那須疏水"@ja ;
     dcterms:identifier "WHIS-JP-029" ;
     dcterms:isPartOf <https://w3id.org/whis-lod/dataset> ;
-    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html>,
+    dcterms:source <https://www.env.go.jp/water/junkan/case2/pdf/42.pdf>,
+        <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html>,
         <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-5.pdf>,
-        <https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf> ;
+        <https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf>,
+        <https://www.maff.go.jp/j/nousin/sekkei/museum/m_bunka/jyuuyou5/index.html>,
+        <https://www.pref.tochigi.lg.jp/g07/sekaikangaishisetuisan.html> ;
     geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-029/geometry> ;
-    rdfs:comment "英語名は、農林水産省の英語の紹介資料では「Nasu Irrigation System」"@ja ;
+    rdfs:comment "英語名は、農林水産省の英語の紹介資料では「Nasu Irrigation System」。かんがい面積は約2,600ha（栃木県）。農林水産省の疏水・水利遺産のページにある「那須野ヶ原4万ha」は那須野ヶ原（扇状地）全体の面積（環境省資料：約4万haの複合扇状地）"@ja ;
     rdfs:seeAlso <https://ja.wikipedia.org/wiki/%E9%82%A3%E9%A0%88%E7%96%8F%E6%B0%B4>,
         <https://www.openstreetmap.org/relation/18949446> ;
     owl:sameAs wd:Q11642949 ;
@@ -1166,6 +1188,7 @@ res:WHIS-JP-029 a whis:HeritageIrrigationStructure ;
     whis:builtYearBasis "完成"@ja ;
     whis:facilityCategory whis:type-canal ;
     whis:facilityType "水路"@ja ;
+    whis:irrigatedArea 2600.0 ;
     whis:managedBy "那須野ヶ原土地改良区連合"@ja ;
     whis:pointAddress "栃木県那須町大字高久乙"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/栃木県那須郡那須町高久乙> ;
@@ -1369,12 +1392,13 @@ res:WHIS-JP-035 a whis:HeritageIrrigationStructure ;
     dcterms:identifier "WHIS-JP-035" ;
     dcterms:isPartOf <https://w3id.org/whis-lod/dataset> ;
     dcterms:source <https://www.city.kumamoto.jp/kiji00319258/5_19258_313287_up_3YT166OX.pdf>,
+        <https://www.city.kumamoto.jp/kiji00319258/index.html>,
         <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html>,
         <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-56.pdf>,
         <https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf>,
         <https://www.maff.go.jp/kyusyu/syohianzen/attach/pdf/Heya250609-2.pdf> ;
     geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-035/geometry> ;
-    rdfs:comment "加藤清正の時代に築造と伝わる。約1,800haの水田が生まれた（熊本市）"@ja ;
+    rdfs:comment "加藤清正の時代に築造と伝わる。約1,800haの水田が生まれた（熊本市）。かんがい面積は4用水の現在のかんがい面積（上井手390ha・下井手430ha・馬場楠井手160ha・渡鹿250ha、熊本市）の合計。管理者も同資料による"@ja ;
     wgs84:lat 32.812628 ;
     wgs84:long 130.736887 ;
     schema:addressLocality "熊本市他"@ja ;
@@ -1387,6 +1411,8 @@ res:WHIS-JP-035 a whis:HeritageIrrigationStructure ;
     whis:builtPeriod "約400年前"@ja ;
     whis:facilityCategory whis:type-irrigation-system ;
     whis:facilityType "用水群"@ja ;
+    whis:irrigatedArea 1230.0 ;
+    whis:managedBy "おおきく土地改良区（上井手用水・下井手用水）・馬場楠堰土地改良区（馬場楠井手用水）・渡鹿堰土地改良区（渡鹿用水）"@ja ;
     whis:pointAddress "熊本県熊本市中央区黒髪六丁目"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/熊本県熊本市中央区黒髪6丁目> ;
     whis:pointElevation 18.6 ;
@@ -1406,9 +1432,10 @@ res:WHIS-JP-036 a whis:HeritageIrrigationStructure ;
     dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html>,
         <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-29.pdf>,
         <https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf>,
-        <https://www.maff.go.jp/kanto/syo_an/seikatsu/tenji/attach/pdf/tokubetutennji-22.pdf> ;
+        <https://www.maff.go.jp/kanto/syo_an/seikatsu/tenji/attach/pdf/tokubetutennji-22.pdf>,
+        <https://www.pref.ibaraki.jp/nourinsuisan/nokeikaku/kikaku/20190904zikkokubori.html> ;
     geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-036/geometry> ;
-    rdfs:comment "約13km"@ja ;
+    rdfs:comment "約13km。かんがい面積は約78ha（茨城県）"@ja ;
     wgs84:lat 36.773771 ;
     wgs84:long 140.688412 ;
     schema:addressLocality "北茨城市"@ja ;
@@ -1421,6 +1448,7 @@ res:WHIS-JP-036 a whis:HeritageIrrigationStructure ;
     whis:builtYearBasis "建設（農林水産省の資料に記載）"@ja ;
     whis:facilityCategory whis:type-canal ;
     whis:facilityType "水路"@ja ;
+    whis:irrigatedArea 78.0 ;
     whis:managedBy "十石堀維持管理協議会"@ja ;
     whis:pointAddress "茨城県北茨城市中郷町松井"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/茨城県北茨城市中郷町松井> ;
@@ -1587,9 +1615,11 @@ res:WHIS-JP-041 a whis:HeritageIrrigationStructure ;
     dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html>,
         <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/his-8.pdf>,
         <https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf>,
-        <https://www.pref.saitama.lg.jp/documents/265674/28001-6_bizenkyo.pdf> ;
+        <https://www.maff.go.jp/kanto/syo_an/seikatsu/tenji/attach/pdf/tokubetutnejir5-8.pdf>,
+        <https://www.pref.saitama.lg.jp/documents/265674/28001-6_bizenkyo.pdf>,
+        <https://www.pref.saitama.lg.jp/documents/3475/051001kairyoukumeibo2.pdf> ;
     geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-041/geometry> ;
-    rdfs:comment "当初の水源は烏川。1930年に利根川堤外導水路で現在の取水位置へ（埼玉県）"@ja ;
+    rdfs:comment "当初の水源は烏川。1930年に利根川堤外導水路で現在の取水位置へ（埼玉県）。かんがい面積は1,400ha（関東農政局の展示資料）。埼玉県の土地改良区名簿では備前渠用水路土地改良区の地区面積1,371ha"@ja ;
     rdfs:seeAlso <https://ja.wikipedia.org/wiki/%E5%82%99%E5%89%8D%E6%B8%A0%E7%94%A8%E6%B0%B4>,
         <https://sws.geonames.org/1864699/>,
         <https://www.openstreetmap.org/relation/19306150> ;
@@ -1606,6 +1636,7 @@ res:WHIS-JP-041 a whis:HeritageIrrigationStructure ;
     whis:builtYearBasis "開削（慶長9年）"@ja ;
     whis:facilityCategory whis:type-canal ;
     whis:facilityType "水路"@ja ;
+    whis:irrigatedArea 1400.0 ;
     whis:managedBy "備前渠用水路土地改良区"@ja ;
     whis:pointAddress "埼玉県本庄市山王堂"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/埼玉県本庄市山王堂> ;
@@ -1699,6 +1730,7 @@ res:WHIS-JP-044 a whis:HeritageIrrigationStructure ;
         <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-4.pdf>,
         <https://www.maff.go.jp/kyusyu/syohianzen/attach/pdf/Heya250609-2.pdf> ;
     geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-044/geometry> ;
+    rdfs:comment "かんがい面積は九州農政局の資料の「併せて約240haの水田開発」による"@ja ;
     wgs84:lat 33.512209 ;
     wgs84:long 131.336822 ;
     schema:addressLocality "宇佐市"@ja ;
@@ -1728,10 +1760,11 @@ res:WHIS-JP-045 a whis:HeritageIrrigationStructure ;
         "香貫用水"@ja ;
     dcterms:identifier "WHIS-JP-045" ;
     dcterms:isPartOf <https://w3id.org/whis-lod/dataset> ;
-    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html>,
+    dcterms:source <https://www.city.numazu.shizuoka.jp/shisei/pr/press/pdf/2022/20221006_4.pdf>,
+        <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html>,
         <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-9.pdf> ;
     geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-045/geometry> ;
-    rdfs:comment "1620年代完成（農水省概要）"@ja ;
+    rdfs:comment "1620年代完成（農水省概要）。かんがい面積は7ha（沼津市・静岡県）"@ja ;
     wgs84:lat 35.100044 ;
     wgs84:long 138.883284 ;
     schema:addressLocality "沼津市"@ja ;
@@ -1743,6 +1776,7 @@ res:WHIS-JP-045 a whis:HeritageIrrigationStructure ;
     whis:builtPeriod "17世紀初期に建設"@ja ;
     whis:facilityCategory whis:type-canal ;
     whis:facilityType "水路"@ja ;
+    whis:irrigatedArea 7.0 ;
     whis:managedBy "沼津市・香貫用水委員会"@ja ;
     whis:pointAddress "静岡県沼津市中瀬町"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/静岡県沼津市中瀬町> ;
@@ -1824,8 +1858,10 @@ res:WHIS-JP-048 a whis:HeritageIrrigationStructure ;
     dcterms:identifier "WHIS-JP-048" ;
     dcterms:isPartOf <https://w3id.org/whis-lod/dataset> ;
     dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html>,
-        <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-1.pdf> ;
+        <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-1.pdf>,
+        <https://www.pref.yamagata.jp/documents/3770/p10-p11sekaikanngaiisan.pdf> ;
     geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-048/geometry> ;
+    rdfs:comment "かんがい面積は農林水産省の施設概要の「約2,400haの水田を潤してきた」による（山形県の資料には「100ha以上の農地に水を供給」とある）"@ja ;
     rdfs:seeAlso <https://ja.wikipedia.org/wiki/%E5%B1%B1%E5%BD%A2%E4%BA%94%E5%A0%B0> ;
     owl:sameAs wd:Q11468370 ;
     wgs84:lat 38.242763 ;
@@ -1957,10 +1993,13 @@ res:WHIS-JP-052 a whis:HeritageIrrigationStructure ;
         "南原穴堰"@ja ;
     dcterms:identifier "WHIS-JP-052" ;
     dcterms:isPartOf <https://w3id.org/whis-lod/dataset> ;
-    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html>,
-        <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-15.pdf> ;
+    dcterms:source <https://www.city.osaki.miyagi.jp/material/files/group/4/202410_koho0203.pdf>,
+        <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html>,
+        <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-15.pdf>,
+        <https://www.pref.miyagi.jp/documents/18449/nndayori35.pdf>,
+        <https://www.pref.miyagi.jp/soshiki/nh-sgsin-ns/minamihara-mizumonogatari.html> ;
     geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-052/geometry> ;
-    rdfs:comment "約380年前。水路1,880m（うち隧道1,330m）。問い合わせ先：大崎市産業経済部農村環境整備課"@ja ;
+    rdfs:comment "約380年前。水路1,880m（うち隧道1,330m）。問い合わせ先：大崎市産業経済部農村環境整備課。管理者は大崎市の広報（2024年10月号）の維持管理の記載による。かんがい面積は資料で異なる（宮城県：水田約13ha（2023年）／宮城県北部地方振興事務所：農地約25ha（2024年））ため空欄"@ja ;
     wgs84:lat 38.725537 ;
     wgs84:long 140.637317 ;
     schema:addressLocality "大崎市"@ja ;
@@ -1972,6 +2011,7 @@ res:WHIS-JP-052 a whis:HeritageIrrigationStructure ;
     whis:builtPeriod "約380年前"@ja ;
     whis:facilityCategory whis:type-canal ;
     whis:facilityType "水路"@ja ;
+    whis:managedBy "南原穴堰水利組合"@ja ;
     whis:pointAddress "宮城県大崎市鳴子温泉"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/宮城県大崎市鳴子温泉> ;
     whis:pointElevation 289.5 ;
@@ -2546,7 +2586,7 @@ wd:Q999162 rdfs:label "大阪湾"@ja .
     rdfs:label "CSV から RDF・サイトを作り、SHACL でチェックする処理（lod.py build）"@ja ;
     prov:endedAtTime "2026-11-29"^^xsd:date ;
     prov:used <https://github.com/ysh17-hub/whis-lod>,
-        <https://github.com/ysh17-hub/whis-lod/commit/bc34e1a78146dabdbe67c8e98455a2537599278b> .
+        <https://github.com/ysh17-hub/whis-lod/commit/5bf5154c0f098d48de450a5e91f28f939fdbdf67> .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-001/geometry> a geo:Geometry ;
     geo:asWKT "POINT(141.097605 40.592154)"^^geo:wktLiteral .
@@ -2838,13 +2878,19 @@ whis:type-canal a skos:Concept ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
     dcterms:modified "2026-11-29"^^xsd:date ;
     dcterms:source <https://www.cgr.mlit.go.jp/okakawa/kouhou/hyakenkaitiku/history/pdf/tsuda_nagatada.pdf>,
+        <https://www.city.hokuto.yamanashi.jp/fs/1/0/7/3/8/_/rokkamura_siryou2.pdf>,
         <https://www.city.kobe.lg.jp/a83166/kanko/bunka/bunkazai/history/isan/ougososui.html>,
         <https://www.city.kumamoto.jp/kiji00319258/5_19258_313287_up_3YT166OX.pdf>,
+        <https://www.city.kumamoto.jp/kiji00319258/index.html>,
+        <https://www.city.numazu.shizuoka.jp/shisei/pr/press/pdf/2022/20221006_4.pdf>,
         <https://www.city.okayama.jp/jigyosha/0000009053.html>,
         <https://www.city.okayama.jp/shisei/cmsfiles/contents/0000054/54378/20231107_2.pdf>,
+        <https://www.city.osaki.miyagi.jp/material/files/group/4/202410_koho0203.pdf>,
+        <https://www.env.go.jp/water/junkan/case2/pdf/42.pdf>,
         <https://www.maff.go.jp/chushi/nouson/kangai.html>,
         <https://www.maff.go.jp/hokuriku/kokuei/nishihoku/attach/pdf/koho-100.pdf>,
         <https://www.maff.go.jp/hokuriku/kokuei/nishihoku/attach/pdf/koho-92.pdf>,
+        <https://www.maff.go.jp/j/meiji150/toti/10.html>,
         <https://www.maff.go.jp/j/meiji150/toti/20.html>,
         <https://www.maff.go.jp/j/meiji150/toti/index.html>,
         <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html>,
@@ -2911,6 +2957,8 @@ whis:type-canal a skos:Concept ;
         <https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf>,
         <https://www.maff.go.jp/j/nousin/kantai/giahs_7/see.html>,
         <https://www.maff.go.jp/j/nousin/keityo/kikaku/k_panf2002/pdf/15.pdf>,
+        <https://www.maff.go.jp/j/nousin/sekkei/museum/m_bunka/jyuuyou1/index.html>,
+        <https://www.maff.go.jp/j/nousin/sekkei/museum/m_bunka/jyuuyou5/index.html>,
         <https://www.maff.go.jp/j/nousin/sekkei/museum/m_bunka/yuukei7/index.html>,
         <https://www.maff.go.jp/j/nousin/sekkei/museum/m_bunka/yuukei8/index.html>,
         <https://www.maff.go.jp/j/nousin/sekkei/museum/m_izin/aomori/index.html>,
@@ -2929,6 +2977,7 @@ whis:type-canal a skos:Concept ;
         <https://www.maff.go.jp/j/press/nousin/sekkei/attach/pdf/260821-7.pdf>,
         <https://www.maff.go.jp/j/press/nousin/sekkei/attach/pdf/260821-8.pdf>,
         <https://www.maff.go.jp/kanto/syo_an/seikatsu/tenji/attach/pdf/tokubetutennji-22.pdf>,
+        <https://www.maff.go.jp/kanto/syo_an/seikatsu/tenji/attach/pdf/tokubetutnejir5-8.pdf>,
         <https://www.maff.go.jp/kyusyu/syohianzen/attach/pdf/Heya250609-2.pdf>,
         <https://www.maff.go.jp/tohoku/nouson/nogyo_isan/attach/pdf/iwate_teruizeki.pdf>,
         <https://www.maff.go.jp/tohoku/nouson/seibi/rekisi/6story05.html>,
@@ -2936,23 +2985,37 @@ whis:type-canal a skos:Concept ;
         <https://www.mlit.go.jp/common/001140232.pdf>,
         <https://www.mlit.go.jp/river/basic_info/jigyo_keikaku/gaiyou/seibi/pdf/yahagigawa-5-05.pdf>,
         <https://www.mlit.go.jp/sogoseisaku/maintenance/03activity/pdf/07_04.pdf>,
+        <https://www.mlit.go.jp/sogoseisaku/region/infratourism/assets/pdf/meiji/shikoku08.pdf>,
         <https://www.naro.go.jp/laboratory/nire/mail_magazine/files/172-06-01.pdf>,
+        <https://www.pref.aichi.jp/soshiki/nochi-keikaku/meijiyousui-sekaikanngaisisetuisan.html>,
         <https://www.pref.aichi.jp/soshiki/nochi-keikaku/muromatubara-sekaikangaisisetuisan.html>,
         <https://www.pref.aichi.jp/uploaded/attachment/275757.pdf>,
         <https://www.pref.aichi.jp/uploaded/attachment/489986.pdf>,
         <https://www.pref.aomori.lg.jp/soshiki/nourin/ka-nosui/files/inaoigawawalk2024.pdf>,
         <https://www.pref.gunma.jp/site/nougyou/9892.html>,
+        <https://www.pref.ibaraki.jp/nourinsuisan/nokeikaku/kikaku/20190904zikkokubori.html>,
         <https://www.pref.ishikawa.lg.jp/kisya/r5kyoui/documents/zyubunnositei.pdf>,
         <https://www.pref.kagawa.lg.jp/tochikai/about_tameike/introduction/mannouike.html>,
+        <https://www.pref.mie.lg.jp/TOPICS/m0023900007.htm>,
+        <https://www.pref.miyagi.jp/documents/18449/nndayori35.pdf>,
+        <https://www.pref.miyagi.jp/soshiki/nh-sgsin-ns/minamihara-mizumonogatari.html>,
         <https://www.pref.miyagi.jp/soshiki/nosonshin/uchikawa.html>,
+        <https://www.pref.nagano.lg.jp/nochi/documents/20161109press.pdf>,
+        <https://www.pref.nagano.lg.jp/seisaku-hyoka/koukyoujigyouhyouka/h28shinki/documents/documents/y2-1_ogawara.pdf>,
         <https://www.pref.niigata.lg.jp/sec/nochikanri/1356831544817.html>,
         <https://www.pref.niigata.lg.jp/uploaded/attachment/78585.pdf>,
         <https://www.pref.osaka.lg.jp/chubunm/chubu_nm/tukidome.html>,
         <https://www.pref.osaka.lg.jp/senshunm/gyoumu/kumedaike.html>,
         <https://www.pref.saitama.lg.jp/a0906/news/page/news2026082103.html>,
         <https://www.pref.saitama.lg.jp/documents/265674/28001-6_bizenkyo.pdf>,
+        <https://www.pref.saitama.lg.jp/documents/3475/051001kairyoukumeibo2.pdf>,
+        <https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/052/570/pamphlet.pdf>,
         <https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/085/031/09_0821nouchiseibi.pdf>,
-        <https://www.pref.yamagata.jp/documents/38328/07_01_kitadateoozeki.pdf> ;
+        <https://www.pref.tochigi.lg.jp/g07/sekaikangaishisetuisan.html>,
+        <https://www.pref.yamagata.jp/documents/3770/p10-p11sekaikanngaiisan.pdf>,
+        <https://www.pref.yamagata.jp/documents/38328/07_01_kitadateoozeki.pdf>,
+        <https://www.pref.yamanashi.jp/documents/63240/kouki3_p2-3.pdf>,
+        <https://www.qsr.mlit.go.jp/chikugo/gaiyou/hashichisui/chhikugo/yamada.html> ;
     dcterms:spatial wd:Q17 ;
     dcterms:title "World Heritage Irrigation Structures in Japan as Linked Open Data"@en,
         "世界かんがい施設遺産（日本）Linked Open Data"@ja ;

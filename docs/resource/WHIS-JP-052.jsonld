@@ -16,10 +16,19 @@
   ],
   "http://purl.org/dc/terms/source": [
    {
+    "@id": "https://www.city.osaki.miyagi.jp/material/files/group/4/202410_koho0203.pdf"
+   },
+   {
     "@id": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html"
    },
    {
     "@id": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-15.pdf"
+   },
+   {
+    "@id": "https://www.pref.miyagi.jp/documents/18449/nndayori35.pdf"
+   },
+   {
+    "@id": "https://www.pref.miyagi.jp/soshiki/nh-sgsin-ns/minamihara-mizumonogatari.html"
    }
   ],
   "http://www.opengis.net/ont/geosparql#hasGeometry": [
@@ -30,7 +39,7 @@
   "http://www.w3.org/2000/01/rdf-schema#comment": [
    {
     "@language": "ja",
-    "@value": "約380年前。水路1,880m（うち隧道1,330m）。問い合わせ先：大崎市産業経済部農村環境整備課"
+    "@value": "約380年前。水路1,880m（うち隧道1,330m）。問い合わせ先：大崎市産業経済部農村環境整備課。管理者は大崎市の広報（2024年10月号）の維持管理の記載による。かんがい面積は資料で異なる（宮城県：水田約13ha（2023年）／宮城県北部地方振興事務所：農地約25ha（2024年））ため空欄"
    }
   ],
   "http://www.w3.org/2000/01/rdf-schema#label": [
@@ -100,6 +109,12 @@
    {
     "@language": "ja",
     "@value": "水路"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#managedBy": [
+   {
+    "@language": "ja",
+    "@value": "南原穴堰水利組合"
    }
   ],
   "https://w3id.org/whis-lod/ontology#pointAddress": [

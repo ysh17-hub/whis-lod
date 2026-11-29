@@ -107,7 +107,7 @@ whis:metric-wikidata-same-coverage a dqv:Metric ;
     dcterms:date "2026-11-29"^^xsd:date ;
     dqv:computedOn <https://w3id.org/whis-lod/dataset> ;
     dqv:isMeasurementOf whis:metric-completeness-irrigated_area_ha ;
-    dqv:value 0.3333 .
+    dqv:value 0.4833 .
 
 <https://w3id.org/whis-lod/quality.ttl#completeness-lat> a dqv:QualityMeasurement ;
     dcterms:date "2026-11-29"^^xsd:date ;
@@ -119,7 +119,7 @@ whis:metric-wikidata-same-coverage a dqv:Metric ;
     dcterms:date "2026-11-29"^^xsd:date ;
     dqv:computedOn <https://w3id.org/whis-lod/dataset> ;
     dqv:isMeasurementOf whis:metric-completeness-managing_org ;
-    dqv:value 0.5833 .
+    dqv:value 0.6833 .
 
 <https://w3id.org/whis-lod/quality.ttl#completeness-name_en> a dqv:QualityMeasurement ;
     dcterms:date "2026-11-29"^^xsd:date ;

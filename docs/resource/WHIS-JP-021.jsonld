@@ -26,6 +26,9 @@
    },
    {
     "@id": "https://www.maff.go.jp/kanto/syo_an/seikatsu/tenji/attach/pdf/tokubetutennji-22.pdf"
+   },
+   {
+    "@id": "https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/052/570/pamphlet.pdf"
    }
   ],
   "http://www.opengis.net/ont/geosparql#hasGeometry": [
@@ -36,7 +39,7 @@
   "http://www.w3.org/2000/01/rdf-schema#comment": [
    {
     "@language": "ja",
-    "@value": "16世紀に寺尾源兵衛が整備（関東農政局資料）"
+    "@value": "16世紀に寺尾源兵衛が整備（関東農政局資料）。かんがい面積は142ha（静岡県「もっと知りたい農業用水ガイドブック」）"
    }
   ],
   "http://www.w3.org/2000/01/rdf-schema#label": [
@@ -105,6 +108,12 @@
    {
     "@language": "ja",
     "@value": "水路"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#irrigatedArea": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#decimal",
+    "@value": "142.0"
    }
   ],
   "https://w3id.org/whis-lod/ontology#pointAddress": [

@@ -60,6 +60,9 @@
    },
    {
     "@id": "https://www.maff.go.jp/j/pr/aff/2409/spe1_03.html"
+   },
+   {
+    "@id": "https://www.qsr.mlit.go.jp/chikugo/gaiyou/hashichisui/chhikugo/yamada.html"
    }
   ],
   "http://www.opengis.net/ont/geosparql#hasGeometry": [
@@ -70,7 +73,7 @@
   "http://www.w3.org/2000/01/rdf-schema#comment": [
    {
     "@language": "ja",
-    "@value": "山田堰（傾斜堰床式石張堰）は1790年古賀百工により完成。かんがい面積は約652ha（aff 2024年9月号）"
+    "@value": "山田堰（傾斜堰床式石張堰）は1790年古賀百工により完成。かんがい面積は約652ha（aff 2024年9月号）。管理者は山田堰の管理者（国土交通省筑後川河川事務所）"
    }
   ],
   "http://www.w3.org/2000/01/rdf-schema#label": [
@@ -167,6 +170,12 @@
    {
     "@type": "http://www.w3.org/2001/XMLSchema#decimal",
     "@value": "652.0"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#managedBy": [
+   {
+    "@language": "ja",
+    "@value": "朝倉郡山田堰土地改良区（山田堰）"
    }
   ],
   "https://w3id.org/whis-lod/ontology#pointAddress": [

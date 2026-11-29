@@ -28,6 +28,9 @@
     "@id": "https://www.mlit.go.jp/river/basic_info/jigyo_keikaku/gaiyou/seibi/pdf/yahagigawa-5-05.pdf"
    },
    {
+    "@id": "https://www.pref.aichi.jp/soshiki/nochi-keikaku/meijiyousui-sekaikanngaisisetuisan.html"
+   },
+   {
     "@id": "https://www.pref.aichi.jp/uploaded/attachment/489986.pdf"
    }
   ],
@@ -39,7 +42,7 @@
   "http://www.w3.org/2000/01/rdf-schema#comment": [
    {
     "@language": "ja",
-    "@value": "都築弥厚の計画。現頭首工は1958年完成"
+    "@value": "都築弥厚の計画。現頭首工は1958年完成。かんがい面積は約4,500ha（愛知県）"
    }
   ],
   "http://www.w3.org/2000/01/rdf-schema#label": [
@@ -125,6 +128,12 @@
    {
     "@language": "ja",
     "@value": "水路"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#irrigatedArea": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#decimal",
+    "@value": "4500.0"
    }
   ],
   "https://w3id.org/whis-lod/ontology#managedBy": [

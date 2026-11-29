@@ -20,11 +20,20 @@
    },
    {
     "@id": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-1.pdf"
+   },
+   {
+    "@id": "https://www.pref.yamagata.jp/documents/3770/p10-p11sekaikanngaiisan.pdf"
    }
   ],
   "http://www.opengis.net/ont/geosparql#hasGeometry": [
    {
     "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-048/geometry"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#comment": [
+   {
+    "@language": "ja",
+    "@value": "かんがい面積は農林水産省の施設概要の「約2,400haの水田を潤してきた」による（山形県の資料には「100ha以上の農地に水を供給」とある）"
    }
   ],
   "http://www.w3.org/2000/01/rdf-schema#label": [

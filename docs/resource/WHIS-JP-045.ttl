@@ -13,10 +13,11 @@ res:WHIS-JP-045 a whis:HeritageIrrigationStructure ;
         "香貫用水"@ja ;
     dcterms:identifier "WHIS-JP-045" ;
     dcterms:isPartOf <https://w3id.org/whis-lod/dataset> ;
-    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html>,
+    dcterms:source <https://www.city.numazu.shizuoka.jp/shisei/pr/press/pdf/2022/20221006_4.pdf>,
+        <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html>,
         <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-9.pdf> ;
     geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-045/geometry> ;
-    rdfs:comment "1620年代完成（農水省概要）"@ja ;
+    rdfs:comment "1620年代完成（農水省概要）。かんがい面積は7ha（沼津市・静岡県）"@ja ;
     wgs84:lat 35.100044 ;
     wgs84:long 138.883284 ;
     schema:addressLocality "沼津市"@ja ;
@@ -28,6 +29,7 @@ res:WHIS-JP-045 a whis:HeritageIrrigationStructure ;
     whis:builtPeriod "17世紀初期に建設"@ja ;
     whis:facilityCategory whis:type-canal ;
     whis:facilityType "水路"@ja ;
+    whis:irrigatedArea 7.0 ;
     whis:managedBy "沼津市・香貫用水委員会"@ja ;
     whis:pointAddress "静岡県沼津市中瀬町"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/静岡県沼津市中瀬町> ;

@@ -14,12 +14,13 @@ res:WHIS-JP-016 a whis:HeritageIrrigationStructure ;
         "安積疏水"@ja ;
     dcterms:identifier "WHIS-JP-016" ;
     dcterms:isPartOf <https://w3id.org/whis-lod/dataset> ;
-    dcterms:source <https://www.maff.go.jp/j/meiji150/toti/index.html>,
+    dcterms:source <https://www.maff.go.jp/j/meiji150/toti/10.html>,
+        <https://www.maff.go.jp/j/meiji150/toti/index.html>,
         <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html>,
         <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-6.pdf>,
         <https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf> ;
     geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-016/geometry> ;
-    rdfs:comment "日本初の国直轄農業水利事業。水路約127km"@ja ;
+    rdfs:comment "日本初の国直轄農業水利事業。水路約127km。かんがい面積は約9,570ha（農林水産省「明治150年」安積疏水のページ）"@ja ;
     rdfs:seeAlso <https://id.ndl.go.jp/auth/ndlna/001267172>,
         <https://ja.wikipedia.org/wiki/%E5%AE%89%E7%A9%8D%E7%96%8F%E6%B0%B4> ;
     owl:sameAs wd:Q11451162 ;
@@ -38,6 +39,7 @@ res:WHIS-JP-016 a whis:HeritageIrrigationStructure ;
     whis:builtYearBasis "着工（3年で完成）"@ja ;
     whis:facilityCategory whis:type-canal ;
     whis:facilityType "水路"@ja ;
+    whis:irrigatedArea 9570.0 ;
     whis:managedBy "安積疏水土地改良区"@ja ;
     whis:pointAddress "福島県猪苗代町大字翁沢"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/福島県耶麻郡猪苗代町翁沢> ;

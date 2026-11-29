@@ -13,10 +13,13 @@ res:WHIS-JP-052 a whis:HeritageIrrigationStructure ;
         "南原穴堰"@ja ;
     dcterms:identifier "WHIS-JP-052" ;
     dcterms:isPartOf <https://w3id.org/whis-lod/dataset> ;
-    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html>,
-        <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-15.pdf> ;
+    dcterms:source <https://www.city.osaki.miyagi.jp/material/files/group/4/202410_koho0203.pdf>,
+        <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html>,
+        <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-15.pdf>,
+        <https://www.pref.miyagi.jp/documents/18449/nndayori35.pdf>,
+        <https://www.pref.miyagi.jp/soshiki/nh-sgsin-ns/minamihara-mizumonogatari.html> ;
     geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-052/geometry> ;
-    rdfs:comment "約380年前。水路1,880m（うち隧道1,330m）。問い合わせ先：大崎市産業経済部農村環境整備課"@ja ;
+    rdfs:comment "約380年前。水路1,880m（うち隧道1,330m）。問い合わせ先：大崎市産業経済部農村環境整備課。管理者は大崎市の広報（2024年10月号）の維持管理の記載による。かんがい面積は資料で異なる（宮城県：水田約13ha（2023年）／宮城県北部地方振興事務所：農地約25ha（2024年））ため空欄"@ja ;
     wgs84:lat 38.725537 ;
     wgs84:long 140.637317 ;
     schema:addressLocality "大崎市"@ja ;
@@ -28,6 +31,7 @@ res:WHIS-JP-052 a whis:HeritageIrrigationStructure ;
     whis:builtPeriod "約380年前"@ja ;
     whis:facilityCategory whis:type-canal ;
     whis:facilityType "水路"@ja ;
+    whis:managedBy "南原穴堰水利組合"@ja ;
     whis:pointAddress "宮城県大崎市鳴子温泉"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/宮城県大崎市鳴子温泉> ;
     whis:pointElevation 289.5 ;

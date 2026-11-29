@@ -56,6 +56,9 @@
     "@id": "https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf"
    },
    {
+    "@id": "https://www.maff.go.jp/j/nousin/sekkei/museum/m_bunka/jyuuyou1/index.html"
+   },
+   {
     "@id": "https://www.maff.go.jp/j/pr/aff/1608/mf_topics03.html"
    }
   ],
@@ -67,7 +70,7 @@
   "http://www.w3.org/2000/01/rdf-schema#comment": [
    {
     "@language": "ja",
-    "@value": "日本最大の石造アーチ水路橋『通潤橋』を含む"
+    "@value": "日本最大の石造アーチ水路橋『通潤橋』を含む。通潤橋は170haの農地を潤す（農林水産省）。用水全体のかんがい面積は公的資料で確認できないため空欄"
    }
   ],
   "http://www.w3.org/2000/01/rdf-schema#label": [
