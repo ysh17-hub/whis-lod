@@ -83,6 +83,11 @@
     "@value": "山田堰、堀川用水、水車群"
    }
   ],
+  "http://www.w3.org/2002/07/owl#sameAs": [
+   {
+    "@id": "http://www.wikidata.org/entity/Q142328466"
+   }
+  ],
   "http://www.w3.org/2003/01/geo/wgs84_pos#lat": [
    {
     "@type": "http://www.w3.org/2001/XMLSchema#decimal",

@@ -1,5 +1,6 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix res: <https://w3id.org/whis-lod/resource/> .
 @prefix schema: <https://schema.org/> .
@@ -20,6 +21,7 @@ res:WHIS-JP-008 a whis:HeritageIrrigationStructure ;
         <https://www.maff.go.jp/j/pr/aff/2409/spe1_03.html> ;
     geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-008/geometry> ;
     rdfs:comment "山田堰（傾斜堰床式石張堰）は1790年古賀百工により完成。かんがい面積は約652ha（aff 2024年9月号）"@ja ;
+    owl:sameAs wd:Q142328466 ;
     wgs84:lat 33.365371 ;
     wgs84:long 130.759267 ;
     schema:addressLocality "朝倉市"@ja ;

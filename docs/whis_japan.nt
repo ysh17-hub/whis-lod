@@ -247,7 +247,7 @@
 <https://w3id.org/whis-lod/dataset#build> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Activity> .
 <https://w3id.org/whis-lod/dataset#build> <http://www.w3.org/2000/01/rdf-schema#label> "CSV から RDF・サイトを作り、SHACL でチェックする処理（lod.py build）"@ja .
 <https://w3id.org/whis-lod/dataset#build> <http://www.w3.org/ns/prov#endedAtTime> "2026-11-29"^^<http://www.w3.org/2001/XMLSchema#date> .
-<https://w3id.org/whis-lod/dataset#build> <http://www.w3.org/ns/prov#used> <https://github.com/ysh17-hub/whis-lod/commit/cd572f2046401003ebe314867a4289242504ccfa> .
+<https://w3id.org/whis-lod/dataset#build> <http://www.w3.org/ns/prov#used> <https://github.com/ysh17-hub/whis-lod/commit/bc34e1a78146dabdbe67c8e98455a2537599278b> .
 <https://w3id.org/whis-lod/dataset#build> <http://www.w3.org/ns/prov#used> <https://github.com/ysh17-hub/whis-lod> .
 <https://w3id.org/whis-lod/dataset> <http://purl.org/dc/terms/creator> "abe" .
 <https://w3id.org/whis-lod/dataset> <http://purl.org/dc/terms/identifier> "https://doi.org/10.5281/zenodo.24633762" .
@@ -566,6 +566,7 @@
 <https://w3id.org/whis-lod/resource/WHIS-JP-002> <http://www.w3.org/2000/01/rdf-schema#comment> "関東農政局資料に約400年前とある。年は未確定のため空欄"@ja .
 <https://w3id.org/whis-lod/resource/WHIS-JP-002> <http://www.w3.org/2000/01/rdf-schema#label> "Ogawazeki Irrigation Canal"@en .
 <https://w3id.org/whis-lod/resource/WHIS-JP-002> <http://www.w3.org/2000/01/rdf-schema#label> "雄川堰"@ja .
+<https://w3id.org/whis-lod/resource/WHIS-JP-002> <http://www.w3.org/2002/07/owl#sameAs> <http://www.wikidata.org/entity/Q142328462> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-002> <http://www.w3.org/2003/01/geo/wgs84_pos#lat> "36.236364"^^<http://www.w3.org/2001/XMLSchema#decimal> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-002> <http://www.w3.org/2003/01/geo/wgs84_pos#long> "138.919235"^^<http://www.w3.org/2001/XMLSchema#decimal> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-002> <https://schema.org/addressLocality> "甘楽町"@ja .
@@ -639,6 +640,7 @@
 <https://w3id.org/whis-lod/resource/WHIS-JP-004> <http://www.w3.org/2000/01/rdf-schema#comment> "構成する七用水は近世以来（石川県資料）。built_yearは合口完成年"@ja .
 <https://w3id.org/whis-lod/resource/WHIS-JP-004> <http://www.w3.org/2000/01/rdf-schema#label> "Shichikayousui Irrigation System"@en .
 <https://w3id.org/whis-lod/resource/WHIS-JP-004> <http://www.w3.org/2000/01/rdf-schema#label> "七ヶ用水"@ja .
+<https://w3id.org/whis-lod/resource/WHIS-JP-004> <http://www.w3.org/2002/07/owl#sameAs> <http://www.wikidata.org/entity/Q142328463> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-004> <http://www.w3.org/2003/01/geo/wgs84_pos#lat> "36.437184"^^<http://www.w3.org/2001/XMLSchema#decimal> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-004> <http://www.w3.org/2003/01/geo/wgs84_pos#long> "136.632419"^^<http://www.w3.org/2001/XMLSchema#decimal> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-004> <https://schema.org/addressLocality> "白山市他"@ja .
@@ -676,6 +678,7 @@
 <https://w3id.org/whis-lod/resource/WHIS-JP-005> <http://www.w3.org/2000/01/rdf-schema#comment> "延長約30km"@ja .
 <https://w3id.org/whis-lod/resource/WHIS-JP-005> <http://www.w3.org/2000/01/rdf-schema#label> "Tachibaiyousui Irrigation Canal"@en .
 <https://w3id.org/whis-lod/resource/WHIS-JP-005> <http://www.w3.org/2000/01/rdf-schema#label> "立梅用水"@ja .
+<https://w3id.org/whis-lod/resource/WHIS-JP-005> <http://www.w3.org/2002/07/owl#sameAs> <http://www.wikidata.org/entity/Q142328464> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-005> <http://www.w3.org/2003/01/geo/wgs84_pos#lat> "34.459446"^^<http://www.w3.org/2001/XMLSchema#decimal> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-005> <http://www.w3.org/2003/01/geo/wgs84_pos#long> "136.398788"^^<http://www.w3.org/2001/XMLSchema#decimal> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-005> <https://schema.org/addressLocality> "多気町他"@ja .
@@ -751,6 +754,7 @@
 <https://w3id.org/whis-lod/resource/WHIS-JP-007> <http://www.w3.org/2000/01/rdf-schema#comment> "山田川疏水は1911年着工・1915年完成（農水省）。81か所のため池も活用"@ja .
 <https://w3id.org/whis-lod/resource/WHIS-JP-007> <http://www.w3.org/2000/01/rdf-schema#label> "Tanzansosui Irrigation System"@en .
 <https://w3id.org/whis-lod/resource/WHIS-JP-007> <http://www.w3.org/2000/01/rdf-schema#label> "淡山疏水"@ja .
+<https://w3id.org/whis-lod/resource/WHIS-JP-007> <http://www.w3.org/2002/07/owl#sameAs> <http://www.wikidata.org/entity/Q142328465> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-007> <http://www.w3.org/2003/01/geo/wgs84_pos#lat> "34.790278"^^<http://www.w3.org/2001/XMLSchema#decimal> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-007> <http://www.w3.org/2003/01/geo/wgs84_pos#long> "135.055806"^^<http://www.w3.org/2001/XMLSchema#decimal> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-007> <https://schema.org/addressLocality> "神戸市他"@ja .
@@ -791,6 +795,7 @@
 <https://w3id.org/whis-lod/resource/WHIS-JP-008> <http://www.w3.org/2000/01/rdf-schema#comment> "山田堰（傾斜堰床式石張堰）は1790年古賀百工により完成。かんがい面積は約652ha（aff 2024年9月号）"@ja .
 <https://w3id.org/whis-lod/resource/WHIS-JP-008> <http://www.w3.org/2000/01/rdf-schema#label> "Yamadazeki Barrage System"@en .
 <https://w3id.org/whis-lod/resource/WHIS-JP-008> <http://www.w3.org/2000/01/rdf-schema#label> "山田堰、堀川用水、水車群"@ja .
+<https://w3id.org/whis-lod/resource/WHIS-JP-008> <http://www.w3.org/2002/07/owl#sameAs> <http://www.wikidata.org/entity/Q142328466> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-008> <http://www.w3.org/2003/01/geo/wgs84_pos#lat> "33.365371"^^<http://www.w3.org/2001/XMLSchema#decimal> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-008> <http://www.w3.org/2003/01/geo/wgs84_pos#long> "130.759267"^^<http://www.w3.org/2001/XMLSchema#decimal> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-008> <https://schema.org/addressLocality> "朝倉市"@ja .
@@ -1184,6 +1189,7 @@
 <https://w3id.org/whis-lod/resource/WHIS-JP-018> <http://www.w3.org/2000/01/rdf-schema#comment> "関東農政局資料に約1,000年前とある"@ja .
 <https://w3id.org/whis-lod/resource/WHIS-JP-018> <http://www.w3.org/2000/01/rdf-schema#label> "Murayama Rokkamura-segi Irrigation Canal"@en .
 <https://w3id.org/whis-lod/resource/WHIS-JP-018> <http://www.w3.org/2000/01/rdf-schema#label> "村山六ヶ村堰疏水"@ja .
+<https://w3id.org/whis-lod/resource/WHIS-JP-018> <http://www.w3.org/2002/07/owl#sameAs> <http://www.wikidata.org/entity/Q142328467> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-018> <http://www.w3.org/2003/01/geo/wgs84_pos#lat> "35.911329"^^<http://www.w3.org/2001/XMLSchema#decimal> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-018> <http://www.w3.org/2003/01/geo/wgs84_pos#long> "138.419575"^^<http://www.w3.org/2001/XMLSchema#decimal> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-018> <https://schema.org/addressLocality> "北杜市"@ja .
@@ -1255,6 +1261,7 @@
 <https://w3id.org/whis-lod/resource/WHIS-JP-020> <http://www.w3.org/2000/01/rdf-schema#comment> "1700年代後期に坂本養川が開削（関東農政局資料）"@ja .
 <https://w3id.org/whis-lod/resource/WHIS-JP-020> <http://www.w3.org/2000/01/rdf-schema#label> "Takinoyusegi and Ohkawarasegi Irrigation System"@en .
 <https://w3id.org/whis-lod/resource/WHIS-JP-020> <http://www.w3.org/2000/01/rdf-schema#label> "滝之湯堰・大河原堰"@ja .
+<https://w3id.org/whis-lod/resource/WHIS-JP-020> <http://www.w3.org/2002/07/owl#sameAs> <http://www.wikidata.org/entity/Q142328475> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-020> <http://www.w3.org/2003/01/geo/wgs84_pos#lat> "36.036036"^^<http://www.w3.org/2001/XMLSchema#decimal> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-020> <http://www.w3.org/2003/01/geo/wgs84_pos#long> "138.271034"^^<http://www.w3.org/2001/XMLSchema#decimal> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-020> <https://schema.org/addressLocality> "茅野市"@ja .
@@ -1287,6 +1294,7 @@
 <https://w3id.org/whis-lod/resource/WHIS-JP-021> <http://www.w3.org/2000/01/rdf-schema#comment> "16世紀に寺尾源兵衛が整備（関東農政局資料）"@ja .
 <https://w3id.org/whis-lod/resource/WHIS-JP-021> <http://www.w3.org/2000/01/rdf-schema#label> "Genbegawa Irrigation Canal"@en .
 <https://w3id.org/whis-lod/resource/WHIS-JP-021> <http://www.w3.org/2000/01/rdf-schema#label> "源兵衛川"@ja .
+<https://w3id.org/whis-lod/resource/WHIS-JP-021> <http://www.w3.org/2002/07/owl#sameAs> <http://www.wikidata.org/entity/Q142328476> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-021> <http://www.w3.org/2003/01/geo/wgs84_pos#lat> "35.122702"^^<http://www.w3.org/2001/XMLSchema#decimal> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-021> <http://www.w3.org/2003/01/geo/wgs84_pos#long> "138.912103"^^<http://www.w3.org/2001/XMLSchema#decimal> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-021> <https://schema.org/addressLocality> "三島市"@ja .
@@ -1397,6 +1405,7 @@
 <https://w3id.org/whis-lod/resource/WHIS-JP-024> <http://www.w3.org/2000/01/rdf-schema#comment> "全長7km。1729年に南家城井と川口井が統合。かんがい面積は約360ha（農林水産省の施設概要）"@ja .
 <https://w3id.org/whis-lod/resource/WHIS-JP-024> <http://www.w3.org/2000/01/rdf-schema#label> "Minamiieki-kawaguchi-yusui Irrigation System"@en .
 <https://w3id.org/whis-lod/resource/WHIS-JP-024> <http://www.w3.org/2000/01/rdf-schema#label> "南家城川口井水"@ja .
+<https://w3id.org/whis-lod/resource/WHIS-JP-024> <http://www.w3.org/2002/07/owl#sameAs> <http://www.wikidata.org/entity/Q142328477> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-024> <http://www.w3.org/2003/01/geo/wgs84_pos#lat> "34.614791"^^<http://www.w3.org/2001/XMLSchema#decimal> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-024> <http://www.w3.org/2003/01/geo/wgs84_pos#long> "136.318668"^^<http://www.w3.org/2001/XMLSchema#decimal> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-024> <https://schema.org/addressLocality> "津市"@ja .
@@ -1512,6 +1521,7 @@
 <https://w3id.org/whis-lod/resource/WHIS-JP-027> <http://www.w3.org/2000/01/rdf-schema#comment> "管理者は、農林水産省の施設概要に幸野溝土地改良区による維持管理の記載があるもの。百太郎溝の管理者は同資料に記載なし"@ja .
 <https://w3id.org/whis-lod/resource/WHIS-JP-027> <http://www.w3.org/2000/01/rdf-schema#label> "Kounomizo-Hyakutaroumizo Irrigation System"@en .
 <https://w3id.org/whis-lod/resource/WHIS-JP-027> <http://www.w3.org/2000/01/rdf-schema#label> "幸野溝・百太郎溝水路群"@ja .
+<https://w3id.org/whis-lod/resource/WHIS-JP-027> <http://www.w3.org/2002/07/owl#sameAs> <http://www.wikidata.org/entity/Q142328479> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-027> <http://www.w3.org/2003/01/geo/wgs84_pos#lat> "32.306545"^^<http://www.w3.org/2001/XMLSchema#decimal> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-027> <http://www.w3.org/2003/01/geo/wgs84_pos#long> "131.002562"^^<http://www.w3.org/2001/XMLSchema#decimal> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-027> <https://schema.org/addressLocality> "湯前町他"@ja .

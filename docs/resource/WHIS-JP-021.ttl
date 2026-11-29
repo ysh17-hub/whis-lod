@@ -1,5 +1,6 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix res: <https://w3id.org/whis-lod/resource/> .
 @prefix schema: <https://schema.org/> .
@@ -19,6 +20,7 @@ res:WHIS-JP-021 a whis:HeritageIrrigationStructure ;
         <https://www.maff.go.jp/kanto/syo_an/seikatsu/tenji/attach/pdf/tokubetutennji-22.pdf> ;
     geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-021/geometry> ;
     rdfs:comment "16世紀に寺尾源兵衛が整備（関東農政局資料）"@ja ;
+    owl:sameAs wd:Q142328476 ;
     wgs84:lat 35.122702 ;
     wgs84:long 138.912103 ;
     schema:addressLocality "三島市"@ja ;

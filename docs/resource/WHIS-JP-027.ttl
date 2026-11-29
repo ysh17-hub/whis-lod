@@ -1,5 +1,6 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix res: <https://w3id.org/whis-lod/resource/> .
 @prefix schema: <https://schema.org/> .
@@ -19,6 +20,7 @@ res:WHIS-JP-027 a whis:HeritageIrrigationStructure ;
         <https://www.maff.go.jp/kyusyu/syohianzen/attach/pdf/Heya250609-2.pdf> ;
     geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-027/geometry> ;
     rdfs:comment "管理者は、農林水産省の施設概要に幸野溝土地改良区による維持管理の記載があるもの。百太郎溝の管理者は同資料に記載なし"@ja ;
+    owl:sameAs wd:Q142328479 ;
     wgs84:lat 32.306545 ;
     wgs84:long 131.002562 ;
     schema:addressLocality "湯前町他"@ja ;

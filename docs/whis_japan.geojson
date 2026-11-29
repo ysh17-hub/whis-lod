@@ -59,10 +59,10 @@
     "irrigated_area_ha": "",
     "representative_point": "吹上の石樋",
     "point_address": "群馬県甘楽町大字小幡",
-    "wikidata_qid": "",
+    "wikidata_qid": "Q142328462",
     "wikidata_related": "",
     "water_source_river_qid": "",
-    "verified": "0",
+    "verified": "1",
     "source_url": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html | https://www.maff.go.jp/kanto/syo_an/seikatsu/tenji/attach/pdf/tokubetutennji-22.pdf | https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-30.pdf | https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf",
     "note": "関東農政局資料に約400年前とある。年は未確定のため空欄"
    }
@@ -125,10 +125,10 @@
     "irrigated_area_ha": "",
     "representative_point": "大水門",
     "point_address": "石川県白山市白山町",
-    "wikidata_qid": "",
+    "wikidata_qid": "Q142328463",
     "wikidata_related": "",
     "water_source_river_qid": "Q11496932",
-    "verified": "0",
+    "verified": "1",
     "source_url": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html | https://www.maff.go.jp/j/meiji150/toti/20.html | https://www.pref.ishikawa.lg.jp/kisya/r5kyoui/documents/zyubunnositei.pdf | https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-38.pdf | https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf",
     "note": "構成する七用水は近世以来（石川県資料）。built_yearは合口完成年"
    }
@@ -158,10 +158,10 @@
     "irrigated_area_ha": "420",
     "representative_point": "立梅井堰",
     "point_address": "三重県松阪市飯南町粥見",
-    "wikidata_qid": "",
+    "wikidata_qid": "Q142328464",
     "wikidata_related": "",
     "water_source_river_qid": "Q6447936",
-    "verified": "0",
+    "verified": "1",
     "source_url": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html | https://www.maff.go.jp/j/nousin/sekkei/museum/m_kakuti/34_tatiba/index.html | https://www.mlit.go.jp/sogoseisaku/maintenance/03activity/pdf/07_04.pdf | https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-44.pdf | https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf",
     "note": "延長約30km"
    }
@@ -224,10 +224,10 @@
     "irrigated_area_ha": "",
     "representative_point": "御坂サイフォン橋",
     "point_address": "兵庫県三木市志染町御坂",
-    "wikidata_qid": "",
+    "wikidata_qid": "Q142328465",
     "wikidata_related": "Q11488870;Q11559782",
     "water_source_river_qid": "Q11491046",
-    "verified": "0",
+    "verified": "1",
     "source_url": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html | https://www.city.kobe.lg.jp/a83166/kanko/bunka/bunkazai/history/isan/ougososui.html | https://www.maff.go.jp/j/nousin/sekkei/museum/m_izin/hyogo/index.html | https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-48.pdf | https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf",
     "note": "山田川疏水は1911年着工・1915年完成（農水省）。81か所のため池も活用"
    }
@@ -257,10 +257,10 @@
     "irrigated_area_ha": "652",
     "representative_point": "山田堰",
     "point_address": "福岡県朝倉市山田",
-    "wikidata_qid": "",
+    "wikidata_qid": "Q142328466",
     "wikidata_related": "Q42567025",
     "water_source_river_qid": "Q954320",
-    "verified": "0",
+    "verified": "1",
     "source_url": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html | https://www.maff.go.jp/j/pr/aff/2409/spe1_03.html | https://www.maff.go.jp/j/nousin/sekkei/museum/m_siki/64_yamada/ | https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-53.pdf | https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf",
     "note": "山田堰（傾斜堰床式石張堰）は1790年古賀百工により完成。かんがい面積は約652ha（aff 2024年9月号）"
    }
@@ -587,10 +587,10 @@
     "irrigated_area_ha": "",
     "representative_point": "東沢頭首工（東沢取水口）",
     "point_address": "山梨県北杜市大泉町西井出",
-    "wikidata_qid": "",
+    "wikidata_qid": "Q142328467",
     "wikidata_related": "",
     "water_source_river_qid": "",
-    "verified": "0",
+    "verified": "1",
     "source_url": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html | https://www.maff.go.jp/kanto/syo_an/seikatsu/tenji/attach/pdf/tokubetutennji-22.pdf | https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/his-16.pdf | https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf",
     "note": "関東農政局資料に約1,000年前とある"
    }
@@ -653,10 +653,10 @@
     "irrigated_area_ha": "",
     "representative_point": "滝之湯堰・大河原堰",
     "point_address": "長野県茅野市北山",
-    "wikidata_qid": "",
+    "wikidata_qid": "Q142328475",
     "wikidata_related": "",
     "water_source_river_qid": "",
-    "verified": "0",
+    "verified": "1",
     "source_url": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html | https://www.maff.go.jp/kanto/syo_an/seikatsu/tenji/attach/pdf/tokubetutennji-22.pdf | https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-34.pdf | https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf",
     "note": "1700年代後期に坂本養川が開削（関東農政局資料）"
    }
@@ -686,10 +686,10 @@
     "irrigated_area_ha": "",
     "representative_point": "小浜池",
     "point_address": "静岡県三島市一番町",
-    "wikidata_qid": "",
+    "wikidata_qid": "Q142328476",
     "wikidata_related": "",
     "water_source_river_qid": "",
-    "verified": "0",
+    "verified": "1",
     "source_url": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html | https://www.maff.go.jp/kanto/syo_an/seikatsu/tenji/attach/pdf/tokubetutennji-22.pdf | https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/his-15.pdf | https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf",
     "note": "16世紀に寺尾源兵衛が整備（関東農政局資料）"
    }
@@ -785,10 +785,10 @@
     "irrigated_area_ha": "360",
     "representative_point": "雲出川の堰（津市白山町真見）",
     "point_address": "三重県津市白山町真見",
-    "wikidata_qid": "",
+    "wikidata_qid": "Q142328477",
     "wikidata_related": "",
     "water_source_river_qid": "Q11660011",
-    "verified": "0",
+    "verified": "1",
     "source_url": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html | https://www.maff.go.jp/tokai/noson/nn/isan/index.html | https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-45.pdf | https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf",
     "note": "全長7km。1729年に南家城井と川口井が統合。かんがい面積は約360ha（農林水産省の施設概要）"
    }
@@ -884,10 +884,10 @@
     "irrigated_area_ha": "",
     "representative_point": "幸野ダム（幸野溝の取水口）",
     "point_address": "熊本県水上村大字岩野",
-    "wikidata_qid": "",
+    "wikidata_qid": "Q142328479",
     "wikidata_related": "Q11484089;Q17225723",
     "water_source_river_qid": "Q1358183",
-    "verified": "0",
+    "verified": "1",
     "source_url": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html | https://www.maff.go.jp/kyusyu/syohianzen/attach/pdf/Heya250609-2.pdf | https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-55.pdf | https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf",
     "note": "管理者は、農林水産省の施設概要に幸野溝土地改良区による維持管理の記載があるもの。百太郎溝の管理者は同資料に記載なし"
    }

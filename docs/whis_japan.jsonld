@@ -2021,7 +2021,7 @@
     "@id": "https://github.com/ysh17-hub/whis-lod"
    },
    {
-    "@id": "https://github.com/ysh17-hub/whis-lod/commit/cd572f2046401003ebe314867a4289242504ccfa"
+    "@id": "https://github.com/ysh17-hub/whis-lod/commit/bc34e1a78146dabdbe67c8e98455a2537599278b"
    }
   ]
  },
@@ -2888,6 +2888,11 @@
     "@value": "雄川堰"
    }
   ],
+  "http://www.w3.org/2002/07/owl#sameAs": [
+   {
+    "@id": "http://www.wikidata.org/entity/Q142328462"
+   }
+  ],
   "http://www.w3.org/2003/01/geo/wgs84_pos#lat": [
    {
     "@type": "http://www.w3.org/2001/XMLSchema#decimal",
@@ -3264,6 +3269,11 @@
     "@value": "七ヶ用水"
    }
   ],
+  "http://www.w3.org/2002/07/owl#sameAs": [
+   {
+    "@id": "http://www.wikidata.org/entity/Q142328463"
+   }
+  ],
   "http://www.w3.org/2003/01/geo/wgs84_pos#lat": [
    {
     "@type": "http://www.w3.org/2001/XMLSchema#decimal",
@@ -3454,6 +3464,11 @@
    {
     "@language": "ja",
     "@value": "立梅用水"
+   }
+  ],
+  "http://www.w3.org/2002/07/owl#sameAs": [
+   {
+    "@id": "http://www.wikidata.org/entity/Q142328464"
    }
   ],
   "http://www.w3.org/2003/01/geo/wgs84_pos#lat": [
@@ -3841,6 +3856,11 @@
     "@value": "淡山疏水"
    }
   ],
+  "http://www.w3.org/2002/07/owl#sameAs": [
+   {
+    "@id": "http://www.wikidata.org/entity/Q142328465"
+   }
+  ],
   "http://www.w3.org/2003/01/geo/wgs84_pos#lat": [
    {
     "@type": "http://www.w3.org/2001/XMLSchema#decimal",
@@ -4044,6 +4064,11 @@
    {
     "@language": "ja",
     "@value": "山田堰、堀川用水、水車群"
+   }
+  ],
+  "http://www.w3.org/2002/07/owl#sameAs": [
+   {
+    "@id": "http://www.wikidata.org/entity/Q142328466"
    }
   ],
   "http://www.w3.org/2003/01/geo/wgs84_pos#lat": [
@@ -6072,6 +6097,11 @@
     "@value": "村山六ヶ村堰疏水"
    }
   ],
+  "http://www.w3.org/2002/07/owl#sameAs": [
+   {
+    "@id": "http://www.wikidata.org/entity/Q142328467"
+   }
+  ],
   "http://www.w3.org/2003/01/geo/wgs84_pos#lat": [
    {
     "@type": "http://www.w3.org/2001/XMLSchema#decimal",
@@ -6443,6 +6473,11 @@
     "@value": "滝之湯堰・大河原堰"
    }
   ],
+  "http://www.w3.org/2002/07/owl#sameAs": [
+   {
+    "@id": "http://www.wikidata.org/entity/Q142328475"
+   }
+  ],
   "http://www.w3.org/2003/01/geo/wgs84_pos#lat": [
    {
     "@type": "http://www.w3.org/2001/XMLSchema#decimal",
@@ -6607,6 +6642,11 @@
    {
     "@language": "ja",
     "@value": "源兵衛川"
+   }
+  ],
+  "http://www.w3.org/2002/07/owl#sameAs": [
+   {
+    "@id": "http://www.wikidata.org/entity/Q142328476"
    }
   ],
   "http://www.w3.org/2003/01/geo/wgs84_pos#lat": [
@@ -7180,6 +7220,11 @@
    {
     "@language": "ja",
     "@value": "南家城川口井水"
+   }
+  ],
+  "http://www.w3.org/2002/07/owl#sameAs": [
+   {
+    "@id": "http://www.wikidata.org/entity/Q142328477"
    }
   ],
   "http://www.w3.org/2003/01/geo/wgs84_pos#lat": [
@@ -7771,6 +7816,11 @@
    {
     "@language": "ja",
     "@value": "幸野溝・百太郎溝水路群"
+   }
+  ],
+  "http://www.w3.org/2002/07/owl#sameAs": [
+   {
+    "@id": "http://www.wikidata.org/entity/Q142328479"
    }
   ],
   "http://www.w3.org/2003/01/geo/wgs84_pos#lat": [

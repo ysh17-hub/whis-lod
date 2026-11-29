@@ -1,5 +1,6 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix res: <https://w3id.org/whis-lod/resource/> .
 @prefix schema: <https://schema.org/> .
@@ -19,6 +20,7 @@ res:WHIS-JP-024 a whis:HeritageIrrigationStructure ;
         <https://www.maff.go.jp/tokai/noson/nn/isan/index.html> ;
     geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-024/geometry> ;
     rdfs:comment "全長7km。1729年に南家城井と川口井が統合。かんがい面積は約360ha（農林水産省の施設概要）"@ja ;
+    owl:sameAs wd:Q142328477 ;
     wgs84:lat 34.614791 ;
     wgs84:long 136.318668 ;
     schema:addressLocality "津市"@ja ;

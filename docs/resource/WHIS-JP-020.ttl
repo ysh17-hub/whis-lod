@@ -1,5 +1,6 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix res: <https://w3id.org/whis-lod/resource/> .
 @prefix schema: <https://schema.org/> .
@@ -19,6 +20,7 @@ res:WHIS-JP-020 a whis:HeritageIrrigationStructure ;
         <https://www.maff.go.jp/kanto/syo_an/seikatsu/tenji/attach/pdf/tokubetutennji-22.pdf> ;
     geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-020/geometry> ;
     rdfs:comment "1700年代後期に坂本養川が開削（関東農政局資料）"@ja ;
+    owl:sameAs wd:Q142328475 ;
     wgs84:lat 36.036036 ;
     wgs84:long 138.271034 ;
     schema:addressLocality "茅野市"@ja ;

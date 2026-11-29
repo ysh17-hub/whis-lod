@@ -112,7 +112,7 @@
     void:linkPredicate owl:sameAs ;
     void:objectsTarget <https://w3id.org/whis-lod/void.ttl#wikidata> ;
     void:subjectsTarget <https://w3id.org/whis-lod/void.ttl#dataset> ;
-    void:triples 29 .
+    void:triples 39 .
 
 <https://w3id.org/whis-lod/void.ttl#seeAlso-geonames> a void:Linkset ;
     void:linkPredicate rdfs:seeAlso ;
@@ -190,7 +190,7 @@
         <https://w3id.org/whis-lod/void.ttl#seeAlso-ndl>,
         <https://w3id.org/whis-lod/void.ttl#seeAlso-osm>,
         <https://w3id.org/whis-lod/void.ttl#waterSource-wikidata> ;
-    void:triples 2717 ;
+    void:triples 2727 ;
     void:uriSpace "https://w3id.org/whis-lod/resource/" ;
     void:vocabulary dcterms:,
         geo:,

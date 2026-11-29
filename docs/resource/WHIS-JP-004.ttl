@@ -1,5 +1,6 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix res: <https://w3id.org/whis-lod/resource/> .
 @prefix schema: <https://schema.org/> .
@@ -20,6 +21,7 @@ res:WHIS-JP-004 a whis:HeritageIrrigationStructure ;
         <https://www.pref.ishikawa.lg.jp/kisya/r5kyoui/documents/zyubunnositei.pdf> ;
     geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-004/geometry> ;
     rdfs:comment "構成する七用水は近世以来（石川県資料）。built_yearは合口完成年"@ja ;
+    owl:sameAs wd:Q142328463 ;
     wgs84:lat 36.437184 ;
     wgs84:long 136.632419 ;
     schema:addressLocality "白山市他"@ja ;

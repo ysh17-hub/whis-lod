@@ -149,7 +149,7 @@ whis:metric-wikidata-same-coverage a dqv:Metric ;
     dcterms:date "2026-11-29"^^xsd:date ;
     dqv:computedOn <https://w3id.org/whis-lod/dataset> ;
     dqv:isMeasurementOf whis:metric-wikidata-backlinks ;
-    dqv:value 0.0000 .
+    dqv:value 0.6500 .
 
 <https://w3id.org/whis-lod/quality.ttl#wikidata-point-agreement> a dqv:QualityMeasurement ;
     dcterms:date "2026-11-29"^^xsd:date ;
@@ -161,7 +161,7 @@ whis:metric-wikidata-same-coverage a dqv:Metric ;
     dcterms:date "2026-11-29"^^xsd:date ;
     dqv:computedOn <https://w3id.org/whis-lod/dataset> ;
     dqv:isMeasurementOf whis:metric-wikidata-same-coverage ;
-    dqv:value 0.4833 .
+    dqv:value 0.6500 .
 
 whis:dimension-accuracy a dqv:Dimension ;
     skos:prefLabel "正確さ"@ja .

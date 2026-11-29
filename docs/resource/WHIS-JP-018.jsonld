@@ -49,6 +49,11 @@
     "@value": "村山六ヶ村堰疏水"
    }
   ],
+  "http://www.w3.org/2002/07/owl#sameAs": [
+   {
+    "@id": "http://www.wikidata.org/entity/Q142328467"
+   }
+  ],
   "http://www.w3.org/2003/01/geo/wgs84_pos#lat": [
    {
     "@type": "http://www.w3.org/2001/XMLSchema#decimal",
