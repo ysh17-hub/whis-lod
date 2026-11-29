@@ -10,6 +10,7 @@
 - データ：[Turtle](docs/whis_japan.ttl)／[JSON-LD](docs/whis_japan.jsonld)／[N-Triples](docs/whis_japan.nt)／[GeoJSON](docs/whis_japan.geojson)／[CSV](data/whis_japan.csv)
 - ライセンス：データは CC BY 4.0、プログラムは MIT（[LICENSE](LICENSE)）
 - 恒久URI：施設などの URI は w3id.org の恒久URL です（例：<https://w3id.org/whis-lod/resource/WHIS-JP-026>）
+- 長期保存：Zenodo（DOI：[10.5281/zenodo.24633762](https://doi.org/10.5281/zenodo.24633762)）
 
 ---
 
@@ -144,7 +145,7 @@ for row in g.query("""PREFIX schema: <https://schema.org/> PREFIX whis: <https:/
 | データを直すたび | データの形のチェック（SHACL）、自動テスト（データの決まり・ページのリンク切れ・出力の並び順など）、座標を直した施設の標高の計算し直し | GitHub Actions が、版を固定したライブラリ（`requirements.txt`）で自動で行い、誤りがあれば公開しない |
 | 少なくとも2027年3月31日まで | このURLで公開し続ける（リポジトリ名を変えない・非公開にしない） | — |
 
-引用するときは [`CITATION.cff`](CITATION.cff) の書き方を使ってください（GitHub の「Cite this repository」からも出せます）。
+引用するときは [`CITATION.cff`](CITATION.cff) の書き方を使ってください（GitHub の「Cite this repository」からも出せます）。Zenodo にも保存しています（DOI：https://doi.org/10.5281/zenodo.24633762 ）。
 
 ## 新しい施設が認定されたときの更新手順
 
