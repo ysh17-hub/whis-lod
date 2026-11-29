@@ -3,5 +3,6 @@
   "repo": "whis-lod",
   "creator": "abe",
     "affiliation": "",
-  "uri_base": "https://w3id.org/whis-lod/"
+  "uri_base": "https://w3id.org/whis-lod/",
+  "doi": "10.5281/zenodo.24633762"
 }
