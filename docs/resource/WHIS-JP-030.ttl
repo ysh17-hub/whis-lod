@@ -1,5 +1,6 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix res: <https://w3id.org/whis-lod/resource/> .
 @prefix schema: <https://schema.org/> .
@@ -19,6 +20,7 @@ res:WHIS-JP-030 a whis:HeritageIrrigationStructure ;
         <https://www.pref.aichi.jp/soshiki/nochi-keikaku/muromatubara-sekaikangaisisetuisan.html> ;
     geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-030/geometry> ;
     rdfs:comment "受益面積：松原用水642ha＋牟呂用水970ha（愛知県）の合計"@ja ;
+    owl:sameAs wd:Q142541608 ;
     wgs84:lat 34.875146 ;
     wgs84:long 137.474429 ;
     schema:addressLocality "豊橋市他"@ja ;

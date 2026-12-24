@@ -1551,7 +1551,7 @@
   "http://purl.org/dc/terms/modified": [
    {
     "@type": "http://www.w3.org/2001/XMLSchema#date",
-    "@value": "2026-11-29"
+    "@value": "2026-12-24"
    }
   ],
   "http://purl.org/dc/terms/source": [
@@ -2036,7 +2036,7 @@
   ],
   "http://www.w3.org/ns/dcat#version": [
    {
-    "@value": "2026-11-29"
+    "@value": "2026-12-24"
    }
   ],
   "http://www.w3.org/ns/prov#wasDerivedFrom": [
@@ -2082,7 +2082,7 @@
   "http://www.w3.org/ns/prov#endedAtTime": [
    {
     "@type": "http://www.w3.org/2001/XMLSchema#date",
-    "@value": "2026-11-29"
+    "@value": "2026-12-24"
    }
   ],
   "http://www.w3.org/ns/prov#used": [
@@ -2090,7 +2090,7 @@
     "@id": "https://github.com/ysh17-hub/whis-lod"
    },
    {
-    "@id": "https://github.com/ysh17-hub/whis-lod/commit/5bf5154c0f098d48de450a5e91f28f939fdbdf67"
+    "@id": "https://github.com/ysh17-hub/whis-lod/commit/0ece68bcd3b324ad4353d698b23907b6b0208cd5"
    }
   ]
  },
@@ -8579,6 +8579,11 @@
     "@value": "松原用水・牟呂用水"
    }
   ],
+  "http://www.w3.org/2002/07/owl#sameAs": [
+   {
+    "@id": "http://www.wikidata.org/entity/Q142541608"
+   }
+  ],
   "http://www.w3.org/2003/01/geo/wgs84_pos#lat": [
    {
     "@type": "http://www.w3.org/2001/XMLSchema#decimal",
@@ -8774,6 +8779,11 @@
    {
     "@language": "ja",
     "@value": "小田井用水路"
+   }
+  ],
+  "http://www.w3.org/2002/07/owl#sameAs": [
+   {
+    "@id": "http://www.wikidata.org/entity/Q142541611"
    }
   ],
   "http://www.w3.org/2003/01/geo/wgs84_pos#lat": [
@@ -9353,6 +9363,11 @@
     "@value": "大和川分水築留掛かり"
    }
   ],
+  "http://www.w3.org/2002/07/owl#sameAs": [
+   {
+    "@id": "http://www.wikidata.org/entity/Q142918106"
+   }
+  ],
   "http://www.w3.org/2003/01/geo/wgs84_pos#lat": [
    {
     "@type": "http://www.w3.org/2001/XMLSchema#decimal",
@@ -9564,6 +9579,11 @@
     "@value": "白川流域かんがい用水群"
    }
   ],
+  "http://www.w3.org/2002/07/owl#sameAs": [
+   {
+    "@id": "http://www.wikidata.org/entity/Q142918125"
+   }
+  ],
   "http://www.w3.org/2003/01/geo/wgs84_pos#lat": [
    {
     "@type": "http://www.w3.org/2001/XMLSchema#decimal",
@@ -9759,6 +9779,11 @@
    {
     "@language": "ja",
     "@value": "十石堀"
+   }
+  ],
+  "http://www.w3.org/2002/07/owl#sameAs": [
+   {
+    "@id": "http://www.wikidata.org/entity/Q142918145"
    }
   ],
   "http://www.w3.org/2003/01/geo/wgs84_pos#lat": [
@@ -10155,6 +10180,11 @@
     "@value": "倉安川・百間川かんがい排水施設群"
    }
   ],
+  "http://www.w3.org/2002/07/owl#sameAs": [
+   {
+    "@id": "http://www.wikidata.org/entity/Q142918194"
+   }
+  ],
   "http://www.w3.org/2003/01/geo/wgs84_pos#lat": [
    {
     "@type": "http://www.w3.org/2001/XMLSchema#decimal",
@@ -10343,6 +10373,11 @@
    {
     "@language": "ja",
     "@value": "菊池のかんがい用水群"
+   }
+  ],
+  "http://www.w3.org/2002/07/owl#sameAs": [
+   {
+    "@id": "http://www.wikidata.org/entity/Q142918222"
    }
   ],
   "http://www.w3.org/2003/01/geo/wgs84_pos#lat": [
@@ -11143,6 +11178,11 @@
     "@value": "寺ケ池・寺ケ池水路"
    }
   ],
+  "http://www.w3.org/2002/07/owl#sameAs": [
+   {
+    "@id": "http://www.wikidata.org/entity/Q142918239"
+   }
+  ],
   "http://www.w3.org/2003/01/geo/wgs84_pos#lat": [
    {
     "@type": "http://www.w3.org/2001/XMLSchema#decimal",
@@ -11333,6 +11373,11 @@
     "@value": "宇佐のかんがい用水群"
    }
   ],
+  "http://www.w3.org/2002/07/owl#sameAs": [
+   {
+    "@id": "http://www.wikidata.org/entity/Q142918253"
+   }
+  ],
   "http://www.w3.org/2003/01/geo/wgs84_pos#lat": [
    {
     "@type": "http://www.w3.org/2001/XMLSchema#decimal",
@@ -11519,6 +11564,11 @@
     "@value": "香貫用水"
    }
   ],
+  "http://www.w3.org/2002/07/owl#sameAs": [
+   {
+    "@id": "http://www.wikidata.org/entity/Q142918273"
+   }
+  ],
   "http://www.w3.org/2003/01/geo/wgs84_pos#lat": [
    {
     "@type": "http://www.w3.org/2001/XMLSchema#decimal",
@@ -11694,6 +11744,11 @@
    {
     "@language": "ja",
     "@value": "寺谷用水"
+   }
+  ],
+  "http://www.w3.org/2002/07/owl#sameAs": [
+   {
+    "@id": "http://www.wikidata.org/entity/Q142918293"
    }
   ],
   "http://www.w3.org/2003/01/geo/wgs84_pos#lat": [
@@ -11883,6 +11938,11 @@
    {
     "@language": "ja",
     "@value": "井川用水"
+   }
+  ],
+  "http://www.w3.org/2002/07/owl#sameAs": [
+   {
+    "@id": "http://www.wikidata.org/entity/Q142918311"
    }
   ],
   "http://www.w3.org/2003/01/geo/wgs84_pos#lat": [
@@ -12227,6 +12287,11 @@
    {
     "@language": "ja",
     "@value": "本宿用水"
+   }
+  ],
+  "http://www.w3.org/2002/07/owl#sameAs": [
+   {
+    "@id": "http://www.wikidata.org/entity/Q142918328"
    }
   ],
   "http://www.w3.org/2003/01/geo/wgs84_pos#lat": [
@@ -12804,6 +12869,11 @@
     "@value": "南原穴堰"
    }
   ],
+  "http://www.w3.org/2002/07/owl#sameAs": [
+   {
+    "@id": "http://www.wikidata.org/entity/Q142918345"
+   }
+  ],
   "http://www.w3.org/2003/01/geo/wgs84_pos#lat": [
    {
     "@type": "http://www.w3.org/2001/XMLSchema#decimal",
@@ -12962,6 +13032,11 @@
    {
     "@language": "ja",
     "@value": "龍ケ池揚水機場"
+   }
+  ],
+  "http://www.w3.org/2002/07/owl#sameAs": [
+   {
+    "@id": "http://www.wikidata.org/entity/Q142918365"
    }
   ],
   "http://www.w3.org/2003/01/geo/wgs84_pos#lat": [
@@ -13134,6 +13209,11 @@
    {
     "@language": "ja",
     "@value": "西光寺野疏水路"
+   }
+  ],
+  "http://www.w3.org/2002/07/owl#sameAs": [
+   {
+    "@id": "http://www.wikidata.org/entity/Q142918388"
    }
   ],
   "http://www.w3.org/2003/01/geo/wgs84_pos#lat": [
@@ -13320,6 +13400,11 @@
     "@value": "湯の口ため池・井手"
    }
   ],
+  "http://www.w3.org/2002/07/owl#sameAs": [
+   {
+    "@id": "http://www.wikidata.org/entity/Q142918412"
+   }
+  ],
   "http://www.w3.org/2003/01/geo/wgs84_pos#lat": [
    {
     "@type": "http://www.w3.org/2001/XMLSchema#decimal",
@@ -13472,6 +13557,11 @@
    {
     "@language": "ja",
     "@value": "竹田のかんがい用水群"
+   }
+  ],
+  "http://www.w3.org/2002/07/owl#sameAs": [
+   {
+    "@id": "http://www.wikidata.org/entity/Q142918440"
    }
   ],
   "http://www.w3.org/2003/01/geo/wgs84_pos#lat": [
@@ -13831,6 +13921,11 @@
     "@value": "小笠地域かんがい用水群"
    }
   ],
+  "http://www.w3.org/2002/07/owl#sameAs": [
+   {
+    "@id": "http://www.wikidata.org/entity/Q142918489"
+   }
+  ],
   "http://www.w3.org/2003/01/geo/wgs84_pos#lat": [
    {
     "@type": "http://www.w3.org/2001/XMLSchema#decimal",
@@ -14015,6 +14110,11 @@
     "@value": "日根荘大木のかんがい用水群"
    }
   ],
+  "http://www.w3.org/2002/07/owl#sameAs": [
+   {
+    "@id": "http://www.wikidata.org/entity/Q142918513"
+   }
+  ],
   "http://www.w3.org/2003/01/geo/wgs84_pos#lat": [
    {
     "@type": "http://www.w3.org/2001/XMLSchema#decimal",
@@ -14170,6 +14270,11 @@
    {
     "@language": "ja",
     "@value": "崇神天皇陵堀"
+   }
+  ],
+  "http://www.w3.org/2002/07/owl#sameAs": [
+   {
+    "@id": "http://www.wikidata.org/entity/Q142918540"
    }
   ],
   "http://www.w3.org/2003/01/geo/wgs84_pos#lat": [

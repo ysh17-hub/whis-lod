@@ -246,14 +246,14 @@
 <https://commons.wikimedia.org/wiki/File:Tsujyunkyo.jpg> <https://schema.org/name> "Tsujyunkyo.jpg" .
 <https://w3id.org/whis-lod/dataset#build> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Activity> .
 <https://w3id.org/whis-lod/dataset#build> <http://www.w3.org/2000/01/rdf-schema#label> "CSV から RDF・サイトを作り、SHACL でチェックする処理（lod.py build）"@ja .
-<https://w3id.org/whis-lod/dataset#build> <http://www.w3.org/ns/prov#endedAtTime> "2026-11-29"^^<http://www.w3.org/2001/XMLSchema#date> .
-<https://w3id.org/whis-lod/dataset#build> <http://www.w3.org/ns/prov#used> <https://github.com/ysh17-hub/whis-lod/commit/5bf5154c0f098d48de450a5e91f28f939fdbdf67> .
+<https://w3id.org/whis-lod/dataset#build> <http://www.w3.org/ns/prov#endedAtTime> "2026-12-24"^^<http://www.w3.org/2001/XMLSchema#date> .
+<https://w3id.org/whis-lod/dataset#build> <http://www.w3.org/ns/prov#used> <https://github.com/ysh17-hub/whis-lod/commit/0ece68bcd3b324ad4353d698b23907b6b0208cd5> .
 <https://w3id.org/whis-lod/dataset#build> <http://www.w3.org/ns/prov#used> <https://github.com/ysh17-hub/whis-lod> .
 <https://w3id.org/whis-lod/dataset> <http://purl.org/dc/terms/creator> "abe" .
 <https://w3id.org/whis-lod/dataset> <http://purl.org/dc/terms/identifier> "https://doi.org/10.5281/zenodo.24633762" .
 <https://w3id.org/whis-lod/dataset> <http://purl.org/dc/terms/language> <http://id.loc.gov/vocabulary/iso639-1/ja> .
 <https://w3id.org/whis-lod/dataset> <http://purl.org/dc/terms/license> <https://creativecommons.org/licenses/by/4.0/> .
-<https://w3id.org/whis-lod/dataset> <http://purl.org/dc/terms/modified> "2026-11-29"^^<http://www.w3.org/2001/XMLSchema#date> .
+<https://w3id.org/whis-lod/dataset> <http://purl.org/dc/terms/modified> "2026-12-24"^^<http://www.w3.org/2001/XMLSchema#date> .
 <https://w3id.org/whis-lod/dataset> <http://purl.org/dc/terms/source> <https://www.cgr.mlit.go.jp/okakawa/kouhou/hyakenkaitiku/history/pdf/tsuda_nagatada.pdf> .
 <https://w3id.org/whis-lod/dataset> <http://purl.org/dc/terms/source> <https://www.city.hokuto.yamanashi.jp/fs/1/0/7/3/8/_/rokkamura_siryou2.pdf> .
 <https://w3id.org/whis-lod/dataset> <http://purl.org/dc/terms/source> <https://www.city.kobe.lg.jp/a83166/kanko/bunka/bunkazai/history/isan/ougososui.html> .
@@ -408,7 +408,7 @@
 <https://w3id.org/whis-lod/dataset> <http://www.w3.org/ns/dcat#keyword> "世界かんがい施設遺産"@ja .
 <https://w3id.org/whis-lod/dataset> <http://www.w3.org/ns/dcat#keyword> "農業水利"@ja .
 <https://w3id.org/whis-lod/dataset> <http://www.w3.org/ns/dcat#landingPage> <https://w3id.org/whis-lod/> .
-<https://w3id.org/whis-lod/dataset> <http://www.w3.org/ns/dcat#version> "2026-11-29" .
+<https://w3id.org/whis-lod/dataset> <http://www.w3.org/ns/dcat#version> "2026-12-24" .
 <https://w3id.org/whis-lod/dataset> <http://www.w3.org/ns/prov#wasDerivedFrom> <https://agrovoc.fao.org/> .
 <https://w3id.org/whis-lod/dataset> <http://www.w3.org/ns/prov#wasDerivedFrom> <https://commons.wikimedia.org/> .
 <https://w3id.org/whis-lod/dataset> <http://www.w3.org/ns/prov#wasDerivedFrom> <https://data.e-stat.go.jp/lodw/> .
@@ -1681,6 +1681,7 @@
 <https://w3id.org/whis-lod/resource/WHIS-JP-030> <http://www.w3.org/2000/01/rdf-schema#comment> "受益面積：松原用水642ha＋牟呂用水970ha（愛知県）の合計"@ja .
 <https://w3id.org/whis-lod/resource/WHIS-JP-030> <http://www.w3.org/2000/01/rdf-schema#label> "Matsubara-Muro Irrigation System"@en .
 <https://w3id.org/whis-lod/resource/WHIS-JP-030> <http://www.w3.org/2000/01/rdf-schema#label> "松原用水・牟呂用水"@ja .
+<https://w3id.org/whis-lod/resource/WHIS-JP-030> <http://www.w3.org/2002/07/owl#sameAs> <http://www.wikidata.org/entity/Q142541608> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-030> <http://www.w3.org/2003/01/geo/wgs84_pos#lat> "34.875146"^^<http://www.w3.org/2001/XMLSchema#decimal> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-030> <http://www.w3.org/2003/01/geo/wgs84_pos#long> "137.474429"^^<http://www.w3.org/2001/XMLSchema#decimal> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-030> <https://schema.org/addressLocality> "豊橋市他"@ja .
@@ -1719,6 +1720,7 @@
 <https://w3id.org/whis-lod/resource/WHIS-JP-031> <http://www.w3.org/2000/01/rdf-schema#comment> "大畑才蔵が開削。かんがい面積約610ha"@ja .
 <https://w3id.org/whis-lod/resource/WHIS-JP-031> <http://www.w3.org/2000/01/rdf-schema#label> "Odai Irrigation Canal"@en .
 <https://w3id.org/whis-lod/resource/WHIS-JP-031> <http://www.w3.org/2000/01/rdf-schema#label> "小田井用水路"@ja .
+<https://w3id.org/whis-lod/resource/WHIS-JP-031> <http://www.w3.org/2002/07/owl#sameAs> <http://www.wikidata.org/entity/Q142541611> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-031> <http://www.w3.org/2003/01/geo/wgs84_pos#lat> "34.283105"^^<http://www.w3.org/2001/XMLSchema#decimal> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-031> <http://www.w3.org/2003/01/geo/wgs84_pos#long> "135.448278"^^<http://www.w3.org/2001/XMLSchema#decimal> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-031> <https://schema.org/addressLocality> "橋本市他"@ja .
@@ -1831,6 +1833,7 @@
 <https://w3id.org/whis-lod/resource/WHIS-JP-034> <http://www.w3.org/2000/01/rdf-schema#comment> "長瀬川・玉串川。2002年の農水省資料では約320ha"@ja .
 <https://w3id.org/whis-lod/resource/WHIS-JP-034> <http://www.w3.org/2000/01/rdf-schema#label> "Tsukidome Irrigation Canal"@en .
 <https://w3id.org/whis-lod/resource/WHIS-JP-034> <http://www.w3.org/2000/01/rdf-schema#label> "大和川分水築留掛かり"@ja .
+<https://w3id.org/whis-lod/resource/WHIS-JP-034> <http://www.w3.org/2002/07/owl#sameAs> <http://www.wikidata.org/entity/Q142918106> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-034> <http://www.w3.org/2003/01/geo/wgs84_pos#lat> "34.580387"^^<http://www.w3.org/2001/XMLSchema#decimal> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-034> <http://www.w3.org/2003/01/geo/wgs84_pos#long> "135.6276"^^<http://www.w3.org/2001/XMLSchema#decimal> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-034> <https://schema.org/addressLocality> "柏原市他"@ja .
@@ -1873,6 +1876,7 @@
 <https://w3id.org/whis-lod/resource/WHIS-JP-035> <http://www.w3.org/2000/01/rdf-schema#comment> "加藤清正の時代に築造と伝わる。約1,800haの水田が生まれた（熊本市）。かんがい面積は4用水の現在のかんがい面積（上井手390ha・下井手430ha・馬場楠井手160ha・渡鹿250ha、熊本市）の合計。管理者も同資料による"@ja .
 <https://w3id.org/whis-lod/resource/WHIS-JP-035> <http://www.w3.org/2000/01/rdf-schema#label> "Shirakawa basin Irrigation System"@en .
 <https://w3id.org/whis-lod/resource/WHIS-JP-035> <http://www.w3.org/2000/01/rdf-schema#label> "白川流域かんがい用水群"@ja .
+<https://w3id.org/whis-lod/resource/WHIS-JP-035> <http://www.w3.org/2002/07/owl#sameAs> <http://www.wikidata.org/entity/Q142918125> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-035> <http://www.w3.org/2003/01/geo/wgs84_pos#lat> "32.812628"^^<http://www.w3.org/2001/XMLSchema#decimal> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-035> <http://www.w3.org/2003/01/geo/wgs84_pos#long> "130.736887"^^<http://www.w3.org/2001/XMLSchema#decimal> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-035> <https://schema.org/addressLocality> "熊本市他"@ja .
@@ -1911,6 +1915,7 @@
 <https://w3id.org/whis-lod/resource/WHIS-JP-036> <http://www.w3.org/2000/01/rdf-schema#comment> "約13km。かんがい面積は約78ha（茨城県）"@ja .
 <https://w3id.org/whis-lod/resource/WHIS-JP-036> <http://www.w3.org/2000/01/rdf-schema#label> "Jukkoku-bori Irrigation System"@en .
 <https://w3id.org/whis-lod/resource/WHIS-JP-036> <http://www.w3.org/2000/01/rdf-schema#label> "十石堀"@ja .
+<https://w3id.org/whis-lod/resource/WHIS-JP-036> <http://www.w3.org/2002/07/owl#sameAs> <http://www.wikidata.org/entity/Q142918145> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-036> <http://www.w3.org/2003/01/geo/wgs84_pos#lat> "36.773771"^^<http://www.w3.org/2001/XMLSchema#decimal> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-036> <http://www.w3.org/2003/01/geo/wgs84_pos#long> "140.688412"^^<http://www.w3.org/2001/XMLSchema#decimal> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-036> <https://schema.org/addressLocality> "北茨城市"@ja .
@@ -1987,6 +1992,7 @@
 <https://w3id.org/whis-lod/resource/WHIS-JP-038> <http://www.w3.org/2000/01/rdf-schema#comment> "倉田新田・沖新田の干拓2,200ha超。吉井水門は現存最古の閘門式水門"@ja .
 <https://w3id.org/whis-lod/resource/WHIS-JP-038> <http://www.w3.org/2000/01/rdf-schema#label> "Kurayasu and Hyakken Rivers Irrigation and Drainage System"@en .
 <https://w3id.org/whis-lod/resource/WHIS-JP-038> <http://www.w3.org/2000/01/rdf-schema#label> "倉安川・百間川かんがい排水施設群"@ja .
+<https://w3id.org/whis-lod/resource/WHIS-JP-038> <http://www.w3.org/2002/07/owl#sameAs> <http://www.wikidata.org/entity/Q142918194> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-038> <http://www.w3.org/2003/01/geo/wgs84_pos#lat> "34.718043"^^<http://www.w3.org/2001/XMLSchema#decimal> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-038> <http://www.w3.org/2003/01/geo/wgs84_pos#long> "134.095709"^^<http://www.w3.org/2001/XMLSchema#decimal> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-038> <https://schema.org/addressLocality> "岡山市"@ja .
@@ -2024,6 +2030,7 @@
 <https://w3id.org/whis-lod/resource/WHIS-JP-039> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/whis-lod/ontology#HeritageIrrigationStructure> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-039> <http://www.w3.org/2000/01/rdf-schema#label> "Kikuchi Irrigation Systems"@en .
 <https://w3id.org/whis-lod/resource/WHIS-JP-039> <http://www.w3.org/2000/01/rdf-schema#label> "菊池のかんがい用水群"@ja .
+<https://w3id.org/whis-lod/resource/WHIS-JP-039> <http://www.w3.org/2002/07/owl#sameAs> <http://www.wikidata.org/entity/Q142918222> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-039> <http://www.w3.org/2003/01/geo/wgs84_pos#lat> "32.988269"^^<http://www.w3.org/2001/XMLSchema#decimal> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-039> <http://www.w3.org/2003/01/geo/wgs84_pos#long> "130.828323"^^<http://www.w3.org/2001/XMLSchema#decimal> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-039> <https://schema.org/addressLocality> "菊池市"@ja .
@@ -2178,6 +2185,7 @@
 <https://w3id.org/whis-lod/resource/WHIS-JP-043> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/whis-lod/ontology#HeritageIrrigationStructure> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-043> <http://www.w3.org/2000/01/rdf-schema#label> "Teragaike Pond and Teragaike Waterway"@en .
 <https://w3id.org/whis-lod/resource/WHIS-JP-043> <http://www.w3.org/2000/01/rdf-schema#label> "寺ケ池・寺ケ池水路"@ja .
+<https://w3id.org/whis-lod/resource/WHIS-JP-043> <http://www.w3.org/2002/07/owl#sameAs> <http://www.wikidata.org/entity/Q142918239> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-043> <http://www.w3.org/2003/01/geo/wgs84_pos#lat> "34.462867"^^<http://www.w3.org/2001/XMLSchema#decimal> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-043> <http://www.w3.org/2003/01/geo/wgs84_pos#long> "135.558333"^^<http://www.w3.org/2001/XMLSchema#decimal> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-043> <https://schema.org/addressLocality> "河内長野市"@ja .
@@ -2214,6 +2222,7 @@
 <https://w3id.org/whis-lod/resource/WHIS-JP-044> <http://www.w3.org/2000/01/rdf-schema#comment> "かんがい面積は九州農政局の資料の「併せて約240haの水田開発」による"@ja .
 <https://w3id.org/whis-lod/resource/WHIS-JP-044> <http://www.w3.org/2000/01/rdf-schema#label> "Usa Irrigation System"@en .
 <https://w3id.org/whis-lod/resource/WHIS-JP-044> <http://www.w3.org/2000/01/rdf-schema#label> "宇佐のかんがい用水群"@ja .
+<https://w3id.org/whis-lod/resource/WHIS-JP-044> <http://www.w3.org/2002/07/owl#sameAs> <http://www.wikidata.org/entity/Q142918253> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-044> <http://www.w3.org/2003/01/geo/wgs84_pos#lat> "33.512209"^^<http://www.w3.org/2001/XMLSchema#decimal> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-044> <http://www.w3.org/2003/01/geo/wgs84_pos#long> "131.336822"^^<http://www.w3.org/2001/XMLSchema#decimal> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-044> <https://schema.org/addressLocality> "宇佐市"@ja .
@@ -2249,6 +2258,7 @@
 <https://w3id.org/whis-lod/resource/WHIS-JP-045> <http://www.w3.org/2000/01/rdf-schema#comment> "1620年代完成（農水省概要）。かんがい面積は7ha（沼津市・静岡県）"@ja .
 <https://w3id.org/whis-lod/resource/WHIS-JP-045> <http://www.w3.org/2000/01/rdf-schema#label> "Kanuki Irrigation Canal"@en .
 <https://w3id.org/whis-lod/resource/WHIS-JP-045> <http://www.w3.org/2000/01/rdf-schema#label> "香貫用水"@ja .
+<https://w3id.org/whis-lod/resource/WHIS-JP-045> <http://www.w3.org/2002/07/owl#sameAs> <http://www.wikidata.org/entity/Q142918273> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-045> <http://www.w3.org/2003/01/geo/wgs84_pos#lat> "35.100044"^^<http://www.w3.org/2001/XMLSchema#decimal> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-045> <http://www.w3.org/2003/01/geo/wgs84_pos#long> "138.883284"^^<http://www.w3.org/2001/XMLSchema#decimal> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-045> <https://schema.org/addressLocality> "沼津市"@ja .
@@ -2282,6 +2292,7 @@
 <https://w3id.org/whis-lod/resource/WHIS-JP-046> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/whis-lod/ontology#HeritageIrrigationStructure> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-046> <http://www.w3.org/2000/01/rdf-schema#label> "Teradani Irrigation System (Canal)"@en .
 <https://w3id.org/whis-lod/resource/WHIS-JP-046> <http://www.w3.org/2000/01/rdf-schema#label> "寺谷用水"@ja .
+<https://w3id.org/whis-lod/resource/WHIS-JP-046> <http://www.w3.org/2002/07/owl#sameAs> <http://www.wikidata.org/entity/Q142918293> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-046> <http://www.w3.org/2003/01/geo/wgs84_pos#lat> "34.777834"^^<http://www.w3.org/2001/XMLSchema#decimal> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-046> <http://www.w3.org/2003/01/geo/wgs84_pos#long> "137.835546"^^<http://www.w3.org/2001/XMLSchema#decimal> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-046> <https://schema.org/addressLocality> "磐田市"@ja .
@@ -2317,6 +2328,7 @@
 <https://w3id.org/whis-lod/resource/WHIS-JP-047> <http://www.w3.org/2000/01/rdf-schema#comment> "1316年の絵図に描かれる（農水省概要）"@ja .
 <https://w3id.org/whis-lod/resource/WHIS-JP-047> <http://www.w3.org/2000/01/rdf-schema#label> "Yukawa Irrigation Canal"@en .
 <https://w3id.org/whis-lod/resource/WHIS-JP-047> <http://www.w3.org/2000/01/rdf-schema#label> "井川用水"@ja .
+<https://w3id.org/whis-lod/resource/WHIS-JP-047> <http://www.w3.org/2002/07/owl#sameAs> <http://www.wikidata.org/entity/Q142918311> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-047> <http://www.w3.org/2003/01/geo/wgs84_pos#lat> "34.374271"^^<http://www.w3.org/2001/XMLSchema#decimal> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-047> <http://www.w3.org/2003/01/geo/wgs84_pos#long> "135.343587"^^<http://www.w3.org/2001/XMLSchema#decimal> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-047> <https://schema.org/addressLocality> "泉佐野市"@ja .
@@ -2382,6 +2394,7 @@
 <https://w3id.org/whis-lod/resource/WHIS-JP-049> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/whis-lod/ontology#HeritageIrrigationStructure> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-049> <http://www.w3.org/2000/01/rdf-schema#label> "Honjukuyousui Irrigation Canal"@en .
 <https://w3id.org/whis-lod/resource/WHIS-JP-049> <http://www.w3.org/2000/01/rdf-schema#label> "本宿用水"@ja .
+<https://w3id.org/whis-lod/resource/WHIS-JP-049> <http://www.w3.org/2002/07/owl#sameAs> <http://www.wikidata.org/entity/Q142918328> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-049> <http://www.w3.org/2003/01/geo/wgs84_pos#lat> "35.131599"^^<http://www.w3.org/2001/XMLSchema#decimal> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-049> <http://www.w3.org/2003/01/geo/wgs84_pos#long> "138.892117"^^<http://www.w3.org/2001/XMLSchema#decimal> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-049> <https://schema.org/addressLocality> "長泉町"@ja .
@@ -2491,6 +2504,7 @@
 <https://w3id.org/whis-lod/resource/WHIS-JP-052> <http://www.w3.org/2000/01/rdf-schema#comment> "約380年前。水路1,880m（うち隧道1,330m）。問い合わせ先：大崎市産業経済部農村環境整備課。管理者は大崎市の広報（2024年10月号）の維持管理の記載による。かんがい面積は資料で異なる（宮城県：水田約13ha（2023年）／宮城県北部地方振興事務所：農地約25ha（2024年））ため空欄"@ja .
 <https://w3id.org/whis-lod/resource/WHIS-JP-052> <http://www.w3.org/2000/01/rdf-schema#label> "Minamihara-Anazeki Irrigation Canal"@en .
 <https://w3id.org/whis-lod/resource/WHIS-JP-052> <http://www.w3.org/2000/01/rdf-schema#label> "南原穴堰"@ja .
+<https://w3id.org/whis-lod/resource/WHIS-JP-052> <http://www.w3.org/2002/07/owl#sameAs> <http://www.wikidata.org/entity/Q142918345> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-052> <http://www.w3.org/2003/01/geo/wgs84_pos#lat> "38.725537"^^<http://www.w3.org/2001/XMLSchema#decimal> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-052> <http://www.w3.org/2003/01/geo/wgs84_pos#long> "140.637317"^^<http://www.w3.org/2001/XMLSchema#decimal> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-052> <https://schema.org/addressLocality> "大崎市"@ja .
@@ -2521,6 +2535,7 @@
 <https://w3id.org/whis-lod/resource/WHIS-JP-053> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/whis-lod/ontology#HeritageIrrigationStructure> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-053> <http://www.w3.org/2000/01/rdf-schema#label> "Tatsugaike Irrigation Pumping Station"@en .
 <https://w3id.org/whis-lod/resource/WHIS-JP-053> <http://www.w3.org/2000/01/rdf-schema#label> "龍ケ池揚水機場"@ja .
+<https://w3id.org/whis-lod/resource/WHIS-JP-053> <http://www.w3.org/2002/07/owl#sameAs> <http://www.wikidata.org/entity/Q142918365> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-053> <http://www.w3.org/2003/01/geo/wgs84_pos#lat> "35.201256"^^<http://www.w3.org/2001/XMLSchema#decimal> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-053> <http://www.w3.org/2003/01/geo/wgs84_pos#long> "136.237933"^^<http://www.w3.org/2001/XMLSchema#decimal> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-053> <https://schema.org/addressLocality> "豊郷町"@ja .
@@ -2553,6 +2568,7 @@
 <https://w3id.org/whis-lod/resource/WHIS-JP-054> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/whis-lod/ontology#HeritageIrrigationStructure> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-054> <http://www.w3.org/2000/01/rdf-schema#label> "Saikojinososuiro Irrigation System"@en .
 <https://w3id.org/whis-lod/resource/WHIS-JP-054> <http://www.w3.org/2000/01/rdf-schema#label> "西光寺野疏水路"@ja .
+<https://w3id.org/whis-lod/resource/WHIS-JP-054> <http://www.w3.org/2002/07/owl#sameAs> <http://www.wikidata.org/entity/Q142918388> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-054> <http://www.w3.org/2003/01/geo/wgs84_pos#lat> "34.985529"^^<http://www.w3.org/2001/XMLSchema#decimal> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-054> <http://www.w3.org/2003/01/geo/wgs84_pos#long> "134.794702"^^<http://www.w3.org/2001/XMLSchema#decimal> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-054> <https://schema.org/addressLocality> "姫路市他"@ja .
@@ -2587,6 +2603,7 @@
 <https://w3id.org/whis-lod/resource/WHIS-JP-055> <http://www.w3.org/2000/01/rdf-schema#comment> "名称は、農林水産省のプレスリリース（2025年7月23日）、施設概要PDF、「登録施設の概要」ページ（2026年11月27日に確認）の表記「湯の口ため池・井手」による。施設概要に「500haもの地域を支える施設」とある"@ja .
 <https://w3id.org/whis-lod/resource/WHIS-JP-055> <http://www.w3.org/2000/01/rdf-schema#label> "Yunokuchi Tameike Irrigation System"@en .
 <https://w3id.org/whis-lod/resource/WHIS-JP-055> <http://www.w3.org/2000/01/rdf-schema#label> "湯の口ため池・井手"@ja .
+<https://w3id.org/whis-lod/resource/WHIS-JP-055> <http://www.w3.org/2002/07/owl#sameAs> <http://www.wikidata.org/entity/Q142918412> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-055> <http://www.w3.org/2003/01/geo/wgs84_pos#lat> "33.018922"^^<http://www.w3.org/2001/XMLSchema#decimal> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-055> <http://www.w3.org/2003/01/geo/wgs84_pos#long> "130.746136"^^<http://www.w3.org/2001/XMLSchema#decimal> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-055> <https://schema.org/addressLocality> "山鹿市"@ja .
@@ -2616,6 +2633,7 @@
 <https://w3id.org/whis-lod/resource/WHIS-JP-056> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/whis-lod/ontology#HeritageIrrigationStructure> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-056> <http://www.w3.org/2000/01/rdf-schema#label> "Taketa Irrigation System"@en .
 <https://w3id.org/whis-lod/resource/WHIS-JP-056> <http://www.w3.org/2000/01/rdf-schema#label> "竹田のかんがい用水群"@ja .
+<https://w3id.org/whis-lod/resource/WHIS-JP-056> <http://www.w3.org/2002/07/owl#sameAs> <http://www.wikidata.org/entity/Q142918440> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-056> <http://www.w3.org/2003/01/geo/wgs84_pos#lat> "33.00096"^^<http://www.w3.org/2001/XMLSchema#decimal> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-056> <http://www.w3.org/2003/01/geo/wgs84_pos#long> "131.31897"^^<http://www.w3.org/2001/XMLSchema#decimal> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-056> <https://schema.org/addressLocality> "竹田市"@ja .
@@ -2684,6 +2702,7 @@
 <https://w3id.org/whis-lod/resource/WHIS-JP-058> <http://www.w3.org/2000/01/rdf-schema#comment> "構成10施設（用水路3、ため池7）：加茂用水・十内圦・嶺田用水と、地域を代表する7か所のため池（静岡県の発表資料）。谷田大池は県の資料で1895年、農林水産省の資料では導水トンネルが1896年"@ja .
 <https://w3id.org/whis-lod/resource/WHIS-JP-058> <http://www.w3.org/2000/01/rdf-schema#label> "Ogasa Regional Irrigation System"@en .
 <https://w3id.org/whis-lod/resource/WHIS-JP-058> <http://www.w3.org/2000/01/rdf-schema#label> "小笠地域かんがい用水群"@ja .
+<https://w3id.org/whis-lod/resource/WHIS-JP-058> <http://www.w3.org/2002/07/owl#sameAs> <http://www.wikidata.org/entity/Q142918489> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-058> <http://www.w3.org/2003/01/geo/wgs84_pos#lat> "34.674363"^^<http://www.w3.org/2001/XMLSchema#decimal> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-058> <http://www.w3.org/2003/01/geo/wgs84_pos#long> "137.983018"^^<http://www.w3.org/2001/XMLSchema#decimal> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-058> <https://schema.org/addressLocality> "掛川市、菊川市"@ja .
@@ -2719,6 +2738,7 @@
 <https://w3id.org/whis-lod/resource/WHIS-JP-059> <http://www.w3.org/2000/01/rdf-schema#comment> "認定名は「日根荘大木のかんがい用水群」（2026年4月の申請時名称は「日根荘のかんがい用水群」）。水路11本・ため池10か所・井堰6か所。日根荘成立は1234年"@ja .
 <https://w3id.org/whis-lod/resource/WHIS-JP-059> <http://www.w3.org/2000/01/rdf-schema#label> "Irrigation Canal System of Hineno-sho Ogi"@en .
 <https://w3id.org/whis-lod/resource/WHIS-JP-059> <http://www.w3.org/2000/01/rdf-schema#label> "日根荘大木のかんがい用水群"@ja .
+<https://w3id.org/whis-lod/resource/WHIS-JP-059> <http://www.w3.org/2002/07/owl#sameAs> <http://www.wikidata.org/entity/Q142918513> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-059> <http://www.w3.org/2003/01/geo/wgs84_pos#lat> "34.352746"^^<http://www.w3.org/2001/XMLSchema#decimal> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-059> <http://www.w3.org/2003/01/geo/wgs84_pos#long> "135.37791"^^<http://www.w3.org/2001/XMLSchema#decimal> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-059> <https://schema.org/addressLocality> "泉佐野市"@ja .
@@ -2749,6 +2769,7 @@
 <https://w3id.org/whis-lod/resource/WHIS-JP-060> <http://www.w3.org/2000/01/rdf-schema#comment> "堀は4世紀前半に墳丘と共に築造と考えられる。1864〜1865年に柳本藩が改修。農林水産省の施設概要に「当時の水田約140ha」の記載"@ja .
 <https://w3id.org/whis-lod/resource/WHIS-JP-060> <http://www.w3.org/2000/01/rdf-schema#label> "Emperor Sujin Mausoleum Moat (Reservoir)"@en .
 <https://w3id.org/whis-lod/resource/WHIS-JP-060> <http://www.w3.org/2000/01/rdf-schema#label> "崇神天皇陵堀"@ja .
+<https://w3id.org/whis-lod/resource/WHIS-JP-060> <http://www.w3.org/2002/07/owl#sameAs> <http://www.wikidata.org/entity/Q142918540> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-060> <http://www.w3.org/2003/01/geo/wgs84_pos#lat> "34.557805"^^<http://www.w3.org/2001/XMLSchema#decimal> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-060> <http://www.w3.org/2003/01/geo/wgs84_pos#long> "135.847645"^^<http://www.w3.org/2001/XMLSchema#decimal> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-060> <https://schema.org/addressLocality> "天理市"@ja .

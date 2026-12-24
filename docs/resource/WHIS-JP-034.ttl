@@ -1,5 +1,6 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix res: <https://w3id.org/whis-lod/resource/> .
 @prefix schema: <https://schema.org/> .
@@ -20,6 +21,7 @@ res:WHIS-JP-034 a whis:HeritageIrrigationStructure ;
         <https://www.pref.osaka.lg.jp/chubunm/chubu_nm/tukidome.html> ;
     geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-034/geometry> ;
     rdfs:comment "長瀬川・玉串川。2002年の農水省資料では約320ha"@ja ;
+    owl:sameAs wd:Q142918106 ;
     wgs84:lat 34.580387 ;
     wgs84:long 135.6276 ;
     schema:addressLocality "柏原市他"@ja ;

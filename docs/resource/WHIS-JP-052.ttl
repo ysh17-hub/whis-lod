@@ -1,5 +1,6 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix res: <https://w3id.org/whis-lod/resource/> .
 @prefix schema: <https://schema.org/> .
@@ -20,6 +21,7 @@ res:WHIS-JP-052 a whis:HeritageIrrigationStructure ;
         <https://www.pref.miyagi.jp/soshiki/nh-sgsin-ns/minamihara-mizumonogatari.html> ;
     geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-052/geometry> ;
     rdfs:comment "約380年前。水路1,880m（うち隧道1,330m）。問い合わせ先：大崎市産業経済部農村環境整備課。管理者は大崎市の広報（2024年10月号）の維持管理の記載による。かんがい面積は資料で異なる（宮城県：水田約13ha（2023年）／宮城県北部地方振興事務所：農地約25ha（2024年））ため空欄"@ja ;
+    owl:sameAs wd:Q142918345 ;
     wgs84:lat 38.725537 ;
     wgs84:long 140.637317 ;
     schema:addressLocality "大崎市"@ja ;

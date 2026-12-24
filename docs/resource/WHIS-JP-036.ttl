@@ -1,5 +1,6 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix res: <https://w3id.org/whis-lod/resource/> .
 @prefix schema: <https://schema.org/> .
@@ -20,6 +21,7 @@ res:WHIS-JP-036 a whis:HeritageIrrigationStructure ;
         <https://www.pref.ibaraki.jp/nourinsuisan/nokeikaku/kikaku/20190904zikkokubori.html> ;
     geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-036/geometry> ;
     rdfs:comment "約13km。かんがい面積は約78ha（茨城県）"@ja ;
+    owl:sameAs wd:Q142918145 ;
     wgs84:lat 36.773771 ;
     wgs84:long 140.688412 ;
     schema:addressLocality "北茨城市"@ja ;

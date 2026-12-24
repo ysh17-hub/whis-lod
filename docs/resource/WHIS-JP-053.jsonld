@@ -37,6 +37,11 @@
     "@value": "龍ケ池揚水機場"
    }
   ],
+  "http://www.w3.org/2002/07/owl#sameAs": [
+   {
+    "@id": "http://www.wikidata.org/entity/Q142918365"
+   }
+  ],
   "http://www.w3.org/2003/01/geo/wgs84_pos#lat": [
    {
     "@type": "http://www.w3.org/2001/XMLSchema#decimal",

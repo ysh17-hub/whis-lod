@@ -1,5 +1,6 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix res: <https://w3id.org/whis-lod/resource/> .
 @prefix schema: <https://schema.org/> .
@@ -16,6 +17,7 @@ res:WHIS-JP-053 a whis:HeritageIrrigationStructure ;
     dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html>,
         <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-16.pdf> ;
     geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-053/geometry> ;
+    owl:sameAs wd:Q142918365 ;
     wgs84:lat 35.201256 ;
     wgs84:long 136.237933 ;
     schema:addressLocality "豊郷町"@ja ;

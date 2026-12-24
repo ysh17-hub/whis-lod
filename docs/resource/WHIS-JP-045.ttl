@@ -1,5 +1,6 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix res: <https://w3id.org/whis-lod/resource/> .
 @prefix schema: <https://schema.org/> .
@@ -18,6 +19,7 @@ res:WHIS-JP-045 a whis:HeritageIrrigationStructure ;
         <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-9.pdf> ;
     geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-045/geometry> ;
     rdfs:comment "1620年代完成（農水省概要）。かんがい面積は7ha（沼津市・静岡県）"@ja ;
+    owl:sameAs wd:Q142918273 ;
     wgs84:lat 35.100044 ;
     wgs84:long 138.883284 ;
     schema:addressLocality "沼津市"@ja ;

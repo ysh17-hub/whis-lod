@@ -983,10 +983,10 @@
     "irrigated_area_ha": "1612",
     "representative_point": "牟呂松原頭首工",
     "point_address": "愛知県新城市豊島",
-    "wikidata_qid": "",
+    "wikidata_qid": "Q142541608",
     "wikidata_related": "Q11570262",
     "water_source_river_qid": "Q11633588",
-    "verified": "0",
+    "verified": "1",
     "source_url": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html | https://www.pref.aichi.jp/soshiki/nochi-keikaku/muromatubara-sekaikangaisisetuisan.html | https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-43.pdf | https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf",
     "note": "受益面積：松原用水642ha＋牟呂用水970ha（愛知県）の合計"
    }
@@ -1016,10 +1016,10 @@
     "irrigated_area_ha": "610",
     "representative_point": "龍之渡井",
     "point_address": "和歌山県かつらぎ町大字高田",
-    "wikidata_qid": "",
+    "wikidata_qid": "Q142541611",
     "wikidata_related": "",
     "water_source_river_qid": "Q1042624",
-    "verified": "0",
+    "verified": "1",
     "source_url": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html | https://www.maff.go.jp/j/nousin/sekkei/museum/m_bunka/yuukei8/index.html | https://www.maff.go.jp/j/nousin/sekkei/museum/m_bunka/yuukei7/index.html | https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-49.pdf | https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf",
     "note": "大畑才蔵が開削。かんがい面積約610ha"
    }
@@ -1115,10 +1115,10 @@
     "irrigated_area_ha": "",
     "representative_point": "築留二番樋",
     "point_address": "大阪府柏原市上市三丁目",
-    "wikidata_qid": "",
+    "wikidata_qid": "Q142918106",
     "wikidata_related": "Q11653384;Q11572360",
     "water_source_river_qid": "Q9001527",
-    "verified": "0",
+    "verified": "1",
     "source_url": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html | https://www.pref.osaka.lg.jp/chubunm/chubu_nm/tukidome.html | https://www.maff.go.jp/j/nousin/keityo/kikaku/k_panf2002/pdf/15.pdf | https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-47.pdf | https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf",
     "note": "長瀬川・玉串川。2002年の農水省資料では約320ha"
    }
@@ -1148,10 +1148,10 @@
     "irrigated_area_ha": "1230",
     "representative_point": "白川の堰",
     "point_address": "熊本県熊本市中央区黒髪六丁目",
-    "wikidata_qid": "",
+    "wikidata_qid": "Q142918125",
     "wikidata_related": "Q11667897",
     "water_source_river_qid": "Q11579688",
-    "verified": "0",
+    "verified": "1",
     "source_url": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html|https://www.city.kumamoto.jp/kiji00319258/5_19258_313287_up_3YT166OX.pdf|https://www.maff.go.jp/kyusyu/syohianzen/attach/pdf/Heya250609-2.pdf|https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-56.pdf|https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf|https://www.city.kumamoto.jp/kiji00319258/index.html",
     "note": "加藤清正の時代に築造と伝わる。約1,800haの水田が生まれた（熊本市）。かんがい面積は4用水の現在のかんがい面積（上井手390ha・下井手430ha・馬場楠井手160ha・渡鹿250ha、熊本市）の合計。管理者も同資料による"
    }
@@ -1181,10 +1181,10 @@
     "irrigated_area_ha": "78",
     "representative_point": "十石堀（十石堀親水公園）",
     "point_address": "茨城県北茨城市中郷町松井",
-    "wikidata_qid": "",
+    "wikidata_qid": "Q142918145",
     "wikidata_related": "",
     "water_source_river_qid": "",
-    "verified": "0",
+    "verified": "1",
     "source_url": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html|https://www.maff.go.jp/kanto/syo_an/seikatsu/tenji/attach/pdf/tokubetutennji-22.pdf|https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-29.pdf|https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf|https://www.pref.ibaraki.jp/nourinsuisan/nokeikaku/kikaku/20190904zikkokubori.html",
     "note": "約13km。かんがい面積は約78ha（茨城県）"
    }
@@ -1247,10 +1247,10 @@
     "irrigated_area_ha": "",
     "representative_point": "倉安川吉井水門",
     "point_address": "岡山県岡山市東区吉井",
-    "wikidata_qid": "",
+    "wikidata_qid": "Q142918194",
     "wikidata_related": "Q11580873",
     "water_source_river_qid": "Q11412583",
-    "verified": "0",
+    "verified": "1",
     "source_url": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html | https://www.city.okayama.jp/jigyosha/0000009053.html | https://www.cgr.mlit.go.jp/okakawa/kouhou/hyakenkaitiku/history/pdf/tsuda_nagatada.pdf | https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-50.pdf | https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf",
     "note": "倉田新田・沖新田の干拓2,200ha超。吉井水門は現存最古の閘門式水門"
    }
@@ -1280,10 +1280,10 @@
     "irrigated_area_ha": "615",
     "representative_point": "築地井手の取水口",
     "point_address": "熊本県菊池市亘",
-    "wikidata_qid": "",
+    "wikidata_qid": "Q142918222",
     "wikidata_related": "",
     "water_source_river_qid": "Q6406392",
-    "verified": "0",
+    "verified": "1",
     "source_url": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html | https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-13.pdf | https://www.maff.go.jp/kyusyu/syohianzen/attach/pdf/Heya250609-2.pdf | https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf",
     "note": ""
    }
@@ -1412,10 +1412,10 @@
     "irrigated_area_ha": "",
     "representative_point": "寺ケ池",
     "point_address": "大阪府河内長野市木戸町",
-    "wikidata_qid": "",
+    "wikidata_qid": "Q142918239",
     "wikidata_related": "Q1018718",
     "water_source_river_qid": "Q11585622",
-    "verified": "0",
+    "verified": "1",
     "source_url": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html | https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-2.pdf",
     "note": ""
    }
@@ -1445,10 +1445,10 @@
     "irrigated_area_ha": "240",
     "representative_point": "平田頭首工",
     "point_address": "大分県宇佐市大字中原",
-    "wikidata_qid": "",
+    "wikidata_qid": "Q142918253",
     "wikidata_related": "",
     "water_source_river_qid": "Q11668226",
-    "verified": "0",
+    "verified": "1",
     "source_url": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html | https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-4.pdf | https://www.maff.go.jp/kyusyu/syohianzen/attach/pdf/Heya250609-2.pdf",
     "note": "かんがい面積は九州農政局の資料の「併せて約240haの水田開発」による"
    }
@@ -1478,10 +1478,10 @@
     "irrigated_area_ha": "7",
     "representative_point": "三日月型石堰（内膳堀跡碑）",
     "point_address": "静岡県沼津市中瀬町",
-    "wikidata_qid": "",
+    "wikidata_qid": "Q142918273",
     "wikidata_related": "",
     "water_source_river_qid": "Q6364188",
-    "verified": "0",
+    "verified": "1",
     "source_url": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html|https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-9.pdf|https://www.city.numazu.shizuoka.jp/shisei/pr/press/pdf/2022/20221006_4.pdf",
     "note": "1620年代完成（農水省概要）。かんがい面積は7ha（沼津市・静岡県）"
    }
@@ -1511,10 +1511,10 @@
     "irrigated_area_ha": "2000",
     "representative_point": "大圦樋跡（寺谷用水取水口碑）",
     "point_address": "静岡県磐田市寺谷",
-    "wikidata_qid": "",
+    "wikidata_qid": "Q142918293",
     "wikidata_related": "",
     "water_source_river_qid": "Q13667",
-    "verified": "0",
+    "verified": "1",
     "source_url": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html | https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-7.pdf",
     "note": ""
    }
@@ -1544,10 +1544,10 @@
     "irrigated_area_ha": "",
     "representative_point": "慈眼院境内の水路",
     "point_address": "大阪府泉佐野市日根野",
-    "wikidata_qid": "",
+    "wikidata_qid": "Q142918311",
     "wikidata_related": "",
     "water_source_river_qid": "",
-    "verified": "0",
+    "verified": "1",
     "source_url": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html | https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-62.pdf",
     "note": "1316年の絵図に描かれる（農水省概要）"
    }
@@ -1610,10 +1610,10 @@
     "irrigated_area_ha": "",
     "representative_point": "新井堰",
     "point_address": "静岡県長泉町下土狩",
-    "wikidata_qid": "",
+    "wikidata_qid": "Q142918328",
     "wikidata_related": "",
     "water_source_river_qid": "Q11677792",
-    "verified": "0",
+    "verified": "1",
     "source_url": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html | https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-10.pdf",
     "note": ""
    }
@@ -1709,10 +1709,10 @@
     "irrigated_area_ha": "",
     "representative_point": "取水堰・取入口",
     "point_address": "宮城県大崎市鳴子温泉",
-    "wikidata_qid": "",
+    "wikidata_qid": "Q142918345",
     "wikidata_related": "",
     "water_source_river_qid": "",
-    "verified": "0",
+    "verified": "1",
     "source_url": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html|https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-15.pdf|https://www.city.osaki.miyagi.jp/material/files/group/4/202410_koho0203.pdf|https://www.pref.miyagi.jp/soshiki/nh-sgsin-ns/minamihara-mizumonogatari.html|https://www.pref.miyagi.jp/documents/18449/nndayori35.pdf",
     "note": "約380年前。水路1,880m（うち隧道1,330m）。問い合わせ先：大崎市産業経済部農村環境整備課。管理者は大崎市の広報（2024年10月号）の維持管理の記載による。かんがい面積は資料で異なる（宮城県：水田約13ha（2023年）／宮城県北部地方振興事務所：農地約25ha（2024年））ため空欄"
    }
@@ -1742,10 +1742,10 @@
     "irrigated_area_ha": "",
     "representative_point": "龍ケ池揚水機場",
     "point_address": "滋賀県豊郷町大字石畑",
-    "wikidata_qid": "",
+    "wikidata_qid": "Q142918365",
     "wikidata_related": "",
     "water_source_river_qid": "",
-    "verified": "0",
+    "verified": "1",
     "source_url": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html | https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-16.pdf",
     "note": ""
    }
@@ -1775,10 +1775,10 @@
     "irrigated_area_ha": "",
     "representative_point": "瓜生田取水口（瓜生田井堰）",
     "point_address": "兵庫県市川町下瀬加",
-    "wikidata_qid": "",
+    "wikidata_qid": "Q142918388",
     "wikidata_related": "",
     "water_source_river_qid": "",
-    "verified": "0",
+    "verified": "1",
     "source_url": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html | https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-21.pdf",
     "note": ""
    }
@@ -1808,10 +1808,10 @@
     "irrigated_area_ha": "",
     "representative_point": "蒲生池",
     "point_address": "熊本県山鹿市蒲生",
-    "wikidata_qid": "",
+    "wikidata_qid": "Q142918412",
     "wikidata_related": "",
     "water_source_river_qid": "",
-    "verified": "0",
+    "verified": "1",
     "source_url": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html | https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-61.pdf",
     "note": "名称は、農林水産省のプレスリリース（2025年7月23日）、施設概要PDF、「登録施設の概要」ページ（2026年11月27日に確認）の表記「湯の口ため池・井手」による。施設概要に「500haもの地域を支える施設」とある"
    }
@@ -1841,10 +1841,10 @@
     "irrigated_area_ha": "",
     "representative_point": "城原井路の神田頭首工",
     "point_address": "大分県竹田市大字福原",
-    "wikidata_qid": "",
+    "wikidata_qid": "Q142918440",
     "wikidata_related": "",
     "water_source_river_qid": "",
-    "verified": "0",
+    "verified": "1",
     "source_url": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html | https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-23.pdf",
     "note": ""
    }
@@ -1907,10 +1907,10 @@
     "irrigated_area_ha": "979",
     "representative_point": "十内圦",
     "point_address": "静岡県掛川市西大渕",
-    "wikidata_qid": "",
+    "wikidata_qid": "Q142918489",
     "wikidata_related": "",
     "water_source_river_qid": "",
-    "verified": "0",
+    "verified": "1",
     "source_url": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html | https://www.maff.go.jp/j/press/nousin/sekkei/attach/pdf/260821-5.pdf | https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/085/031/09_0821nouchiseibi.pdf | https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-58.pdf",
     "note": "構成10施設（用水路3、ため池7）：加茂用水・十内圦・嶺田用水と、地域を代表する7か所のため池（静岡県の発表資料）。谷田大池は県の資料で1895年、農林水産省の資料では導水トンネルが1896年"
    }
@@ -1940,10 +1940,10 @@
     "irrigated_area_ha": "",
     "representative_point": "東ノ池",
     "point_address": "大阪府泉佐野市大木",
-    "wikidata_qid": "",
+    "wikidata_qid": "Q142918513",
     "wikidata_related": "",
     "water_source_river_qid": "",
-    "verified": "0",
+    "verified": "1",
     "source_url": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html | https://www.maff.go.jp/j/press/nousin/sekkei/attach/pdf/260821-7.pdf | https://www.maff.go.jp/j/press/nousin/sekkei/260821.html | https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-59.pdf",
     "note": "認定名は「日根荘大木のかんがい用水群」（2026年4月の申請時名称は「日根荘のかんがい用水群」）。水路11本・ため池10か所・井堰6か所。日根荘成立は1234年"
    }
@@ -1973,10 +1973,10 @@
     "irrigated_area_ha": "",
     "representative_point": "崇神天皇陵",
     "point_address": "奈良県天理市柳本町",
-    "wikidata_qid": "",
+    "wikidata_qid": "Q142918540",
     "wikidata_related": "",
     "water_source_river_qid": "",
-    "verified": "0",
+    "verified": "1",
     "source_url": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html | https://www.maff.go.jp/j/press/nousin/sekkei/attach/pdf/260821-6.pdf | https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-60.pdf",
     "note": "堀は4世紀前半に墳丘と共に築造と考えられる。1864〜1865年に柳本藩が改修。農林水産省の施設概要に「当時の水田約140ha」の記載"
    }
