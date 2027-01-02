@@ -64,7 +64,8 @@ def check(url, opener=urllib.request.urlopen, timeout=20):
         except urllib.error.HTTPError as e:
             if method == "HEAD" and e.code in (403, 405, 501):
                 continue
-            return e.code, ""
+            # 転送がくり返されて行き先に着けないときは、3xx のまま HTTPError になる。開けたことにはならない
+            return e.code, "転送がくり返され、行き先を確かめられない" if 300 <= e.code < 400 else ""
         except Exception as e:  # タイムアウト・名前解決の失敗など
             if method == "HEAD":
                 continue
@@ -76,7 +77,7 @@ def main(opener=urllib.request.urlopen, sleep=0.5):
     rows = []
     for kind, url, fid in collect():
         status, note = check(url, opener)
-        rows.append({"kind": kind, "url": url, "id": fid, "status": status, "ok": "1" if 200 <= status < 400 else "0",
+        rows.append({"kind": kind, "url": url, "id": fid, "status": status, "ok": "1" if 200 <= status < 300 else "0",
                      "note": note, "checked": date.today().isoformat()})
         time.sleep(sleep)
     out = ROOT / "docs" / "link_report.csv"

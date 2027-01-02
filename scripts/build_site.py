@@ -610,9 +610,14 @@ def quality_page(rows, base, terrain, addr, imgs, g, today, st, farmland, own):
     rep, n_new = link_report_current()
     if rep is not None:
         okn = sum(1 for x in rep if x.get("ok") == "1")
-        bad = [x for x in rep if x.get("ok") != "1"]
+        # 自動の確認を受け付けないサイトのURLは、ブラウザで開けることを確かめた記録（data/browser_checked.csv）と分けて書く
+        seen = {x["url"]: x["checked"] for x in conv.load_rows(str(ROOT / "data" / "browser_checked.csv"))}
+        ng = [x for x in rep if x.get("ok") != "1"]
+        hand, bad = [x for x in ng if x["url"] in seen], [x for x in ng if x["url"] not in seen]
         when = max((x.get("checked", "") for x in rep), default="")
         checks.append(("リンクの健康診断", f"{len(rep)} 件中 {okn} 件が開けた（{when}）" +
+                       ("" if not hand else f"。サイトが自動の確認を受け付けないので、ブラウザで開けることを確かめたもの {len(hand)} 件：" +
+                        "、".join(f"{x['id']}（{seen[x['url']]}）" for x in hand)) +
                        ("" if not bad else "。開けなかったもの：" + "、".join(f"{x['id']}（{x['status']}）" for x in bad[:10])) +
                        (f"。この診断のあとに加えたURL {n_new} 件は、次の診断で確かめる" if n_new else ""),
                        "出典URL・外部リンク・写真・住所LODを毎月自動で確かめる（scripts/check_links.py）。"
