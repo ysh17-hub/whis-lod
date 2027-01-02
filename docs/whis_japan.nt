@@ -325,7 +325,7 @@
 <https://w3id.org/whis-lod/dataset#build> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Activity> .
 <https://w3id.org/whis-lod/dataset#build> <http://www.w3.org/2000/01/rdf-schema#label> "CSV から RDF・サイトを作り、SHACL でチェックする処理（lod.py build）"@ja .
 <https://w3id.org/whis-lod/dataset#build> <http://www.w3.org/ns/prov#endedAtTime> "2027-01-02"^^<http://www.w3.org/2001/XMLSchema#date> .
-<https://w3id.org/whis-lod/dataset#build> <http://www.w3.org/ns/prov#used> <https://github.com/ysh17-hub/whis-lod/commit/0fe6d522f66f7007166c77fca2d39c99ab54e4f3> .
+<https://w3id.org/whis-lod/dataset#build> <http://www.w3.org/ns/prov#used> <https://github.com/ysh17-hub/whis-lod/commit/5564c153c1ca16deaa0e691457bcccf7c425f88e> .
 <https://w3id.org/whis-lod/dataset#build> <http://www.w3.org/ns/prov#used> <https://github.com/ysh17-hub/whis-lod> .
 <https://w3id.org/whis-lod/dataset> <http://purl.org/dc/terms/creator> "abe" .
 <https://w3id.org/whis-lod/dataset> <http://purl.org/dc/terms/identifier> "https://doi.org/10.5281/zenodo.24633762" .
@@ -596,8 +596,8 @@
 <https://w3id.org/whis-lod/ontology#certainty> <http://www.w3.org/2000/01/rdf-schema#label> "certainty: stated as fact in the source, or reported as tradition"@en .
 <https://w3id.org/whis-lod/ontology#certainty> <http://www.w3.org/2000/01/rdf-schema#label> "確かさ（記載＝資料が事実として書いている、伝承＝資料が「といわれる」などと書いている）"@ja .
 <https://w3id.org/whis-lod/ontology#checkedBy> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
-<https://w3id.org/whis-lod/ontology#checkedBy> <http://www.w3.org/2000/01/rdf-schema#label> "how the quotation was checked: by program, by eye, or source no longer online"@en .
-<https://w3id.org/whis-lod/ontology#checkedBy> <http://www.w3.org/2000/01/rdf-schema#label> "確かめ方（本文＝引用が出典の本文にあることをプログラムで確かめた、画像＝目で読んだ、消失＝公開元から消えた資料）"@ja .
+<https://w3id.org/whis-lod/ontology#checkedBy> <http://www.w3.org/2000/01/rdf-schema#label> "how the quotation was checked: matched by program, read from an image by AI and re-checked with OCR or a second reading, or source no longer online"@en .
+<https://w3id.org/whis-lod/ontology#checkedBy> <http://www.w3.org/2000/01/rdf-schema#label> "確かめ方（本文＝引用が出典の本文にあることをプログラムで確かめた、画像＝生成AIが画像などから読み取り、文字認識などで確かめ直した、消失＝公開元から消えた資料）"@ja .
 <https://w3id.org/whis-lod/ontology#checkedOn> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
 <https://w3id.org/whis-lod/ontology#checkedOn> <http://www.w3.org/2000/01/rdf-schema#label> "date checked"@en .
 <https://w3id.org/whis-lod/ontology#checkedOn> <http://www.w3.org/2000/01/rdf-schema#label> "確かめた日"@ja .
@@ -676,9 +676,9 @@
 <https://w3id.org/whis-lod/ontology#kind-storage> <http://www.w3.org/2004/02/skos/core#prefLabel> "貯水量"@ja .
 <https://w3id.org/whis-lod/ontology#kind-storage> <http://www.w3.org/2004/02/skos/core#topConceptOf> <https://w3id.org/whis-lod/ontology#valueKindScheme> .
 <https://w3id.org/whis-lod/ontology#kind-workers> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2004/02/skos/core#Concept> .
-<https://w3id.org/whis-lod/ontology#kind-workers> <http://www.w3.org/2004/02/skos/core#definition> "工事で働いた人の延べの数。"@ja .
+<https://w3id.org/whis-lod/ontology#kind-workers> <http://www.w3.org/2004/02/skos/core#definition> "工事で働いた人の数。多くは延べの数で、資料が延べと書いているかは引用でわかる。"@ja .
 <https://w3id.org/whis-lod/ontology#kind-workers> <http://www.w3.org/2004/02/skos/core#inScheme> <https://w3id.org/whis-lod/ontology#valueKindScheme> .
-<https://w3id.org/whis-lod/ontology#kind-workers> <http://www.w3.org/2004/02/skos/core#prefLabel> "labour (cumulative number of people)"@en .
+<https://w3id.org/whis-lod/ontology#kind-workers> <http://www.w3.org/2004/02/skos/core#prefLabel> "labour (number of people)"@en .
 <https://w3id.org/whis-lod/ontology#kind-workers> <http://www.w3.org/2004/02/skos/core#prefLabel> "働いた人"@ja .
 <https://w3id.org/whis-lod/ontology#kind-workers> <http://www.w3.org/2004/02/skos/core#topConceptOf> <https://w3id.org/whis-lod/ontology#valueKindScheme> .
 <https://w3id.org/whis-lod/ontology#managedBy> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
@@ -1904,7 +1904,7 @@
 <https://w3id.org/whis-lod/resource/WHIS-JP-005#fact-6> <http://qudt.org/schema/qudt/unit> <http://qudt.org/vocab/unit/NUM> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-005#fact-6> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/whis-lod/ontology#SourcedValue> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-005#fact-6> <http://www.w3.org/1999/02/22-rdf-syntax-ns#value> "247000.0"^^<http://www.w3.org/2001/XMLSchema#decimal> .
-<https://w3id.org/whis-lod/resource/WHIS-JP-005#fact-6> <http://www.w3.org/2000/01/rdf-schema#label> "働いた人 延べ24万7,000人"@ja .
+<https://w3id.org/whis-lod/resource/WHIS-JP-005#fact-6> <http://www.w3.org/2000/01/rdf-schema#label> "働いた人 24万7,000人"@ja .
 <https://w3id.org/whis-lod/resource/WHIS-JP-005#fact-6> <https://w3id.org/whis-lod/ontology#checkedBy> "本文"@ja .
 <https://w3id.org/whis-lod/resource/WHIS-JP-005#fact-6> <https://w3id.org/whis-lod/ontology#checkedOn> "2027-01-02"^^<http://www.w3.org/2001/XMLSchema#date> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-005#fact-6> <https://w3id.org/whis-lod/ontology#quotation> "人夫247000余人"@ja .
@@ -2364,7 +2364,7 @@
 <https://w3id.org/whis-lod/resource/WHIS-JP-008#fact-6> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/whis-lod/ontology#SourcedValue> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-008#fact-6> <http://www.w3.org/1999/02/22-rdf-syntax-ns#value> "652.0"^^<http://www.w3.org/2001/XMLSchema#decimal> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-008#fact-6> <http://www.w3.org/2000/01/rdf-schema#label> "かんがい面積 652ha（いま）"@ja .
-<https://w3id.org/whis-lod/resource/WHIS-JP-008#fact-6> <https://w3id.org/whis-lod/ontology#checkedBy> "画像"@ja .
+<https://w3id.org/whis-lod/resource/WHIS-JP-008#fact-6> <https://w3id.org/whis-lod/ontology#checkedBy> "本文"@ja .
 <https://w3id.org/whis-lod/resource/WHIS-JP-008#fact-6> <https://w3id.org/whis-lod/ontology#checkedOn> "2027-01-02"^^<http://www.w3.org/2001/XMLSchema#date> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-008#fact-6> <https://w3id.org/whis-lod/ontology#quotation> "今も約652ヘクタールの水田を潤しています"@ja .
 <https://w3id.org/whis-lod/resource/WHIS-JP-008#fact-6> <https://w3id.org/whis-lod/ontology#valueKind> <https://w3id.org/whis-lod/ontology#kind-area> .
@@ -2374,7 +2374,7 @@
 <https://w3id.org/whis-lod/resource/WHIS-JP-008#fact-7> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/whis-lod/ontology#SourcedValue> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-008#fact-7> <http://www.w3.org/1999/02/22-rdf-syntax-ns#value> "488.0"^^<http://www.w3.org/2001/XMLSchema#decimal> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-008#fact-7> <http://www.w3.org/2000/01/rdf-schema#label> "かんがい面積 488ha（昔）"@ja .
-<https://w3id.org/whis-lod/resource/WHIS-JP-008#fact-7> <https://w3id.org/whis-lod/ontology#checkedBy> "画像"@ja .
+<https://w3id.org/whis-lod/resource/WHIS-JP-008#fact-7> <https://w3id.org/whis-lod/ontology#checkedBy> "本文"@ja .
 <https://w3id.org/whis-lod/resource/WHIS-JP-008#fact-7> <https://w3id.org/whis-lod/ontology#checkedOn> "2027-01-02"^^<http://www.w3.org/2001/XMLSchema#date> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-008#fact-7> <https://w3id.org/whis-lod/ontology#quotation> "かんがい面積は約488ヘクタールに拡大しました"@ja .
 <https://w3id.org/whis-lod/resource/WHIS-JP-008#fact-7> <https://w3id.org/whis-lod/ontology#valueKind> <https://w3id.org/whis-lod/ontology#kind-area> .
@@ -6568,7 +6568,7 @@
 <https://w3id.org/whis-lod/resource/WHIS-JP-042#fact-4> <http://qudt.org/schema/qudt/unit> <http://qudt.org/vocab/unit/NUM> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-042#fact-4> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/whis-lod/ontology#SourcedValue> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-042#fact-4> <http://www.w3.org/1999/02/22-rdf-syntax-ns#value> "10000.0"^^<http://www.w3.org/2001/XMLSchema#decimal> .
-<https://w3id.org/whis-lod/resource/WHIS-JP-042#fact-4> <http://www.w3.org/2000/01/rdf-schema#label> "働いた人 延べ1万人"@ja .
+<https://w3id.org/whis-lod/resource/WHIS-JP-042#fact-4> <http://www.w3.org/2000/01/rdf-schema#label> "働いた人 1万人"@ja .
 <https://w3id.org/whis-lod/resource/WHIS-JP-042#fact-4> <https://w3id.org/whis-lod/ontology#checkedBy> "画像"@ja .
 <https://w3id.org/whis-lod/resource/WHIS-JP-042#fact-4> <https://w3id.org/whis-lod/ontology#checkedOn> "2027-01-02"^^<http://www.w3.org/2001/XMLSchema#date> .
 <https://w3id.org/whis-lod/resource/WHIS-JP-042#fact-4> <https://w3id.org/whis-lod/ontology#quotation> "1万人以上の作業員を動員"@ja .

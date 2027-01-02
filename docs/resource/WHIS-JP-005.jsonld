@@ -599,7 +599,7 @@
   "http://www.w3.org/2000/01/rdf-schema#label": [
    {
     "@language": "ja",
-    "@value": "働いた人 延べ24万7,000人"
+    "@value": "働いた人 24万7,000人"
    }
   ],
   "https://w3id.org/whis-lod/ontology#checkedBy": [

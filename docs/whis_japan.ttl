@@ -56,8 +56,8 @@ whis:certainty a rdf:Property ;
         "確かさ（記載＝資料が事実として書いている、伝承＝資料が「といわれる」などと書いている）"@ja .
 
 whis:checkedBy a rdf:Property ;
-    rdfs:label "how the quotation was checked: by program, by eye, or source no longer online"@en,
-        "確かめ方（本文＝引用が出典の本文にあることをプログラムで確かめた、画像＝目で読んだ、消失＝公開元から消えた資料）"@ja .
+    rdfs:label "how the quotation was checked: matched by program, read from an image by AI and re-checked with OCR or a second reading, or source no longer online"@en,
+        "確かめ方（本文＝引用が出典の本文にあることをプログラムで確かめた、画像＝生成AIが画像などから読み取り、文字認識などで確かめ直した、消失＝公開元から消えた資料）"@ja .
 
 whis:checkedOn a rdf:Property ;
     rdfs:label "date checked"@en,
@@ -3563,7 +3563,7 @@ wd:Q999162 rdfs:label "大阪湾"@ja .
     rdfs:label "CSV から RDF・サイトを作り、SHACL でチェックする処理（lod.py build）"@ja ;
     prov:endedAtTime "2027-01-02"^^xsd:date ;
     prov:used <https://github.com/ysh17-hub/whis-lod>,
-        <https://github.com/ysh17-hub/whis-lod/commit/0fe6d522f66f7007166c77fca2d39c99ab54e4f3> .
+        <https://github.com/ysh17-hub/whis-lod/commit/5564c153c1ca16deaa0e691457bcccf7c425f88e> .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-001#care> a prov:Activity ;
     rdfs:label "稲生川のいまの管理"@ja ;
@@ -3931,7 +3931,7 @@ wd:Q999162 rdfs:label "大阪湾"@ja .
     whis:valueKind whis:kind-workers .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-005#fact-6> a whis:SourcedValue ;
-    rdfs:label "働いた人 延べ24万7,000人"@ja ;
+    rdfs:label "働いた人 24万7,000人"@ja ;
     dcterms:source <https://www.maff.go.jp/j/nousin/sekkei/museum/m_kakuti/34_tatiba/index.html> ;
     qudt:unit <http://qudt.org/vocab/unit/NUM> ;
     rdf:value 247000.0 ;
@@ -4271,7 +4271,7 @@ wd:Q999162 rdfs:label "大阪湾"@ja .
     dcterms:source <https://www.maff.go.jp/j/pr/aff/2409/spe1_03.html> ;
     qudt:unit <http://qudt.org/vocab/unit/HA> ;
     rdf:value 652.0 ;
-    whis:checkedBy "画像"@ja ;
+    whis:checkedBy "本文"@ja ;
     whis:checkedOn "2027-01-02"^^xsd:date ;
     whis:quotation "今も約652ヘクタールの水田を潤しています"@ja ;
     whis:valueKind whis:kind-area ;
@@ -4282,7 +4282,7 @@ wd:Q999162 rdfs:label "大阪湾"@ja .
     dcterms:source <https://www.maff.go.jp/j/pr/aff/2409/spe1_03.html> ;
     qudt:unit <http://qudt.org/vocab/unit/HA> ;
     rdf:value 488.0 ;
-    whis:checkedBy "画像"@ja ;
+    whis:checkedBy "本文"@ja ;
     whis:checkedOn "2027-01-02"^^xsd:date ;
     whis:quotation "かんがい面積は約488ヘクタールに拡大しました"@ja ;
     whis:valueKind whis:kind-area ;
@@ -7095,7 +7095,7 @@ wd:Q999162 rdfs:label "大阪湾"@ja .
     whis:valuePart "幹線水路"@ja .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-042#fact-4> a whis:SourcedValue ;
-    rdfs:label "働いた人 延べ1万人"@ja ;
+    rdfs:label "働いた人 1万人"@ja ;
     dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/his-14.pdf> ;
     qudt:unit <http://qudt.org/vocab/unit/NUM> ;
     rdf:value 10000.0 ;
@@ -9169,9 +9169,9 @@ whis:care-unknown a skos:Concept ;
     skos:topConceptOf whis:caretakerTypeScheme .
 
 whis:kind-workers a skos:Concept ;
-    skos:definition "工事で働いた人の延べの数。"@ja ;
+    skos:definition "工事で働いた人の数。多くは延べの数で、資料が延べと書いているかは引用でわかる。"@ja ;
     skos:inScheme whis:valueKindScheme ;
-    skos:prefLabel "labour (cumulative number of people)"@en,
+    skos:prefLabel "labour (number of people)"@en,
         "働いた人"@ja ;
     skos:topConceptOf whis:valueKindScheme .
 

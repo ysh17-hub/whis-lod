@@ -106,7 +106,7 @@ res:WHIS-JP-042 a whis:HeritageIrrigationStructure ;
     whis:valuePart "幹線水路"@ja .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-042#fact-4> a whis:SourcedValue ;
-    rdfs:label "働いた人 延べ1万人"@ja ;
+    rdfs:label "働いた人 1万人"@ja ;
     dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/his-14.pdf> ;
     qudt:unit <http://qudt.org/vocab/unit/NUM> ;
     rdf:value 10000.0 ;

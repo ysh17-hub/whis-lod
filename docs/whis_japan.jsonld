@@ -2813,7 +2813,7 @@
     "@id": "https://github.com/ysh17-hub/whis-lod"
    },
    {
-    "@id": "https://github.com/ysh17-hub/whis-lod/commit/0fe6d522f66f7007166c77fca2d39c99ab54e4f3"
+    "@id": "https://github.com/ysh17-hub/whis-lod/commit/5564c153c1ca16deaa0e691457bcccf7c425f88e"
    }
   ]
  },
@@ -3234,11 +3234,11 @@
   "http://www.w3.org/2000/01/rdf-schema#label": [
    {
     "@language": "en",
-    "@value": "how the quotation was checked: by program, by eye, or source no longer online"
+    "@value": "how the quotation was checked: matched by program, read from an image by AI and re-checked with OCR or a second reading, or source no longer online"
    },
    {
     "@language": "ja",
-    "@value": "確かめ方（本文＝引用が出典の本文にあることをプログラムで確かめた、画像＝目で読んだ、消失＝公開元から消えた資料）"
+    "@value": "確かめ方（本文＝引用が出典の本文にあることをプログラムで確かめた、画像＝生成AIが画像などから読み取り、文字認識などで確かめ直した、消失＝公開元から消えた資料）"
    }
   ]
  },
@@ -3647,7 +3647,7 @@
   "http://www.w3.org/2004/02/skos/core#definition": [
    {
     "@language": "ja",
-    "@value": "工事で働いた人の延べの数。"
+    "@value": "工事で働いた人の数。多くは延べの数で、資料が延べと書いているかは引用でわかる。"
    }
   ],
   "http://www.w3.org/2004/02/skos/core#inScheme": [
@@ -3658,7 +3658,7 @@
   "http://www.w3.org/2004/02/skos/core#prefLabel": [
    {
     "@language": "en",
-    "@value": "labour (cumulative number of people)"
+    "@value": "labour (number of people)"
    },
    {
     "@language": "ja",
@@ -10581,7 +10581,7 @@
   "http://www.w3.org/2000/01/rdf-schema#label": [
    {
     "@language": "ja",
-    "@value": "働いた人 延べ24万7,000人"
+    "@value": "働いた人 24万7,000人"
    }
   ],
   "https://w3id.org/whis-lod/ontology#checkedBy": [
@@ -13061,7 +13061,7 @@
   "https://w3id.org/whis-lod/ontology#checkedBy": [
    {
     "@language": "ja",
-    "@value": "画像"
+    "@value": "本文"
    }
   ],
   "https://w3id.org/whis-lod/ontology#checkedOn": [
@@ -13117,7 +13117,7 @@
   "https://w3id.org/whis-lod/ontology#checkedBy": [
    {
     "@language": "ja",
-    "@value": "画像"
+    "@value": "本文"
    }
   ],
   "https://w3id.org/whis-lod/ontology#checkedOn": [
@@ -35457,7 +35457,7 @@
   "http://www.w3.org/2000/01/rdf-schema#label": [
    {
     "@language": "ja",
-    "@value": "働いた人 延べ1万人"
+    "@value": "働いた人 1万人"
    }
   ],
   "https://w3id.org/whis-lod/ontology#checkedBy": [

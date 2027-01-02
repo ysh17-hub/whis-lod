@@ -124,7 +124,7 @@ res:WHIS-JP-005 a whis:HeritageIrrigationStructure ;
     whis:valueKind whis:kind-workers .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-005#fact-6> a whis:SourcedValue ;
-    rdfs:label "働いた人 延べ24万7,000人"@ja ;
+    rdfs:label "働いた人 24万7,000人"@ja ;
     dcterms:source <https://www.maff.go.jp/j/nousin/sekkei/museum/m_kakuti/34_tatiba/index.html> ;
     qudt:unit <http://qudt.org/vocab/unit/NUM> ;
     rdf:value 247000.0 ;

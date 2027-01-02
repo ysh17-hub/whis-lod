@@ -182,7 +182,7 @@ whis:metric-wikidata-same-coverage a dqv:Metric ;
     dcterms:date "2027-01-02"^^xsd:date ;
     dqv:computedOn <https://w3id.org/whis-lod/dataset> ;
     dqv:isMeasurementOf whis:metric-fact-quotation-verified ;
-    dqv:value 0.9110 .
+    dqv:value 0.9181 .
 
 <https://w3id.org/whis-lod/quality.ttl#irrigated-area-now-coverage> a dqv:QualityMeasurement ;
     dcterms:date "2027-01-02"^^xsd:date ;

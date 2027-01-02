@@ -736,7 +736,7 @@
   "https://w3id.org/whis-lod/ontology#checkedBy": [
    {
     "@language": "ja",
-    "@value": "画像"
+    "@value": "本文"
    }
   ],
   "https://w3id.org/whis-lod/ontology#checkedOn": [
@@ -792,7 +792,7 @@
   "https://w3id.org/whis-lod/ontology#checkedBy": [
    {
     "@language": "ja",
-    "@value": "画像"
+    "@value": "本文"
    }
   ],
   "https://w3id.org/whis-lod/ontology#checkedOn": [
