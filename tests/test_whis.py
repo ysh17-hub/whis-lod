@@ -33,6 +33,10 @@ def load_builders():
     return tuple(conv.load_rows(str(ROOT / "data" / f"{n}.csv")) for n in ("people", "builders", "builders_unknown"))
 
 
+def load_origins():
+    return tuple(conv.load_rows(str(ROOT / "data" / f"{n}.csv")) for n in ("origins", "caretakers"))
+
+
 def site_base():
     cfg = json.loads((ROOT / "site_config.json").read_text(encoding="utf-8"))
     return cfg.get("uri_base") or f"https://{cfg['github_user'].lower()}.github.io/{cfg['repo']}/"
@@ -121,6 +125,15 @@ class TestData(unittest.TestCase):
 
 class TestBuilders(unittest.TestCase):
     """造った人（data/people.csv・builders.csv・builders_unknown.csv）と、ほかのLODとのつながり。"""
+
+    def test_origins_and_caretakers_are_valid(self):
+        import origins_page
+        people, (origins, caretakers) = load_builders()[0], load_origins()
+        self.assertEqual(origins_page.validate(load_rows(), people, origins, caretakers), [])
+        bad = [dict(origins[0], origin="殿様", source_url="")] + origins[1:-1]      # 知らない分け方・出典なし・1施設足りない
+        text = "\n".join(origins_page.validate(load_rows(), people, bad, caretakers))
+        for word in ("殿様", "出典", "足りない"):
+            self.assertIn(word, text)
 
     def test_tables_have_no_problems(self):
         # 役割・出典・確かさがそろっているか、全施設に「造った人」か「名前がない記録」のどちらかがあるか
@@ -225,6 +238,7 @@ class TestSite(unittest.TestCase):
         cls.rows = load_rows()
         cls.base = site_base()
         cls.people, cls.builders, cls.unknown = load_builders()
+        cls.origins, cls.caretakers = load_origins()
 
     def test_shacl_conforms(self):
         import pyshacl
@@ -291,7 +305,8 @@ class TestSite(unittest.TestCase):
         nums = dict(re.findall(r'<span data-n="(\w+)">(\d+)</span>', text))
         self.assertEqual(nums["facilities"], str(len(self.rows)))
         self.assertEqual(nums["sources"], str(len({u.strip() for r in self.rows for u in r["source_url"].split("|") if u.strip()}
-                                              | {b["source_url"] for b in self.builders + self.unknown})))
+                                              | {b["source_url"] for b in self.builders + self.unknown}
+                                              | {x["source_url"] for x in self.origins + self.caretakers})))
         self.assertEqual(nums["named"], str(len({b["id"] for b in self.builders})))
         self.assertEqual(nums["persons"], str(sum(1 for p in self.people if p["kind"] == "人")))
         self.assertIn("CC BY-SA 3.0", text)   # はじめの写真の撮影者とライセンスを必ず書く
@@ -315,6 +330,35 @@ class TestSite(unittest.TestCase):
             self.assertIn(u["note_ja"], text)
         ld = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', text, re.S)[1])
         self.assertEqual(len(ld["@graph"]), len(self.people))
+
+    def test_origins_page_matches_data(self):
+        # 図の四角の数・はじめのページの数が、表から数え直した数と合っているか
+        text = (DOCS / "origins.html").read_text(encoding="utf-8")
+        care = {c["id"]: c for c in self.caretakers}
+        ruler = [o["id"] for o in self.origins if o["origin"] == "治める側"]
+        kept = [i for i in ruler if care[i]["caretaker_type"] in ("農家の団体", "農家の団体と行政・住民", "地元の住民") and care[i]["evidence"] == "記載"]
+        known = [o for o in self.origins if o["origin"] != "不明"]
+        local = [o for o in self.origins if o["origin"] == "地元"]
+        self.assertEqual(len(re.findall(r'<li><a class="s-', text)), len(self.rows))
+        first = text.split('<div class="row">')[1]
+        self.assertEqual((first.count('class="s-'), first.count('class="s-told"')), (len(ruler), len(kept)))
+        self.assertIn(f"そのうち少なくとも{len(kept)}施設は", text)
+        nums = dict(re.findall(r'<span data-n="(\w+)">(\d+)</span>', (DOCS / "index.html").read_text(encoding="utf-8")))
+        self.assertEqual([nums[k] for k in ("ruler", "rulerkept", "known", "local")],
+                         [str(len(x)) for x in (ruler, kept, known, local)])
+        for o in self.origins:
+            self.assertIn(o["basis_ja"], text)
+
+    def test_origins_query_gives_same_numbers(self):
+        # RDF に書いた分け方を SPARQL で数えても、表と同じになるか
+        from rdflib import Graph
+        g = Graph().parse(DOCS / "whis_japan.ttl", format="turtle")
+        q = f"""PREFIX w: <{self.base}ontology#> SELECT (COUNT(DISTINCT ?s) AS ?n) WHERE {{
+            ?s w:origin/w:originType w:origin-ruler ; w:caretaking ?c . ?c w:caretakerEvidence "記載"@ja ; w:caretakerType ?t .
+            FILTER(?t != w:care-prefecture) }}"""
+        care = {c["id"]: c for c in self.caretakers}
+        want = sum(1 for o in self.origins if o["origin"] == "治める側" and care[o["id"]]["evidence"] == "記載" and care[o["id"]]["caretaker_type"] != "県")
+        self.assertEqual(int(next(iter(g.query(q)))[0]), want)
 
     def test_front_page_stories_match_data(self):
         # はじめのページの人物の名前とリンク先が、データの名前と合っているか
