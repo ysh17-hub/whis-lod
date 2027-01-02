@@ -123,6 +123,9 @@ def counts(rows):
     for k, v in origins_page.stats(*(csv_to_rdf.load_rows(str(ROOT / "data" / f"{n}.csv")) for n in ("origins", "caretakers"))).items():
         if isinstance(v, int):
             c["N_O_" + k.upper()] = v
+    import facts_page
+    for k, v in facts_page.stats(csv_to_rdf.load_rows(str(ROOT / "data" / "facts.csv"))).items():
+        c["N_F_" + k.upper()] = v if isinstance(v, int) else len(v)
     c["N_FARM"] = len(fl)
     c["N_FARM_PRICE"] = sum(1 for r in fl if r["median_price_yen_per_10a"])
     c["N_FARM_RICE"] = sum(1 for r in fl if r["rice_people_ratio"])
@@ -303,6 +306,8 @@ def cmd_build():
         rows, *(csv_to_rdf.load_rows(str(d / f"{n}.csv")) for n in ("people", "builders", "builders_unknown")))
     import origins_page
     problems += origins_page.validate(rows, *(csv_to_rdf.load_rows(str(d / f"{n}.csv")) for n in ("people", "origins", "caretakers")))
+    import facts_page
+    problems += facts_page.validate(rows, csv_to_rdf.load_rows(str(d / "facts.csv")))
     if problems:
         print("データに問題があります（直してから、もう一度 build してください）：")
         for p in problems:

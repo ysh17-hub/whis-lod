@@ -238,7 +238,7 @@ def page(rows, origins, caretakers, page_css):
 <meta name="description" content="藩や幕府、国の側が始めた{st['ruler']}の遺産のうち、少なくとも{st['ruler_kept']}は、いま農家や地元の団体が守っています。60施設の始まりと今を、出典つきでくらべました。">
 <style>{page_css}
 {CSS}</style></head><body>
-<nav><a href="index.html">地図</a><a href="people.html">造った人</a><a href="watersystems.html">水系</a><a href="sparql.html">SPARQL</a><a href="quality.html">検証</a><a href="ontology.html">語彙</a><a href="en.html">English</a></nav>
+<nav><a href="index.html">地図</a><a href="people.html">造った人</a><a href="facts.html">工期と数字</a><a href="watersystems.html">水系</a><a href="sparql.html">SPARQL</a><a href="quality.html">検証</a><a href="ontology.html">語彙</a><a href="en.html">English</a></nav>
 <h1><span>殿さまが始めた用水を、</span><span>いまは地元が守る</span></h1>
 <p class="lead">藩や幕府、国の側が始めた遺産は{st['ruler']}施設あります。そのうち少なくとも{st['ruler_kept']}施設は、いま農家や地元の団体が守っていると資料に書いてありました。</p>
 <p class="lead">水を引こうと最初に言い出したのが、地元の人だった遺産もあります。始めた人がわかる{known}施設のうち、{st['local']}施設です。</p>
