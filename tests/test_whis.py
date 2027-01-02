@@ -10,9 +10,11 @@ import csv
 import json
 import re
 import sys
+import tempfile
 import unittest
 from html.parser import HTMLParser
 from pathlib import Path
+from unittest import mock
 from urllib.parse import urlsplit, unquote
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -142,6 +144,30 @@ class TestBuilders(unittest.TestCase):
             if p["birth_year"] and p["death_year"]:
                 with self.subTest(person=p["name_ja"]):
                     self.assertTrue(15 <= int(p["death_year"]) - int(p["birth_year"]) <= 100)
+
+    def test_endless_redirect_is_not_counted_as_open(self):
+        # 自動の確認を断るサイトは、同じURLへの転送をくり返し、urllib は 302 の HTTPError を出す（愛知県。2027-01-02 に確認）
+        import urllib.error
+        import check_links as c
+
+        def refuse(req, timeout):
+            raise urllib.error.HTTPError(req.full_url, 302, "redirect loop", {}, None)
+        status, note = c.check("https://example.com/a.pdf", refuse)
+        self.assertEqual(status, 302)
+        self.assertIn("転送", note)
+
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(c, "ROOT", Path(d)), \
+                mock.patch.object(c, "collect", lambda: [("出典", "https://example.com/a.pdf", "WHIS-JP-001")]), \
+                mock.patch.dict(sys.modules, {"wikidata_sync": mock.Mock(), "farmland_links": mock.Mock()}):
+            c.main(opener=refuse, sleep=0)
+            self.assertEqual(conv.load_rows(str(Path(d) / "docs" / "link_report.csv"))[0]["ok"], "0")
+
+    def test_browser_checked_urls_are_still_in_use(self):
+        import check_links as c
+        used = {u for _, u, _ in c.collect()}   # 消えたと記録した出典は含まれない
+        for r in conv.load_rows(str(ROOT / "data" / "browser_checked.csv")):
+            with self.subTest(url=r["url"]):
+                self.assertIn(r["url"], used)
 
     def test_farmland_links_match_municipality_codes(self):
         code = {r["id"]: r["municipality_code"] for r in conv.load_rows(str(ROOT / "data" / "address_links.csv"))}
