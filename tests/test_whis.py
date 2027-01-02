@@ -191,6 +191,11 @@ class TestBuilders(unittest.TestCase):
         import check_facts
         self.assertEqual(check_facts.normalize("延⻑ ８，５００ｍ の水路、"), check_facts.normalize("延長8,500mの水路"))
         self.assertNotEqual(check_facts.normalize("8,500m"), check_facts.normalize("8,600m"))
+        # 画像に付いた説明文（alt）も照合に使い、本文の文は切れない
+        page = '<p>長さは<b>5</b>km<img src="a.png" alt="今も約652ヘクタール">です</p>'.encode()
+        text = check_facts.normalize(check_facts.text_of(page, ""))
+        self.assertIn("長さは5kmです", text)
+        self.assertIn("今も約652ヘクタール", text)
 
     def test_origins_and_caretakers_are_valid(self):
         import origins_page
