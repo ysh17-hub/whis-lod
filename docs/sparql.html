@@ -61,6 +61,7 @@ PREFIX dcterms: <http://purl.org/dc/terms/>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
 PREFIX wgs84: <http://www.w3.org/2003/01/geo/wgs84_pos#>
 PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 PREFIX prov: <http://www.w3.org/ns/prov#>
@@ -68,6 +69,20 @@ PREFIX wdt: <http://www.wikidata.org/prop/direct/>
 `;
 
 const EXAMPLES = [
+  ["工期の短い順（資料の言葉と出典つき）", `SELECT ?施設 ?部分 ?月数 ?引用 ?出典 WHERE {
+  ?s schema:name ?施設 ; whis:sourcedValue ?v .
+  ?v whis:valueKind whis:kind-duration ; rdf:value ?月数 ; whis:quotation ?引用 ; dcterms:source ?出典 .
+  OPTIONAL { ?v whis:valuePart ?p }
+  BIND(COALESCE(?p, "") AS ?部分)
+  FILTER(LANG(?施設) = "ja")
+} ORDER BY ?月数`],
+  ["かんがい面積の昔と今（造ったころ・昔の値と、いまの値）", `SELECT ?施設 ?いつ ?面積ha ?部分 ?引用 WHERE {
+  ?s schema:name ?施設 ; whis:sourcedValue ?v .
+  ?v whis:valueKind whis:kind-area ; whis:valueTime/skos:prefLabel ?いつ ; rdf:value ?面積ha ; whis:quotation ?引用 .
+  OPTIONAL { ?v whis:valuePart ?p }
+  BIND(COALESCE(?p, "") AS ?部分)
+  FILTER(LANG(?施設) = "ja" && LANG(?いつ) = "ja")
+} ORDER BY ?施設 DESC(?面積ha)`],
   ["始めた側と、いま守っている側（殿さまが始めて、地元が守る施設はいくつあるか）", `SELECT ?始めた側 ?いま守る側 ?根拠 (COUNT(?s) AS ?施設の数) (GROUP_CONCAT(?施設; separator="、") AS ?施設名) WHERE {
   ?s schema:name ?施設 ; whis:origin/whis:originType/skos:prefLabel ?始めた側 ; whis:caretaking ?c .
   ?c whis:caretakerType/skos:prefLabel ?いま守る側 . OPTIONAL { ?c whis:caretakerEvidence ?e }
