@@ -84,7 +84,30 @@ whisx:StructureShape
           sh:message "農地取引価格LOD の市区町村の IRI は1つまで"@ja ] ,
         [ sh:path <REPLACE_BASE/ontology#curriculumItem> ; sh:nodeKind sh:IRI ;
           sh:pattern "^https://w3id\\.org/jp-cos/[0-9A-Z]+$" ;
-          sh:message "学習指導要領の項目は、学習指導要領LOD の IRI"@ja ] .
+          sh:message "学習指導要領の項目は、学習指導要領LOD の IRI"@ja ] ,
+        [ sh:path <REPLACE_BASE/ontology#origin> ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:node whisx:OriginShape ;
+          sh:message "始まりは1つで、種類・根拠・出典が必要（わからないときは「不明」と記録する）"@ja ] ,
+        [ sh:path <REPLACE_BASE/ontology#caretaking> ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:node whisx:CareShape ;
+          sh:message "いまの管理は1つで、種類・出典が必要（わからないときは「不明」と記録する）"@ja ] .
+
+whisx:OriginShape
+    a sh:NodeShape ;
+    rdfs:label "始まり1件の形"@ja ;
+    sh:property
+        [ sh:path <REPLACE_BASE/ontology#originType> ; sh:minCount 1 ; sh:maxCount 1 ; sh:class skos:Concept ] ,
+        [ sh:path <REPLACE_BASE/ontology#originBasis> ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype rdf:langString ] ,
+        [ sh:path <REPLACE_BASE/ontology#certainty> ; sh:maxCount 1 ; sh:in ( "記載"@ja "伝承"@ja ) ] ,
+        [ sh:path prov:wasAssociatedWith ; sh:nodeKind sh:IRI ; sh:node whisx:PersonShape ] ,
+        [ sh:path dcterms:source ; sh:minCount 1 ; sh:nodeKind sh:IRI ] .
+
+whisx:CareShape
+    a sh:NodeShape ;
+    rdfs:label "いまの管理1件の形"@ja ;
+    sh:property
+        [ sh:path <REPLACE_BASE/ontology#caretakerType> ; sh:minCount 1 ; sh:maxCount 1 ; sh:class skos:Concept ] ,
+        [ sh:path <REPLACE_BASE/ontology#caretakerName> ; sh:maxCount 1 ; sh:datatype rdf:langString ] ,
+        [ sh:path <REPLACE_BASE/ontology#caretakerEvidence> ; sh:maxCount 1 ; sh:in ( "記載"@ja "問い合わせ先"@ja ) ] ,
+        [ sh:path dcterms:source ; sh:minCount 1 ; sh:nodeKind sh:IRI ] .
 
 whisx:PersonShape
     a sh:NodeShape ;

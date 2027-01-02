@@ -23,6 +23,7 @@
 - 施設・人物・座標など、このデータで作る URI は、すべてブラウザで開ける形にする（# より前が公開しているページになる）。
 - 造った人（計画・設計・工事・命令・改修などで関わった人）は、data/people.csv（人物）と data/builders.csv（施設との関わり。
   1件ごとに出典つき）に書き、prov:qualifiedAttribution で結ぶ。資料に名前がない施設は data/builders_unknown.csv に書く。
+- だれが始めたかは data/origins.csv、いまだれが守っているかは data/caretakers.csv に書く（scripts/origins_page.py）。
 """
 import argparse
 import os
@@ -250,7 +251,8 @@ def load_optional_csv(path):
 
 
 def build_graph(rows, base, pref_qids, dataset_meta, images=None, extlinks=None, terrain=None, addrlinks=None,
-                river_flow=None, wd_labels=None, people=None, builders=None, farmland=None, curriculum=None):
+                river_flow=None, wd_labels=None, people=None, builders=None, farmland=None, curriculum=None,
+                origins=None, caretakers=None):
     people, farmland, curriculum = people or [], farmland or {}, curriculum or []
     by_facility = {}
     for b in (builders or []):
@@ -577,6 +579,9 @@ def build_graph(rows, base, pref_qids, dataset_meta, images=None, extlinks=None,
                 g.add((s, RDFS.seeAlso, URIRef(ex["url"])))
         if r.get("note"):
             g.add((s, RDFS.comment, Literal(r["note"], lang="ja")))
+    if origins and caretakers:     # だれが始め、いまだれが守っているか
+        import origins_page
+        origins_page.add_to_graph(g, base, rows, origins, caretakers)
     return g
 
 
@@ -615,6 +620,8 @@ def main(argv=None):
     ap.add_argument("--builders", default=None)
     ap.add_argument("--farmland", default=None)
     ap.add_argument("--curriculum", default=None)
+    ap.add_argument("--origins", default=None)
+    ap.add_argument("--caretakers", default=None)
     ap.add_argument("--doi", default="", help="Zenodo などで付いた DOI（例：10.5281/zenodo.1234567）")
     a = ap.parse_args(argv)
 
@@ -641,7 +648,7 @@ def main(argv=None):
                     load_optional_csv(a.images), load_optional_csv(a.extlinks), load_optional_csv(a.terrain),
                     load_optional_csv(a.addrlinks), load_rows(a.riverflow),
                     load_rows(a.wdlabels), load_rows(a.people), load_rows(a.builders), load_optional_csv(a.farmland),
-                    load_rows(a.curriculum))
+                    load_rows(a.curriculum), load_rows(a.origins), load_rows(a.caretakers))
     Path(a.out_ttl).parent.mkdir(parents=True, exist_ok=True)
     g.serialize(destination=a.out_ttl, format="turtle")
     Path(a.out_geojson).parent.mkdir(parents=True, exist_ok=True)

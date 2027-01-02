@@ -9,6 +9,7 @@
   resource/WHIS-JP-001.html …                                             … 施設ごとのページ（URIを開くと読める）
   ontology.html                                                           … 独自語彙 whis: の説明
   people.html / people.ttl                                                … 造った人（scripts/people_page.py）
+  origins.html                                                            … だれが始め、いまだれが守っているか（scripts/origins_page.py）
   index.html（地図）はリポジトリにあるものをそのまま使う
 
 GitHub Pages は「/resource/WHIS-JP-001」へのアクセスに「resource/WHIS-JP-001.html」を返すので、
@@ -29,6 +30,7 @@ ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
 import csv_to_rdf as conv  # noqa: E402
 import people_page as people_mod  # noqa: E402
+import origins_page as origins_mod  # noqa: E402
 
 
 def stable_nt(g):
@@ -127,6 +129,13 @@ ONTOLOGY_TERMS = [
     ("certainty", "「記載」か「伝承」", "資料が事実として書いていれば「記載」、「といわれる」「とされる」などと書いていれば「伝承」（prov:Attribution につく）。"),
     ("curriculumItem", "IRI（学習指導要領LOD）", "関係する学習指導要領の項目。造った人の名前がわかる施設を、小学校4年社会の「地域の発展に尽くした先人」につなぐ。つなぐ判断は作成者による。"),
     ("farmlandArea", "IRI（農地取引価格LOD）", "代表地点がある市区町村を表す、農地取引価格LOD の IRI。農地の取引価格や米の収量とつなげられる。値は市区町村全体のもので、施設の受益地の値ではない。"),
+    ("origin", "prov:Activity", "始まり。だれが始めたかの種類（originType）・根拠（originBasis）・確かさ・関わった人（prov:wasAssociatedWith）・出典を、つないだ先に書く。"),
+    ("originType", "SKOS の概念", "始めた側（治める側・地元の人・僧・不明）。藩の許可や手伝いがあっても、最初に言い出した側で分ける。"),
+    ("originBasis", "文字列", "始めた側をそう分けた根拠。資料の文を写さず、短くまとめ直した。"),
+    ("caretaking", "prov:Activity", "いまの管理。だれが守っているかの種類（caretakerType）・名前・根拠の種類・出典を、つないだ先に書く。"),
+    ("caretakerType", "SKOS の概念", "いま守っている側（農家の団体・農家の団体と行政や住民・地元の住民・県・不明）。"),
+    ("caretakerName", "文字列", "いま守っている人や団体の名前。資料の表記をもとにした。"),
+    ("caretakerEvidence", "文字列", "根拠の種類。記載＝資料に管理している（所有している・手入れしている）と書いてある。問い合わせ先＝資料の問い合わせ先か申請者になっているだけ。"),
 ]
 
 FIELD_LABELS = [
@@ -327,7 +336,7 @@ def resource_page(r, base, creator, imgs=None, exts=None, terrain=None, addr=Non
 <script type="application/ld+json">
 {ld}
 </script></head><body>
-<nav><a href="../index.html">地図</a><a href="../sparql.html">SPARQL</a><a href="../ontology.html">語彙</a><a href="../people.html">造った人</a><a href="../watersystems.html">水系</a><a href="../quality.html">検証</a><a href="../whis_japan.ttl">全体のTurtle</a><a href="../whis_japan.csv">CSV</a><a href="../en.html">English</a></nav>
+<nav><a href="../index.html">地図</a><a href="../sparql.html">SPARQL</a><a href="../ontology.html">語彙</a><a href="../people.html">造った人</a><a href="../origins.html">始めた人と守る人</a><a href="../watersystems.html">水系</a><a href="../quality.html">検証</a><a href="../whis_japan.ttl">全体のTurtle</a><a href="../whis_japan.csv">CSV</a><a href="../en.html">English</a></nav>
 <h1>{e(r['name_ja'])}</h1>
 <p><small>URI: <code>{e(base + 'resource/' + r['id'])}</code>　この施設のデータ：<a href="{e(r['id'])}.ttl">Turtle</a>／<a href="{e(r['id'])}.jsonld">JSON-LD</a></small></p>
 <table>{rows}<tr><th>Wikidata</th><td>{wd}</td></tr></table>
@@ -380,7 +389,7 @@ def ontology_page(base, metrics=()):
 <h2 id="builderRoleScheme">造った人の役割（SKOS）</h2>
 <p><a href="people.html">造った人</a>が何をしたかを表す概念です。1人が2つ以上の役割をもつことがあります。</p>
 <table><tr><th>概念</th><td><b>名前</b></td><td><b>説明</b></td></tr>{roles}</table>
-<h2 id="metrics">データの品質の指標（DQV）</h2>
+{origins_mod.ontology_html()}<h2 id="metrics">データの品質の指標（DQV）</h2>
 <p><a href="quality.ttl">quality.ttl</a> で使っている指標です。値は<a href="quality.html">検証レポート</a>にも出しています。</p>
 <table><tr><th>指標</th><td><b>名前</b></td><td><b>計算のしかた</b></td></tr>{ms}</table>
 </body></html>
@@ -496,7 +505,8 @@ def english_page(rows, base, terrain, imgs, st):
 <ul>
 <li><b>Data</b>: <a href="whis_japan.ttl">Turtle</a> · <a href="whis_japan.jsonld">JSON-LD</a> · <a href="whis_japan.geojson">GeoJSON</a> · <a href="whis_japan.csv">CSV</a> · <a href="void.ttl">VoID</a> · <a href="shapes.ttl">SHACL shapes</a> — licence <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> (photos keep their own licences)</li>
 <li><b>URIs</b>: one URI per structure, e.g. <code>{e(base)}resource/WHIS-JP-026</code> (Manno-ike), with HTML, Turtle and JSON-LD.</li>
-<li><b>People</b>: who planned, designed, built, commissioned or rebuilt each structure — {st["persons"]} people and {st["orgs"]} organization for {st["named"]} structures, each with a role, a source and a mark for oral tradition (<a href="people.html">page in Japanese</a>, <a href="people.ttl">Turtle</a>). For the other {st["unknown"]} structures the sources consulted do not name anyone, and that is recorded too.</li>
+<li><b>People</b>: who planned, designed, built, commissioned or rebuilt each structure — {st["persons"]} people and {st["orgs"]} organizations for {st["named"]} structures, each with a role, a source and a mark for oral tradition (<a href="people.html">page in Japanese</a>, <a href="people.ttl">Turtle</a>). For the other {st["unknown"]} structures the sources consulted do not name anyone, and that is recorded too.</li>
+<li><b>From rulers to farmers</b>: of the {st["ruler"]} structures started by rulers, domains or the government, at least {st["ruler_kept"]} are now looked after by farmers' organizations or local residents, according to official sources. Of the {st["origin_known"]} structures whose initiator is known, {st["local"]} were started by local people (<a href="origins.html">all 60 compared, in Japanese</a>).</li>
 <li><b>Links</b>: Wikidata (same structure / components / water-source rivers / people), Linked Open Addresses Japan, e-Stat statistical LOD (standard area codes), FAO AGROVOC (facility types), the Japanese Course of Study LOD (grade 4 social studies), the Farmland Price LOD Japan (municipality of the representative point), OpenStreetMap, GeoNames and others.</li>
 <li><b>Elevation</b> of each representative point from GSI DEM tiles (1 m mesh first), cross-checked against the GSI elevation service.</li>
 <li><b>Map</b>: switch to aerial imagery or a colour relief map and overlay historical aerial photographs (1945–1950, 1961–1969, 1974–1978) from the Geospatial Information Authority of Japan.</li>
@@ -573,6 +583,9 @@ def quality_page(rows, base, terrain, addr, imgs, g, today, st, farmland, own):
         ("造った人", f"{st['named']}/{n} 施設で、{st['persons']} 人・{st['orgs']} 組織（つながり {st['links']} 件）。すべてに役割と出典。資料が言い伝えとして書いているもの {st['tradition']} 件。"
                     f"名前が見つからなかった {st['unknown']} 施設も、調べた結果を記録。Wikidata の人物とつないだもの {st['wikidata']} 件",
          "資料を1施設ずつ読み、造ることに関わったと書かれている人だけを記録。人名・年・数字が資料の本文にあることを照合（2027-01-02）。役割・出典がない行や、造った人の欄も調べた記録もない施設があると、公開されない"),
+        ("始めた人と守る人", f"始めた側がわかる施設 {st['origin_known']}/{n}（治める側 {st['ruler']}、地元 {st['local']}、僧 {st['monk']}）。"
+                           f"いま守る側がわかる施設 {n - st['care_unknown']}/{n}（資料に記載 {n - st['care_unknown'] - st['contact']}、問い合わせ先から {st['contact']}）",
+         "全施設に根拠と出典。わからないものは「不明」と記録し、問い合わせ先になっているだけのものは分けて数える。分け方は作成者の判断で、origins.html に1施設ずつ根拠を書いた"),
         ("農地取引価格LOD", f"{len(farmland)}/{n} 施設。このうち農地の取引価格 {sum(1 for v in farmland.values() if v[0]['median_price_yen_per_10a'])} 施設、"
                          f"米の値 {sum(1 for v in farmland.values() if v[0]['rice_people_ratio'])} 施設",
          "代表地点の市区町村コードでつなぎ、項目があることを農地取引価格LOD の SPARQL で確かめたものだけ（scripts/farmland_links.py。毎月更新）"),
@@ -839,9 +852,9 @@ def fill_index_numbers(docs, rows, flow, st):
     if not p.exists():
         return
     shared = {river_labels(flow)[q]: len(rs) for q, rs in shared_basins(rows, flow)}
-    nums = {"facilities": len(rows), "sources": len({u for r in rows for u in conv.split_urls(r.get("source_url"))} | st["sources"]),
+    nums = {"facilities": len(rows), "sources": len({u for r in rows for u in conv.split_urls(r.get("source_url"))} | st["sources"] | st["origin_sources"]),
             "tone": shared.get("利根川", 0), "named": st["named"], "persons": st["persons"], "orgs": st["orgs"],
-            "unknown": st["unknown"]}
+            "unknown": st["unknown"], "ruler": st["ruler"], "rulerkept": st["ruler_kept"], "local": st["local"], "known": st["origin_known"]}
     old = p.read_text(encoding="utf-8")
     new = re.sub(r'(<span data-n="(\w+)">)\d*(</span>)', lambda m: f"{m[1]}{nums[m[2]]}{m[3]}", old)
     if new != old:
@@ -911,6 +924,9 @@ def quality_ttl(rows, base, terrain, addr, imgs, today, st, own):
             sum(1 for r in rows if r.get("verified") == "1" and r.get("wikidata_qid")) / n, "linkability")
     measure("builder-coverage", "造った人の名前がわかる施設の割合", "造ることに関わった人か組織が1つ以上記録されている施設の数÷施設の数",
             st["named"] / n, "completeness")
+    measure("origin-coverage", "始めた側がわかる施設の割合", "だれが始めたかを、資料をもとに分けられた施設の数÷施設の数", st["origin_known"] / n, "completeness")
+    measure("caretaker-coverage", "いま守っている側がわかる施設の割合", "いま守っている人や団体がわかる施設の数÷施設の数（問い合わせ先だけのものを含む）",
+            (n - st["care_unknown"]) / n, "completeness")
     measure("own-uri-resolvable", "このデータの URI がページかファイルにつながる割合",
             "このデータで作った URI（施設・座標・人物・語彙など）のうち、公開しているページかファイルにつながるものの数÷URI の種類の数",
             (own[0] - len(own[1])) / own[0], "accuracy")
@@ -953,7 +969,7 @@ def main(argv=None):
     ap.add_argument("--addrlinks", default=str(ROOT / "data" / "address_links.csv"))
     ap.add_argument("--riverflow", default=str(ROOT / "data" / "river_flow.csv"))
     ap.add_argument("--rivermouth", default=str(ROOT / "data" / "river_mouth.csv"))
-    for name in ["people", "builders", "builders_unknown", "farmland_links", "curriculum_links"]:
+    for name in ["people", "builders", "builders_unknown", "farmland_links", "curriculum_links", "origins", "caretakers"]:
         ap.add_argument("--" + name.replace("_", "-"), default=str(ROOT / "data" / f"{name}.csv"))
     a = ap.parse_args(argv)
     base = a.base.rstrip("/") + "/"
@@ -965,7 +981,8 @@ def main(argv=None):
                     "--creator", a.creator, "--modified", a.modified, "--doi", a.doi,
                     "--images", a.images, "--extlinks", a.extlinks, "--terrain", a.terrain, "--addrlinks", a.addrlinks,
                     "--riverflow", a.riverflow, "--wdlabels", str(ROOT / "data" / "wikidata_labels.csv"),
-                    "--people", a.people, "--builders", a.builders, "--farmland", a.farmland_links, "--curriculum", a.curriculum_links])
+                    "--people", a.people, "--builders", a.builders, "--farmland", a.farmland_links, "--curriculum", a.curriculum_links,
+                    "--origins", a.origins, "--caretakers", a.caretakers])
     from rdflib import Graph, URIRef
     g = Graph().parse(docs / "whis_japan.ttl", format="turtle")
     (docs / "whis_japan.jsonld").write_text(stable_jsonld(g), encoding="utf-8")
@@ -983,9 +1000,11 @@ def main(argv=None):
     people, builders = conv.load_rows(a.people), conv.load_rows(a.builders)
     unknown, curriculum = conv.load_rows(a.builders_unknown), conv.load_rows(a.curriculum_links)
     farmland = conv.load_optional_csv(a.farmland_links)
-    st = people_mod.stats(people, builders, unknown)
+    origins, caretakers = conv.load_rows(a.origins), conv.load_rows(a.caretakers)
+    st = dict(people_mod.stats(people, builders, unknown), **origins_mod.stats(origins, caretakers))
     for src in [a.images, a.extlinks, a.terrain, a.addrlinks, a.riverflow, a.rivermouth,
-                a.people, a.builders, a.builders_unknown, a.farmland_links, a.curriculum_links, str(ROOT / "data" / "wikidata_labels.csv")]:
+                a.people, a.builders, a.builders_unknown, a.farmland_links, a.curriculum_links,
+                a.origins, a.caretakers, str(ROOT / "data" / "wikidata_labels.csv")]:
         if Path(src).exists():
             shutil.copyfile(src, docs / Path(src).name)
     # 地図の部品（背景の切り替え・昔の航空写真の重ね合わせ）
@@ -1001,7 +1020,7 @@ def main(argv=None):
     for r in rows:
         (docs / "resource" / f"{r['id']}.html").write_text(
             resource_page(r, base, a.creator, images.get(r["id"]), exts.get(r["id"]), terrain.get(r["id"]), addr.get(r["id"]),
-                          people_mod.builders_html(r, builders, unknown, people, curriculum),
+                          people_mod.builders_html(r, builders, unknown, people, curriculum) + origins_mod.facility_html(r, origins, caretakers),
                           people_mod.farmland_html(farmland.get(r["id"]))),
             encoding="utf-8")
         # 施設ごとの機械可読ファイル（その施設を主語とする三つ組と、座標・造った人との関わり・人物・写真）
@@ -1012,7 +1031,7 @@ def main(argv=None):
         for t in g.triples((s, None, None)):
             sub.add(t)
         PROV = "http://www.w3.org/ns/prov#"
-        nodes = {URIRef(str(s) + "#geometry")} | set(g.objects(s, URIRef(PROV + "qualifiedAttribution")))
+        nodes = {URIRef(str(s) + x) for x in ("#geometry", "#origin", "#care")} | set(g.objects(s, URIRef(PROV + "qualifiedAttribution")))
         nodes |= set(g.objects(s, URIRef(base + "ontology#contributor")))
         nodes |= set(g.objects(s, URIRef(base + "ontology#farmlandArea"))) | set(g.objects(s, URIRef(base + "ontology#curriculumItem")))
         for node in nodes:
@@ -1030,6 +1049,7 @@ def main(argv=None):
     (docs / "people.html").write_text(
         people_mod.people_page(rows, base, people, builders, unknown, curriculum, PAGE_CSS), encoding="utf-8")
     (docs / "people.ttl").write_text(people_mod.people_graph(g, base).serialize(format="turtle"), encoding="utf-8")
+    (docs / "origins.html").write_text(origins_mod.page(rows, origins, caretakers, PAGE_CSS), encoding="utf-8")
     fill_index_numbers(docs, rows, flow, st)
     own = own_uri_problems(g, base, docs)
     if own[1]:
