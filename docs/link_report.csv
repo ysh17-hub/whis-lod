@@ -31,7 +31,7 @@ kind,url,id,status,ok,note,checked
 出典,https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-40.pdf,WHIS-JP-011,200,1,,2027-01-02
 出典,https://www.maff.go.jp/j/nousin/sekkei/museum/m_kakuti/26_iruka/index.html,WHIS-JP-012,200,1,,2027-01-02
 出典,https://www.mlit.go.jp/common/001140232.pdf,WHIS-JP-012,200,1,,2027-01-02
-出典,https://www.pref.aichi.jp/uploaded/attachment/275757.pdf,WHIS-JP-012,302,1,,2027-01-02
+出典,https://www.pref.aichi.jp/uploaded/attachment/275757.pdf,WHIS-JP-012,403,0,,2027-01-02
 出典,https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-41.pdf,WHIS-JP-012,200,1,,2027-01-02
 出典,https://www.pref.osaka.lg.jp/senshunm/gyoumu/kumedaike.html,WHIS-JP-013,200,1,,2027-01-02
 出典,https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-46.pdf,WHIS-JP-013,200,1,,2027-01-02
@@ -54,9 +54,8 @@ kind,url,id,status,ok,note,checked
 出典,https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/052/570/pamphlet.pdf,WHIS-JP-021,200,1,,2027-01-02
 出典,https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-39.pdf,WHIS-JP-022,200,1,,2027-01-02
 出典,https://www.mlit.go.jp/river/basic_info/jigyo_keikaku/gaiyou/seibi/pdf/yahagigawa-5-05.pdf,WHIS-JP-023,200,1,,2027-01-02
-出典,https://www.pref.aichi.jp/uploaded/attachment/489986.pdf,WHIS-JP-023,302,1,,2027-01-02
 出典,https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-42.pdf,WHIS-JP-023,200,1,,2027-01-02
-出典,https://www.pref.aichi.jp/soshiki/nochi-keikaku/meijiyousui-sekaikanngaisisetuisan.html,WHIS-JP-023,302,1,,2027-01-02
+出典,https://www.pref.aichi.jp/soshiki/nochi-keikaku/meijiyousui-sekaikanngaisisetuisan.html,WHIS-JP-023,302,0,転送がくり返され、行き先を確かめられない,2027-01-02
 出典,https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-45.pdf,WHIS-JP-024,200,1,,2027-01-02
 出典,https://www.pref.mie.lg.jp/TOPICS/m0023900007.htm,WHIS-JP-024,200,1,,2027-01-02
 出典,https://www.maff.go.jp/chushi/nouson/kangai.html,WHIS-JP-025,200,1,,2027-01-02
@@ -72,7 +71,7 @@ kind,url,id,status,ok,note,checked
 出典,https://www.pref.tochigi.lg.jp/g07/sekaikangaishisetuisan.html,WHIS-JP-029,200,1,,2027-01-02
 出典,https://www.maff.go.jp/j/nousin/sekkei/museum/m_bunka/jyuuyou5/index.html,WHIS-JP-029,200,1,,2027-01-02
 出典,https://www.env.go.jp/water/junkan/case2/pdf/42.pdf,WHIS-JP-029,200,1,,2027-01-02
-出典,https://www.pref.aichi.jp/soshiki/nochi-keikaku/muromatubara-sekaikangaisisetuisan.html,WHIS-JP-030,302,1,,2027-01-02
+出典,https://www.pref.aichi.jp/soshiki/nochi-keikaku/muromatubara-sekaikangaisisetuisan.html,WHIS-JP-030,302,0,転送がくり返され、行き先を確かめられない,2027-01-02
 出典,https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-43.pdf,WHIS-JP-030,200,1,,2027-01-02
 出典,https://www.maff.go.jp/j/nousin/sekkei/museum/m_bunka/yuukei8/index.html,WHIS-JP-031,200,1,,2027-01-02
 出典,https://www.maff.go.jp/j/nousin/sekkei/museum/m_bunka/yuukei7/index.html,WHIS-JP-031,200,1,,2027-01-02
