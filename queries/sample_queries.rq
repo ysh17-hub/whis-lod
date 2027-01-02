@@ -57,3 +57,12 @@ SELECT ?pref (COUNT(?s) AS ?n) WHERE {
 #   OPTIONAL { ?c whis:caretakerEvidence ?evidence }
 #   FILTER(LANG(?origin) = "ja" && LANG(?care) = "ja")
 # } GROUP BY ?origin ?care ?evidence ORDER BY ?origin DESC(?n)
+
+# --- Q8: 工期の短い順（facts.html の図のもと） ---
+# SELECT ?name ?part ?months ?quote ?source WHERE {
+#   ?s <https://schema.org/name> ?name ; whis:sourcedValue ?v .
+#   ?v whis:valueKind whis:kind-duration ; <http://www.w3.org/1999/02/22-rdf-syntax-ns#value> ?months ;
+#      whis:quotation ?quote ; <http://purl.org/dc/terms/source> ?source .
+#   OPTIONAL { ?v whis:valuePart ?part }
+#   FILTER(LANG(?name) = "ja")
+# } ORDER BY ?months
