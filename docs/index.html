@@ -21,7 +21,7 @@
  "@type": "Dataset",
  "name": "世界かんがい施設遺産（日本）Linked Open Data",
  "alternateName": "World Heritage Irrigation Structures in Japan as Linked Open Data",
- "description": "国際かんがい排水委員会（ICID）が2014〜2026年に登録した日本の世界かんがい施設遺産60施設を、すべての行に出典URLをつけた Linked Open Data（RDF/Turtle・JSON-LD・GeoJSON・CSV）として公開したデータセットです。造った人とその役割、代表地点の座標と標高、Wikidata・AGROVOC・学習指導要領LOD・農地取引価格LOD とのつながり、写真（Wikimedia Commons）を含みます。",
+ "description": "国際かんがい排水委員会（ICID）が2014〜2026年に登録した日本の世界かんがい施設遺産60施設を、すべての行に出典URLをつけた Linked Open Data（RDF/Turtle・JSON-LD・GeoJSON・CSV）として公開したデータセットです。造った人とその役割、始めた人といま守っている人、代表地点の座標と標高、Wikidata・AGROVOC・学習指導要領LOD・農地取引価格LOD とのつながり、写真（Wikimedia Commons）を含みます。",
  "url": "https://ysh17-hub.github.io/whis-lod/",
  "sameAs": "https://github.com/ysh17-hub/whis-lod",
  "license": "https://creativecommons.org/licenses/by/4.0/",
@@ -112,6 +112,12 @@
   #who .one p { margin: 0; line-height: 1.85; }
   #who a { color: var(--mizu); text-underline-offset: 3px; }
   #who a.btn { color: #fff; }
+  /* 始めた人と守る人 */
+  #kept { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 14px clamp(28px, 4vw, 64px); padding: 44px clamp(16px, 3vw, 44px); background: var(--mizu); color: #fff; }
+  #kept h2 { font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", "Noto Serif JP", serif; font-weight: 600; font-size: clamp(25px, 2.7vw, 42px); line-height: 1.5; margin: 0; }
+  #kept h2 span { display: inline-block; }
+  #kept p { font-size: 16px; line-height: 1.95; margin: 0 0 10px; max-width: 38em; }
+  #kept a { color: #fff; font-weight: 600; text-underline-offset: 4px; }
   /* 使い方 */
   #uses { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 36px clamp(28px, 4vw, 64px); padding: 44px clamp(16px, 3vw, 44px) 48px; }
   #uses h2 { font-size: 19px; margin: 0 0 6px; }
@@ -162,7 +168,7 @@
   footer a { margin-right: 10px; }
   @media (max-width: 800px) { .pimg { width: 200px; height: 110px; } }
   @media (max-width: 800px) {
-    #hero, #who, #uses { grid-template-columns: minmax(0, 1fr); }
+    #hero, #who, #kept, #uses { grid-template-columns: minmax(0, 1fr); }
     #who { padding-top: 32px; }
     #who .one { grid-template-columns: minmax(0, 1fr); }
     #hero figure { order: -1; min-height: 0; }
@@ -177,13 +183,13 @@
 </style>
 </head>
 <body>
-<nav id="top" aria-label="このサイトのページ"><b>世界かんがい施設遺産（日本）</b><a href="#app">地図</a><a href="people.html">造った人</a><a href="watersystems.html">水系でみる</a><a href="sparql.html">SPARQLで調べる</a><a href="quality.html">検証レポート</a><a href="ontology.html">語彙</a><a href="en.html" lang="en">English</a><a href="https://github.com/ysh17-hub/whis-lod">GitHub</a></nav>
+<nav id="top" aria-label="このサイトのページ"><b>世界かんがい施設遺産（日本）</b><a href="#app">地図</a><a href="people.html">造った人</a><a href="origins.html">始めた人と守る人</a><a href="watersystems.html">水系でみる</a><a href="sparql.html">SPARQLで調べる</a><a href="quality.html">検証レポート</a><a href="ontology.html">語彙</a><a href="en.html" lang="en">English</a><a href="https://github.com/ysh17-hub/whis-lod">GitHub</a></nav>
 <main>
 <section id="hero">
   <div class="say">
     <h1><span class="l">日本の田畑を支えてきた、</span><span class="l"><span data-n="facilities">60</span>の水の遺産</span></h1>
     <p>用水路、ため池、堰など、建設から100年以上たつ歴史的なかんがい施設を、国際かんがい排水委員会（ICID）が認定したものが「世界かんがい施設遺産」です。日本の施設は世界で最も多く、2025年10月の時点で200施設のうち56施設でした（<a href="https://www.maff.go.jp/kanto/syo_an/seikatsu/tenji/attach/pdf/tokubetutennji7-10.pdf">関東農政局の資料</a>）。</p>
-    <p>ところが農林水産省の<a href="https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-8.pdf">手引き</a>には「世間一般からの認知度は低く」とあります。そこで、国や自治体などの資料<span data-n="sources">170</span>件を1施設ずつ読み、場所、年代、水源、そして造った人を、出典つきの地図とデータにしました。</p>
+    <p>ところが農林水産省の<a href="https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-8.pdf">手引き</a>には「世間一般からの認知度は低く」とあります。そこで、国や自治体などの資料<span data-n="sources">186</span>件を1施設ずつ読み、場所、年代、水源、そして造った人を、出典つきの地図とデータにしました。</p>
     <p class="go"><a class="btn" href="#app">地図でさがす</a><a href="#data">データを使う</a></p>
   </div>
   <figure>
@@ -194,8 +200,8 @@
 <section id="who" aria-labelledby="whoh">
   <div>
     <h2 id="whoh">だれが、この水を引いたのか</h2>
-    <p>資料を1施設ずつ読むと、<span data-n="facilities">60</span>施設のうち<span data-n="named">49</span>施設で、造った人の名前が見つかりました。藩主や武士だけでなく、村の名主、商人、農民もいます。</p>
-    <p>計画した人、工事をした人、あとから直した人。<span data-n="persons">73</span>人と<span data-n="orgs">1</span>つの藩を、時代の順に並べました。都道府県で選べるので、地元の先人をさがせます。</p>
+    <p>資料を1施設ずつ読むと、<span data-n="facilities">60</span>施設のうち<span data-n="named">50</span>施設で、造った人の名前が見つかりました。藩主や武士だけでなく、村の名主、商人、農民もいます。</p>
+    <p>計画した人、工事をした人、あとから直した人。<span data-n="persons">75</span>人と<span data-n="orgs">2</span>つの藩を、時代の順に並べました。都道府県で選べるので、地元の先人をさがせます。</p>
     <p style="margin-top:20px"><a class="btn" href="people.html">水をひいた人びとを見る</a></p>
   </div>
   <div>
@@ -203,6 +209,12 @@
     <div class="one"><h3><a href="people.html#WHIS-P-073">中条右近太夫</a></h3><p>嶺田の農民。用水の計画が聞き入れられず、幕府に直接訴えた。用水は造られることになったが、直訴の罪で処刑された。（<a href="resource/WHIS-JP-058.html">小笠地域かんがい用水群</a>、静岡県）</p></div>
     <div class="one"><h3><a href="people.html#WHIS-P-033">都築弥厚</a></h3><p>反対にあいながら5年かけて台地を測量し、幕府に願い出た。実現を見ずに亡くなり、その志を<a href="people.html#WHIS-P-034">岡本兵松</a>と<a href="people.html#WHIS-P-035">伊豫田与八郎</a>が継いだ。（<a href="resource/WHIS-JP-023.html">明治用水</a>、愛知県）</p></div>
   </div>
+</section>
+<section id="kept" aria-labelledby="kepth">
+  <h2 id="kepth"><span>殿さまが始めた用水を、</span><span>いまは地元が守る</span></h2>
+  <div><p>藩や幕府、国の側が始めた遺産は<span data-n="ruler">23</span>施設。そのうち少なくとも<span data-n="rulerkept">18</span>施設は、いま農家や地元の団体が守っています。</p>
+  <p>最初に言い出したのが、地元の人だった遺産もあります。始めた人がわかる<span data-n="known">43</span>施設のうち、<span data-n="local">19</span>施設です。</p>
+  <p><a href="origins.html"><span data-n="facilities">60</span>施設の始まりと今をくらべる</a></p></div>
 </section>
 <section id="uses" aria-label="使い方">
   <div>
