@@ -140,11 +140,11 @@ ONTOLOGY_TERMS = [
     ("caretakerEvidence", "文字列", "根拠の種類。記載＝資料に管理している（所有している・手入れしている）と書いてある。問い合わせ先＝資料の問い合わせ先か申請者になっているだけ。"),
     ("SourcedValue", "クラス", "資料に書かれた数字。1つの数字と1つの出典の組。資料によって数字が違うときは、どちらも残す。"),
     ("sourcedValue", "SourcedValue", "その施設について資料に書かれた数字。値（rdf:value）・単位（qudt:unit、QUDT の URI）・種類・いつの値か・引用・出典を、つないだ先に書く。"),
-    ("valueKind", "SKOS の概念", "数字の種類（始めた年・できた年・工期・長さ・働いた人・かんがい面積・貯水量）。年は xsd:gYear、ほかは xsd:decimal。働いた人の単位は「人」（延べ）。"),
+    ("valueKind", "SKOS の概念", "数字の種類（始めた年・できた年・工期・長さ・働いた人・かんがい面積・貯水量）。年は xsd:gYear、ほかは xsd:decimal。働いた人の単位は「人」で、多くは延べの数。"),
     ("valueTime", "SKOS の概念", "いつの値か（いま・造ったころ・昔・計画）。資料から決められないときは付けない。"),
     ("valuePart", "文字列", "施設のどの部分の値か（例：幹線水路、淡河川疏水）。付いていなければ全体の値。"),
     ("quotation", "文字列", "出典の文の短い抜き書き。"),
-    ("checkedBy", "文字列", "確かめ方。本文＝抜き書きが出典の本文にあることをプログラムで確かめた。画像＝目で読んだ。消失＝公開元から消えた資料。"),
+    ("checkedBy", "文字列", "確かめ方。本文＝抜き書きが出典の本文にあることをプログラムで確かめた。画像＝文字が画像になっているなどでプログラムでは照合できず、生成AIが読み取って、文字認識などで確かめ直した。消失＝公開元から消えた資料。"),
     ("checkedOn", "xsd:date", "確かめた日。"),
 ]
 
@@ -599,7 +599,7 @@ def quality_page(rows, base, terrain, addr, imgs, g, today, st, farmland, own):
                            f"いま守る側がわかる施設 {n - st['care_unknown']}/{n}（資料に記載 {n - st['care_unknown'] - st['contact']}、問い合わせ先から {st['contact']}）",
          "全施設に根拠と出典。わからないものは「不明」と記録し、問い合わせ先になっているだけのものは分けて数える。分け方は作成者の判断で、origins.html に1施設ずつ根拠を書いた"),
         ("資料に書かれた数字", f"{st['facts']} 件（{st['facts_fac']} 施設、資料 {len(st['fact_sources'])} 件）。抜き書きが出典の本文にあることをプログラムで確かめたもの {st['fact_text']} 件、"
-                           f"目で読んだもの {st['fact_image']} 件、公開元から消えた資料のもの {st['fact_lost']} 件。資料どうしで数字が違うところ {st['fact_conflicts']} か所（{st['fact_conflict_fac']} 施設）は、どちらも残した",
+                           f"画像などから生成AIが読み取り、文字認識などで確かめ直したもの {st['fact_image']} 件、公開元から消えた資料のもの {st['fact_lost']} 件。資料どうしで数字が違うところ {st['fact_conflicts']} か所（{st['fact_conflict_fac']} 施設）は、どちらも残した",
          "scripts/check_facts.py が出典を1つずつ取ってきて、抜き書きと照らし合わせる（2027-01-02）。施設の表のかんがい面積と建設年に、この数字の裏づけがないと公開されない"),
         ("農地取引価格LOD", f"{len(farmland)}/{n} 施設。このうち農地の取引価格 {sum(1 for v in farmland.values() if v[0]['median_price_yen_per_10a'])} 施設、"
                          f"米の値 {sum(1 for v in farmland.values() if v[0]['rice_people_ratio'])} 施設",

@@ -175,10 +175,27 @@ class TestBuilders(unittest.TestCase):
         self.assertEqual(fp.span({"lo": 1560, "hi": 2400, "calc": False}), "130〜200年")
         self.assertEqual(fp.span({"lo": 12, "hi": 12, "calc": True}), "約1年")
 
+    def test_sources_that_disagree_are_shown_as_a_range(self):
+        # 曽代用水：工期は「10年」、年の差は 1663〜1669年の6年。幅で示し、食い違いの表にも載せる
+        import facts_page as fp
+        facts = conv.load_rows(str(ROOT / "data" / "facts.csv"))
+        w = [w for w in fp.works(facts) if w["id"] == "WHIS-JP-011"]
+        self.assertEqual([fp.span(x) for x in w], ["6〜10年"])
+        self.assertIn(("WHIS-JP-011", "工期", "", ""), [k for k, _ in fp.conflicts(facts)])
+        # 「延べ」は、資料にそう書いてあるときだけ付ける
+        for f in facts:
+            if f["unit"] == "人":
+                self.assertEqual(fp.show(f).startswith("延べ"), "延べ" in f["quote_ja"], f["quote_ja"])
+
     def test_quotation_check_ignores_only_notation(self):
         import check_facts
         self.assertEqual(check_facts.normalize("延⻑ ８，５００ｍ の水路、"), check_facts.normalize("延長8,500mの水路"))
         self.assertNotEqual(check_facts.normalize("8,500m"), check_facts.normalize("8,600m"))
+        # 画像に付いた説明文（alt）も照合に使い、本文の文は切れない
+        page = '<p>長さは<b>5</b>km<img src="a.png" alt="今も約652ヘクタール">です</p>'.encode()
+        text = check_facts.normalize(check_facts.text_of(page, ""))
+        self.assertIn("長さは5kmです", text)
+        self.assertIn("今も約652ヘクタール", text)
 
     def test_origins_and_caretakers_are_valid(self):
         import origins_page

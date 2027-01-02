@@ -23,7 +23,7 @@ KINDS = {
     "できた年": ("complete", "year completed or opened", "年", "", "完成した年、造られた年、使い始めた年。"),
     "工期": ("duration", "construction period", "か月", "MO", "工事にかかった期間。資料の「3年半」は42か月のように、月に直した。"),
     "長さ": ("length", "length", "km", "KiloM", "水路・トンネル・堰の長さ。"),
-    "働いた人": ("workers", "labour (cumulative number of people)", "人", "NUM", "工事で働いた人の延べの数。"),
+    "働いた人": ("workers", "labour (number of people)", "人", "NUM", "工事で働いた人の数。多くは延べの数で、資料が延べと書いているかは引用でわかる。"),
     "かんがい面積": ("area", "irrigated area", "ha", "HA", "水を引いている（いた）田畑の広さ。"),
     "貯水量": ("storage", "storage capacity", "m3", "M3", "ため池にためられる水の量。"),
 }
@@ -35,7 +35,7 @@ WHENS = {
 }
 CHECKED = {
     "本文": "引用が出典の本文にあることを、プログラムで確かめた",
-    "画像": "文字が画像になっている資料か、プログラムでは取れない資料なので、目で読んだ",
+    "画像": "文字が画像になっている資料か、プログラムでは取れない資料。生成AIが読み取り、文字認識などで確かめ直した",
     "消失": "公開元から消えた資料",
 }
 REWORK = re.compile("築き直し|改修|付け替え|まとめる")     # はじめて造った工事ではないもの
@@ -102,8 +102,15 @@ def validate(rows, facts):
     return problems
 
 
+def years_differ(ps):
+    """同じ工事の、資料に書かれた工期と、始めた年・できた年の差が、1年より違うか（曽代用水：「10年」と 1663〜1669年）。"""
+    v = {k: [num(f) for f in ps if f["kind"] == k] for k in ("始めた年", "できた年", "工期")}
+    return all(v.values()) and min(abs(d / 12 - (b - a)) for d in v["工期"] for a in v["始めた年"] for b in v["できた年"]) > 1
+
+
 def works(facts):
-    """工期のわかる工事を、短い順に並べる。資料に工期がなければ、始めた年とできた年の差を使う（calc）。"""
+    """工期のわかる工事を、短い順に並べる。資料に工期がなければ、始めた年とできた年の差を使う（calc）。
+    資料の工期と年の差が1年より違うときは、両方を端にした幅で示す。"""
     out = []
     for i, fs in by_id(facts).items():
         parts = defaultdict(list)
@@ -114,7 +121,11 @@ def works(facts):
             got = [f for f in ps if f["kind"] == "工期"]
             years = {k: sorted(num(f) for f in ps if f["kind"] == k) for k in ("始めた年", "できた年")}
             if got:
-                out.append({"id": i, "part": part, "lo": min(map(num, got)), "hi": max(map(num, got)), "calc": False, "facts": got})
+                m = [num(f) for f in got]
+                if years_differ(ps):
+                    m.append(12 * (years["できた年"][-1] - years["始めた年"][0]))
+                    got = got + [f for f in ps if f["kind"] in years]
+                out.append({"id": i, "part": part, "lo": min(m), "hi": max(m), "calc": False, "facts": got})
             elif years["始めた年"] and years["できた年"] and years["できた年"][-1] > years["始めた年"][0]:
                 m = 12 * (years["できた年"][-1] - years["始めた年"][0])
                 out.append({"id": i, "part": part, "lo": m, "hi": m, "calc": True,
@@ -133,7 +144,13 @@ def conflicts(facts):
         v = [num(f) for f in fs]
         if max(v) > min(v) if fs[0]["unit"] == "年" else max(v) > 1.1 * min(v):
             out.append((key, sorted(fs, key=num)))
-    return out
+    parts = defaultdict(list)
+    for f in facts:
+        parts[(f["id"], f["part_ja"])].append(f)
+    for (i, part), ps in parts.items():
+        if years_differ(ps):
+            out.append(((i, "工期", part, ""), [f for f in ps if f["kind"] in ("始めた年", "できた年", "工期")]))
+    return sorted(out, key=lambda x: x[0][0])
 
 
 def changes(facts):
@@ -170,7 +187,8 @@ def show(f):
     if u == "か月":
         return months(v)
     if u == "人":
-        return f"延べ{v // 10000}万人" if v % 10000 == 0 else f"延べ{v // 10000}万{v % 10000:,}人" if v > 10000 else f"延べ{v:,}人"
+        n = f"{v // 10000}万" + (f"{v % 10000:,}" if v % 10000 else "") if v >= 10000 else f"{v:,}"
+        return ("延べ" if "延べ" in f["quote_ja"] else "") + n + "人"
     if u == "m3":
         return (f"{v // 10000:,}万m³" if v % 10000 == 0 else f"{v:,}m³")
     return f"{v}年" if u == "年" else f"{v:,}{u}"
@@ -208,8 +226,8 @@ def add_to_graph(g, base, facts):
         (W.valueTime, "いつの値か（SKOS の概念。いま、造ったころ、昔、計画）", "when the figure applies (SKOS concept)"),
         (W.valuePart, "施設のどの部分の値か（空なら全体）", "which part of the structure the figure is about"),
         (W.quotation, "出典の文の短い抜き書き", "short quotation from the source"),
-        (W.checkedBy, "確かめ方（本文＝引用が出典の本文にあることをプログラムで確かめた、画像＝目で読んだ、消失＝公開元から消えた資料）",
-         "how the quotation was checked: by program, by eye, or source no longer online"),
+        (W.checkedBy, "確かめ方（本文＝引用が出典の本文にあることをプログラムで確かめた、画像＝生成AIが画像などから読み取り、文字認識などで確かめ直した、消失＝公開元から消えた資料）",
+         "how the quotation was checked: matched by program, read from an image by AI and re-checked with OCR or a second reading, or source no longer online"),
         (W.checkedOn, "確かめた日", "date checked"),
     ]:
         g.add((prop, RDF.type, RDF.Property))
@@ -259,7 +277,7 @@ def facility_html(r, facts):
     trs = ""
     for f in fs:
         sub = "、".join(x for x in [f["part_ja"], f["when_ja"]] if x)
-        how = "" if f["checked"] == "本文" else f"　<small>（{'画像などを目で読んだ' if f['checked'] == '画像' else '公開元から消えた資料'}）</small>"
+        how = "" if f["checked"] == "本文" else f"　<small>（{'画像などから読み取り' if f['checked'] == '画像' else '公開元から消えた資料'}）</small>"
         trs += (f'<tr id="fact-{e(f["no"])}"><th>{e(f["kind"])}' + (f'<br><small>{e(sub)}</small>' if sub else "") + '</th>'
                 f'<td><b>{e(show(f))}</b>　「{e(f["quote_ja"])}」{how}<br><small>{src(f)}</small></td></tr>')
     return (f'<h2>資料に書かれた数字</h2><table>{trs}</table>'
@@ -375,11 +393,11 @@ def page(rows, facts, page_css):
 <p>面積は、同じ用水でも「造ったころ」と「いま」で大きく違います。資料のなかで混ざりやすいので、このデータでは、いつの値かを分けて記録しました。両方がわかる施設はこのとおりです。</p>
 <div class="wide"><table><tr><th>施設</th><th>昔</th><th>いま</th><th>昔とくらべて</th></tr>{ch}</table></div>
 <h2>同じ用水なのに、資料で数字が違う</h2>
-<p>国や自治体の資料どうしでも、数字が合わないことがあります。年が違うか、値が1割より違うところが{st['fact_conflicts']}か所ありました。どちらが正しいかは、ここでは決めていません。どちらも消さずに、出典をつけて残しました。</p>
+<p>国や自治体の資料どうしでも、数字が合わないことがあります。年が違うところ、値が1割より違うところ、工期が始めた年・できた年と合わないところは、合わせて{st['fact_conflicts']}か所ありました。どちらが正しいかは、ここでは決めていません。どちらも消さずに、出典をつけて残しました。</p>
 <div class="wide"><table><tr><th>施設</th><th>何の数字か</th><th>資料の数字</th></tr>{cf}</table></div>
 <h2>数字の集め方</h2>
 <p>国や自治体などの資料{len(st['fact_sources'])}件から、{st['facts_fac']}施設の{st['facts']}の数字を集めました。1つの数字ごとに、資料の言葉の短い抜き書きと出典をつけています。</p>
-<p>そのうち{st['fact_text']}は、抜き書きが出典の本文にあることをプログラムで確かめました（<a href="https://github.com/ysh17-hub/whis-lod/blob/main/scripts/check_facts.py">check_facts.py</a>。だれでも同じ確かめ方ができます）。{st['fact_image']}は、文字が画像になっているなどの理由で、目で読んだものです。{st['fact_lost']}は、公開元から消えた資料の数字です。資料の読み取りと下書きには生成AI（Claude）を使いました。</p>
+<p>そのうち{st['fact_text']}は、抜き書きが出典の本文にあることをプログラムで確かめました（<a href="https://github.com/ysh17-hub/whis-lod/blob/main/scripts/check_facts.py">check_facts.py</a>。だれでも同じ確かめ方ができます）。{st['fact_image']}は、文字が画像になっているなどの理由で、この方法では確かめられません。生成AI（Claude）が読み取ったあと、文字認識（OCR）などでもう一度確かめました。{st['fact_lost']}は、公開元から消えた資料の数字です。ほかの数字も、資料の読み取りと下書きには生成AIを使っています。</p>
 <div class="wide"><table><tr><th>数字の種類</th><th>数字の数</th><th>施設の数</th><th>説明</th></tr>{kinds}</table></div>
 <h2>データ</h2>
 <p><a href="facts.csv">facts.csv</a>。RDF では、施設のURIから <code>whis:sourcedValue</code> でたどれます（<a href="whis_japan.ttl">Turtle</a>、<a href="ontology.html#valueKindScheme">語彙</a>）。単位は <a href="https://qudt.org/">QUDT</a> の URI です。<a href="sparql.html">SPARQL の画面</a>の例からも、工期の表を出せます。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
