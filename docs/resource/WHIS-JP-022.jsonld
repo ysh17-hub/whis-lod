@@ -45,7 +45,7 @@
   "http://www.w3.org/2000/01/rdf-schema#comment": [
    {
     "@language": "ja",
-    "@value": "7つの幹線用水路の総称、総延長74km。起源は奈良時代、江戸時代に合口。かんがい面積1,997ha（農林水産省の施設概要。約2,000haとする資料もある）"
+    "@value": "7つの幹線用水路の総称、総延長は22km（農林水産省の施設概要）。74kmとする資料もあった（いまは公開されていない）。起源は奈良時代、江戸時代に合口。かんがい面積1,997ha（農林水産省の施設概要。約2,000haとする資料もある）"
    }
   ],
   "http://www.w3.org/2000/01/rdf-schema#label": [
@@ -198,6 +198,14 @@
     "@value": "足羽川頭首工"
    }
   ],
+  "https://w3id.org/whis-lod/ontology#sourcedValue": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-022#fact-1"
+   },
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-022#fact-2"
+   }
+  ],
   "https://w3id.org/whis-lod/ontology#waterSource": [
    {
     "@id": "http://www.wikidata.org/entity/Q3307289"
@@ -241,6 +249,119 @@
   "https://w3id.org/whis-lod/ontology#caretakerType": [
    {
     "@id": "https://w3id.org/whis-lod/ontology#care-farmers"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-022#fact-1",
+  "@type": [
+   "https://w3id.org/whis-lod/ontology#SourcedValue"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-39.pdf"
+   }
+  ],
+  "http://qudt.org/schema/qudt/unit": [
+   {
+    "@id": "http://qudt.org/vocab/unit/KiloM"
+   }
+  ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#value": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#decimal",
+    "@value": "22.0"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "7本の幹線水路の合計：長さ 22km"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#checkedBy": [
+   {
+    "@language": "ja",
+    "@value": "本文"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#checkedOn": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#date",
+    "@value": "2027-01-02"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#quotation": [
+   {
+    "@language": "ja",
+    "@value": "総延長22km"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#valueKind": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#kind-length"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#valuePart": [
+   {
+    "@language": "ja",
+    "@value": "7本の幹線水路の合計"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-022#fact-2",
+  "@type": [
+   "https://w3id.org/whis-lod/ontology#SourcedValue"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-39.pdf"
+   }
+  ],
+  "http://qudt.org/schema/qudt/unit": [
+   {
+    "@id": "http://qudt.org/vocab/unit/HA"
+   }
+  ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#value": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#decimal",
+    "@value": "1997.0"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "かんがい面積 1,997ha（いま）"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#checkedBy": [
+   {
+    "@language": "ja",
+    "@value": "本文"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#checkedOn": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#date",
+    "@value": "2027-01-02"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#quotation": [
+   {
+    "@language": "ja",
+    "@value": "1,997haの広大な農地をかんがい"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#valueKind": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#kind-area"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#valueTime": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#time-now"
    }
   ]
  },

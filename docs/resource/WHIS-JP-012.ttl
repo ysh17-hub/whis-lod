@@ -2,6 +2,8 @@
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix res: <https://w3id.org/whis-lod/resource/> .
 @prefix schema: <https://schema.org/> .
@@ -15,14 +17,16 @@ res:WHIS-JP-012 a whis:HeritageIrrigationStructure ;
         "入鹿池"@ja ;
     dcterms:identifier "WHIS-JP-012" ;
     dcterms:isPartOf <https://w3id.org/whis-lod/dataset> ;
-    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html>,
+    dcterms:source <https://www.maff.go.jp/j/nousin/bousai/bousai_saigai/b_tameike/pdf/toku_syoku_aichi_irukaike.pdf>,
+        <https://www.maff.go.jp/j/nousin/bousai/tameike/t_tohyo/pdf/023_aiti.pdf>,
+        <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html>,
         <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-41.pdf>,
         <https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf>,
         <https://www.maff.go.jp/j/nousin/sekkei/museum/m_kakuti/26_iruka/index.html>,
         <https://www.mlit.go.jp/common/001140232.pdf>,
         <https://www.pref.aichi.jp/uploaded/attachment/275757.pdf> ;
     geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-012#geometry> ;
-    rdfs:comment "かんがい面積は資料で異なる（国交省資料：水田約600ha／農水省ため池百選：1,300ha）ため空欄。貯水量15,187,000m3（愛知県）"@ja ;
+    rdfs:comment "かんがい面積は628ha（農林水産省のため池の資料）。国土交通省の資料では約600ha。ため池百選の紹介文は「水田1,300haを潤し続けています」と書いているが、いつの値か書かれていないため採らなかった。貯水量15,187,000m3（愛知県）"@ja ;
     rdfs:seeAlso <https://ja.wikipedia.org/wiki/%E5%85%A5%E9%B9%BF%E6%B1%A0> ;
     owl:sameAs wd:Q927013 ;
     wgs84:lat 35.342505 ;
@@ -47,6 +51,7 @@ res:WHIS-JP-012 a whis:HeritageIrrigationStructure ;
     whis:facilityCategory whis:type-tameike ;
     whis:facilityType "ため池"@ja ;
     whis:farmlandArea <https://lod.furrow.land/id/area/23215> ;
+    whis:irrigatedArea 628.0 ;
     whis:managedBy "入鹿用水土地改良区"@ja ;
     whis:origin <https://w3id.org/whis-lod/resource/WHIS-JP-012#origin> ;
     whis:pointAddress "愛知県犬山市字池底"@ja ;
@@ -57,6 +62,12 @@ res:WHIS-JP-012 a whis:HeritageIrrigationStructure ;
     whis:prefectureCode "JP-23" ;
     whis:registeredYear "2015"^^xsd:gYear ;
     whis:representativePoint "入鹿池"@ja ;
+    whis:sourcedValue <https://w3id.org/whis-lod/resource/WHIS-JP-012#fact-1>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-012#fact-2>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-012#fact-3>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-012#fact-4>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-012#fact-5>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-012#fact-6> ;
     whis:waterSource wd:Q2747208 ;
     whis:waterSourceName "五条川（上流を堰き止め）"@ja .
 
@@ -77,6 +88,69 @@ res:WHIS-JP-012 a whis:HeritageIrrigationStructure ;
     whis:caretakerEvidence "記載"@ja ;
     whis:caretakerName "入鹿用水土地改良区"@ja ;
     whis:caretakerType whis:care-farmers .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-012#fact-1> a whis:SourcedValue ;
+    rdfs:label "できた年 1633年"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-41.pdf> ;
+    rdf:value "1633"^^xsd:gYear ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "1633年に入鹿池が建設された"@ja ;
+    whis:valueKind whis:kind-complete .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-012#fact-2> a whis:SourcedValue ;
+    rdfs:label "かんがい面積 600ha（いま）"@ja ;
+    dcterms:source <https://www.mlit.go.jp/common/001140232.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/HA> ;
+    rdf:value 600.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "水田約600ha"@ja ;
+    whis:valueKind whis:kind-area ;
+    whis:valueTime whis:time-now .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-012#fact-3> a whis:SourcedValue ;
+    rdfs:label "かんがい面積 628ha（いま）"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/bousai/bousai_saigai/b_tameike/pdf/toku_syoku_aichi_irukaike.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/HA> ;
+    rdf:value 628.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "628ha"@ja ;
+    whis:valueKind whis:kind-area ;
+    whis:valueTime whis:time-now .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-012#fact-4> a whis:SourcedValue ;
+    rdfs:label "かんがい面積 1,300ha"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/bousai/tameike/t_tohyo/pdf/023_aiti.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/HA> ;
+    rdf:value 1300.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "水田1,300haを潤し続けています"@ja ;
+    whis:valueKind whis:kind-area .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-012#fact-5> a whis:SourcedValue ;
+    rdfs:label "貯水量 1,680万m³（いま）"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/sekkei/museum/m_kakuti/26_iruka/index.html> ;
+    qudt:unit <http://qudt.org/vocab/unit/M3> ;
+    rdf:value 16800000.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "容積1,680万立方メートル"@ja ;
+    whis:valueKind whis:kind-storage ;
+    whis:valueTime whis:time-now .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-012#fact-6> a whis:SourcedValue ;
+    rdfs:label "貯水量 15,187,000m³（いま）"@ja ;
+    dcterms:source <https://www.pref.aichi.jp/uploaded/attachment/275757.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/M3> ;
+    rdf:value 15187000.0 ;
+    whis:checkedBy "画像"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "貯水量 15,187,000 m3"@ja ;
+    whis:valueKind whis:kind-storage ;
+    whis:valueTime whis:time-now .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-012#geometry> a geo:Geometry ;
     rdfs:label "入鹿池の代表地点の座標"@ja ;

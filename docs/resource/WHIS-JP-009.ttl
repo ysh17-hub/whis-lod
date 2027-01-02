@@ -2,6 +2,8 @@
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix res: <https://w3id.org/whis-lod/resource/> .
 @prefix schema: <https://schema.org/> .
@@ -15,13 +17,14 @@ res:WHIS-JP-009 a whis:HeritageIrrigationStructure ;
         "通潤用水"@ja ;
     dcterms:identifier "WHIS-JP-009" ;
     dcterms:isPartOf <https://w3id.org/whis-lod/dataset> ;
-    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html>,
+    dcterms:source <https://www.jsce.or.jp/library/open/proc/maglist2/00897/2010/pdf/B61B.pdf>,
+        <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html>,
         <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-54.pdf>,
         <https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf>,
         <https://www.maff.go.jp/j/nousin/sekkei/museum/m_bunka/jyuuyou1/index.html>,
         <https://www.maff.go.jp/j/pr/aff/1608/mf_topics03.html> ;
     geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-009#geometry> ;
-    rdfs:comment "日本最大の石造アーチ水路橋『通潤橋』を含む。通潤橋は170haの農地を潤す（農林水産省）。用水全体のかんがい面積は公的資料で確認できないため空欄"@ja ;
+    rdfs:comment "日本最大の石造アーチ水路橋『通潤橋』を含む。通潤橋の完成は1854年（国土交通省）。笹原川の取水堰から水を引く（土木学会の論文）。かんがい面積は資料で異なる（農林水産省：通潤橋が170haの農地を潤す／土木学会の論文：受益面積約118ha）ため空欄"@ja ;
     rdfs:seeAlso <https://ja.wikipedia.org/wiki/%E9%80%9A%E6%BD%A4%E7%94%A8%E6%B0%B4> ;
     owl:sameAs wd:Q17238532 ;
     wgs84:lat 32.681667 ;
@@ -51,7 +54,15 @@ res:WHIS-JP-009 a whis:HeritageIrrigationStructure ;
     whis:pointMunicipality <http://data.e-stat.go.jp/lod/sac/C43447-20050211> ;
     whis:prefectureCode "JP-43" ;
     whis:registeredYear "2014"^^xsd:gYear ;
-    whis:representativePoint "通潤橋"@ja .
+    whis:representativePoint "通潤橋"@ja ;
+    whis:sourcedValue <https://w3id.org/whis-lod/resource/WHIS-JP-009#fact-1>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-009#fact-2>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-009#fact-3>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-009#fact-4>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-009#fact-5>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-009#fact-6> ;
+    whis:waterSource wd:Q11602505 ;
+    whis:waterSourceName "笹原川"@ja .
 
 <https://commons.wikimedia.org/wiki/File:Tsujyunkyo.jpg> a schema:ImageObject ;
     schema:about wd:Q17238532 ;
@@ -69,6 +80,67 @@ res:WHIS-JP-009 a whis:HeritageIrrigationStructure ;
     dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-54.pdf> ;
     rdfs:comment "問い合わせ先は町。守っている団体は、調べた資料ではわからない。"@ja ;
     whis:caretakerType whis:care-unknown .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-009#fact-1> a whis:SourcedValue ;
+    rdfs:label "始めた年 1853年"@ja ;
+    dcterms:source <https://www.jsce.or.jp/library/open/proc/maglist2/00897/2010/pdf/B61B.pdf> ;
+    rdf:value "1853"^^xsd:gYear ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "1853年(嘉永6)に通潤用水建設事業が開始"@ja ;
+    whis:valueKind whis:kind-start .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-009#fact-2> a whis:SourcedValue ;
+    rdfs:label "通潤橋：できた年 1854年"@ja ;
+    dcterms:source <https://www.mlit.go.jp/tochimizushigen/mizsei/mizusato/shichoson/kyushu/yabe.htm> ;
+    rdf:value "1854"^^xsd:gYear ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "嘉永7年(1854年)"@ja ;
+    whis:valueKind whis:kind-complete ;
+    whis:valuePart "通潤橋"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-009#fact-3> a whis:SourcedValue ;
+    rdfs:label "できた年 1855年"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-54.pdf> ;
+    rdf:value "1855"^^xsd:gYear ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "1855年に通潤用水が建設された"@ja ;
+    whis:valueKind whis:kind-complete .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-009#fact-4> a whis:SourcedValue ;
+    rdfs:label "かんがい面積 100ha（造ったころ）"@ja ;
+    dcterms:source <https://www.mlit.go.jp/tochimizushigen/mizsei/mizusato/shichoson/kyushu/yabe.htm> ;
+    qudt:unit <http://qudt.org/vocab/unit/HA> ;
+    rdf:value 100.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "100haの棚田を開き"@ja ;
+    whis:valueKind whis:kind-area ;
+    whis:valueTime whis:time-then .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-009#fact-5> a whis:SourcedValue ;
+    rdfs:label "かんがい面積 170ha（いま）"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/sekkei/museum/m_bunka/jyuuyou1/index.html> ;
+    qudt:unit <http://qudt.org/vocab/unit/HA> ;
+    rdf:value 170.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "現在も170haの農地を潤す"@ja ;
+    whis:valueKind whis:kind-area ;
+    whis:valueTime whis:time-now .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-009#fact-6> a whis:SourcedValue ;
+    rdfs:label "かんがい面積 118ha（いま）"@ja ;
+    dcterms:source <https://www.jsce.or.jp/library/open/proc/maglist2/00897/2010/pdf/B61B.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/HA> ;
+    rdf:value 118.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "受益面積は約118ha"@ja ;
+    whis:valueKind whis:kind-area ;
+    whis:valueTime whis:time-now .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-009#geometry> a geo:Geometry ;
     rdfs:label "通潤用水の代表地点の座標"@ja ;

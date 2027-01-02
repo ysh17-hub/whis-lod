@@ -128,7 +128,7 @@
   "http://www.w3.org/2000/01/rdf-schema#comment": [
    {
     "@language": "ja",
-    "@value": "開削で約5,000haの新田（東北農政局）。登録区間は北楯頭首工〜二俣分水工4.9km"
+    "@value": "開削で約5,000haの新田（東北農政局）。登録区間は北楯頭首工〜二俣分水工4.9km。開削した水路は約10km、工期は4か月（農林水産省の施設概要）。いまのかんがい面積は資料になく空欄"
    }
   ],
   "http://www.w3.org/2000/01/rdf-schema#label": [
@@ -301,6 +301,20 @@
     "@value": "北楯頭首工"
    }
   ],
+  "https://w3id.org/whis-lod/ontology#sourcedValue": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-032#fact-1"
+   },
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-032#fact-2"
+   },
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-032#fact-3"
+   },
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-032#fact-4"
+   }
+  ],
   "https://w3id.org/whis-lod/ontology#waterSource": [
    {
     "@id": "http://www.wikidata.org/entity/Q11598238"
@@ -350,6 +364,210 @@
   "https://w3id.org/whis-lod/ontology#caretakerType": [
    {
     "@id": "https://w3id.org/whis-lod/ontology#care-prefecture"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-032#fact-1",
+  "@type": [
+   "https://w3id.org/whis-lod/ontology#SourcedValue"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-28.pdf"
+   }
+  ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#value": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#gYear",
+    "@value": "1612"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "始めた年 1612年"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#checkedBy": [
+   {
+    "@language": "ja",
+    "@value": "本文"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#checkedOn": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#date",
+    "@value": "2027-01-02"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#quotation": [
+   {
+    "@language": "ja",
+    "@value": "1612年に着工した"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#valueKind": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#kind-start"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-032#fact-2",
+  "@type": [
+   "https://w3id.org/whis-lod/ontology#SourcedValue"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-28.pdf"
+   }
+  ],
+  "http://qudt.org/schema/qudt/unit": [
+   {
+    "@id": "http://qudt.org/vocab/unit/MO"
+   }
+  ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#value": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#decimal",
+    "@value": "4.0"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "工期 4か月"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#checkedBy": [
+   {
+    "@language": "ja",
+    "@value": "本文"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#checkedOn": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#date",
+    "@value": "2027-01-02"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#quotation": [
+   {
+    "@language": "ja",
+    "@value": "わずか4ヶ月で完成"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#valueKind": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#kind-duration"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-032#fact-3",
+  "@type": [
+   "https://w3id.org/whis-lod/ontology#SourcedValue"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-28.pdf"
+   }
+  ],
+  "http://qudt.org/schema/qudt/unit": [
+   {
+    "@id": "http://qudt.org/vocab/unit/KiloM"
+   }
+  ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#value": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#decimal",
+    "@value": "10.0"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "長さ 10km"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#checkedBy": [
+   {
+    "@language": "ja",
+    "@value": "本文"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#checkedOn": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#date",
+    "@value": "2027-01-02"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#quotation": [
+   {
+    "@language": "ja",
+    "@value": "約10kmの開削工事"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#valueKind": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#kind-length"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-032#fact-4",
+  "@type": [
+   "https://w3id.org/whis-lod/ontology#SourcedValue"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-28.pdf"
+   }
+  ],
+  "http://qudt.org/schema/qudt/unit": [
+   {
+    "@id": "http://qudt.org/vocab/unit/HA"
+   }
+  ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#value": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#decimal",
+    "@value": "5000.0"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "かんがい面積 5,000ha（造ったころ）"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#checkedBy": [
+   {
+    "@language": "ja",
+    "@value": "本文"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#checkedOn": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#date",
+    "@value": "2027-01-02"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#quotation": [
+   {
+    "@language": "ja",
+    "@value": "約5,000haの新田開発"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#valueKind": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#kind-area"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#valueTime": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#time-then"
    }
   ]
  },

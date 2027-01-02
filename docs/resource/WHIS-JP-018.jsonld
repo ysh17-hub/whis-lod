@@ -44,6 +44,9 @@
    },
    {
     "@id": "https://www.pref.yamanashi.jp/documents/63240/kouki3_p2-3.pdf"
+   },
+   {
+    "@id": "https://www.pref.yamanashi.jp/water/megumi/rekishibunka/seki.html"
    }
   ],
   "http://www.opengis.net/ont/geosparql#hasGeometry": [
@@ -54,7 +57,7 @@
   "http://www.w3.org/2000/01/rdf-schema#comment": [
    {
     "@language": "ja",
-    "@value": "関東農政局資料に約1,000年前とある。かんがい面積は資料で異なる（山梨県「月見里農業紀行」：約480ha／北杜市の資料：約550ha）ため空欄"
+    "@value": "西暦900年から1000年頃にかけて開削された（北杜市）。川俣川の上流を水源とし、吐竜の滝の水も取り込む（山梨県）。かんがい面積は資料で異なる（山梨県「月見里農業紀行」：約480ha／北杜市の資料：約550ha）ため空欄"
    }
   ],
   "http://www.w3.org/2000/01/rdf-schema#label": [
@@ -112,6 +115,12 @@
    {
     "@language": "ja",
     "@value": "村山六ヶ村堰疏水"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#builtPeriod": [
+   {
+    "@language": "ja",
+    "@value": "1,000年前に建設"
    }
   ],
   "https://w3id.org/whis-lod/ontology#caretaking": [
@@ -189,6 +198,29 @@
     "@language": "ja",
     "@value": "東沢頭首工（東沢取水口）"
    }
+  ],
+  "https://w3id.org/whis-lod/ontology#sourcedValue": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-018#fact-1"
+   },
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-018#fact-2"
+   },
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-018#fact-3"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#waterSource": [
+   {
+    "@language": "ja",
+    "@value": "川俣川"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#waterSourceName": [
+   {
+    "@language": "ja",
+    "@value": "川俣川"
+   }
   ]
  },
  {
@@ -222,6 +254,169 @@
   "https://w3id.org/whis-lod/ontology#caretakerType": [
    {
     "@id": "https://w3id.org/whis-lod/ontology#care-farmers"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-018#fact-1",
+  "@type": [
+   "https://w3id.org/whis-lod/ontology#SourcedValue"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.city.hokuto.yamanashi.jp/fs/4/2/1/9/8/8/_/_2_______________.pdf"
+   }
+  ],
+  "http://qudt.org/schema/qudt/unit": [
+   {
+    "@id": "http://qudt.org/vocab/unit/KiloM"
+   }
+  ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#value": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#decimal",
+    "@value": "16.0"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "長さ 16km"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#checkedBy": [
+   {
+    "@language": "ja",
+    "@value": "本文"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#checkedOn": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#date",
+    "@value": "2027-01-02"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#quotation": [
+   {
+    "@language": "ja",
+    "@value": "全長約16kmの水利施設"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#valueKind": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#kind-length"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-018#fact-2",
+  "@type": [
+   "https://w3id.org/whis-lod/ontology#SourcedValue"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.city.hokuto.yamanashi.jp/fs/4/2/1/9/8/8/_/_2_______________.pdf"
+   }
+  ],
+  "http://qudt.org/schema/qudt/unit": [
+   {
+    "@id": "http://qudt.org/vocab/unit/HA"
+   }
+  ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#value": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#decimal",
+    "@value": "550.0"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "かんがい面積 550ha（いま）"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#checkedBy": [
+   {
+    "@language": "ja",
+    "@value": "本文"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#checkedOn": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#date",
+    "@value": "2027-01-02"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#quotation": [
+   {
+    "@language": "ja",
+    "@value": "農地約550haと集落を潤す"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#valueKind": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#kind-area"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#valueTime": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#time-now"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-018#fact-3",
+  "@type": [
+   "https://w3id.org/whis-lod/ontology#SourcedValue"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.pref.yamanashi.jp/documents/63240/kouki3_p2-3.pdf"
+   }
+  ],
+  "http://qudt.org/schema/qudt/unit": [
+   {
+    "@id": "http://qudt.org/vocab/unit/HA"
+   }
+  ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#value": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#decimal",
+    "@value": "480.0"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "かんがい面積 480ha（いま）"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#checkedBy": [
+   {
+    "@language": "ja",
+    "@value": "画像"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#checkedOn": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#date",
+    "@value": "2027-01-02"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#quotation": [
+   {
+    "@language": "ja",
+    "@value": "約480ha"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#valueKind": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#kind-area"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#valueTime": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#time-now"
    }
   ]
  },

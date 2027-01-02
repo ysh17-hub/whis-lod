@@ -2,6 +2,8 @@
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix res: <https://w3id.org/whis-lod/resource/> .
 @prefix schema: <https://schema.org/> .
@@ -28,6 +30,7 @@ res:WHIS-JP-047 a whis:HeritageIrrigationStructure ;
         wd:Q122723 ;
     schema:name "Yukawa Irrigation Canal"@en,
         "井川用水"@ja ;
+    whis:builtPeriod "約800年前から存在（1316年の絵図に描かれている）"@ja ;
     whis:caretaking <https://w3id.org/whis-lod/resource/WHIS-JP-047#care> ;
     whis:facilityCategory whis:type-canal ;
     whis:facilityType "水路"@ja ;
@@ -41,6 +44,7 @@ res:WHIS-JP-047 a whis:HeritageIrrigationStructure ;
     whis:prefectureCode "JP-27" ;
     whis:registeredYear "2022"^^xsd:gYear ;
     whis:representativePoint "慈眼院境内の水路"@ja ;
+    whis:sourcedValue <https://w3id.org/whis-lod/resource/WHIS-JP-047#fact-1> ;
     whis:waterSource "樫井川"@ja ;
     whis:waterSourceName "樫井川"@ja .
 
@@ -51,6 +55,16 @@ res:WHIS-JP-047 a whis:HeritageIrrigationStructure ;
     dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-62.pdf> ;
     rdfs:comment "問い合わせ先は市。守っている団体は、調べた資料ではわからない。"@ja ;
     whis:caretakerType whis:care-unknown .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-047#fact-1> a whis:SourcedValue ;
+    rdfs:label "長さ 2.9km"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-62.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/KiloM> ;
+    rdf:value 2.9 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "約2.9キロメートルの用水路"@ja ;
+    whis:valueKind whis:kind-length .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-047#geometry> a geo:Geometry ;
     rdfs:label "井川用水の代表地点の座標"@ja ;

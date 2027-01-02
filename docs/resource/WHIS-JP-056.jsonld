@@ -69,6 +69,9 @@
   ],
   "http://purl.org/dc/terms/source": [
    {
+    "@id": "https://committees.jsce.or.jp/heritage/node/247"
+   },
+   {
     "@id": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html"
    },
    {
@@ -78,6 +81,12 @@
   "http://www.opengis.net/ont/geosparql#hasGeometry": [
    {
     "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-056#geometry"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#comment": [
+   {
+    "@language": "ja",
+    "@value": "大小21本の用水路。1663〜1924年に造られ、いまも2,562haの水田を潤す（農林水産省の施設概要）。明正井路は緒方川から取水（土木学会）"
    }
   ],
   "http://www.w3.org/2000/01/rdf-schema#label": [
@@ -142,6 +151,18 @@
     "@value": "竹田のかんがい用水群"
    }
   ],
+  "https://w3id.org/whis-lod/ontology#builtYear": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#gYear",
+    "@value": "1663"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#builtYearBasis": [
+   {
+    "@language": "ja",
+    "@value": "城原井路の築造（21本の用水路のうち、資料に年がある最も古いもの。明正井路は1924年）"
+   }
+  ],
   "https://w3id.org/whis-lod/ontology#caretaking": [
    {
     "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-056#care"
@@ -171,6 +192,12 @@
   "https://w3id.org/whis-lod/ontology#farmlandArea": [
    {
     "@id": "https://lod.furrow.land/id/area/44208"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#irrigatedArea": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#decimal",
+    "@value": "2562.0"
    }
   ],
   "https://w3id.org/whis-lod/ontology#origin": [
@@ -221,6 +248,43 @@
     "@language": "ja",
     "@value": "城原井路の神田頭首工"
    }
+  ],
+  "https://w3id.org/whis-lod/ontology#sourcedValue": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-056#fact-1"
+   },
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-056#fact-2"
+   },
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-056#fact-3"
+   },
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-056#fact-4"
+   },
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-056#fact-5"
+   },
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-056#fact-6"
+   },
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-056#fact-7"
+   },
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-056#fact-8"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#waterSource": [
+   {
+    "@id": "http://www.wikidata.org/entity/Q3594042"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#waterSourceName": [
+   {
+    "@language": "ja",
+    "@value": "大野川の上流"
+   }
   ]
  },
  {
@@ -248,6 +312,447 @@
   "https://w3id.org/whis-lod/ontology#caretakerType": [
    {
     "@id": "https://w3id.org/whis-lod/ontology#care-unknown"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-056#fact-1",
+  "@type": [
+   "https://w3id.org/whis-lod/ontology#SourcedValue"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://committees.jsce.or.jp/heritage/node/247"
+   }
+  ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#value": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#gYear",
+    "@value": "1917"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "明正井路：始めた年 1917年"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#checkedBy": [
+   {
+    "@language": "ja",
+    "@value": "本文"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#checkedOn": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#date",
+    "@value": "2027-01-02"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#quotation": [
+   {
+    "@language": "ja",
+    "@value": "1917(大正6)年11月"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#valueKind": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#kind-start"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#valuePart": [
+   {
+    "@language": "ja",
+    "@value": "明正井路"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-056#fact-2",
+  "@type": [
+   "https://w3id.org/whis-lod/ontology#SourcedValue"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-23.pdf"
+   }
+  ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#value": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#gYear",
+    "@value": "1663"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "城原井路：できた年 1663年"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#checkedBy": [
+   {
+    "@language": "ja",
+    "@value": "画像"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#checkedOn": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#date",
+    "@value": "2027-01-02"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#quotation": [
+   {
+    "@language": "ja",
+    "@value": "城原(きばる)井路(1663年築造)"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#valueKind": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#kind-complete"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#valuePart": [
+   {
+    "@language": "ja",
+    "@value": "城原井路"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-056#fact-3",
+  "@type": [
+   "https://w3id.org/whis-lod/ontology#SourcedValue"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://committees.jsce.or.jp/heritage/node/247"
+   }
+  ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#value": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#gYear",
+    "@value": "1924"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "明正井路：できた年 1924年"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#checkedBy": [
+   {
+    "@language": "ja",
+    "@value": "本文"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#checkedOn": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#date",
+    "@value": "2027-01-02"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#quotation": [
+   {
+    "@language": "ja",
+    "@value": "1924(大正13)年6月"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#valueKind": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#kind-complete"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#valuePart": [
+   {
+    "@language": "ja",
+    "@value": "明正井路"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-056#fact-4",
+  "@type": [
+   "https://w3id.org/whis-lod/ontology#SourcedValue"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-23.pdf"
+   }
+  ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#value": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#gYear",
+    "@value": "1914"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "富士緒井路：できた年 1914年"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#checkedBy": [
+   {
+    "@language": "ja",
+    "@value": "画像"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#checkedOn": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#date",
+    "@value": "2027-01-02"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#quotation": [
+   {
+    "@language": "ja",
+    "@value": "富士緒(ふじお)井路(1914年築造)"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#valueKind": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#kind-complete"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#valuePart": [
+   {
+    "@language": "ja",
+    "@value": "富士緒井路"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-056#fact-5",
+  "@type": [
+   "https://w3id.org/whis-lod/ontology#SourcedValue"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-23.pdf"
+   }
+  ],
+  "http://qudt.org/schema/qudt/unit": [
+   {
+    "@id": "http://qudt.org/vocab/unit/KiloM"
+   }
+  ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#value": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#decimal",
+    "@value": "130.0"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "城原井路（支線も合わせた総延長）：長さ 130km"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#checkedBy": [
+   {
+    "@language": "ja",
+    "@value": "画像"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#checkedOn": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#date",
+    "@value": "2027-01-02"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#quotation": [
+   {
+    "@language": "ja",
+    "@value": "総延長が約130km"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#valueKind": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#kind-length"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#valuePart": [
+   {
+    "@language": "ja",
+    "@value": "城原井路（支線も合わせた総延長）"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-056#fact-6",
+  "@type": [
+   "https://w3id.org/whis-lod/ontology#SourcedValue"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-23.pdf"
+   }
+  ],
+  "http://qudt.org/schema/qudt/unit": [
+   {
+    "@id": "http://qudt.org/vocab/unit/KiloM"
+   }
+  ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#value": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#decimal",
+    "@value": "175.0"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "明正井路（総延長）：長さ 175km"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#checkedBy": [
+   {
+    "@language": "ja",
+    "@value": "画像"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#checkedOn": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#date",
+    "@value": "2027-01-02"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#quotation": [
+   {
+    "@language": "ja",
+    "@value": "総延長約175km"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#valueKind": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#kind-length"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#valuePart": [
+   {
+    "@language": "ja",
+    "@value": "明正井路（総延長）"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-056#fact-7",
+  "@type": [
+   "https://w3id.org/whis-lod/ontology#SourcedValue"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-23.pdf"
+   }
+  ],
+  "http://qudt.org/schema/qudt/unit": [
+   {
+    "@id": "http://qudt.org/vocab/unit/KiloM"
+   }
+  ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#value": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#decimal",
+    "@value": "14.2"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "富士緒井路の幹線水路：長さ 14.2km"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#checkedBy": [
+   {
+    "@language": "ja",
+    "@value": "画像"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#checkedOn": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#date",
+    "@value": "2027-01-02"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#quotation": [
+   {
+    "@language": "ja",
+    "@value": "幹線水路は14.2km"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#valueKind": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#kind-length"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#valuePart": [
+   {
+    "@language": "ja",
+    "@value": "富士緒井路の幹線水路"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-056#fact-8",
+  "@type": [
+   "https://w3id.org/whis-lod/ontology#SourcedValue"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-23.pdf"
+   }
+  ],
+  "http://qudt.org/schema/qudt/unit": [
+   {
+    "@id": "http://qudt.org/vocab/unit/HA"
+   }
+  ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#value": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#decimal",
+    "@value": "2562.0"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "21本の用水路の合計：かんがい面積 2,562ha（いま）"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#checkedBy": [
+   {
+    "@language": "ja",
+    "@value": "画像"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#checkedOn": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#date",
+    "@value": "2027-01-02"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#quotation": [
+   {
+    "@language": "ja",
+    "@value": "現在も2,562haの水田に用水を供給"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#valueKind": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#kind-area"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#valuePart": [
+   {
+    "@language": "ja",
+    "@value": "21本の用水路の合計"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#valueTime": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#time-now"
    }
   ]
  },

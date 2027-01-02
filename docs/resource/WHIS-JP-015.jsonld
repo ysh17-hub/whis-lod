@@ -264,6 +264,25 @@
     "@language": "ja",
     "@value": "大堰頭首工"
    }
+  ],
+  "https://w3id.org/whis-lod/ontology#sourcedValue": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-015#fact-1"
+   },
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-015#fact-2"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#waterSource": [
+   {
+    "@id": "http://www.wikidata.org/entity/Q11550788"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#waterSourceName": [
+   {
+    "@language": "ja",
+    "@value": "江合川"
+   }
   ]
  },
  {
@@ -303,6 +322,108 @@
   "https://w3id.org/whis-lod/ontology#caretakerType": [
    {
     "@id": "https://w3id.org/whis-lod/ontology#care-farmers"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-015#fact-1",
+  "@type": [
+   "https://w3id.org/whis-lod/ontology#SourcedValue"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.pref.miyagi.jp/soshiki/nosonshin/uchikawa.html"
+   }
+  ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#value": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#gYear",
+    "@value": "1591"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "できた年 1591年"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#checkedBy": [
+   {
+    "@language": "ja",
+    "@value": "本文"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#checkedOn": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#date",
+    "@value": "2027-01-02"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#quotation": [
+   {
+    "@language": "ja",
+    "@value": "約400年前の1591年"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#valueKind": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#kind-complete"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-015#fact-2",
+  "@type": [
+   "https://w3id.org/whis-lod/ontology#SourcedValue"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-27.pdf"
+   }
+  ],
+  "http://qudt.org/schema/qudt/unit": [
+   {
+    "@id": "http://qudt.org/vocab/unit/HA"
+   }
+  ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#value": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#decimal",
+    "@value": "3300.0"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "かんがい面積 3,300ha（いま）"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#checkedBy": [
+   {
+    "@language": "ja",
+    "@value": "本文"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#checkedOn": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#date",
+    "@value": "2027-01-02"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#quotation": [
+   {
+    "@language": "ja",
+    "@value": "3,300haの農地をかんがい"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#valueKind": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#kind-area"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#valueTime": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#time-now"
    }
   ]
  },

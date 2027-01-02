@@ -2,6 +2,8 @@
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix res: <https://w3id.org/whis-lod/resource/> .
 @prefix schema: <https://schema.org/> .
@@ -19,7 +21,8 @@ res:WHIS-JP-052 a whis:HeritageIrrigationStructure ;
         <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html>,
         <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-15.pdf>,
         <https://www.pref.miyagi.jp/documents/18449/nndayori35.pdf>,
-        <https://www.pref.miyagi.jp/soshiki/nh-sgsin-ns/minamihara-mizumonogatari.html> ;
+        <https://www.pref.miyagi.jp/soshiki/nh-sgsin-ns/minamihara-mizumonogatari.html>,
+        <https://www.pref.miyagi.jp/soshiki/nh-sgsin-ns/minamihara-tech.html> ;
     geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-052#geometry> ;
     rdfs:comment "約380年前。水路1,880m（うち隧道1,330m）。問い合わせ先：大崎市産業経済部農村環境整備課。管理者は大崎市の広報（2024年10月号）の維持管理の記載による。かんがい面積は資料で異なる（宮城県：水田約13ha（2023年）／宮城県北部地方振興事務所：農地約25ha（2024年））ため空欄"@ja ;
     owl:sameAs wd:Q142918345 ;
@@ -48,7 +51,13 @@ res:WHIS-JP-052 a whis:HeritageIrrigationStructure ;
     whis:pointMunicipality <http://data.e-stat.go.jp/lod/sac/C04215-20190201> ;
     whis:prefectureCode "JP-04" ;
     whis:registeredYear "2024"^^xsd:gYear ;
-    whis:representativePoint "取水堰・取入口"@ja .
+    whis:representativePoint "取水堰・取入口"@ja ;
+    whis:sourcedValue <https://w3id.org/whis-lod/resource/WHIS-JP-052#fact-1>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-052#fact-2>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-052#fact-3>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-052#fact-4> ;
+    whis:waterSource "東遠鈴沢、ワカタチ沢（大谷川の支流）"@ja ;
+    whis:waterSourceName "東遠鈴沢、ワカタチ沢（大谷川の支流）"@ja .
 
 <https://lod.furrow.land/id/area/04215> rdfs:label "大崎市"@ja .
 
@@ -61,6 +70,49 @@ res:WHIS-JP-052 a whis:HeritageIrrigationStructure ;
     whis:caretakerEvidence "記載"@ja ;
     whis:caretakerName "地元の住民"@ja ;
     whis:caretakerType whis:care-residents .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-052#fact-1> a whis:SourcedValue ;
+    rdfs:label "長さ 1.88km"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-15.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/KiloM> ;
+    rdf:value 1.88 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "用水路1,880m"@ja ;
+    whis:valueKind whis:kind-length .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-052#fact-2> a whis:SourcedValue ;
+    rdfs:label "トンネル：長さ 1.33km"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-15.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/KiloM> ;
+    rdf:value 1.33 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "隧道1,330m"@ja ;
+    whis:valueKind whis:kind-length ;
+    whis:valuePart "トンネル"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-052#fact-3> a whis:SourcedValue ;
+    rdfs:label "かんがい面積 13ha（いま）"@ja ;
+    dcterms:source <https://www.pref.miyagi.jp/soshiki/nh-sgsin-ns/minamihara-mizumonogatari.html> ;
+    qudt:unit <http://qudt.org/vocab/unit/HA> ;
+    rdf:value 13.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "約13haの地域の水田を潤しています"@ja ;
+    whis:valueKind whis:kind-area ;
+    whis:valueTime whis:time-now .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-052#fact-4> a whis:SourcedValue ;
+    rdfs:label "かんがい面積 25ha（いま）"@ja ;
+    dcterms:source <https://www.pref.miyagi.jp/documents/18449/nndayori35.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/HA> ;
+    rdf:value 25.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "約25haの農地に用水を供給"@ja ;
+    whis:valueKind whis:kind-area ;
+    whis:valueTime whis:time-now .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-052#geometry> a geo:Geometry ;
     rdfs:label "南原穴堰の代表地点の座標"@ja ;

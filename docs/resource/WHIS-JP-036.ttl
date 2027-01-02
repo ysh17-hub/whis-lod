@@ -2,6 +2,8 @@
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix res: <https://w3id.org/whis-lod/resource/> .
 @prefix schema: <https://schema.org/> .
@@ -21,7 +23,7 @@ res:WHIS-JP-036 a whis:HeritageIrrigationStructure ;
         <https://www.maff.go.jp/kanto/syo_an/seikatsu/tenji/attach/pdf/tokubetutennji-22.pdf>,
         <https://www.pref.ibaraki.jp/nourinsuisan/nokeikaku/kikaku/20190904zikkokubori.html> ;
     geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-036#geometry> ;
-    rdfs:comment "約13km。かんがい面積は約78ha（茨城県）"@ja ;
+    rdfs:comment "約13km。かんがい面積は約78ha（茨城県）。集水域の異なる2つの沢をつないで水源にした（農林水産省の施設概要）。沢の名前は資料にない"@ja ;
     owl:sameAs wd:Q142918145 ;
     wgs84:lat 36.773771 ;
     wgs84:long 140.688412 ;
@@ -50,7 +52,11 @@ res:WHIS-JP-036 a whis:HeritageIrrigationStructure ;
     whis:pointMunicipality <http://data.e-stat.go.jp/lod/sac/C08215-19981001> ;
     whis:prefectureCode "JP-08" ;
     whis:registeredYear "2019"^^xsd:gYear ;
-    whis:representativePoint "十石堀（十石堀親水公園）"@ja .
+    whis:representativePoint "十石堀（十石堀親水公園）"@ja ;
+    whis:sourcedValue <https://w3id.org/whis-lod/resource/WHIS-JP-036#fact-1>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-036#fact-2>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-036#fact-3>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-036#fact-4> .
 
 <https://lod.furrow.land/id/area/08215> rdfs:label "北茨城市"@ja .
 
@@ -63,6 +69,46 @@ res:WHIS-JP-036 a whis:HeritageIrrigationStructure ;
     whis:caretakerEvidence "記載"@ja ;
     whis:caretakerName "十石堀維持管理協議会"@ja ;
     whis:caretakerType whis:care-residents .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-036#fact-1> a whis:SourcedValue ;
+    rdfs:label "できた年 1669年"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-29.pdf> ;
+    rdf:value "1669"^^xsd:gYear ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "1669年、沼田主計を中心として"@ja ;
+    whis:valueKind whis:kind-complete .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-036#fact-2> a whis:SourcedValue ;
+    rdfs:label "工期 6か月"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-29.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/MO> ;
+    rdf:value 6.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "わずか半年間で建設"@ja ;
+    whis:valueKind whis:kind-duration .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-036#fact-3> a whis:SourcedValue ;
+    rdfs:label "長さ 13km"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-29.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/KiloM> ;
+    rdf:value 13.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "約13kmの用水路"@ja ;
+    whis:valueKind whis:kind-length .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-036#fact-4> a whis:SourcedValue ;
+    rdfs:label "かんがい面積 78ha（いま）"@ja ;
+    dcterms:source <https://www.pref.ibaraki.jp/nourinsuisan/nokeikaku/kikaku/20190904zikkokubori.html> ;
+    qudt:unit <http://qudt.org/vocab/unit/HA> ;
+    rdf:value 78.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "約78haの水田に用水を供給"@ja ;
+    whis:valueKind whis:kind-area ;
+    whis:valueTime whis:time-now .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-036#geometry> a geo:Geometry ;
     rdfs:label "十石堀の代表地点の座標"@ja ;

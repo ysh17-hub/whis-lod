@@ -2,6 +2,8 @@
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix res: <https://w3id.org/whis-lod/resource/> .
 @prefix schema: <https://schema.org/> .
@@ -55,6 +57,11 @@ res:WHIS-JP-019 a whis:HeritageIrrigationStructure ;
     whis:prefectureCode "JP-20" ;
     whis:registeredYear "2016"^^xsd:gYear ;
     whis:representativePoint "拾ヶ堰"@ja ;
+    whis:sourcedValue <https://w3id.org/whis-lod/resource/WHIS-JP-019#fact-1>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-019#fact-2>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-019#fact-3>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-019#fact-4>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-019#fact-5> ;
     whis:waterSource wd:Q11444998 ;
     whis:waterSourceName "奈良井川"@ja .
 
@@ -68,6 +75,55 @@ res:WHIS-JP-019 a whis:HeritageIrrigationStructure ;
     whis:caretakerEvidence "記載"@ja ;
     whis:caretakerName "長野県拾ケ堰土地改良区"@ja ;
     whis:caretakerType whis:care-farmers .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-019#fact-1> a whis:SourcedValue ;
+    rdfs:label "始めた年 1816年"@ja ;
+    dcterms:source <https://www.city.azumino.nagano.jp/site/yukari/2296.html> ;
+    rdf:value "1816"^^xsd:gYear ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "1816年(文化13)2月に着工、5月に竣工"@ja ;
+    whis:valueKind whis:kind-start .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-019#fact-2> a whis:SourcedValue ;
+    rdfs:label "できた年 1816年"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-33.pdf> ;
+    rdf:value "1816"^^xsd:gYear ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "1816年に開削された用水路"@ja ;
+    whis:valueKind whis:kind-complete .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-019#fact-3> a whis:SourcedValue ;
+    rdfs:label "工期 3か月"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-33.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/MO> ;
+    rdf:value 3.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "3カ月という驚異的な短期間で完成"@ja ;
+    whis:valueKind whis:kind-duration .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-019#fact-4> a whis:SourcedValue ;
+    rdfs:label "長さ 15km"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-33.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/KiloM> ;
+    rdf:value 15.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "延長約15kmの水路工事"@ja ;
+    whis:valueKind whis:kind-length .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-019#fact-5> a whis:SourcedValue ;
+    rdfs:label "かんがい面積 958ha（いま）"@ja ;
+    dcterms:source <https://www.pref.nagano.lg.jp/nochi/documents/20161109press.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/HA> ;
+    rdf:value 958.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "かんがい面積:958ha"@ja ;
+    whis:valueKind whis:kind-area ;
+    whis:valueTime whis:time-now .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-019#geometry> a geo:Geometry ;
     rdfs:label "拾ヶ堰の代表地点の座標"@ja ;

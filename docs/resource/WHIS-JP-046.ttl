@@ -2,6 +2,8 @@
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix res: <https://w3id.org/whis-lod/resource/> .
 @prefix schema: <https://schema.org/> .
@@ -16,8 +18,10 @@ res:WHIS-JP-046 a whis:HeritageIrrigationStructure ;
     dcterms:identifier "WHIS-JP-046" ;
     dcterms:isPartOf <https://w3id.org/whis-lod/dataset> ;
     dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html>,
-        <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-7.pdf> ;
+        <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-7.pdf>,
+        <https://www.maff.go.jp/kanto/syo_an/seikatsu/tenji/attach/pdf/tokubetutnejir5-8.pdf> ;
     geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-046#geometry> ;
+    rdfs:comment "かんがい面積は1,504ha（関東農政局の展示資料）。1590年にできたころは2,000haの水田を潤した（農林水産省の施設概要）"@ja ;
     owl:sameAs wd:Q142918293 ;
     wgs84:lat 34.777834 ;
     wgs84:long 137.835546 ;
@@ -40,7 +44,7 @@ res:WHIS-JP-046 a whis:HeritageIrrigationStructure ;
     whis:facilityCategory whis:type-canal ;
     whis:facilityType "水路"@ja ;
     whis:farmlandArea <https://lod.furrow.land/id/area/22211> ;
-    whis:irrigatedArea 2000.0 ;
+    whis:irrigatedArea 1504.0 ;
     whis:managedBy "寺谷用水土地改良区"@ja ;
     whis:origin <https://w3id.org/whis-lod/resource/WHIS-JP-046#origin> ;
     whis:pointAddress "静岡県磐田市寺谷"@ja ;
@@ -51,6 +55,11 @@ res:WHIS-JP-046 a whis:HeritageIrrigationStructure ;
     whis:prefectureCode "JP-22" ;
     whis:registeredYear "2022"^^xsd:gYear ;
     whis:representativePoint "大圦樋跡（寺谷用水取水口碑）"@ja ;
+    whis:sourcedValue <https://w3id.org/whis-lod/resource/WHIS-JP-046#fact-1>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-046#fact-2>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-046#fact-3>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-046#fact-4>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-046#fact-5> ;
     whis:waterSource wd:Q13667 ;
     whis:waterSourceName "天竜川"@ja .
 
@@ -65,6 +74,57 @@ res:WHIS-JP-046 a whis:HeritageIrrigationStructure ;
     whis:caretakerEvidence "記載"@ja ;
     whis:caretakerName "寺谷用水土地改良区と水利組合"@ja ;
     whis:caretakerType whis:care-farmers .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-046#fact-1> a whis:SourcedValue ;
+    rdfs:label "できた年 1590年"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-7.pdf> ;
+    rdf:value "1590"^^xsd:gYear ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "1590年に完成し"@ja ;
+    whis:valueKind whis:kind-complete .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-046#fact-2> a whis:SourcedValue ;
+    rdfs:label "工期 2年"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-7.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/MO> ;
+    rdf:value 24.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "着手から完成まで2年を要し"@ja ;
+    whis:valueKind whis:kind-duration .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-046#fact-3> a whis:SourcedValue ;
+    rdfs:label "長さ 12km"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-7.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/KiloM> ;
+    rdf:value 12.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "延長12kmの水路"@ja ;
+    whis:valueKind whis:kind-length .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-046#fact-4> a whis:SourcedValue ;
+    rdfs:label "かんがい面積 2,000ha（造ったころ）"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-7.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/HA> ;
+    rdf:value 2000.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "2,000haの水田を潤した"@ja ;
+    whis:valueKind whis:kind-area ;
+    whis:valueTime whis:time-then .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-046#fact-5> a whis:SourcedValue ;
+    rdfs:label "かんがい面積 1,504ha（いま）"@ja ;
+    dcterms:source <https://www.maff.go.jp/kanto/syo_an/seikatsu/tenji/attach/pdf/tokubetutnejir5-8.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/HA> ;
+    rdf:value 1504.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "1,504ha寺谷用水土地改良区"@ja ;
+    whis:valueKind whis:kind-area ;
+    whis:valueTime whis:time-now .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-046#geometry> a geo:Geometry ;
     rdfs:label "寺谷用水の代表地点の座標"@ja ;

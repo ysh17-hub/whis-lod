@@ -4,9 +4,6 @@
 @prefix whis: <https://w3id.org/whis-lod/ontology#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-whis:dimension-provenance a dqv:Dimension ;
-    skos:prefLabel "来歴"@ja .
-
 whis:metric-address-link-coverage a dqv:Metric ;
     skos:definition "住所LODの IRI がある施設の数÷施設の数"@ja ;
     skos:prefLabel "住所LODにつないだ代表地点の割合"@ja ;
@@ -66,6 +63,18 @@ whis:metric-elevation-agreement a dqv:Metric ;
     skos:prefLabel "標高が国土地理院の標高表示と一致した割合"@ja ;
     dqv:expectedDataType xsd:decimal ;
     dqv:inDimension whis:dimension-accuracy .
+
+whis:metric-fact-quotation-verified a dqv:Metric ;
+    skos:definition "プログラムで出典の本文と照らし合わせて一致した数字の数÷資料に書かれた数字の数"@ja ;
+    skos:prefLabel "抜き書きが出典の本文にあると確かめた数字の割合"@ja ;
+    dqv:expectedDataType xsd:decimal ;
+    dqv:inDimension whis:dimension-provenance .
+
+whis:metric-irrigated-area-now-coverage a dqv:Metric ;
+    skos:definition "いまのかんがい面積（一部の水路だけの値を含む）が書かれた資料がある施設の数÷施設の数"@ja ;
+    skos:prefLabel "いまのかんがい面積が1つ以上の資料でわかる施設の割合"@ja ;
+    dqv:expectedDataType xsd:decimal ;
+    dqv:inDimension whis:dimension-completeness .
 
 whis:metric-link-health a dqv:Metric ;
     skos:definition "毎月のリンク健康診断で開けたURLの数÷確かめたURLの数"@ja ;
@@ -131,19 +140,19 @@ whis:metric-wikidata-same-coverage a dqv:Metric ;
     dcterms:date "2027-01-02"^^xsd:date ;
     dqv:computedOn <https://w3id.org/whis-lod/dataset> ;
     dqv:isMeasurementOf whis:metric-completeness-built_year ;
-    dqv:value 0.6333 .
+    dqv:value 0.6833 .
 
 <https://w3id.org/whis-lod/quality.ttl#completeness-built_year_or_period> a dqv:QualityMeasurement ;
     dcterms:date "2027-01-02"^^xsd:date ;
     dqv:computedOn <https://w3id.org/whis-lod/dataset> ;
     dqv:isMeasurementOf whis:metric-completeness-built_year_or_period ;
-    dqv:value 0.8333 .
+    dqv:value 0.9833 .
 
 <https://w3id.org/whis-lod/quality.ttl#completeness-irrigated_area_ha> a dqv:QualityMeasurement ;
     dcterms:date "2027-01-02"^^xsd:date ;
     dqv:computedOn <https://w3id.org/whis-lod/dataset> ;
     dqv:isMeasurementOf whis:metric-completeness-irrigated_area_ha ;
-    dqv:value 0.4833 .
+    dqv:value 0.5333 .
 
 <https://w3id.org/whis-lod/quality.ttl#completeness-lat> a dqv:QualityMeasurement ;
     dcterms:date "2027-01-02"^^xsd:date ;
@@ -168,6 +177,18 @@ whis:metric-wikidata-same-coverage a dqv:Metric ;
     dqv:computedOn <https://w3id.org/whis-lod/dataset> ;
     dqv:isMeasurementOf whis:metric-elevation-agreement ;
     dqv:value 1.0000 .
+
+<https://w3id.org/whis-lod/quality.ttl#fact-quotation-verified> a dqv:QualityMeasurement ;
+    dcterms:date "2027-01-02"^^xsd:date ;
+    dqv:computedOn <https://w3id.org/whis-lod/dataset> ;
+    dqv:isMeasurementOf whis:metric-fact-quotation-verified ;
+    dqv:value 0.9110 .
+
+<https://w3id.org/whis-lod/quality.ttl#irrigated-area-now-coverage> a dqv:QualityMeasurement ;
+    dcterms:date "2027-01-02"^^xsd:date ;
+    dqv:computedOn <https://w3id.org/whis-lod/dataset> ;
+    dqv:isMeasurementOf whis:metric-irrigated-area-now-coverage ;
+    dqv:value 0.6167 .
 
 <https://w3id.org/whis-lod/quality.ttl#link-health> a dqv:QualityMeasurement ;
     dcterms:date "2027-01-02"^^xsd:date ;
@@ -211,6 +232,9 @@ whis:metric-wikidata-same-coverage a dqv:Metric ;
     dqv:isMeasurementOf whis:metric-wikidata-same-coverage ;
     dqv:value 1.0000 .
 
+whis:dimension-provenance a dqv:Dimension ;
+    skos:prefLabel "来歴"@ja .
+
 whis:dimension-linkability a dqv:Dimension ;
     skos:prefLabel "つながり"@ja .
 
@@ -230,6 +254,8 @@ whis:dimension-completeness a dqv:Dimension ;
         <https://w3id.org/whis-lod/quality.ttl#completeness-managing_org>,
         <https://w3id.org/whis-lod/quality.ttl#completeness-name_en>,
         <https://w3id.org/whis-lod/quality.ttl#elevation-agreement>,
+        <https://w3id.org/whis-lod/quality.ttl#fact-quotation-verified>,
+        <https://w3id.org/whis-lod/quality.ttl#irrigated-area-now-coverage>,
         <https://w3id.org/whis-lod/quality.ttl#link-health>,
         <https://w3id.org/whis-lod/quality.ttl#origin-coverage>,
         <https://w3id.org/whis-lod/quality.ttl#own-uri-resolvable>,

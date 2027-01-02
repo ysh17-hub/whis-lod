@@ -2,6 +2,8 @@
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix res: <https://w3id.org/whis-lod/resource/> .
 @prefix schema: <https://schema.org/> .
@@ -20,7 +22,7 @@ res:WHIS-JP-037 a whis:HeritageIrrigationStructure ;
         <https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf>,
         <https://www.maff.go.jp/kanto/syo_an/seikatsu/tenji/attach/pdf/tokubetutennji-22.pdf> ;
     geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-037#geometry> ;
-    rdfs:comment "約80km。関東農政局資料・農林水産省の施設概要に受益15,000ha（新田・既存田の合計）"@ja ;
+    rdfs:comment "延長は約80km（農林水産省の施設概要）。埼玉県は用水路の全長を約60kmとする。造ったころの受益は15,000ha。いまのかんがい面積は、確かめられる資料がなく空欄"@ja ;
     rdfs:seeAlso <https://ja.wikipedia.org/wiki/%E8%A6%8B%E6%B2%BC%E4%BB%A3%E7%94%A8%E6%B0%B4>,
         <https://www.openstreetmap.org/relation/18912091> ;
     owl:sameAs wd:Q11630206 ;
@@ -52,6 +54,14 @@ res:WHIS-JP-037 a whis:HeritageIrrigationStructure ;
     whis:prefectureCode "JP-11" ;
     whis:registeredYear "2019"^^xsd:gYear ;
     whis:representativePoint "元圦"@ja ;
+    whis:sourcedValue <https://w3id.org/whis-lod/resource/WHIS-JP-037#fact-1>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-037#fact-2>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-037#fact-3>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-037#fact-4>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-037#fact-5>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-037#fact-6>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-037#fact-7>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-037#fact-8> ;
     whis:waterSource wd:Q177452 ;
     whis:waterSourceName "利根川"@ja .
 
@@ -72,6 +82,87 @@ res:WHIS-JP-037 a whis:HeritageIrrigationStructure ;
     whis:caretakerEvidence "記載"@ja ;
     whis:caretakerName "見沼代用水土地改良区・水資源機構"@ja ;
     whis:caretakerType whis:care-shared .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-037#fact-1> a whis:SourcedValue ;
+    rdfs:label "できた年 1728年"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-32.pdf> ;
+    rdf:value "1728"^^xsd:gYear ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "1728年、新田開発と水利用改善のため"@ja ;
+    whis:valueKind whis:kind-complete .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-037#fact-2> a whis:SourcedValue ;
+    rdfs:label "工期 6か月"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-32.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/MO> ;
+    rdf:value 6.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "わずか6ヵ月で完成"@ja ;
+    whis:valueKind whis:kind-duration .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-037#fact-3> a whis:SourcedValue ;
+    rdfs:label "工期 5か月"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/sekkei/museum/m_izin/saitama/index.html> ;
+    qudt:unit <http://qudt.org/vocab/unit/MO> ;
+    rdf:value 5.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "わずか5ヶ月で完成"@ja ;
+    whis:valueKind whis:kind-duration .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-037#fact-4> a whis:SourcedValue ;
+    rdfs:label "長さ 80km"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-32.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/KiloM> ;
+    rdf:value 80.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "約80kmの水路"@ja ;
+    whis:valueKind whis:kind-length .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-037#fact-5> a whis:SourcedValue ;
+    rdfs:label "長さ 60km"@ja ;
+    dcterms:source <https://www.pref.saitama.lg.jp/documents/265674/28001-5_minumadai.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/KiloM> ;
+    rdf:value 60.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "用水路の全長は約60km"@ja ;
+    whis:valueKind whis:kind-length .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-037#fact-6> a whis:SourcedValue ;
+    rdfs:label "働いた人 延べ90万人"@ja ;
+    dcterms:source <https://www.maff.go.jp/kanto/syo_an/seikatsu/tenji/attach/pdf/tokubetutnejir5-8.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/NUM> ;
+    rdf:value 900000.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "延べ90万人もの農家が従事"@ja ;
+    whis:valueKind whis:kind-workers .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-037#fact-7> a whis:SourcedValue ;
+    rdfs:label "かんがい面積 15,000ha（造ったころ）"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-32.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/HA> ;
+    rdf:value 15000.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "受益15,000ha"@ja ;
+    whis:valueKind whis:kind-area ;
+    whis:valueTime whis:time-then .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-037#fact-8> a whis:SourcedValue ;
+    rdfs:label "かんがい面積 14,000ha（昔）"@ja ;
+    dcterms:source <https://www.pref.saitama.lg.jp/documents/265674/28001-5_minumadai.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/HA> ;
+    rdf:value 14000.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "約14,000haを越える水田"@ja ;
+    whis:valueKind whis:kind-area ;
+    whis:valueTime whis:time-past .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-037#geometry> a geo:Geometry ;
     rdfs:label "見沼代用水の代表地点の座標"@ja ;

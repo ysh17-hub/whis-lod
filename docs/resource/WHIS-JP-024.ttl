@@ -2,6 +2,8 @@
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix res: <https://w3id.org/whis-lod/resource/> .
 @prefix schema: <https://schema.org/> .
@@ -21,7 +23,7 @@ res:WHIS-JP-024 a whis:HeritageIrrigationStructure ;
         <https://www.maff.go.jp/tokai/noson/nn/isan/index.html>,
         <https://www.pref.mie.lg.jp/TOPICS/m0023900007.htm> ;
     geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-024#geometry> ;
-    rdfs:comment "全長7km。1729年に南家城井と川口井が統合。かんがい面積は約360ha（農林水産省の施設概要）。管理者は三重県の発表（登録施設の所有者（管理者））による"@ja ;
+    rdfs:comment "全長7km（東海農政局）。農林水産省の施設概要では幹線用水路が約8km。1729年に南家城井と川口井が統合。かんがい面積は約360ha（農林水産省の施設概要）。管理者は三重県の発表（登録施設の所有者（管理者））による"@ja ;
     owl:sameAs wd:Q142328477 ;
     wgs84:lat 34.614791 ;
     wgs84:long 136.318668 ;
@@ -48,6 +50,10 @@ res:WHIS-JP-024 a whis:HeritageIrrigationStructure ;
     whis:prefectureCode "JP-24" ;
     whis:registeredYear "2016"^^xsd:gYear ;
     whis:representativePoint "雲出川の堰（津市白山町真見）"@ja ;
+    whis:sourcedValue <https://w3id.org/whis-lod/resource/WHIS-JP-024#fact-1>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-024#fact-2>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-024#fact-3>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-024#fact-4> ;
     whis:waterSource wd:Q11660011 ;
     whis:waterSourceName "雲出川"@ja .
 
@@ -60,6 +66,47 @@ res:WHIS-JP-024 a whis:HeritageIrrigationStructure ;
     whis:caretakerEvidence "記載"@ja ;
     whis:caretakerName "農家と集落の住民"@ja ;
     whis:caretakerType whis:care-shared .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-024#fact-1> a whis:SourcedValue ;
+    rdfs:label "できた年 1190年"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-45.pdf> ;
+    rdf:value "1190"^^xsd:gYear ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "1190年に開設され"@ja ;
+    whis:valueKind whis:kind-complete .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-024#fact-2> a whis:SourcedValue ;
+    rdfs:label "幹線用水路：長さ 8km"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-45.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/KiloM> ;
+    rdf:value 8.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "約8㎞の幹線用水路"@ja ;
+    whis:valueKind whis:kind-length ;
+    whis:valuePart "幹線用水路"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-024#fact-3> a whis:SourcedValue ;
+    rdfs:label "長さ 7km"@ja ;
+    dcterms:source <https://www.maff.go.jp/tokai/noson/nn/isan/index.html> ;
+    qudt:unit <http://qudt.org/vocab/unit/KiloM> ;
+    rdf:value 7.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "全長7キロメートルの用水路"@ja ;
+    whis:valueKind whis:kind-length .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-024#fact-4> a whis:SourcedValue ;
+    rdfs:label "かんがい面積 360ha（いま）"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-45.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/HA> ;
+    rdf:value 360.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "約360haの耕地へ農業用水を供給"@ja ;
+    whis:valueKind whis:kind-area ;
+    whis:valueTime whis:time-now .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-024#geometry> a geo:Geometry ;
     rdfs:label "南家城川口井水の代表地点の座標"@ja ;

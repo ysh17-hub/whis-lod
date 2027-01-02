@@ -2,6 +2,8 @@
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix res: <https://w3id.org/whis-lod/resource/> .
 @prefix schema: <https://schema.org/> .
@@ -19,7 +21,7 @@ res:WHIS-JP-028 a whis:HeritageIrrigationStructure ;
         <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-25.pdf>,
         <https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf> ;
     geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-028#geometry> ;
-    rdfs:comment "延長約16kmの開水路で、水田約8,300haに用水を供給（農林水産省）"@ja ;
+    rdfs:comment "延長約16kmの開水路で、水田約8,300haに用水を供給（農林水産省）。造った年は、調べた資料では確かめられなかった。東北農政局の年表に「土渕堰（現長瀬堰）」が1639年に完成したとあるが、同じ施設かどうかわからないため採らなかった"@ja ;
     rdfs:seeAlso <https://sws.geonames.org/8412802/> ;
     owl:sameAs wd:Q34962967 ;
     wgs84:lat 40.652053 ;
@@ -45,6 +47,8 @@ res:WHIS-JP-028 a whis:HeritageIrrigationStructure ;
     whis:prefectureCode "JP-02" ;
     whis:registeredYear "2017"^^xsd:gYear ;
     whis:representativePoint "土淵堰"@ja ;
+    whis:sourcedValue <https://w3id.org/whis-lod/resource/WHIS-JP-028#fact-1>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-028#fact-2> ;
     whis:waterSource wd:Q5359180 ;
     whis:waterSourceName "岩木川"@ja .
 
@@ -57,6 +61,27 @@ res:WHIS-JP-028 a whis:HeritageIrrigationStructure ;
     whis:caretakerEvidence "記載"@ja ;
     whis:caretakerName "西津軽土地改良区"@ja ;
     whis:caretakerType whis:care-farmers .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-028#fact-1> a whis:SourcedValue ;
+    rdfs:label "長さ 16km"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-25.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/KiloM> ;
+    rdf:value 16.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "約16kmの開水路"@ja ;
+    whis:valueKind whis:kind-length .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-028#fact-2> a whis:SourcedValue ;
+    rdfs:label "かんがい面積 8,300ha（いま）"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-25.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/HA> ;
+    rdf:value 8300.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "水田約8,300haに用水を供給"@ja ;
+    whis:valueKind whis:kind-area ;
+    whis:valueTime whis:time-now .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-028#geometry> a geo:Geometry ;
     rdfs:label "土淵堰の代表地点の座標"@ja ;

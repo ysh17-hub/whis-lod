@@ -2,6 +2,8 @@
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix res: <https://w3id.org/whis-lod/resource/> .
 @prefix schema: <https://schema.org/> .
@@ -51,7 +53,11 @@ res:WHIS-JP-015 a whis:HeritageIrrigationStructure ;
     whis:pointMunicipality <http://data.e-stat.go.jp/lod/sac/C04215-20190201> ;
     whis:prefectureCode "JP-04" ;
     whis:registeredYear "2016"^^xsd:gYear ;
-    whis:representativePoint "大堰頭首工"@ja .
+    whis:representativePoint "大堰頭首工"@ja ;
+    whis:sourcedValue <https://w3id.org/whis-lod/resource/WHIS-JP-015#fact-1>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-015#fact-2> ;
+    whis:waterSource wd:Q11550788 ;
+    whis:waterSourceName "江合川"@ja .
 
 <https://lod.furrow.land/id/area/04215> rdfs:label "大崎市"@ja .
 
@@ -64,6 +70,26 @@ res:WHIS-JP-015 a whis:HeritageIrrigationStructure ;
     whis:caretakerEvidence "記載"@ja ;
     whis:caretakerName "大崎土地改良区"@ja ;
     whis:caretakerType whis:care-farmers .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-015#fact-1> a whis:SourcedValue ;
+    rdfs:label "できた年 1591年"@ja ;
+    dcterms:source <https://www.pref.miyagi.jp/soshiki/nosonshin/uchikawa.html> ;
+    rdf:value "1591"^^xsd:gYear ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "約400年前の1591年"@ja ;
+    whis:valueKind whis:kind-complete .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-015#fact-2> a whis:SourcedValue ;
+    rdfs:label "かんがい面積 3,300ha（いま）"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-27.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/HA> ;
+    rdf:value 3300.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "3,300haの農地をかんがい"@ja ;
+    whis:valueKind whis:kind-area ;
+    whis:valueTime whis:time-now .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-015#geometry> a geo:Geometry ;
     rdfs:label "内川の代表地点の座標"@ja ;

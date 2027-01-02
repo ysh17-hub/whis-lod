@@ -2,6 +2,8 @@
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix res: <https://w3id.org/whis-lod/resource/> .
 @prefix schema: <https://schema.org/> .
@@ -49,6 +51,10 @@ res:WHIS-JP-057 a whis:HeritageIrrigationStructure ;
     whis:prefectureCode "JP-11" ;
     whis:registeredYear "2026"^^xsd:gYear ;
     whis:representativePoint "松伏溜井"@ja ;
+    whis:sourcedValue <https://w3id.org/whis-lod/resource/WHIS-JP-057#fact-1>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-057#fact-2>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-057#fact-3>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-057#fact-4> ;
     whis:waterSource wd:Q177452 ;
     whis:waterSourceName "利根川"@ja .
 
@@ -62,6 +68,49 @@ res:WHIS-JP-057 a whis:HeritageIrrigationStructure ;
     whis:caretakerEvidence "記載"@ja ;
     whis:caretakerName "葛西用水路土地改良区・水資源機構"@ja ;
     whis:caretakerType whis:care-shared .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-057#fact-1> a whis:SourcedValue ;
+    rdfs:label "できた年 1660年"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-57.pdf> ;
+    rdf:value "1660"^^xsd:gYear ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "1660年(万治3年)に利根川から取水する用水路体系が完成"@ja ;
+    whis:valueKind whis:kind-complete .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-057#fact-2> a whis:SourcedValue ;
+    rdfs:label "幹線水路：長さ 80km（造ったころ）"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/press/nousin/sekkei/attach/pdf/260821-8.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/KiloM> ;
+    rdf:value 80.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "幹線の有効延長だけでも約80km"@ja ;
+    whis:valueKind whis:kind-length ;
+    whis:valuePart "幹線水路"@ja ;
+    whis:valueTime whis:time-then .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-057#fact-3> a whis:SourcedValue ;
+    rdfs:label "かんがい面積 14,000ha（昔）"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/press/nousin/sekkei/attach/pdf/260821-8.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/HA> ;
+    rdf:value 14000.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "かんがい面積14,000ha"@ja ;
+    whis:valueKind whis:kind-area ;
+    whis:valueTime whis:time-past .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-057#fact-4> a whis:SourcedValue ;
+    rdfs:label "かんがい面積 6,800ha（いま）"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/press/nousin/sekkei/attach/pdf/260821-8.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/HA> ;
+    rdf:value 6800.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "かんがい面積は6,800haに減少"@ja ;
+    whis:valueKind whis:kind-area ;
+    whis:valueTime whis:time-now .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-057#geometry> a geo:Geometry ;
     rdfs:label "葛西用水の代表地点の座標"@ja ;

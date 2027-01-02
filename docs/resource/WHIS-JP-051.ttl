@@ -2,6 +2,8 @@
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix res: <https://w3id.org/whis-lod/resource/> .
 @prefix schema: <https://schema.org/> .
@@ -19,7 +21,7 @@ res:WHIS-JP-051 a whis:HeritageIrrigationStructure ;
         <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html>,
         <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-12.pdf> ;
     geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-051#geometry> ;
-    rdfs:comment "1721年には存在（岡山市）。全長650m。かんがい面積100ha超"@ja ;
+    rdfs:comment "1721年には存在（岡山市）。全長650m。かんがい面積は「およそ100ヘクタール」（岡山市）"@ja ;
     rdfs:seeAlso <https://ja.wikipedia.org/wiki/%E5%BB%BA%E9%83%A8%E4%BA%95%E5%A0%B0> ;
     owl:sameAs wd:Q28689899 ;
     wgs84:lat 34.883876 ;
@@ -35,6 +37,7 @@ res:WHIS-JP-051 a whis:HeritageIrrigationStructure ;
     whis:facilityCategory whis:type-weir ;
     whis:facilityType "堰"@ja ;
     whis:farmlandArea <https://lod.furrow.land/id/area/33101> ;
+    whis:irrigatedArea 100.0 ;
     whis:origin <https://w3id.org/whis-lod/resource/WHIS-JP-051#origin> ;
     whis:pointAddress "岡山県岡山市北区建部町品田"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/岡山県岡山市北区建部町品田> ;
@@ -44,6 +47,9 @@ res:WHIS-JP-051 a whis:HeritageIrrigationStructure ;
     whis:prefectureCode "JP-33" ;
     whis:registeredYear "2023"^^xsd:gYear ;
     whis:representativePoint "建部井堰"@ja ;
+    whis:sourcedValue <https://w3id.org/whis-lod/resource/WHIS-JP-051#fact-1>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-051#fact-2>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-051#fact-3> ;
     whis:waterSource wd:Q2866291 ;
     whis:waterSourceName "旭川"@ja .
 
@@ -54,6 +60,39 @@ res:WHIS-JP-051 a whis:HeritageIrrigationStructure ;
     dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-12.pdf> ;
     rdfs:comment "問い合わせ先は市。守っている団体は、調べた資料ではわからない。"@ja ;
     whis:caretakerType whis:care-unknown .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-051#fact-1> a whis:SourcedValue ;
+    rdfs:label "堰：長さ 0.65km"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-12.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/KiloM> ;
+    rdf:value 0.65 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "全長650m"@ja ;
+    whis:valueKind whis:kind-length ;
+    whis:valuePart "堰"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-051#fact-2> a whis:SourcedValue ;
+    rdfs:label "幹線用水路：長さ 7km"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-12.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/KiloM> ;
+    rdf:value 7.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "7kmに及ぶ幹線用水路"@ja ;
+    whis:valueKind whis:kind-length ;
+    whis:valuePart "幹線用水路"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-051#fact-3> a whis:SourcedValue ;
+    rdfs:label "かんがい面積 100ha（いま）"@ja ;
+    dcterms:source <https://www.city.okayama.jp/shisei/cmsfiles/contents/0000054/54378/20231107_2.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/HA> ;
+    rdf:value 100.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "およそ100ヘクタールの土地を潤す"@ja ;
+    whis:valueKind whis:kind-area ;
+    whis:valueTime whis:time-now .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-051#geometry> a geo:Geometry ;
     rdfs:label "建部井堰の代表地点の座標"@ja ;

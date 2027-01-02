@@ -2,6 +2,8 @@
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix res: <https://w3id.org/whis-lod/resource/> .
 @prefix schema: <https://schema.org/> .
@@ -55,6 +57,10 @@ res:WHIS-JP-041 a whis:HeritageIrrigationStructure ;
     whis:prefectureCode "JP-11" ;
     whis:registeredYear "2020"^^xsd:gYear ;
     whis:representativePoint "備前渠第一樋管頭首工"@ja ;
+    whis:sourcedValue <https://w3id.org/whis-lod/resource/WHIS-JP-041#fact-1>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-041#fact-2>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-041#fact-3>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-041#fact-4> ;
     whis:waterSource wd:Q177452 ;
     whis:waterSourceName "利根川"@ja .
 
@@ -68,6 +74,47 @@ res:WHIS-JP-041 a whis:HeritageIrrigationStructure ;
     whis:caretakerEvidence "記載"@ja ;
     whis:caretakerName "備前渠用水路土地改良区"@ja ;
     whis:caretakerType whis:care-farmers .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-041#fact-1> a whis:SourcedValue ;
+    rdfs:label "できた年 1604年"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/his-8.pdf> ;
+    rdf:value "1604"^^xsd:gYear ;
+    whis:checkedBy "画像"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "用水路の開削を1604年に完成"@ja ;
+    whis:valueKind whis:kind-complete .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-041#fact-2> a whis:SourcedValue ;
+    rdfs:label "工期 1年"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/his-8.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/MO> ;
+    rdf:value 12.0 ;
+    whis:checkedBy "画像"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "一年間という短期間で"@ja ;
+    whis:valueKind whis:kind-duration .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-041#fact-3> a whis:SourcedValue ;
+    rdfs:label "幹線水路：長さ 23km"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/his-8.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/KiloM> ;
+    rdf:value 23.0 ;
+    whis:checkedBy "画像"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "幹線延長約23kmの用水路"@ja ;
+    whis:valueKind whis:kind-length ;
+    whis:valuePart "幹線水路"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-041#fact-4> a whis:SourcedValue ;
+    rdfs:label "かんがい面積 1,400ha（いま）"@ja ;
+    dcterms:source <https://www.maff.go.jp/kanto/syo_an/seikatsu/tenji/attach/pdf/tokubetutnejir5-8.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/HA> ;
+    rdf:value 1400.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "1,400ha備前渠用水路土地改良区"@ja ;
+    whis:valueKind whis:kind-area ;
+    whis:valueTime whis:time-now .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-041#geometry> a geo:Geometry ;
     rdfs:label "備前渠用水路の代表地点の座標"@ja ;

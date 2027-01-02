@@ -2,6 +2,8 @@
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix res: <https://w3id.org/whis-lod/resource/> .
 @prefix schema: <https://schema.org/> .
@@ -49,6 +51,12 @@ res:WHIS-JP-039 a whis:HeritageIrrigationStructure ;
     whis:prefectureCode "JP-43" ;
     whis:registeredYear "2019"^^xsd:gYear ;
     whis:representativePoint "築地井手の取水口"@ja ;
+    whis:sourcedValue <https://w3id.org/whis-lod/resource/WHIS-JP-039#fact-1>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-039#fact-2>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-039#fact-3>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-039#fact-4>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-039#fact-5>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-039#fact-6> ;
     whis:waterSource wd:Q6406392 ;
     whis:waterSourceName "菊池川"@ja .
 
@@ -62,6 +70,70 @@ res:WHIS-JP-039 a whis:HeritageIrrigationStructure ;
     whis:caretakerEvidence "問い合わせ先"@ja ;
     whis:caretakerName "菊池市土地改良区"@ja ;
     whis:caretakerType whis:care-farmers .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-039#fact-1> a whis:SourcedValue ;
+    rdfs:label "築地井手：始めた年 1615年"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-13.pdf> ;
+    rdf:value "1615"^^xsd:gYear ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "1615年の「築地井手」の建造に始まり"@ja ;
+    whis:valueKind whis:kind-start ;
+    whis:valuePart "築地井手"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-039#fact-2> a whis:SourcedValue ;
+    rdfs:label "原井手：始めた年 1698年"@ja ;
+    dcterms:source <https://www.mlit.go.jp/tagengo-db/common/001653612.pdf> ;
+    rdf:value "1698"^^xsd:gYear ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "1698年から1701年にかけて"@ja ;
+    whis:valueKind whis:kind-start ;
+    whis:valuePart "原井手"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-039#fact-3> a whis:SourcedValue ;
+    rdfs:label "原井手：できた年 1701年"@ja ;
+    dcterms:source <https://www.mlit.go.jp/tagengo-db/common/001653612.pdf> ;
+    rdf:value "1701"^^xsd:gYear ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "1698年から1701年にかけて"@ja ;
+    whis:valueKind whis:kind-complete ;
+    whis:valuePart "原井手"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-039#fact-4> a whis:SourcedValue ;
+    rdfs:label "原井手：長さ 11km"@ja ;
+    dcterms:source <https://www.mlit.go.jp/tagengo-db/common/001653612.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/KiloM> ;
+    rdf:value 11.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "全長11キロメートル"@ja ;
+    whis:valueKind whis:kind-length ;
+    whis:valuePart "原井手"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-039#fact-5> a whis:SourcedValue ;
+    rdfs:label "かんがい面積 615ha（いま）"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-13.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/HA> ;
+    rdf:value 615.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "615haの水田にかんがい用水を供給"@ja ;
+    whis:valueKind whis:kind-area ;
+    whis:valueTime whis:time-now .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-039#fact-6> a whis:SourcedValue ;
+    rdfs:label "原井手：かんがい面積 200ha（いま）"@ja ;
+    dcterms:source <https://www.mlit.go.jp/tagengo-db/common/001653612.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/HA> ;
+    rdf:value 200.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "原井手は現在も約200ヘクタールの農地"@ja ;
+    whis:valueKind whis:kind-area ;
+    whis:valuePart "原井手"@ja ;
+    whis:valueTime whis:time-now .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-039#geometry> a geo:Geometry ;
     rdfs:label "菊池のかんがい用水群の代表地点の座標"@ja ;

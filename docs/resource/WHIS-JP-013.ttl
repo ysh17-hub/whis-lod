@@ -2,6 +2,8 @@
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix res: <https://w3id.org/whis-lod/resource/> .
 @prefix schema: <https://schema.org/> .
@@ -53,6 +55,11 @@ res:WHIS-JP-013 a whis:HeritageIrrigationStructure ;
     whis:prefectureCode "JP-27" ;
     whis:registeredYear "2015"^^xsd:gYear ;
     whis:representativePoint "久米田池"@ja ;
+    whis:sourcedValue <https://w3id.org/whis-lod/resource/WHIS-JP-013#fact-1>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-013#fact-2>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-013#fact-3>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-013#fact-4>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-013#fact-5> ;
     whis:waterSource "牛滝川"@ja ;
     whis:waterSourceName "牛滝川"@ja .
 
@@ -73,6 +80,56 @@ res:WHIS-JP-013 a whis:HeritageIrrigationStructure ;
     whis:caretakerEvidence "問い合わせ先"@ja ;
     whis:caretakerName "久米田池土地改良区"@ja ;
     whis:caretakerType whis:care-farmers .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-013#fact-1> a whis:SourcedValue ;
+    rdfs:label "始めた年 725年"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-46.pdf> ;
+    rdf:value "0725"^^xsd:gYear ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "725年から14年の歳月をかけ"@ja ;
+    whis:valueKind whis:kind-start .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-013#fact-2> a whis:SourcedValue ;
+    rdfs:label "できた年 738年"@ja ;
+    dcterms:source <https://www.pref.osaka.lg.jp/senshunm/gyoumu/kumedaike.html> ;
+    rdf:value "0738"^^xsd:gYear ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "天平10年(738年)"@ja ;
+    whis:valueKind whis:kind-complete .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-013#fact-3> a whis:SourcedValue ;
+    rdfs:label "工期 14年"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-46.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/MO> ;
+    rdf:value 168.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "725年から14年の歳月をかけ"@ja ;
+    whis:valueKind whis:kind-duration .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-013#fact-4> a whis:SourcedValue ;
+    rdfs:label "かんがい面積 80ha（いま）"@ja ;
+    dcterms:source <https://www.pref.osaka.lg.jp/senshunm/gyoumu/kumedaike.html> ;
+    qudt:unit <http://qudt.org/vocab/unit/HA> ;
+    rdf:value 80.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "80haもの水田を潤している"@ja ;
+    whis:valueKind whis:kind-area ;
+    whis:valueTime whis:time-now .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-013#fact-5> a whis:SourcedValue ;
+    rdfs:label "貯水量 157万m³（いま）"@ja ;
+    dcterms:source <https://www.pref.osaka.lg.jp/senshunm/gyoumu/kumedaike.html> ;
+    qudt:unit <http://qudt.org/vocab/unit/M3> ;
+    rdf:value 1570000.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "貯水量157万トン"@ja ;
+    whis:valueKind whis:kind-storage ;
+    whis:valueTime whis:time-now .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-013#geometry> a geo:Geometry ;
     rdfs:label "久米田池の代表地点の座標"@ja ;

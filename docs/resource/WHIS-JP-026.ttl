@@ -2,6 +2,8 @@
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix res: <https://w3id.org/whis-lod/resource/> .
 @prefix schema: <https://schema.org/> .
@@ -22,7 +24,7 @@ res:WHIS-JP-026 a whis:HeritageIrrigationStructure ;
         <https://www.mlit.go.jp/sogoseisaku/region/infratourism/assets/pdf/meiji/shikoku08.pdf>,
         <https://www.pref.kagawa.lg.jp/tochikai/about_tameike/introduction/mannouike.html> ;
     geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-026#geometry> ;
-    rdfs:comment "821年に空海が修築。貯水量1,540万m3。管理者は国土交通省の資料による"@ja ;
+    rdfs:comment "821年に空海が修築。貯水量1,540万m3。管理者は国土交通省の資料による。かんがい面積は3,239ha（農林水産省）。香川県は3,003haとする"@ja ;
     rdfs:seeAlso <https://ja.wikipedia.org/wiki/%E6%BA%80%E6%BF%83%E6%B1%A0>,
         <https://www.openstreetmap.org/relation/2304882> ;
     owl:sameAs wd:Q20983084 ;
@@ -60,6 +62,12 @@ res:WHIS-JP-026 a whis:HeritageIrrigationStructure ;
     whis:prefectureCode "JP-37" ;
     whis:registeredYear "2016"^^xsd:gYear ;
     whis:representativePoint "満濃池"@ja ;
+    whis:sourcedValue <https://w3id.org/whis-lod/resource/WHIS-JP-026#fact-1>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-026#fact-2>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-026#fact-3>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-026#fact-4>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-026#fact-5>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-026#fact-6> ;
     whis:waterSource wd:Q11646415 ;
     whis:waterSourceName "金倉川"@ja .
 
@@ -87,6 +95,71 @@ res:WHIS-JP-026 a whis:HeritageIrrigationStructure ;
     whis:caretakerEvidence "記載"@ja ;
     whis:caretakerName "満濃池土地改良区"@ja ;
     whis:caretakerType whis:care-farmers .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-026#fact-1> a whis:SourcedValue ;
+    rdfs:label "空海の築き直し：できた年 821年"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-52.pdf> ;
+    rdf:value "0821"^^xsd:gYear ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "821年に高僧・空海が"@ja ;
+    whis:valueKind whis:kind-complete ;
+    whis:valuePart "空海の築き直し"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-026#fact-2> a whis:SourcedValue ;
+    rdfs:label "空海の築き直し：工期 2か月"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-52.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/MO> ;
+    rdf:value 2.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "僅か2ヶ月余りで再築"@ja ;
+    whis:valueKind whis:kind-duration ;
+    whis:valuePart "空海の築き直し"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-026#fact-3> a whis:SourcedValue ;
+    rdfs:label "空海の築き直し：働いた人 延べ38万人"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-52.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/NUM> ;
+    rdf:value 380000.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "延べ38万人もの労働力"@ja ;
+    whis:valueKind whis:kind-workers ;
+    whis:valuePart "空海の築き直し"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-026#fact-4> a whis:SourcedValue ;
+    rdfs:label "かんがい面積 3,239ha（いま）"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/sekkei/museum/m_kakuti/46_manno/index.html> ;
+    qudt:unit <http://qudt.org/vocab/unit/HA> ;
+    rdf:value 3239.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "3239haの水田にかんがい用水を供給"@ja ;
+    whis:valueKind whis:kind-area ;
+    whis:valueTime whis:time-now .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-026#fact-5> a whis:SourcedValue ;
+    rdfs:label "かんがい面積 3,003ha（いま）"@ja ;
+    dcterms:source <https://www.pref.kagawa.lg.jp/tochikai/about_tameike/introduction/mannouike.html> ;
+    qudt:unit <http://qudt.org/vocab/unit/HA> ;
+    rdf:value 3003.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "受益面積3,003ヘクタール"@ja ;
+    whis:valueKind whis:kind-area ;
+    whis:valueTime whis:time-now .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-026#fact-6> a whis:SourcedValue ;
+    rdfs:label "貯水量 1,540万m³（いま）"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/sekkei/museum/m_kakuti/46_manno/index.html> ;
+    qudt:unit <http://qudt.org/vocab/unit/M3> ;
+    rdf:value 15400000.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "現在は1540万立方メートル"@ja ;
+    whis:valueKind whis:kind-storage ;
+    whis:valueTime whis:time-now .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-026#geometry> a geo:Geometry ;
     rdfs:label "満濃池の代表地点の座標"@ja ;

@@ -2,6 +2,8 @@
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix res: <https://w3id.org/whis-lod/resource/> .
 @prefix schema: <https://schema.org/> .
@@ -55,6 +57,15 @@ res:WHIS-JP-035 a whis:HeritageIrrigationStructure ;
     whis:prefectureCode "JP-43" ;
     whis:registeredYear "2018"^^xsd:gYear ;
     whis:representativePoint "白川の堰"@ja ;
+    whis:sourcedValue <https://w3id.org/whis-lod/resource/WHIS-JP-035#fact-1>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-035#fact-2>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-035#fact-3>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-035#fact-4>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-035#fact-5>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-035#fact-6>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-035#fact-7>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-035#fact-8>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-035#fact-9> ;
     whis:waterSource wd:Q11579688 ;
     whis:waterSourceName "白川"@ja .
 
@@ -66,6 +77,106 @@ res:WHIS-JP-035 a whis:HeritageIrrigationStructure ;
     whis:caretakerEvidence "記載"@ja ;
     whis:caretakerName "おおきく土地改良区・馬場楠堰土地改良区・渡鹿堰土地改良区"@ja ;
     whis:caretakerType whis:care-farmers .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-035#fact-1> a whis:SourcedValue ;
+    rdfs:label "渡鹿用水：できた年 1606年"@ja ;
+    dcterms:source <https://www.city.kumamoto.jp/kiji00319258/index.html> ;
+    rdf:value "1606"^^xsd:gYear ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "供用開始年1637年1618年1608年1606年"@ja ;
+    whis:valueKind whis:kind-complete ;
+    whis:valuePart "渡鹿用水"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-035#fact-2> a whis:SourcedValue ;
+    rdfs:label "馬場楠井手用水：できた年 1608年"@ja ;
+    dcterms:source <https://www.city.kumamoto.jp/kiji00319258/index.html> ;
+    rdf:value "1608"^^xsd:gYear ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "供用開始年1637年1618年1608年1606年"@ja ;
+    whis:valueKind whis:kind-complete ;
+    whis:valuePart "馬場楠井手用水"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-035#fact-3> a whis:SourcedValue ;
+    rdfs:label "下井手用水：できた年 1618年"@ja ;
+    dcterms:source <https://www.city.kumamoto.jp/kiji00319258/index.html> ;
+    rdf:value "1618"^^xsd:gYear ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "供用開始年1637年1618年1608年1606年"@ja ;
+    whis:valueKind whis:kind-complete ;
+    whis:valuePart "下井手用水"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-035#fact-4> a whis:SourcedValue ;
+    rdfs:label "上井手用水：できた年 1637年"@ja ;
+    dcterms:source <https://www.city.kumamoto.jp/kiji00319258/index.html> ;
+    rdf:value "1637"^^xsd:gYear ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "供用開始年1637年1618年1608年1606年"@ja ;
+    whis:valueKind whis:kind-complete ;
+    whis:valuePart "上井手用水"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-035#fact-5> a whis:SourcedValue ;
+    rdfs:label "4つの用水の合計：かんがい面積 1,800ha（造ったころ）"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-56.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/HA> ;
+    rdf:value 1800.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "約1,800haの新田が生まれた"@ja ;
+    whis:valueKind whis:kind-area ;
+    whis:valuePart "4つの用水の合計"@ja ;
+    whis:valueTime whis:time-then .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-035#fact-6> a whis:SourcedValue ;
+    rdfs:label "上井手用水：かんがい面積 390ha（いま）"@ja ;
+    dcterms:source <https://www.city.kumamoto.jp/kiji00319258/index.html> ;
+    qudt:unit <http://qudt.org/vocab/unit/HA> ;
+    rdf:value 390.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "現在のかんがい面積390ha430ha160ha250ha"@ja ;
+    whis:valueKind whis:kind-area ;
+    whis:valuePart "上井手用水"@ja ;
+    whis:valueTime whis:time-now .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-035#fact-7> a whis:SourcedValue ;
+    rdfs:label "下井手用水：かんがい面積 430ha（いま）"@ja ;
+    dcterms:source <https://www.city.kumamoto.jp/kiji00319258/index.html> ;
+    qudt:unit <http://qudt.org/vocab/unit/HA> ;
+    rdf:value 430.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "現在のかんがい面積390ha430ha160ha250ha"@ja ;
+    whis:valueKind whis:kind-area ;
+    whis:valuePart "下井手用水"@ja ;
+    whis:valueTime whis:time-now .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-035#fact-8> a whis:SourcedValue ;
+    rdfs:label "馬場楠井手用水：かんがい面積 160ha（いま）"@ja ;
+    dcterms:source <https://www.city.kumamoto.jp/kiji00319258/index.html> ;
+    qudt:unit <http://qudt.org/vocab/unit/HA> ;
+    rdf:value 160.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "現在のかんがい面積390ha430ha160ha250ha"@ja ;
+    whis:valueKind whis:kind-area ;
+    whis:valuePart "馬場楠井手用水"@ja ;
+    whis:valueTime whis:time-now .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-035#fact-9> a whis:SourcedValue ;
+    rdfs:label "渡鹿用水：かんがい面積 250ha（いま）"@ja ;
+    dcterms:source <https://www.city.kumamoto.jp/kiji00319258/index.html> ;
+    qudt:unit <http://qudt.org/vocab/unit/HA> ;
+    rdf:value 250.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "現在のかんがい面積390ha430ha160ha250ha"@ja ;
+    whis:valueKind whis:kind-area ;
+    whis:valuePart "渡鹿用水"@ja ;
+    whis:valueTime whis:time-now .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-035#geometry> a geo:Geometry ;
     rdfs:label "白川流域かんがい用水群の代表地点の座標"@ja ;

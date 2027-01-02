@@ -131,6 +131,11 @@
     void:subjectsTarget <https://w3id.org/whis-lod/void.ttl#dataset> ;
     void:triples 60 .
 
+<https://w3id.org/whis-lod/void.ttl#qudt> a void:Dataset ;
+    dcterms:title "QUDT（単位）" ;
+    void:uriSpace "http://qudt.org/vocab/unit/" ;
+    rdfs:seeAlso <https://qudt.org/> .
+
 <https://w3id.org/whis-lod/void.ttl#sameAs-wikidata> a void:Linkset ;
     void:linkPredicate owl:sameAs ;
     void:objectsTarget <https://w3id.org/whis-lod/void.ttl#wikidata> ;
@@ -167,11 +172,17 @@
     void:subjectsTarget <https://w3id.org/whis-lod/void.ttl#dataset> ;
     void:triples 10 .
 
+<https://w3id.org/whis-lod/void.ttl#unit-qudt> a void:Linkset ;
+    void:linkPredicate <http://qudt.org/schema/qudt/unit> ;
+    void:objectsTarget <https://w3id.org/whis-lod/void.ttl#qudt> ;
+    void:subjectsTarget <https://w3id.org/whis-lod/void.ttl#dataset> ;
+    void:triples 188 .
+
 <https://w3id.org/whis-lod/void.ttl#waterSource-wikidata> a void:Linkset ;
     void:linkPredicate <https://w3id.org/whis-lod/ontology#waterSource> ;
     void:objectsTarget <https://w3id.org/whis-lod/void.ttl#wikidata> ;
     void:subjectsTarget <https://w3id.org/whis-lod/void.ttl#dataset> ;
-    void:triples 41 .
+    void:triples 47 .
 
 <https://w3id.org/whis-lod/void.ttl#agrovoc> a void:Dataset ;
     dcterms:title "AGROVOC" ;
@@ -215,10 +226,12 @@
         <https://w3id.org/whis-lod/void.ttl#seeAlso-kunishitei>,
         <https://w3id.org/whis-lod/void.ttl#seeAlso-ndl>,
         <https://w3id.org/whis-lod/void.ttl#seeAlso-osm>,
+        <https://w3id.org/whis-lod/void.ttl#unit-qudt>,
         <https://w3id.org/whis-lod/void.ttl#waterSource-wikidata> ;
-    void:triples 5436 ;
+    void:triples 8568 ;
     void:uriSpace "https://w3id.org/whis-lod/resource/" ;
     void:vocabulary dcterms:,
+        <http://qudt.org/schema/qudt/>,
         geo:,
         owl:,
         <http://www.w3.org/2003/01/geo/wgs84_pos#>,

@@ -2,6 +2,8 @@
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix res: <https://w3id.org/whis-lod/resource/> .
 @prefix schema: <https://schema.org/> .
@@ -49,6 +51,11 @@ res:WHIS-JP-043 a whis:HeritageIrrigationStructure ;
     whis:prefectureCode "JP-27" ;
     whis:registeredYear "2021"^^xsd:gYear ;
     whis:representativePoint "寺ケ池"@ja ;
+    whis:sourcedValue <https://w3id.org/whis-lod/resource/WHIS-JP-043#fact-1>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-043#fact-2>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-043#fact-3>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-043#fact-4>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-043#fact-5> ;
     whis:waterSource wd:Q11585622 ;
     whis:waterSourceName "石川"@ja .
 
@@ -69,6 +76,54 @@ res:WHIS-JP-043 a whis:HeritageIrrigationStructure ;
     whis:caretakerEvidence "記載"@ja ;
     whis:caretakerName "連合井堰（3つの水利組合）"@ja ;
     whis:caretakerType whis:care-farmers .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-043#fact-1> a whis:SourcedValue ;
+    rdfs:label "始めた年 1633年"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-2.pdf> ;
+    rdf:value "1633"^^xsd:gYear ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "1633年から16年間"@ja ;
+    whis:valueKind whis:kind-start .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-043#fact-2> a whis:SourcedValue ;
+    rdfs:label "できた年 1649年"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-2.pdf> ;
+    rdf:value "1649"^^xsd:gYear ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "1649年、水源となる石川から8.2kmの水路を引き"@ja ;
+    whis:valueKind whis:kind-complete .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-043#fact-3> a whis:SourcedValue ;
+    rdfs:label "工期 16年"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-2.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/MO> ;
+    rdf:value 192.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "1633年から16年間"@ja ;
+    whis:valueKind whis:kind-duration .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-043#fact-4> a whis:SourcedValue ;
+    rdfs:label "長さ 8.2km"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-2.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/KiloM> ;
+    rdf:value 8.2 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "8.2kmの水路を引き"@ja ;
+    whis:valueKind whis:kind-length .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-043#fact-5> a whis:SourcedValue ;
+    rdfs:label "働いた人 延べ4万人"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-2.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/NUM> ;
+    rdf:value 40000.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "延べ4万人にのぼる人が携わり"@ja ;
+    whis:valueKind whis:kind-workers .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-043#geometry> a geo:Geometry ;
     rdfs:label "寺ケ池・寺ケ池水路の代表地点の座標"@ja ;

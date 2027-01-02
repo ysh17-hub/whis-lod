@@ -2,6 +2,8 @@
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix res: <https://w3id.org/whis-lod/resource/> .
 @prefix schema: <https://schema.org/> .
@@ -21,7 +23,7 @@ res:WHIS-JP-010 a whis:HeritageIrrigationStructure ;
         <https://www.pref.niigata.lg.jp/sec/nochikanri/1356831544817.html>,
         <https://www.pref.niigata.lg.jp/uploaded/attachment/78585.pdf> ;
     geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-010#geometry> ;
-    rdfs:comment "1573年から工事開始。全長約26km"@ja ;
+    rdfs:comment "1573年から工事開始。供用開始は1648年（新潟県）、全線に水が通ったのは1781年（農林水産省 aff 2024年9月号）。全長約26km"@ja ;
     rdfs:seeAlso <https://ja.wikipedia.org/wiki/%E4%B8%8A%E6%B1%9F%E7%94%A8%E6%B0%B4>,
         <https://www.openstreetmap.org/relation/17802756> ;
     owl:sameAs wd:Q127038809 ;
@@ -57,6 +59,13 @@ res:WHIS-JP-010 a whis:HeritageIrrigationStructure ;
     whis:prefectureCode "JP-15" ;
     whis:registeredYear "2015"^^xsd:gYear ;
     whis:representativePoint "上江用水記念公園（旧取水口）"@ja ;
+    whis:sourcedValue <https://w3id.org/whis-lod/resource/WHIS-JP-010#fact-1>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-010#fact-2>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-010#fact-3>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-010#fact-4>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-010#fact-5>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-010#fact-6>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-010#fact-7> ;
     whis:waterSource wd:Q11655745 ;
     whis:waterSourceName "関川"@ja .
 
@@ -70,6 +79,76 @@ res:WHIS-JP-010 a whis:HeritageIrrigationStructure ;
     whis:caretakerEvidence "記載"@ja ;
     whis:caretakerName "関川水系土地改良区"@ja ;
     whis:caretakerType whis:care-farmers .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-010#fact-1> a whis:SourcedValue ;
+    rdfs:label "始めた年 1573年"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-37.pdf> ;
+    rdf:value "1573"^^xsd:gYear ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "1573年からの水路建設"@ja ;
+    whis:valueKind whis:kind-start .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-010#fact-2> a whis:SourcedValue ;
+    rdfs:label "全線の通水：できた年 1781年"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/pr/aff/2409/spe1_03.html> ;
+    rdf:value "1781"^^xsd:gYear ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "1781年に全線通水した"@ja ;
+    whis:valueKind whis:kind-complete ;
+    whis:valuePart "全線の通水"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-010#fact-3> a whis:SourcedValue ;
+    rdfs:label "はじめの区間（供用開始）：できた年 1648年"@ja ;
+    dcterms:source <https://www.pref.niigata.lg.jp/uploaded/attachment/78585.pdf> ;
+    rdf:value "1648"^^xsd:gYear ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "供用開始年:1648年"@ja ;
+    whis:valueKind whis:kind-complete ;
+    whis:valuePart "はじめの区間（供用開始）"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-010#fact-4> a whis:SourcedValue ;
+    rdfs:label "工期 130年"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-37.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/MO> ;
+    rdf:value 1560.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "130年間に及ぶプロジェクト"@ja ;
+    whis:valueKind whis:kind-duration .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-010#fact-5> a whis:SourcedValue ;
+    rdfs:label "工期 200年"@ja ;
+    dcterms:source <https://www.pref.niigata.lg.jp/sec/jouetsu_norin/jn-ns-simotorike-kouseki.html> ;
+    qudt:unit <http://qudt.org/vocab/unit/MO> ;
+    rdf:value 2400.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "三期工事で約200年近くもかかりました"@ja ;
+    whis:valueKind whis:kind-duration .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-010#fact-6> a whis:SourcedValue ;
+    rdfs:label "長さ 26km"@ja ;
+    dcterms:source <https://www.pref.niigata.lg.jp/sec/nochikanri/1356831544817.html> ;
+    qudt:unit <http://qudt.org/vocab/unit/KiloM> ;
+    rdf:value 26.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "水路延長:約26km"@ja ;
+    whis:valueKind whis:kind-length .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-010#fact-7> a whis:SourcedValue ;
+    rdfs:label "かんがい面積 2,600ha（いま）"@ja ;
+    dcterms:source <https://www.pref.niigata.lg.jp/sec/nochikanri/1356831544817.html> ;
+    qudt:unit <http://qudt.org/vocab/unit/HA> ;
+    rdf:value 2600.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "受益面積:約2,600ha"@ja ;
+    whis:valueKind whis:kind-area ;
+    whis:valueTime whis:time-now .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-010#geometry> a geo:Geometry ;
     rdfs:label "上江用水路の代表地点の座標"@ja ;

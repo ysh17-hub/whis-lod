@@ -2,6 +2,8 @@
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix res: <https://w3id.org/whis-lod/resource/> .
 @prefix schema: <https://schema.org/> .
@@ -20,7 +22,7 @@ res:WHIS-JP-022 a whis:HeritageIrrigationStructure ;
         <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-39.pdf>,
         <https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf> ;
     geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-022#geometry> ;
-    rdfs:comment "7つの幹線用水路の総称、総延長74km。起源は奈良時代、江戸時代に合口。かんがい面積1,997ha（農林水産省の施設概要。約2,000haとする資料もある）"@ja ;
+    rdfs:comment "7つの幹線用水路の総称、総延長は22km（農林水産省の施設概要）。74kmとする資料もあった（いまは公開されていない）。起源は奈良時代、江戸時代に合口。かんがい面積1,997ha（農林水産省の施設概要。約2,000haとする資料もある）"@ja ;
     rdfs:seeAlso <https://ja.wikipedia.org/wiki/%E8%B6%B3%E7%BE%BD%E5%B7%9D%E7%94%A8%E6%B0%B4> ;
     owl:sameAs wd:Q48752727 ;
     wgs84:lat 36.020263 ;
@@ -47,6 +49,8 @@ res:WHIS-JP-022 a whis:HeritageIrrigationStructure ;
     whis:prefectureCode "JP-18" ;
     whis:registeredYear "2016"^^xsd:gYear ;
     whis:representativePoint "足羽川頭首工"@ja ;
+    whis:sourcedValue <https://w3id.org/whis-lod/resource/WHIS-JP-022#fact-1>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-022#fact-2> ;
     whis:waterSource wd:Q3307289 ;
     whis:waterSourceName "足羽川"@ja .
 
@@ -58,6 +62,28 @@ res:WHIS-JP-022 a whis:HeritageIrrigationStructure ;
     whis:caretakerEvidence "問い合わせ先"@ja ;
     whis:caretakerName "足羽川堰堤土地改良区連合"@ja ;
     whis:caretakerType whis:care-farmers .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-022#fact-1> a whis:SourcedValue ;
+    rdfs:label "7本の幹線水路の合計：長さ 22km"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-39.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/KiloM> ;
+    rdf:value 22.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "総延長22km"@ja ;
+    whis:valueKind whis:kind-length ;
+    whis:valuePart "7本の幹線水路の合計"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-022#fact-2> a whis:SourcedValue ;
+    rdfs:label "かんがい面積 1,997ha（いま）"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-39.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/HA> ;
+    rdf:value 1997.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "1,997haの広大な農地をかんがい"@ja ;
+    whis:valueKind whis:kind-area ;
+    whis:valueTime whis:time-now .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-022#geometry> a geo:Geometry ;
     rdfs:label "足羽川用水の代表地点の座標"@ja ;

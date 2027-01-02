@@ -2,6 +2,8 @@
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix res: <https://w3id.org/whis-lod/resource/> .
 @prefix schema: <https://schema.org/> .
@@ -43,6 +45,11 @@ res:WHIS-JP-054 a whis:HeritageIrrigationStructure ;
     whis:prefectureCode "JP-28" ;
     whis:registeredYear "2024"^^xsd:gYear ;
     whis:representativePoint "瓜生田取水口（瓜生田井堰）"@ja ;
+    whis:sourcedValue <https://w3id.org/whis-lod/resource/WHIS-JP-054#fact-1>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-054#fact-2>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-054#fact-3>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-054#fact-4>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-054#fact-5> ;
     whis:waterSource "岡部川"@ja ;
     whis:waterSourceName "岡部川"@ja .
 
@@ -54,6 +61,55 @@ res:WHIS-JP-054 a whis:HeritageIrrigationStructure ;
     whis:caretakerEvidence "記載"@ja ;
     whis:caretakerName "西光寺野土地改良区"@ja ;
     whis:caretakerType whis:care-farmers .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-054#fact-1> a whis:SourcedValue ;
+    rdfs:label "始めた年 1912年"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-21.pdf> ;
+    rdf:value "1912"^^xsd:gYear ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "1912(大正元)年から工事に着手"@ja ;
+    whis:valueKind whis:kind-start .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-054#fact-2> a whis:SourcedValue ;
+    rdfs:label "できた年 1915年"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-21.pdf> ;
+    rdf:value "1915"^^xsd:gYear ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "1915(大正4)年に完成した"@ja ;
+    whis:valueKind whis:kind-complete .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-054#fact-3> a whis:SourcedValue ;
+    rdfs:label "工期 3年"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-21.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/MO> ;
+    rdf:value 36.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "約3年の歳月をかけ"@ja ;
+    whis:valueKind whis:kind-duration .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-054#fact-4> a whis:SourcedValue ;
+    rdfs:label "岡部川疏水路：長さ 5.5km"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-21.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/KiloM> ;
+    rdf:value 5.5 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "約5.5kmの間に隧道8ヶ所"@ja ;
+    whis:valueKind whis:kind-length ;
+    whis:valuePart "岡部川疏水路"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-054#fact-5> a whis:SourcedValue ;
+    rdfs:label "長さ 9km"@ja ;
+    dcterms:source <https://www.town.fukusaki.hyogo.jp/0000005338.html> ;
+    qudt:unit <http://qudt.org/vocab/unit/KiloM> ;
+    rdf:value 9.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "総延長は約9km"@ja ;
+    whis:valueKind whis:kind-length .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-054#geometry> a geo:Geometry ;
     rdfs:label "西光寺野疏水路の代表地点の座標"@ja ;

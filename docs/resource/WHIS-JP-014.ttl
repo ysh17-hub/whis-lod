@@ -2,6 +2,8 @@
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix res: <https://w3id.org/whis-lod/resource/> .
 @prefix schema: <https://schema.org/> .
@@ -51,6 +53,7 @@ res:WHIS-JP-014 a whis:HeritageIrrigationStructure ;
     whis:prefectureCode "JP-03" ;
     whis:registeredYear "2016"^^xsd:gYear ;
     whis:representativePoint "大〆切頭首工"@ja ;
+    whis:sourcedValue <https://w3id.org/whis-lod/resource/WHIS-JP-014#fact-1> ;
     whis:waterSource wd:Q11587850 ;
     whis:waterSourceName "磐井川"@ja .
 
@@ -64,6 +67,17 @@ res:WHIS-JP-014 a whis:HeritageIrrigationStructure ;
     whis:caretakerEvidence "記載"@ja ;
     whis:caretakerName "照井土地改良区"@ja ;
     whis:caretakerType whis:care-farmers .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-014#fact-1> a whis:SourcedValue ;
+    rdfs:label "3本の水路の合計：長さ 64km"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/pr/aff/2409/spe1_03.html> ;
+    qudt:unit <http://qudt.org/vocab/unit/KiloM> ;
+    rdf:value 64.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "総延長64キロメートル"@ja ;
+    whis:valueKind whis:kind-length ;
+    whis:valuePart "3本の水路の合計"@ja .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-014#geometry> a geo:Geometry ;
     rdfs:label "照井堰用水の代表地点の座標"@ja ;

@@ -2,6 +2,8 @@
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix res: <https://w3id.org/whis-lod/resource/> .
 @prefix schema: <https://schema.org/> .
@@ -21,7 +23,7 @@ res:WHIS-JP-007 a whis:HeritageIrrigationStructure ;
         <https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf>,
         <https://www.maff.go.jp/j/nousin/sekkei/museum/m_izin/hyogo/index.html> ;
     geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-007#geometry> ;
-    rdfs:comment "山田川疏水は1911年着工・1915年完成（農水省）。81か所のため池も活用"@ja ;
+    rdfs:comment "山田川疏水は1911年着工・1915年完成（農水省）。81か所のため池も活用。神戸市は山田川疏水の完成を1919年とする"@ja ;
     owl:sameAs wd:Q142328465 ;
     wgs84:lat 34.790278 ;
     wgs84:long 135.055806 ;
@@ -55,6 +57,17 @@ res:WHIS-JP-007 a whis:HeritageIrrigationStructure ;
     whis:prefectureCode "JP-28" ;
     whis:registeredYear "2014"^^xsd:gYear ;
     whis:representativePoint "御坂サイフォン橋"@ja ;
+    whis:sourcedValue <https://w3id.org/whis-lod/resource/WHIS-JP-007#fact-1>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-007#fact-10>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-007#fact-11>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-007#fact-2>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-007#fact-3>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-007#fact-4>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-007#fact-5>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-007#fact-6>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-007#fact-7>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-007#fact-8>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-007#fact-9> ;
     whis:waterSource wd:Q11491046 ;
     whis:waterSourceName "淡河川、志染川（山田川）"@ja .
 
@@ -76,6 +89,124 @@ res:WHIS-JP-007 a whis:HeritageIrrigationStructure ;
     whis:caretakerEvidence "問い合わせ先"@ja ;
     whis:caretakerName "東播用水土地改良区"@ja ;
     whis:caretakerType whis:care-farmers .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-007#fact-1> a whis:SourcedValue ;
+    rdfs:label "淡河川疏水：始めた年 1888年"@ja ;
+    dcterms:source <https://www.city.kobe.lg.jp/a83166/kanko/bunka/bunkazai/history/isan/ougososui.html> ;
+    rdf:value "1888"^^xsd:gYear ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "1888年(明治21年)に着工された"@ja ;
+    whis:valueKind whis:kind-start ;
+    whis:valuePart "淡河川疏水"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-007#fact-10> a whis:SourcedValue ;
+    rdfs:label "淡河川疏水：かんがい面積 710ha（造ったころ）"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/sekkei/museum/m_izin/hyogo/index.html> ;
+    qudt:unit <http://qudt.org/vocab/unit/HA> ;
+    rdf:value 710.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "710ヘクタールが水田化"@ja ;
+    whis:valueKind whis:kind-area ;
+    whis:valuePart "淡河川疏水"@ja ;
+    whis:valueTime whis:time-then .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-007#fact-11> a whis:SourcedValue ;
+    rdfs:label "山田川疏水：かんがい面積 848ha（造ったころ）"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/sekkei/museum/m_izin/hyogo/index.html> ;
+    qudt:unit <http://qudt.org/vocab/unit/HA> ;
+    rdf:value 848.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "848ヘクタールが水田化"@ja ;
+    whis:valueKind whis:kind-area ;
+    whis:valuePart "山田川疏水"@ja ;
+    whis:valueTime whis:time-then .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-007#fact-2> a whis:SourcedValue ;
+    rdfs:label "山田川疏水：始めた年 1911年"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/sekkei/museum/m_izin/hyogo/index.html> ;
+    rdf:value "1911"^^xsd:gYear ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "1911年(明治44年)に工事着手し"@ja ;
+    whis:valueKind whis:kind-start ;
+    whis:valuePart "山田川疏水"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-007#fact-3> a whis:SourcedValue ;
+    rdfs:label "淡河川疏水：できた年 1891年"@ja ;
+    dcterms:source <https://www.city.kobe.lg.jp/a83166/kanko/bunka/bunkazai/history/isan/ougososui.html> ;
+    rdf:value "1891"^^xsd:gYear ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "1891年(明治24年)に完成しました"@ja ;
+    whis:valueKind whis:kind-complete ;
+    whis:valuePart "淡河川疏水"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-007#fact-4> a whis:SourcedValue ;
+    rdfs:label "山田川疏水：できた年 1915年"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/sekkei/museum/m_izin/hyogo_02/index.html> ;
+    rdf:value "1915"^^xsd:gYear ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "大正4年に完成"@ja ;
+    whis:valueKind whis:kind-complete ;
+    whis:valuePart "山田川疏水"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-007#fact-5> a whis:SourcedValue ;
+    rdfs:label "山田川疏水：できた年 1919年"@ja ;
+    dcterms:source <https://www.city.kobe.lg.jp/a83166/kanko/bunka/bunkazai/history/isan/ougososui.html> ;
+    rdf:value "1919"^^xsd:gYear ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "1919年(大正8年)に完成"@ja ;
+    whis:valueKind whis:kind-complete ;
+    whis:valuePart "山田川疏水"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-007#fact-6> a whis:SourcedValue ;
+    rdfs:label "淡河川疏水：工期 3年"@ja ;
+    dcterms:source <https://www.city.kobe.lg.jp/a83166/kanko/bunka/bunkazai/history/isan/ougososui.html> ;
+    qudt:unit <http://qudt.org/vocab/unit/MO> ;
+    rdf:value 36.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "約3年の工期"@ja ;
+    whis:valueKind whis:kind-duration ;
+    whis:valuePart "淡河川疏水"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-007#fact-7> a whis:SourcedValue ;
+    rdfs:label "山田川疏水：工期 4年"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/sekkei/museum/m_izin/hyogo/index.html> ;
+    qudt:unit <http://qudt.org/vocab/unit/MO> ;
+    rdf:value 48.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "4年後に完成しました"@ja ;
+    whis:valueKind whis:kind-duration ;
+    whis:valuePart "山田川疏水"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-007#fact-8> a whis:SourcedValue ;
+    rdfs:label "淡河川疏水：長さ 26.3km"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/pr/aff/2409/spe1_03.html> ;
+    qudt:unit <http://qudt.org/vocab/unit/KiloM> ;
+    rdf:value 26.3 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "延長26.3キロメートルの「淡河(おうご)川疏水」"@ja ;
+    whis:valueKind whis:kind-length ;
+    whis:valuePart "淡河川疏水"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-007#fact-9> a whis:SourcedValue ;
+    rdfs:label "山田川疏水：長さ 10.8km"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/pr/aff/2409/spe1_03.html> ;
+    qudt:unit <http://qudt.org/vocab/unit/KiloM> ;
+    rdf:value 10.8 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "10.8キロメートルの「山田川疏水」"@ja ;
+    whis:valueKind whis:kind-length ;
+    whis:valuePart "山田川疏水"@ja .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-007#geometry> a geo:Geometry ;
     rdfs:label "淡山疏水の代表地点の座標"@ja ;

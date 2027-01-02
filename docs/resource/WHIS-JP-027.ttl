@@ -2,6 +2,8 @@
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix res: <https://w3id.org/whis-lod/resource/> .
 @prefix schema: <https://schema.org/> .
@@ -18,9 +20,10 @@ res:WHIS-JP-027 a whis:HeritageIrrigationStructure ;
     dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html>,
         <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-55.pdf>,
         <https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf>,
-        <https://www.maff.go.jp/kyusyu/syohianzen/attach/pdf/Heya250609-2.pdf> ;
+        <https://www.maff.go.jp/kyusyu/syohianzen/attach/pdf/Heya250609-2.pdf>,
+        <https://www.town.taragi.lg.jp/material/files/group/3/bunkazai.pdf> ;
     geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-027#geometry> ;
-    rdfs:comment "管理者は、農林水産省の施設概要に幸野溝土地改良区による維持管理の記載があるもの。百太郎溝の管理者は同資料に記載なし"@ja ;
+    rdfs:comment "管理者は、農林水産省の施設概要に幸野溝土地改良区による維持管理の記載があるもの。百太郎溝の管理者は同資料に記載なし。かんがい面積は幸野溝1,381ha＋百太郎溝1,490ha（多良木町）の合計"@ja ;
     owl:sameAs wd:Q142328479 ;
     wgs84:lat 32.306545 ;
     wgs84:long 131.002562 ;
@@ -42,6 +45,7 @@ res:WHIS-JP-027 a whis:HeritageIrrigationStructure ;
     whis:facilityCategory whis:type-canal ;
     whis:facilityType "水路"@ja ;
     whis:farmlandArea <https://lod.furrow.land/id/area/43507> ;
+    whis:irrigatedArea 2871.0 ;
     whis:managedBy "幸野溝土地改良区（幸野溝）"@ja ;
     whis:origin <https://w3id.org/whis-lod/resource/WHIS-JP-027#origin> ;
     whis:pointAddress "熊本県水上村大字岩野"@ja ;
@@ -52,6 +56,14 @@ res:WHIS-JP-027 a whis:HeritageIrrigationStructure ;
     whis:prefectureCode "JP-43" ;
     whis:registeredYear "2016"^^xsd:gYear ;
     whis:representativePoint "幸野ダム（幸野溝の取水口）"@ja ;
+    whis:sourcedValue <https://w3id.org/whis-lod/resource/WHIS-JP-027#fact-1>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-027#fact-2>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-027#fact-3>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-027#fact-4>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-027#fact-5>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-027#fact-6>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-027#fact-7>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-027#fact-8> ;
     whis:waterSource wd:Q1358183 ;
     whis:waterSourceName "球磨川"@ja .
 
@@ -72,6 +84,94 @@ res:WHIS-JP-027 a whis:HeritageIrrigationStructure ;
     whis:caretakerEvidence "記載"@ja ;
     whis:caretakerName "幸野溝土地改良区"@ja ;
     whis:caretakerType whis:care-farmers .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-027#fact-1> a whis:SourcedValue ;
+    rdfs:label "幸野溝：始めた年 1696年"@ja ;
+    dcterms:source <https://www.town.taragi.lg.jp/material/files/group/3/bunkazai.pdf> ;
+    rdf:value "1696"^^xsd:gYear ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "元禄9年(1696)"@ja ;
+    whis:valueKind whis:kind-start ;
+    whis:valuePart "幸野溝"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-027#fact-2> a whis:SourcedValue ;
+    rdfs:label "百太郎溝：始めた年 1680年"@ja ;
+    dcterms:source <https://www.town.taragi.lg.jp/material/files/group/3/bunkazai.pdf> ;
+    rdf:value "1680"^^xsd:gYear ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "延宝8年(1680)に始まり"@ja ;
+    whis:valueKind whis:kind-start ;
+    whis:valuePart "百太郎溝"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-027#fact-3> a whis:SourcedValue ;
+    rdfs:label "幸野溝：できた年 1705年"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-55.pdf> ;
+    rdf:value "1705"^^xsd:gYear ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "幸野溝が1705年に"@ja ;
+    whis:valueKind whis:kind-complete ;
+    whis:valuePart "幸野溝"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-027#fact-4> a whis:SourcedValue ;
+    rdfs:label "百太郎溝：できた年 1710年"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-55.pdf> ;
+    rdf:value "1710"^^xsd:gYear ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "百太郎溝が1710年に完成"@ja ;
+    whis:valueKind whis:kind-complete ;
+    whis:valuePart "百太郎溝"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-027#fact-5> a whis:SourcedValue ;
+    rdfs:label "幸野溝：長さ 15.4km（いま）"@ja ;
+    dcterms:source <https://www.town.taragi.lg.jp/material/files/group/3/bunkazai.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/KiloM> ;
+    rdf:value 15.4 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "現在全長15.4km"@ja ;
+    whis:valueKind whis:kind-length ;
+    whis:valuePart "幸野溝"@ja ;
+    whis:valueTime whis:time-now .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-027#fact-6> a whis:SourcedValue ;
+    rdfs:label "百太郎溝：長さ 18.9km（いま）"@ja ;
+    dcterms:source <https://www.town.taragi.lg.jp/material/files/group/3/bunkazai.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/KiloM> ;
+    rdf:value 18.9 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "現在全長18.9km"@ja ;
+    whis:valueKind whis:kind-length ;
+    whis:valuePart "百太郎溝"@ja ;
+    whis:valueTime whis:time-now .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-027#fact-7> a whis:SourcedValue ;
+    rdfs:label "幸野溝：かんがい面積 1,381ha（いま）"@ja ;
+    dcterms:source <https://www.town.taragi.lg.jp/material/files/group/3/bunkazai.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/HA> ;
+    rdf:value 1381.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "灌漑面積1,381ha"@ja ;
+    whis:valueKind whis:kind-area ;
+    whis:valuePart "幸野溝"@ja ;
+    whis:valueTime whis:time-now .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-027#fact-8> a whis:SourcedValue ;
+    rdfs:label "百太郎溝：かんがい面積 1,490ha（いま）"@ja ;
+    dcterms:source <https://www.town.taragi.lg.jp/material/files/group/3/bunkazai.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/HA> ;
+    rdf:value 1490.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "潅漑面積は1,490ha"@ja ;
+    whis:valueKind whis:kind-area ;
+    whis:valuePart "百太郎溝"@ja ;
+    whis:valueTime whis:time-now .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-027#geometry> a geo:Geometry ;
     rdfs:label "幸野溝・百太郎溝水路群の代表地点の座標"@ja ;

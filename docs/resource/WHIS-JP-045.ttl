@@ -2,6 +2,8 @@
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix res: <https://w3id.org/whis-lod/resource/> .
 @prefix schema: <https://schema.org/> .
@@ -49,6 +51,8 @@ res:WHIS-JP-045 a whis:HeritageIrrigationStructure ;
     whis:prefectureCode "JP-22" ;
     whis:registeredYear "2022"^^xsd:gYear ;
     whis:representativePoint "三日月型石堰（内膳堀跡碑）"@ja ;
+    whis:sourcedValue <https://w3id.org/whis-lod/resource/WHIS-JP-045#fact-1>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-045#fact-2> ;
     whis:waterSource wd:Q6364188 ;
     whis:waterSourceName "狩野川"@ja .
 
@@ -63,6 +67,27 @@ res:WHIS-JP-045 a whis:HeritageIrrigationStructure ;
     whis:caretakerEvidence "記載"@ja ;
     whis:caretakerName "沼津市・香貫用水委員会・地元の住民"@ja ;
     whis:caretakerType whis:care-shared .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-045#fact-1> a whis:SourcedValue ;
+    rdfs:label "長さ 5km"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-9.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/KiloM> ;
+    rdf:value 5.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "総延長約5km"@ja ;
+    whis:valueKind whis:kind-length .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-045#fact-2> a whis:SourcedValue ;
+    rdfs:label "かんがい面積 7ha（いま）"@ja ;
+    dcterms:source <https://www.city.numazu.shizuoka.jp/shisei/office/ichiran/sangyo/norin/kanukiyousui.htm> ;
+    qudt:unit <http://qudt.org/vocab/unit/HA> ;
+    rdf:value 7.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "かんがい面積:7ヘクタール"@ja ;
+    whis:valueKind whis:kind-area ;
+    whis:valueTime whis:time-now .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-045#geometry> a geo:Geometry ;
     rdfs:label "香貫用水の代表地点の座標"@ja ;

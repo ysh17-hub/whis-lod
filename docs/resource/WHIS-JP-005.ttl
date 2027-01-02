@@ -2,6 +2,8 @@
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix res: <https://w3id.org/whis-lod/resource/> .
 @prefix schema: <https://schema.org/> .
@@ -15,13 +17,14 @@ res:WHIS-JP-005 a whis:HeritageIrrigationStructure ;
         "立梅用水"@ja ;
     dcterms:identifier "WHIS-JP-005" ;
     dcterms:isPartOf <https://w3id.org/whis-lod/dataset> ;
-    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html>,
+    dcterms:source <https://online.bunka.go.jp/db/heritages/detail/439856>,
+        <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html>,
         <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-44.pdf>,
         <https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf>,
         <https://www.maff.go.jp/j/nousin/sekkei/museum/m_kakuti/34_tatiba/index.html>,
         <https://www.mlit.go.jp/sogoseisaku/maintenance/03activity/pdf/07_04.pdf> ;
     geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-005#geometry> ;
-    rdfs:comment "延長約30km"@ja ;
+    rdfs:comment "延長約30km（農林水産省の施設概要）。28kmとする資料もある。かんがい面積は資料で異なる（国土交通省の資料：420ha／文化遺産オンライン：267ha）ため空欄"@ja ;
     owl:sameAs wd:Q142328464 ;
     wgs84:lat 34.459446 ;
     wgs84:long 136.398788 ;
@@ -40,7 +43,6 @@ res:WHIS-JP-005 a whis:HeritageIrrigationStructure ;
     whis:facilityCategory whis:type-canal ;
     whis:facilityType "水路"@ja ;
     whis:farmlandArea <https://lod.furrow.land/id/area/24204> ;
-    whis:irrigatedArea 420.0 ;
     whis:managedBy "立梅用水土地改良区"@ja ;
     whis:origin <https://w3id.org/whis-lod/resource/WHIS-JP-005#origin> ;
     whis:pointAddress "三重県松阪市飯南町粥見"@ja ;
@@ -51,6 +53,14 @@ res:WHIS-JP-005 a whis:HeritageIrrigationStructure ;
     whis:prefectureCode "JP-24" ;
     whis:registeredYear "2014"^^xsd:gYear ;
     whis:representativePoint "立梅井堰"@ja ;
+    whis:sourcedValue <https://w3id.org/whis-lod/resource/WHIS-JP-005#fact-1>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-005#fact-2>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-005#fact-3>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-005#fact-4>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-005#fact-5>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-005#fact-6>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-005#fact-7>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-005#fact-8> ;
     whis:waterSource wd:Q6447936 ;
     whis:waterSourceName "櫛田川"@ja .
 
@@ -64,6 +74,86 @@ res:WHIS-JP-005 a whis:HeritageIrrigationStructure ;
     whis:caretakerEvidence "記載"@ja ;
     whis:caretakerName "立梅用水土地改良区"@ja ;
     whis:caretakerType whis:care-farmers .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-005#fact-1> a whis:SourcedValue ;
+    rdfs:label "始めた年 1820年"@ja ;
+    dcterms:source <https://online.bunka.go.jp/db/heritages/detail/439856> ;
+    rdf:value "1820"^^xsd:gYear ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "文政3年(1820)3月着工"@ja ;
+    whis:valueKind whis:kind-start .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-005#fact-2> a whis:SourcedValue ;
+    rdfs:label "できた年 1823年"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-44.pdf> ;
+    rdf:value "1823"^^xsd:gYear ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "水路が1823年に完成"@ja ;
+    whis:valueKind whis:kind-complete .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-005#fact-3> a whis:SourcedValue ;
+    rdfs:label "長さ 30km"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-44.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/KiloM> ;
+    rdf:value 30.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "水路延長が30km"@ja ;
+    whis:valueKind whis:kind-length .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-005#fact-4> a whis:SourcedValue ;
+    rdfs:label "長さ 28km"@ja ;
+    dcterms:source <https://online.bunka.go.jp/db/heritages/detail/439856> ;
+    qudt:unit <http://qudt.org/vocab/unit/KiloM> ;
+    rdf:value 28.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "全長28km"@ja ;
+    whis:valueKind whis:kind-length .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-005#fact-5> a whis:SourcedValue ;
+    rdfs:label "働いた人 延べ25万人"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-44.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/NUM> ;
+    rdf:value 250000.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "延べ25万人を投入"@ja ;
+    whis:valueKind whis:kind-workers .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-005#fact-6> a whis:SourcedValue ;
+    rdfs:label "働いた人 延べ24万7,000人"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/sekkei/museum/m_kakuti/34_tatiba/index.html> ;
+    qudt:unit <http://qudt.org/vocab/unit/NUM> ;
+    rdf:value 247000.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "人夫247000余人"@ja ;
+    whis:valueKind whis:kind-workers .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-005#fact-7> a whis:SourcedValue ;
+    rdfs:label "かんがい面積 420ha（いま）"@ja ;
+    dcterms:source <https://www.mlit.go.jp/sogoseisaku/maintenance/03activity/pdf/07_04.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/HA> ;
+    rdf:value 420.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "420haの田畑に用水をかんがい"@ja ;
+    whis:valueKind whis:kind-area ;
+    whis:valueTime whis:time-now .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-005#fact-8> a whis:SourcedValue ;
+    rdfs:label "かんがい面積 267ha（いま）"@ja ;
+    dcterms:source <https://online.bunka.go.jp/db/heritages/detail/439856> ;
+    qudt:unit <http://qudt.org/vocab/unit/HA> ;
+    rdf:value 267.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "現在の受益面積267ha"@ja ;
+    whis:valueKind whis:kind-area ;
+    whis:valueTime whis:time-now .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-005#geometry> a geo:Geometry ;
     rdfs:label "立梅用水の代表地点の座標"@ja ;

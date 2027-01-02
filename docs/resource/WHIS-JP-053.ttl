@@ -2,6 +2,7 @@
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix res: <https://w3id.org/whis-lod/resource/> .
 @prefix schema: <https://schema.org/> .
@@ -42,6 +43,7 @@ res:WHIS-JP-053 a whis:HeritageIrrigationStructure ;
     whis:prefectureCode "JP-25" ;
     whis:registeredYear "2024"^^xsd:gYear ;
     whis:representativePoint "龍ケ池揚水機場"@ja ;
+    whis:sourcedValue <https://w3id.org/whis-lod/resource/WHIS-JP-053#fact-1> ;
     whis:waterSource "地下水"@ja ;
     whis:waterSourceName "地下水"@ja .
 
@@ -52,6 +54,15 @@ res:WHIS-JP-053 a whis:HeritageIrrigationStructure ;
     dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-16.pdf> ;
     rdfs:comment "問い合わせ先は町。守っている団体は、調べた資料ではわからない。"@ja ;
     whis:caretakerType whis:care-unknown .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-053#fact-1> a whis:SourcedValue ;
+    rdfs:label "できた年 1913年"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-16.pdf> ;
+    rdf:value "1913"^^xsd:gYear ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "1913年に竣工"@ja ;
+    whis:valueKind whis:kind-complete .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-053#geometry> a geo:Geometry ;
     rdfs:label "龍ケ池揚水機場の代表地点の座標"@ja ;

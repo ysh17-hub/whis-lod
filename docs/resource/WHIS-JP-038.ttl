@@ -2,6 +2,8 @@
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix res: <https://w3id.org/whis-lod/resource/> .
 @prefix schema: <https://schema.org/> .
@@ -56,6 +58,12 @@ res:WHIS-JP-038 a whis:HeritageIrrigationStructure ;
     whis:prefectureCode "JP-33" ;
     whis:registeredYear "2019"^^xsd:gYear ;
     whis:representativePoint "倉安川吉井水門"@ja ;
+    whis:sourcedValue <https://w3id.org/whis-lod/resource/WHIS-JP-038#fact-1>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-038#fact-2>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-038#fact-3>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-038#fact-4>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-038#fact-5>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-038#fact-6> ;
     whis:waterSource wd:Q11412583 ;
     whis:waterSourceName "吉井川"@ja .
 
@@ -82,6 +90,71 @@ res:WHIS-JP-038 a whis:HeritageIrrigationStructure ;
     dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-50.pdf> ;
     rdfs:comment "問い合わせ先は研究所。守っている団体は、調べた資料ではわからない。"@ja ;
     whis:caretakerType whis:care-unknown .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-038#fact-1> a whis:SourcedValue ;
+    rdfs:label "倉安川：できた年 1679年"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-50.pdf> ;
+    rdf:value "1679"^^xsd:gYear ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "(1679年完成)"@ja ;
+    whis:valueKind whis:kind-complete ;
+    whis:valuePart "倉安川"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-038#fact-2> a whis:SourcedValue ;
+    rdfs:label "百間川：できた年 1687年"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-50.pdf> ;
+    rdf:value "1687"^^xsd:gYear ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "(1687年概成)"@ja ;
+    whis:valueKind whis:kind-complete ;
+    whis:valuePart "百間川"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-038#fact-3> a whis:SourcedValue ;
+    rdfs:label "倉安川：工期 1年"@ja ;
+    dcterms:source <https://www.city.okayama.jp/jigyosha/0000009053.html> ;
+    qudt:unit <http://qudt.org/vocab/unit/MO> ;
+    rdf:value 12.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "1年間という短期間で完成"@ja ;
+    whis:valueKind whis:kind-duration ;
+    whis:valuePart "倉安川"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-038#fact-4> a whis:SourcedValue ;
+    rdfs:label "倉安川：長さ 19.9km"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/pr/aff/2409/spe1_03.html> ;
+    qudt:unit <http://qudt.org/vocab/unit/KiloM> ;
+    rdf:value 19.9 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "延長19.9キロメートルの水路"@ja ;
+    whis:valueKind whis:kind-length ;
+    whis:valuePart "倉安川"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-038#fact-5> a whis:SourcedValue ;
+    rdfs:label "百間川：長さ 12.9km"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/pr/aff/2409/spe1_03.html> ;
+    qudt:unit <http://qudt.org/vocab/unit/KiloM> ;
+    rdf:value 12.9 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "延長12.9キロメートルの放水路"@ja ;
+    whis:valueKind whis:kind-length ;
+    whis:valuePart "百間川"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-038#fact-6> a whis:SourcedValue ;
+    rdfs:label "干拓でできた新田：かんがい面積 2,200ha（造ったころ）"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-50.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/HA> ;
+    rdf:value 2200.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "2,200haを超える大規模干拓"@ja ;
+    whis:valueKind whis:kind-area ;
+    whis:valuePart "干拓でできた新田"@ja ;
+    whis:valueTime whis:time-then .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-038#geometry> a geo:Geometry ;
     rdfs:label "倉安川・百間川かんがい排水施設群の代表地点の座標"@ja ;

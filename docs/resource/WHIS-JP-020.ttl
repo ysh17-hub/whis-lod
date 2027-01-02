@@ -2,6 +2,8 @@
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix res: <https://w3id.org/whis-lod/resource/> .
 @prefix schema: <https://schema.org/> .
@@ -20,9 +22,10 @@ res:WHIS-JP-020 a whis:HeritageIrrigationStructure ;
         <https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf>,
         <https://www.maff.go.jp/kanto/syo_an/seikatsu/tenji/attach/pdf/tokubetutennji-22.pdf>,
         <https://www.pref.nagano.lg.jp/nochi/documents/20161109press.pdf>,
-        <https://www.pref.nagano.lg.jp/seisaku-hyoka/koukyoujigyouhyouka/h28shinki/documents/documents/y2-1_ogawara.pdf> ;
+        <https://www.pref.nagano.lg.jp/seisaku-hyoka/koukyoujigyouhyouka/h28shinki/documents/documents/y2-1_ogawara.pdf>,
+        <https://www.pref.nagano.lg.jp/suwachi/suwachi-nochi/takinoyu.html> ;
     geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-020#geometry> ;
-    rdfs:comment "1700年代後期に坂本養川が開削（関東農政局資料）。かんがい面積は滝之湯堰456ha＋大河原堰315ha（長野県の発表、2016年）の合計。大河原堰は長野県の公共事業評価（2016年）では受益面積314ha。管理者は同発表による"@ja ;
+    rdfs:comment "1700年代後期に坂本養川が開削（関東農政局資料）。かんがい面積は滝之湯堰456ha＋大河原堰315ha（長野県の発表、2016年）の合計。大河原堰は長野県の公共事業評価（2016年）では受益面積314ha。管理者は同発表による。滝之湯堰は1785年、大河原堰は1792年（長野県）"@ja ;
     owl:sameAs wd:Q142328475 ;
     wgs84:lat 36.036036 ;
     wgs84:long 138.271034 ;
@@ -50,7 +53,17 @@ res:WHIS-JP-020 a whis:HeritageIrrigationStructure ;
     whis:pointMunicipality <http://data.e-stat.go.jp/lod/sac/C20214-20090701> ;
     whis:prefectureCode "JP-20" ;
     whis:registeredYear "2016"^^xsd:gYear ;
-    whis:representativePoint "滝之湯堰・大河原堰"@ja .
+    whis:representativePoint "滝之湯堰・大河原堰"@ja ;
+    whis:sourcedValue <https://w3id.org/whis-lod/resource/WHIS-JP-020#fact-1>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-020#fact-2>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-020#fact-3>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-020#fact-4>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-020#fact-5>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-020#fact-6>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-020#fact-7>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-020#fact-8> ;
+    whis:waterSource "滝ノ湯川"@ja ;
+    whis:waterSourceName "滝ノ湯川"@ja .
 
 <https://lod.furrow.land/id/area/20214> rdfs:label "茅野市"@ja .
 
@@ -62,6 +75,98 @@ res:WHIS-JP-020 a whis:HeritageIrrigationStructure ;
     whis:caretakerEvidence "記載"@ja ;
     whis:caretakerName "茅野市滝之湯堰土地改良区・茅野市大河原堰土地改良区"@ja ;
     whis:caretakerType whis:care-farmers .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-020#fact-1> a whis:SourcedValue ;
+    rdfs:label "滝之湯堰：できた年 1785年"@ja ;
+    dcterms:source <https://www.pref.nagano.lg.jp/suwachi/suwachi-nochi/takinoyu.html> ;
+    rdf:value "1785"^^xsd:gYear ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "1785年に滝之湯堰"@ja ;
+    whis:valueKind whis:kind-complete ;
+    whis:valuePart "滝之湯堰"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-020#fact-2> a whis:SourcedValue ;
+    rdfs:label "大河原堰：できた年 1792年"@ja ;
+    dcterms:source <https://www.pref.nagano.lg.jp/suwachi/suwachi-nochi/takinoyu.html> ;
+    rdf:value "1792"^^xsd:gYear ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "1792年には、その上流の大河原堰"@ja ;
+    whis:valueKind whis:kind-complete ;
+    whis:valuePart "大河原堰"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-020#fact-3> a whis:SourcedValue ;
+    rdfs:label "滝之湯堰：長さ 10.4km（造ったころ）"@ja ;
+    dcterms:source <https://www.pref.nagano.lg.jp/suwachi/suwachi-nochi/takinoyu.html> ;
+    qudt:unit <http://qudt.org/vocab/unit/KiloM> ;
+    rdf:value 10.4 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "開削時10.4キロメートル"@ja ;
+    whis:valueKind whis:kind-length ;
+    whis:valuePart "滝之湯堰"@ja ;
+    whis:valueTime whis:time-then .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-020#fact-4> a whis:SourcedValue ;
+    rdfs:label "大河原堰：長さ 12.5km（造ったころ）"@ja ;
+    dcterms:source <https://www.pref.nagano.lg.jp/suwachi/suwachi-nochi/takinoyu.html> ;
+    qudt:unit <http://qudt.org/vocab/unit/KiloM> ;
+    rdf:value 12.5 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "開削時12.5キロメートル"@ja ;
+    whis:valueKind whis:kind-length ;
+    whis:valuePart "大河原堰"@ja ;
+    whis:valueTime whis:time-then .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-020#fact-5> a whis:SourcedValue ;
+    rdfs:label "滝之湯堰：長さ 13.5km（いま）"@ja ;
+    dcterms:source <https://www.pref.nagano.lg.jp/suwachi/suwachi-nochi/takinoyu.html> ;
+    qudt:unit <http://qudt.org/vocab/unit/KiloM> ;
+    rdf:value 13.5 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "現在13.5キロメートル"@ja ;
+    whis:valueKind whis:kind-length ;
+    whis:valuePart "滝之湯堰"@ja ;
+    whis:valueTime whis:time-now .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-020#fact-6> a whis:SourcedValue ;
+    rdfs:label "大河原堰：長さ 14.5km（いま）"@ja ;
+    dcterms:source <https://www.pref.nagano.lg.jp/suwachi/suwachi-nochi/takinoyu.html> ;
+    qudt:unit <http://qudt.org/vocab/unit/KiloM> ;
+    rdf:value 14.5 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "現在14.5キロメートル"@ja ;
+    whis:valueKind whis:kind-length ;
+    whis:valuePart "大河原堰"@ja ;
+    whis:valueTime whis:time-now .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-020#fact-7> a whis:SourcedValue ;
+    rdfs:label "滝之湯堰：かんがい面積 456ha（いま）"@ja ;
+    dcterms:source <https://www.pref.nagano.lg.jp/nochi/documents/20161109press.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/HA> ;
+    rdf:value 456.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "かんがい面積:456ha"@ja ;
+    whis:valueKind whis:kind-area ;
+    whis:valuePart "滝之湯堰"@ja ;
+    whis:valueTime whis:time-now .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-020#fact-8> a whis:SourcedValue ;
+    rdfs:label "大河原堰：かんがい面積 315ha（いま）"@ja ;
+    dcterms:source <https://www.pref.nagano.lg.jp/nochi/documents/20161109press.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/HA> ;
+    rdf:value 315.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "かんがい面積:315ha"@ja ;
+    whis:valueKind whis:kind-area ;
+    whis:valuePart "大河原堰"@ja ;
+    whis:valueTime whis:time-now .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-020#geometry> a geo:Geometry ;
     rdfs:label "滝之湯堰・大河原堰の代表地点の座標"@ja ;

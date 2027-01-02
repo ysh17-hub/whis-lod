@@ -2,6 +2,8 @@
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix res: <https://w3id.org/whis-lod/resource/> .
 @prefix schema: <https://schema.org/> .
@@ -56,6 +58,13 @@ res:WHIS-JP-008 a whis:HeritageIrrigationStructure ;
     whis:prefectureCode "JP-40" ;
     whis:registeredYear "2014"^^xsd:gYear ;
     whis:representativePoint "山田堰"@ja ;
+    whis:sourcedValue <https://w3id.org/whis-lod/resource/WHIS-JP-008#fact-1>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-008#fact-2>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-008#fact-3>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-008#fact-4>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-008#fact-5>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-008#fact-6>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-008#fact-7> ;
     whis:waterSource wd:Q954320 ;
     whis:waterSourceName "筑後川"@ja .
 
@@ -77,6 +86,82 @@ res:WHIS-JP-008 a whis:HeritageIrrigationStructure ;
     whis:caretakerEvidence "記載"@ja ;
     whis:caretakerName "朝倉郡山田堰土地改良区"@ja ;
     whis:caretakerType whis:care-farmers .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-008#fact-1> a whis:SourcedValue ;
+    rdfs:label "堀川用水：始めた年 1663年"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/sekkei/museum/m_siki/64_yamada/> ;
+    rdf:value "1663"^^xsd:gYear ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "1663年、筑後川から水を引くため堀川用水が作られ"@ja ;
+    whis:valueKind whis:kind-start ;
+    whis:valuePart "堀川用水"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-008#fact-2> a whis:SourcedValue ;
+    rdfs:label "堀川用水：できた年 1664年"@ja ;
+    dcterms:source <https://www.qsr.mlit.go.jp/chikugo/gaiyou/hashichisui/chhikugo/yamada.html> ;
+    rdf:value "1664"^^xsd:gYear ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "翌4年春に完成をみた"@ja ;
+    whis:valueKind whis:kind-complete ;
+    whis:valuePart "堀川用水"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-008#fact-3> a whis:SourcedValue ;
+    rdfs:label "山田堰の大改修：できた年 1790年"@ja ;
+    dcterms:source <https://www.qsr.mlit.go.jp/chikugo/gaiyou/hashichisui/chhikugo/yamada.html> ;
+    rdf:value "1790"^^xsd:gYear ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "寛政2年(1790年)山田堰大改修の完成"@ja ;
+    whis:valueKind whis:kind-complete ;
+    whis:valuePart "山田堰の大改修"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-008#fact-4> a whis:SourcedValue ;
+    rdfs:label "堀川用水：長さ 8.5km（造ったころ）"@ja ;
+    dcterms:source <https://www.qsr.mlit.go.jp/chikugo/gaiyou/hashichisui/chhikugo/yamada.html> ;
+    qudt:unit <http://qudt.org/vocab/unit/KiloM> ;
+    rdf:value 8.5 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "約8,500mの水路"@ja ;
+    whis:valueKind whis:kind-length ;
+    whis:valuePart "堀川用水"@ja ;
+    whis:valueTime whis:time-then .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-008#fact-5> a whis:SourcedValue ;
+    rdfs:label "堀川用水：かんがい面積 150ha（造ったころ）"@ja ;
+    dcterms:source <https://www.qsr.mlit.go.jp/chikugo/gaiyou/hashichisui/chhikugo/yamada.html> ;
+    qudt:unit <http://qudt.org/vocab/unit/HA> ;
+    rdf:value 150.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "約150haが水田と"@ja ;
+    whis:valueKind whis:kind-area ;
+    whis:valuePart "堀川用水"@ja ;
+    whis:valueTime whis:time-then .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-008#fact-6> a whis:SourcedValue ;
+    rdfs:label "かんがい面積 652ha（いま）"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/pr/aff/2409/spe1_03.html> ;
+    qudt:unit <http://qudt.org/vocab/unit/HA> ;
+    rdf:value 652.0 ;
+    whis:checkedBy "画像"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "今も約652ヘクタールの水田を潤しています"@ja ;
+    whis:valueKind whis:kind-area ;
+    whis:valueTime whis:time-now .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-008#fact-7> a whis:SourcedValue ;
+    rdfs:label "かんがい面積 488ha（昔）"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/pr/aff/2409/spe1_03.html> ;
+    qudt:unit <http://qudt.org/vocab/unit/HA> ;
+    rdf:value 488.0 ;
+    whis:checkedBy "画像"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "かんがい面積は約488ヘクタールに拡大しました"@ja ;
+    whis:valueKind whis:kind-area ;
+    whis:valueTime whis:time-past .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-008#geometry> a geo:Geometry ;
     rdfs:label "山田堰、堀川用水、水車群の代表地点の座標"@ja ;

@@ -2,6 +2,8 @@
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix res: <https://w3id.org/whis-lod/resource/> .
 @prefix schema: <https://schema.org/> .
@@ -15,9 +17,11 @@ res:WHIS-JP-056 a whis:HeritageIrrigationStructure ;
         "竹田のかんがい用水群"@ja ;
     dcterms:identifier "WHIS-JP-056" ;
     dcterms:isPartOf <https://w3id.org/whis-lod/dataset> ;
-    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html>,
+    dcterms:source <https://committees.jsce.or.jp/heritage/node/247>,
+        <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html>,
         <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-23.pdf> ;
     geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-056#geometry> ;
+    rdfs:comment "大小21本の用水路。1663〜1924年に造られ、いまも2,562haの水田を潤す（農林水産省の施設概要）。明正井路は緒方川から取水（土木学会）"@ja ;
     owl:sameAs wd:Q142918440 ;
     wgs84:lat 33.00096 ;
     wgs84:long 131.31897 ;
@@ -28,12 +32,15 @@ res:WHIS-JP-056 a whis:HeritageIrrigationStructure ;
         wd:Q133924 ;
     schema:name "Taketa Irrigation System"@en,
         "竹田のかんがい用水群"@ja ;
+    whis:builtYear "1663"^^xsd:gYear ;
+    whis:builtYearBasis "城原井路の築造（21本の用水路のうち、資料に年がある最も古いもの。明正井路は1924年）"@ja ;
     whis:caretaking <https://w3id.org/whis-lod/resource/WHIS-JP-056#care> ;
     whis:contributor <https://w3id.org/whis-lod/people#WHIS-P-071> ;
     whis:curriculumItem <https://w3id.org/jp-cos/8220243412000000> ;
     whis:facilityCategory whis:type-irrigation-system ;
     whis:facilityType "用水群"@ja ;
     whis:farmlandArea <https://lod.furrow.land/id/area/44208> ;
+    whis:irrigatedArea 2562.0 ;
     whis:origin <https://w3id.org/whis-lod/resource/WHIS-JP-056#origin> ;
     whis:pointAddress "大分県竹田市大字福原"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/大分県竹田市福原> ;
@@ -42,7 +49,17 @@ res:WHIS-JP-056 a whis:HeritageIrrigationStructure ;
     whis:pointMunicipality <http://data.e-stat.go.jp/lod/sac/C44208-20200318> ;
     whis:prefectureCode "JP-44" ;
     whis:registeredYear "2025"^^xsd:gYear ;
-    whis:representativePoint "城原井路の神田頭首工"@ja .
+    whis:representativePoint "城原井路の神田頭首工"@ja ;
+    whis:sourcedValue <https://w3id.org/whis-lod/resource/WHIS-JP-056#fact-1>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-056#fact-2>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-056#fact-3>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-056#fact-4>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-056#fact-5>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-056#fact-6>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-056#fact-7>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-056#fact-8> ;
+    whis:waterSource wd:Q3594042 ;
+    whis:waterSourceName "大野川の上流"@ja .
 
 <https://lod.furrow.land/id/area/44208> rdfs:label "竹田市"@ja .
 
@@ -53,6 +70,91 @@ res:WHIS-JP-056 a whis:HeritageIrrigationStructure ;
     dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-23.pdf> ;
     rdfs:comment "いくつもの水路があり、全体を守っている団体は、調べた資料ではわからない。"@ja ;
     whis:caretakerType whis:care-unknown .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-056#fact-1> a whis:SourcedValue ;
+    rdfs:label "明正井路：始めた年 1917年"@ja ;
+    dcterms:source <https://committees.jsce.or.jp/heritage/node/247> ;
+    rdf:value "1917"^^xsd:gYear ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "1917(大正6)年11月"@ja ;
+    whis:valueKind whis:kind-start ;
+    whis:valuePart "明正井路"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-056#fact-2> a whis:SourcedValue ;
+    rdfs:label "城原井路：できた年 1663年"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-23.pdf> ;
+    rdf:value "1663"^^xsd:gYear ;
+    whis:checkedBy "画像"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "城原(きばる)井路(1663年築造)"@ja ;
+    whis:valueKind whis:kind-complete ;
+    whis:valuePart "城原井路"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-056#fact-3> a whis:SourcedValue ;
+    rdfs:label "明正井路：できた年 1924年"@ja ;
+    dcterms:source <https://committees.jsce.or.jp/heritage/node/247> ;
+    rdf:value "1924"^^xsd:gYear ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "1924(大正13)年6月"@ja ;
+    whis:valueKind whis:kind-complete ;
+    whis:valuePart "明正井路"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-056#fact-4> a whis:SourcedValue ;
+    rdfs:label "富士緒井路：できた年 1914年"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-23.pdf> ;
+    rdf:value "1914"^^xsd:gYear ;
+    whis:checkedBy "画像"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "富士緒(ふじお)井路(1914年築造)"@ja ;
+    whis:valueKind whis:kind-complete ;
+    whis:valuePart "富士緒井路"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-056#fact-5> a whis:SourcedValue ;
+    rdfs:label "城原井路（支線も合わせた総延長）：長さ 130km"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-23.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/KiloM> ;
+    rdf:value 130.0 ;
+    whis:checkedBy "画像"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "総延長が約130km"@ja ;
+    whis:valueKind whis:kind-length ;
+    whis:valuePart "城原井路（支線も合わせた総延長）"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-056#fact-6> a whis:SourcedValue ;
+    rdfs:label "明正井路（総延長）：長さ 175km"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-23.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/KiloM> ;
+    rdf:value 175.0 ;
+    whis:checkedBy "画像"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "総延長約175km"@ja ;
+    whis:valueKind whis:kind-length ;
+    whis:valuePart "明正井路（総延長）"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-056#fact-7> a whis:SourcedValue ;
+    rdfs:label "富士緒井路の幹線水路：長さ 14.2km"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-23.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/KiloM> ;
+    rdf:value 14.2 ;
+    whis:checkedBy "画像"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "幹線水路は14.2km"@ja ;
+    whis:valueKind whis:kind-length ;
+    whis:valuePart "富士緒井路の幹線水路"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-056#fact-8> a whis:SourcedValue ;
+    rdfs:label "21本の用水路の合計：かんがい面積 2,562ha（いま）"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-23.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/HA> ;
+    rdf:value 2562.0 ;
+    whis:checkedBy "画像"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "現在も2,562haの水田に用水を供給"@ja ;
+    whis:valueKind whis:kind-area ;
+    whis:valuePart "21本の用水路の合計"@ja ;
+    whis:valueTime whis:time-now .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-056#geometry> a geo:Geometry ;
     rdfs:label "竹田のかんがい用水群の代表地点の座標"@ja ;

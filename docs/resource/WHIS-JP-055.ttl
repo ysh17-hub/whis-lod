@@ -2,6 +2,8 @@
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix res: <https://w3id.org/whis-lod/resource/> .
 @prefix schema: <https://schema.org/> .
@@ -44,7 +46,11 @@ res:WHIS-JP-055 a whis:HeritageIrrigationStructure ;
     whis:pointMunicipality <http://data.e-stat.go.jp/lod/sac/C43208-20050115> ;
     whis:prefectureCode "JP-43" ;
     whis:registeredYear "2025"^^xsd:gYear ;
-    whis:representativePoint "蒲生池"@ja .
+    whis:representativePoint "蒲生池"@ja ;
+    whis:sourcedValue <https://w3id.org/whis-lod/resource/WHIS-JP-055#fact-1>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-055#fact-2>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-055#fact-3>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-055#fact-4> .
 
 <https://lod.furrow.land/id/area/43208> rdfs:label "山鹿市"@ja .
 
@@ -57,6 +63,49 @@ res:WHIS-JP-055 a whis:HeritageIrrigationStructure ;
     whis:caretakerEvidence "記載"@ja ;
     whis:caretakerName "地元の住民"@ja ;
     whis:caretakerType whis:care-residents .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-055#fact-1> a whis:SourcedValue ;
+    rdfs:label "導水路：長さ 3km"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-61.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/KiloM> ;
+    rdf:value 3.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "全長3kmの導水路"@ja ;
+    whis:valueKind whis:kind-length ;
+    whis:valuePart "導水路"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-055#fact-2> a whis:SourcedValue ;
+    rdfs:label "新しくできた田：かんがい面積 76ha（造ったころ）"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-61.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/HA> ;
+    rdf:value 76.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "76haの新田が整備され"@ja ;
+    whis:valueKind whis:kind-area ;
+    whis:valuePart "新しくできた田"@ja ;
+    whis:valueTime whis:time-then .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-055#fact-3> a whis:SourcedValue ;
+    rdfs:label "かんがい面積 500ha"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-61.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/HA> ;
+    rdf:value 500.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "500haもの地域を支える施設"@ja ;
+    whis:valueKind whis:kind-area .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-055#fact-4> a whis:SourcedValue ;
+    rdfs:label "貯水量 50万m³"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-61.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/M3> ;
+    rdf:value 500000.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "貯水量50万トン"@ja ;
+    whis:valueKind whis:kind-storage .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-055#geometry> a geo:Geometry ;
     rdfs:label "湯の口ため池・井手の代表地点の座標"@ja ;

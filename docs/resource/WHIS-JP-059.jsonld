@@ -105,6 +105,12 @@
     "@value": "日根荘大木のかんがい用水群"
    }
   ],
+  "https://w3id.org/whis-lod/ontology#builtPeriod": [
+   {
+    "@language": "ja",
+    "@value": "1234年以降"
+   }
+  ],
   "https://w3id.org/whis-lod/ontology#caretaking": [
    {
     "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-059#care"

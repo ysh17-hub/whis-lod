@@ -2,6 +2,8 @@
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix res: <https://w3id.org/whis-lod/resource/> .
 @prefix schema: <https://schema.org/> .
@@ -21,7 +23,7 @@ res:WHIS-JP-034 a whis:HeritageIrrigationStructure ;
         <https://www.maff.go.jp/j/nousin/keityo/kikaku/k_panf2002/pdf/15.pdf>,
         <https://www.pref.osaka.lg.jp/chubunm/chubu_nm/tukidome.html> ;
     geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-034#geometry> ;
-    rdfs:comment "長瀬川・玉串川。2002年の農水省資料では約320ha"@ja ;
+    rdfs:comment "長瀬川・玉串川。大和川の付け替え（1704年、8か月）の翌年に使い始めた。造ったころは75の村の4,000ha、いまは約226ha（大阪府）"@ja ;
     owl:sameAs wd:Q142918106 ;
     wgs84:lat 34.580387 ;
     wgs84:long 135.6276 ;
@@ -44,6 +46,7 @@ res:WHIS-JP-034 a whis:HeritageIrrigationStructure ;
     whis:facilityCategory whis:type-canal ;
     whis:facilityType "水路"@ja ;
     whis:farmlandArea <https://lod.furrow.land/id/area/27221> ;
+    whis:irrigatedArea 226.0 ;
     whis:managedBy "築留土地改良区"@ja ;
     whis:origin <https://w3id.org/whis-lod/resource/WHIS-JP-034#origin> ;
     whis:pointAddress "大阪府柏原市上市三丁目"@ja ;
@@ -54,6 +57,15 @@ res:WHIS-JP-034 a whis:HeritageIrrigationStructure ;
     whis:prefectureCode "JP-27" ;
     whis:registeredYear "2018"^^xsd:gYear ;
     whis:representativePoint "築留二番樋"@ja ;
+    whis:sourcedValue <https://w3id.org/whis-lod/resource/WHIS-JP-034#fact-1>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-034#fact-2>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-034#fact-3>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-034#fact-4>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-034#fact-5>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-034#fact-6>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-034#fact-7>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-034#fact-8>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-034#fact-9> ;
     whis:waterSource wd:Q9001527 ;
     whis:waterSourceName "大和川"@ja .
 
@@ -81,6 +93,104 @@ res:WHIS-JP-034 a whis:HeritageIrrigationStructure ;
     whis:caretakerEvidence "記載"@ja ;
     whis:caretakerName "築留土地改良区"@ja ;
     whis:caretakerType whis:care-farmers .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-034#fact-1> a whis:SourcedValue ;
+    rdfs:label "大和川の付け替え：始めた年 1704年"@ja ;
+    dcterms:source <https://www.pref.osaka.lg.jp/documents/3078/10quizyamatogawa.pdf> ;
+    rdf:value "1704"^^xsd:gYear ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "(1704年)の2月に始まり"@ja ;
+    whis:valueKind whis:kind-start ;
+    whis:valuePart "大和川の付け替え"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-034#fact-2> a whis:SourcedValue ;
+    rdfs:label "大和川の付け替え：できた年 1704年"@ja ;
+    dcterms:source <https://www.pref.osaka.lg.jp/documents/3078/10quizyamatogawa.pdf> ;
+    rdf:value "1704"^^xsd:gYear ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "10月に完成しました"@ja ;
+    whis:valueKind whis:kind-complete ;
+    whis:valuePart "大和川の付け替え"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-034#fact-3> a whis:SourcedValue ;
+    rdfs:label "築留掛かりの用水（供用開始）：できた年 1705年"@ja ;
+    dcterms:source <https://www.pref.osaka.lg.jp/chubunm/chubu_nm/tukidome.html> ;
+    rdf:value "1705"^^xsd:gYear ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "付け替え翌年の1705年"@ja ;
+    whis:valueKind whis:kind-complete ;
+    whis:valuePart "築留掛かりの用水（供用開始）"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-034#fact-4> a whis:SourcedValue ;
+    rdfs:label "大和川の付け替え：工期 8か月"@ja ;
+    dcterms:source <https://www.pref.osaka.lg.jp/chubunm/chubu_nm/tukidome.html> ;
+    qudt:unit <http://qudt.org/vocab/unit/MO> ;
+    rdf:value 8.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "わずか8か月で完成"@ja ;
+    whis:valueKind whis:kind-duration ;
+    whis:valuePart "大和川の付け替え"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-034#fact-5> a whis:SourcedValue ;
+    rdfs:label "長瀬川：長さ 14.2km（いま）"@ja ;
+    dcterms:source <https://www.pref.osaka.lg.jp/chubunm/chubu_nm/tukidome.html> ;
+    qudt:unit <http://qudt.org/vocab/unit/KiloM> ;
+    rdf:value 14.2 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "長瀬川14.2キロメートル"@ja ;
+    whis:valueKind whis:kind-length ;
+    whis:valuePart "長瀬川"@ja ;
+    whis:valueTime whis:time-now .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-034#fact-6> a whis:SourcedValue ;
+    rdfs:label "玉串川：長さ 13.4km（いま）"@ja ;
+    dcterms:source <https://www.pref.osaka.lg.jp/chubunm/chubu_nm/tukidome.html> ;
+    qudt:unit <http://qudt.org/vocab/unit/KiloM> ;
+    rdf:value 13.4 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "玉串川13.4キロメートル"@ja ;
+    whis:valueKind whis:kind-length ;
+    whis:valuePart "玉串川"@ja ;
+    whis:valueTime whis:time-now .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-034#fact-7> a whis:SourcedValue ;
+    rdfs:label "大和川の付け替え：働いた人 延べ300万人"@ja ;
+    dcterms:source <https://www.pref.osaka.lg.jp/chubunm/chubu_nm/tukidome.html> ;
+    qudt:unit <http://qudt.org/vocab/unit/NUM> ;
+    rdf:value 3000000.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "延べ300万人もの人々を動員"@ja ;
+    whis:valueKind whis:kind-workers ;
+    whis:valuePart "大和川の付け替え"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-034#fact-8> a whis:SourcedValue ;
+    rdfs:label "かんがい面積 4,000ha（造ったころ）"@ja ;
+    dcterms:source <https://www.pref.osaka.lg.jp/chubunm/chubu_nm/tukidome.html> ;
+    qudt:unit <http://qudt.org/vocab/unit/HA> ;
+    rdf:value 4000.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "75箇村の4,000ヘクタール"@ja ;
+    whis:valueKind whis:kind-area ;
+    whis:valueTime whis:time-then .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-034#fact-9> a whis:SourcedValue ;
+    rdfs:label "かんがい面積 226ha（いま）"@ja ;
+    dcterms:source <https://www.pref.osaka.lg.jp/chubunm/chubu_nm/tukidome.html> ;
+    qudt:unit <http://qudt.org/vocab/unit/HA> ;
+    rdf:value 226.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "約226ヘクタールの農"@ja ;
+    whis:valueKind whis:kind-area ;
+    whis:valueTime whis:time-now .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-034#geometry> a geo:Geometry ;
     rdfs:label "大和川分水築留掛かりの代表地点の座標"@ja ;

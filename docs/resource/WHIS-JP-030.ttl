@@ -2,6 +2,8 @@
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix res: <https://w3id.org/whis-lod/resource/> .
 @prefix schema: <https://schema.org/> .
@@ -50,6 +52,11 @@ res:WHIS-JP-030 a whis:HeritageIrrigationStructure ;
     whis:prefectureCode "JP-23" ;
     whis:registeredYear "2017"^^xsd:gYear ;
     whis:representativePoint "牟呂松原頭首工"@ja ;
+    whis:sourcedValue <https://w3id.org/whis-lod/resource/WHIS-JP-030#fact-1>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-030#fact-2>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-030#fact-3>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-030#fact-4>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-030#fact-5> ;
     whis:waterSource wd:Q11633588 ;
     whis:waterSourceName "豊川"@ja .
 
@@ -63,6 +70,60 @@ res:WHIS-JP-030 a whis:HeritageIrrigationStructure ;
     whis:caretakerEvidence "問い合わせ先"@ja ;
     whis:caretakerName "松原用水土地改良区・牟呂用水土地改良区"@ja ;
     whis:caretakerType whis:care-farmers .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-030#fact-1> a whis:SourcedValue ;
+    rdfs:label "松原用水の橋尾井堰：できた年 1567年"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-43.pdf> ;
+    rdf:value "1567"^^xsd:gYear ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "1567年に橋尾井堰を築いた"@ja ;
+    whis:valueKind whis:kind-complete ;
+    whis:valuePart "松原用水の橋尾井堰"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-030#fact-2> a whis:SourcedValue ;
+    rdfs:label "牟呂用水：できた年 1888年"@ja ;
+    dcterms:source <https://www.pref.aichi.jp/soshiki/nochi-keikaku/muromatubara-sekaikangaisisetuisan.html> ;
+    rdf:value "1888"^^xsd:gYear ;
+    whis:checkedBy "画像"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "1888年開削され"@ja ;
+    whis:valueKind whis:kind-complete ;
+    whis:valuePart "牟呂用水"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-030#fact-3> a whis:SourcedValue ;
+    rdfs:label "牟呂用水：できた年 1894年"@ja ;
+    dcterms:source <https://www.pref.aichi.jp/site/toyogawabiyori/toyogawamidokoro2.html> ;
+    rdf:value "1894"^^xsd:gYear ;
+    whis:checkedBy "画像"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "1894年に完成しました"@ja ;
+    whis:valueKind whis:kind-complete ;
+    whis:valuePart "牟呂用水"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-030#fact-4> a whis:SourcedValue ;
+    rdfs:label "松原用水：かんがい面積 642ha（いま）"@ja ;
+    dcterms:source <https://www.pref.aichi.jp/soshiki/nochi-keikaku/muromatubara-sekaikangaisisetuisan.html> ;
+    qudt:unit <http://qudt.org/vocab/unit/HA> ;
+    rdf:value 642.0 ;
+    whis:checkedBy "画像"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "受益面積642haを潤しています"@ja ;
+    whis:valueKind whis:kind-area ;
+    whis:valuePart "松原用水"@ja ;
+    whis:valueTime whis:time-now .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-030#fact-5> a whis:SourcedValue ;
+    rdfs:label "牟呂用水：かんがい面積 970ha（いま）"@ja ;
+    dcterms:source <https://www.pref.aichi.jp/soshiki/nochi-keikaku/muromatubara-sekaikangaisisetuisan.html> ;
+    qudt:unit <http://qudt.org/vocab/unit/HA> ;
+    rdf:value 970.0 ;
+    whis:checkedBy "画像"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "受益面積970haを潤しています"@ja ;
+    whis:valueKind whis:kind-area ;
+    whis:valuePart "牟呂用水"@ja ;
+    whis:valueTime whis:time-now .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-030#geometry> a geo:Geometry ;
     rdfs:label "松原用水・牟呂用水の代表地点の座標"@ja ;

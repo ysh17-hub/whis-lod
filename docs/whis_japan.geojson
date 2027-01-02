@@ -23,7 +23,7 @@
     "facility_type": "水路",
     "water_source_river": "奥入瀬川（十和田湖）",
     "managing_org": "稲生川土地改良区",
-    "irrigated_area_ha": "",
+    "irrigated_area_ha": "5900",
     "representative_point": "稲生川頭首工",
     "point_address": "青森県十和田市大字法量",
     "wikidata_qid": "Q11596736",
@@ -31,7 +31,7 @@
     "water_source_river_qid": "Q1156064;Q1196132",
     "verified": "1",
     "source_url": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html | https://www.maff.go.jp/j/nousin/sekkei/museum/m_izin/aomori/index.html | https://www.maff.go.jp/j/nousin/sekkei/museum/suido/attach/pdf/170425-2.pdf | https://www.pref.aomori.lg.jp/soshiki/nourin/ka-nosui/files/inaoigawawalk2024.pdf | https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-24.pdf | https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf",
-    "note": "1859年完成。かんがい面積は資料で異なる（農水省『先人』ページ：約5,900haの水田／農水省『水土を守る人々』2017：改良区受益地約5,200ha）ため空欄"
+    "note": "1859年完成。かんがい面積は農林水産省「水土の礎を築いた先人」の約5,900ha。農林水産省の別の資料（2017年。いまは公開されていない）には、改良区の受益地が約5,200haとあった"
    }
   },
   {
@@ -54,17 +54,17 @@
     "built_year_basis": "",
     "built_period": "およそ400年前に建設",
     "facility_type": "水路",
-    "water_source_river": "",
+    "water_source_river": "雄川",
     "managing_org": "",
     "irrigated_area_ha": "",
     "representative_point": "吹上の石樋",
     "point_address": "群馬県甘楽町大字小幡",
     "wikidata_qid": "Q142328462",
     "wikidata_related": "",
-    "water_source_river_qid": "",
+    "water_source_river_qid": "Q11659214",
     "verified": "1",
-    "source_url": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html | https://www.maff.go.jp/kanto/syo_an/seikatsu/tenji/attach/pdf/tokubetutennji-22.pdf | https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-30.pdf | https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf",
-    "note": "関東農政局資料に約400年前とある。年は未確定のため空欄"
+    "source_url": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html | https://www.maff.go.jp/kanto/syo_an/seikatsu/tenji/attach/pdf/tokubetutennji-22.pdf | https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-30.pdf | https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf | https://www.pref.gunma.jp/page/9649.html",
+    "note": "関東農政局資料に約400年前とある。年は未確定のため空欄。水源は稲含山から流れ出す雄川（群馬県）。かんがい面積は、造ったころの大堰が水田200ha（農林水産省）。いまの面積は資料になく空欄"
    }
   },
   {
@@ -97,7 +97,7 @@
     "water_source_river_qid": "Q187053",
     "verified": "1",
     "source_url": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html | https://www.maff.go.jp/kanto/syo_an/seikatsu/tenji/attach/pdf/tokubetutennji-22.pdf | https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-36.pdf | https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf",
-    "note": "代表地点の座標は国土地理院の地名検索で「深良水門」とされる地点（航空写真で確認）。"
+    "note": "代表地点の座標は国土地理院の地名検索で「深良水門」とされる地点（航空写真で確認）。トンネルの完成は1670年2月（静岡県）。建設年は、農林水産省の施設概要の「1666年に建設」による"
    }
   },
   {
@@ -155,15 +155,15 @@
     "facility_type": "水路",
     "water_source_river": "櫛田川",
     "managing_org": "立梅用水土地改良区",
-    "irrigated_area_ha": "420",
+    "irrigated_area_ha": "",
     "representative_point": "立梅井堰",
     "point_address": "三重県松阪市飯南町粥見",
     "wikidata_qid": "Q142328464",
     "wikidata_related": "",
     "water_source_river_qid": "Q6447936",
     "verified": "1",
-    "source_url": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html | https://www.maff.go.jp/j/nousin/sekkei/museum/m_kakuti/34_tatiba/index.html | https://www.mlit.go.jp/sogoseisaku/maintenance/03activity/pdf/07_04.pdf | https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-44.pdf | https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf",
-    "note": "延長約30km"
+    "source_url": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html | https://www.maff.go.jp/j/nousin/sekkei/museum/m_kakuti/34_tatiba/index.html | https://www.mlit.go.jp/sogoseisaku/maintenance/03activity/pdf/07_04.pdf | https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-44.pdf | https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf | https://online.bunka.go.jp/db/heritages/detail/439856",
+    "note": "延長約30km（農林水産省の施設概要）。28kmとする資料もある。かんがい面積は資料で異なる（国土交通省の資料：420ha／文化遺産オンライン：267ha）ため空欄"
    }
   },
   {
@@ -186,17 +186,17 @@
     "built_year_basis": "",
     "built_period": "1,400年前に築造",
     "facility_type": "ため池",
-    "water_source_river": "",
+    "water_source_river": "西除川、三津屋川",
     "managing_org": "",
     "irrigated_area_ha": "",
     "representative_point": "狭山池",
     "point_address": "大阪府大阪狭山市大字岩室",
     "wikidata_qid": "Q11571743",
     "wikidata_related": "",
-    "water_source_river_qid": "",
+    "water_source_river_qid": "Q11629962",
     "verified": "1",
-    "source_url": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html | https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-14.pdf | https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf",
-    "note": "農水省概要に約1,400年前とある。年は未確定のため空欄"
+    "source_url": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html | https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-14.pdf | https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf | https://www.pref.osaka.lg.jp/documents/22181/nishiyokegawaseibikeikaku.pdf",
+    "note": "農水省概要に約1,400年前とある。年は未確定のため空欄。狭山池は西除川の途中にあり、三津屋川も流れ込む（大阪府の河川整備計画）"
    }
   },
   {
@@ -229,7 +229,7 @@
     "water_source_river_qid": "Q11491046",
     "verified": "1",
     "source_url": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html | https://www.city.kobe.lg.jp/a83166/kanko/bunka/bunkazai/history/isan/ougososui.html | https://www.maff.go.jp/j/nousin/sekkei/museum/m_izin/hyogo/index.html | https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-48.pdf | https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf",
-    "note": "山田川疏水は1911年着工・1915年完成（農水省）。81か所のため池も活用"
+    "note": "山田川疏水は1911年着工・1915年完成（農水省）。81か所のため池も活用。神戸市は山田川疏水の完成を1919年とする"
    }
   },
   {
@@ -285,17 +285,17 @@
     "built_year_basis": "建設（農林水産省の資料に記載）",
     "built_period": "",
     "facility_type": "水路",
-    "water_source_river": "",
+    "water_source_river": "笹原川",
     "managing_org": "",
     "irrigated_area_ha": "",
     "representative_point": "通潤橋",
     "point_address": "熊本県山都町城原",
     "wikidata_qid": "Q17238532",
     "wikidata_related": "Q3077059",
-    "water_source_river_qid": "",
+    "water_source_river_qid": "Q11602505",
     "verified": "1",
-    "source_url": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html|https://www.maff.go.jp/j/pr/aff/1608/mf_topics03.html|https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-54.pdf|https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf|https://www.maff.go.jp/j/nousin/sekkei/museum/m_bunka/jyuuyou1/index.html",
-    "note": "日本最大の石造アーチ水路橋『通潤橋』を含む。通潤橋は170haの農地を潤す（農林水産省）。用水全体のかんがい面積は公的資料で確認できないため空欄"
+    "source_url": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html | https://www.maff.go.jp/j/pr/aff/1608/mf_topics03.html | https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-54.pdf | https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf | https://www.maff.go.jp/j/nousin/sekkei/museum/m_bunka/jyuuyou1/index.html | https://www.jsce.or.jp/library/open/proc/maglist2/00897/2010/pdf/B61B.pdf",
+    "note": "日本最大の石造アーチ水路橋『通潤橋』を含む。通潤橋の完成は1854年（国土交通省）。笹原川の取水堰から水を引く（土木学会の論文）。かんがい面積は資料で異なる（農林水産省：通潤橋が170haの農地を潤す／土木学会の論文：受益面積約118ha）ため空欄"
    }
   },
   {
@@ -328,7 +328,7 @@
     "water_source_river_qid": "Q11655745",
     "verified": "1",
     "source_url": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html | https://www.pref.niigata.lg.jp/uploaded/attachment/78585.pdf | https://www.pref.niigata.lg.jp/sec/nochikanri/1356831544817.html | https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-37.pdf | https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf",
-    "note": "1573年から工事開始。全長約26km"
+    "note": "1573年から工事開始。供用開始は1648年（新潟県）、全線に水が通ったのは1781年（農林水産省 aff 2024年9月号）。全長約26km"
    }
   },
   {
@@ -361,7 +361,7 @@
     "water_source_river_qid": "Q1194094",
     "verified": "1",
     "source_url": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html | https://www.maff.go.jp/j/nousin/sekkei/museum/m_izin/gihu/index.html | https://www.maff.go.jp/tokai/noson/nn/isan/index.html | https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-40.pdf | https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf",
-    "note": "藩主導でなく関係農家の話し合いで建設（東海農政局）"
+    "note": "藩主導でなく関係農家の話し合いで建設（東海農政局）。完成は1669年（農林水産省の施設概要）。着工から10年とする資料もある"
    }
   },
   {
@@ -386,15 +386,15 @@
     "facility_type": "ため池",
     "water_source_river": "五条川（上流を堰き止め）",
     "managing_org": "入鹿用水土地改良区",
-    "irrigated_area_ha": "",
+    "irrigated_area_ha": "628",
     "representative_point": "入鹿池",
     "point_address": "愛知県犬山市字池底",
     "wikidata_qid": "Q927013",
     "wikidata_related": "",
     "water_source_river_qid": "Q2747208",
     "verified": "1",
-    "source_url": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html | https://www.maff.go.jp/j/nousin/sekkei/museum/m_kakuti/26_iruka/index.html | https://www.mlit.go.jp/common/001140232.pdf | https://www.pref.aichi.jp/uploaded/attachment/275757.pdf | https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-41.pdf | https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf",
-    "note": "かんがい面積は資料で異なる（国交省資料：水田約600ha／農水省ため池百選：1,300ha）ため空欄。貯水量15,187,000m3（愛知県）"
+    "source_url": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html | https://www.maff.go.jp/j/nousin/sekkei/museum/m_kakuti/26_iruka/index.html | https://www.mlit.go.jp/common/001140232.pdf | https://www.pref.aichi.jp/uploaded/attachment/275757.pdf | https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-41.pdf | https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf | https://www.maff.go.jp/j/nousin/bousai/bousai_saigai/b_tameike/pdf/toku_syoku_aichi_irukaike.pdf | https://www.maff.go.jp/j/nousin/bousai/tameike/t_tohyo/pdf/023_aiti.pdf",
+    "note": "かんがい面積は628ha（農林水産省のため池の資料）。国土交通省の資料では約600ha。ため池百選の紹介文は「水田1,300haを潤し続けています」と書いているが、いつの値か書かれていないため採らなかった。貯水量15,187,000m3（愛知県）"
    }
   },
   {
@@ -483,14 +483,14 @@
     "built_year_basis": "開削",
     "built_period": "",
     "facility_type": "水路",
-    "water_source_river": "",
+    "water_source_river": "江合川",
     "managing_org": "大崎土地改良区",
     "irrigated_area_ha": "3300",
     "representative_point": "大堰頭首工",
     "point_address": "宮城県大崎市岩出山下一栗",
     "wikidata_qid": "Q24867232",
     "wikidata_related": "",
-    "water_source_river_qid": "",
+    "water_source_river_qid": "Q11550788",
     "verified": "1",
     "source_url": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html | https://www.pref.miyagi.jp/soshiki/nosonshin/uchikawa.html | https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-27.pdf | https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf | https://www.maff.go.jp/j/nousin/kantai/giahs_7/see.html",
     "note": "伊達政宗が開削。かんがい面積は3,300ha超。登録年は、宮城県の発表（2016年11月8日に認定・登録）と、農林水産省の世界農業遺産のページ（2016年に認定）による。農林水産省の「登録施設の概要」ページ（2026年11月24日更新）は「平成27年登録」と書いているが、ほかの資料と合わないため採らなかった"
@@ -547,19 +547,19 @@
     "registered_year": "2016",
     "built_year": "",
     "built_year_basis": "",
-    "built_period": "",
+    "built_period": "約1100年前に始まったといわれる（1645年の絵図に描かれている）",
     "facility_type": "水路",
     "water_source_river": "烏川",
     "managing_org": "長野堰土地改良区",
-    "irrigated_area_ha": "",
+    "irrigated_area_ha": "340",
     "representative_point": "長野堰用水円筒分水工",
     "point_address": "群馬県高崎市岩押町",
     "wikidata_qid": "Q21653915",
     "wikidata_related": "",
     "water_source_river_qid": "Q3915532",
     "verified": "1",
-    "source_url": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html | https://www.maff.go.jp/kanto/syo_an/seikatsu/tenji/attach/pdf/tokubetutennji-22.pdf | https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-31.pdf | https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf",
-    "note": "1814年埋樋、1904年榛名湖隧道（関東農政局資料）。最盛期かんがい1,700ha"
+    "source_url": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html | https://www.maff.go.jp/kanto/syo_an/seikatsu/tenji/attach/pdf/tokubetutennji-22.pdf | https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-31.pdf | https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf | https://www.pref.gunma.jp/page/9649.html | https://www.city.takasaki.gunma.jp/page/5515.html",
+    "note": "1814年埋樋、1904年榛名湖隧道（関東農政局資料）。最盛期かんがい1,700ha。いまは340ha（高崎市）"
    }
   },
   {
@@ -580,9 +580,9 @@
     "registered_year": "2016",
     "built_year": "",
     "built_year_basis": "",
-    "built_period": "",
+    "built_period": "1,000年前に建設",
     "facility_type": "水路",
-    "water_source_river": "",
+    "water_source_river": "川俣川",
     "managing_org": "村山六ヶ村堰土地改良区",
     "irrigated_area_ha": "",
     "representative_point": "東沢頭首工（東沢取水口）",
@@ -591,8 +591,8 @@
     "wikidata_related": "",
     "water_source_river_qid": "",
     "verified": "1",
-    "source_url": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html|https://www.maff.go.jp/kanto/syo_an/seikatsu/tenji/attach/pdf/tokubetutennji-22.pdf|https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/his-16.pdf|https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf|https://www.pref.yamanashi.jp/documents/63240/kouki3_p2-3.pdf|https://www.city.hokuto.yamanashi.jp/fs/1/0/7/3/8/_/rokkamura_siryou2.pdf|https://www.city.hokuto.yamanashi.jp/fs/4/2/1/9/8/8/_/_2_______________.pdf",
-    "note": "関東農政局資料に約1,000年前とある。かんがい面積は資料で異なる（山梨県「月見里農業紀行」：約480ha／北杜市の資料：約550ha）ため空欄"
+    "source_url": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html | https://www.maff.go.jp/kanto/syo_an/seikatsu/tenji/attach/pdf/tokubetutennji-22.pdf | https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/his-16.pdf | https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf | https://www.pref.yamanashi.jp/documents/63240/kouki3_p2-3.pdf | https://www.city.hokuto.yamanashi.jp/fs/1/0/7/3/8/_/rokkamura_siryou2.pdf | https://www.city.hokuto.yamanashi.jp/fs/4/2/1/9/8/8/_/_2_______________.pdf | https://www.pref.yamanashi.jp/water/megumi/rekishibunka/seki.html",
+    "note": "西暦900年から1000年頃にかけて開削された（北杜市）。川俣川の上流を水源とし、吐竜の滝の水も取り込む（山梨県）。かんがい面積は資料で異なる（山梨県「月見里農業紀行」：約480ha／北杜市の資料：約550ha）ため空欄"
    }
   },
   {
@@ -648,7 +648,7 @@
     "built_year_basis": "",
     "built_period": "1700年代後期に開削",
     "facility_type": "水路",
-    "water_source_river": "",
+    "water_source_river": "滝ノ湯川",
     "managing_org": "茅野市滝之湯堰土地改良区（滝之湯堰）・茅野市大河原堰土地改良区（大河原堰）",
     "irrigated_area_ha": "771",
     "representative_point": "滝之湯堰・大河原堰",
@@ -657,8 +657,8 @@
     "wikidata_related": "",
     "water_source_river_qid": "",
     "verified": "1",
-    "source_url": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html|https://www.maff.go.jp/kanto/syo_an/seikatsu/tenji/attach/pdf/tokubetutennji-22.pdf|https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-34.pdf|https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf|https://www.pref.nagano.lg.jp/nochi/documents/20161109press.pdf|https://www.pref.nagano.lg.jp/seisaku-hyoka/koukyoujigyouhyouka/h28shinki/documents/documents/y2-1_ogawara.pdf",
-    "note": "1700年代後期に坂本養川が開削（関東農政局資料）。かんがい面積は滝之湯堰456ha＋大河原堰315ha（長野県の発表、2016年）の合計。大河原堰は長野県の公共事業評価（2016年）では受益面積314ha。管理者は同発表による"
+    "source_url": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html | https://www.maff.go.jp/kanto/syo_an/seikatsu/tenji/attach/pdf/tokubetutennji-22.pdf | https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-34.pdf | https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf | https://www.pref.nagano.lg.jp/nochi/documents/20161109press.pdf | https://www.pref.nagano.lg.jp/seisaku-hyoka/koukyoujigyouhyouka/h28shinki/documents/documents/y2-1_ogawara.pdf | https://www.pref.nagano.lg.jp/suwachi/suwachi-nochi/takinoyu.html",
+    "note": "1700年代後期に坂本養川が開削（関東農政局資料）。かんがい面積は滝之湯堰456ha＋大河原堰315ha（長野県の発表、2016年）の合計。大河原堰は長野県の公共事業評価（2016年）では受益面積314ha。管理者は同発表による。滝之湯堰は1785年、大河原堰は1792年（長野県）"
    }
   },
   {
@@ -679,7 +679,7 @@
     "registered_year": "2016",
     "built_year": "",
     "built_year_basis": "",
-    "built_period": "",
+    "built_period": "16世紀に建設",
     "facility_type": "水路",
     "water_source_river": "小浜池（湧水）",
     "managing_org": "",
@@ -724,7 +724,7 @@
     "water_source_river_qid": "Q3307289",
     "verified": "1",
     "source_url": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html | https://www.maff.go.jp/hokuriku/kokuei/nishihoku/attach/pdf/koho-92.pdf | https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-39.pdf | https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf",
-    "note": "7つの幹線用水路の総称、総延長74km。起源は奈良時代、江戸時代に合口。かんがい面積1,997ha（農林水産省の施設概要。約2,000haとする資料もある）"
+    "note": "7つの幹線用水路の総称、総延長は22km（農林水産省の施設概要）。74kmとする資料もあった（いまは公開されていない）。起源は奈良時代、江戸時代に合口。かんがい面積1,997ha（農林水産省の施設概要。約2,000haとする資料もある）"
    }
   },
   {
@@ -749,7 +749,7 @@
     "facility_type": "水路",
     "water_source_river": "矢作川",
     "managing_org": "明治用水土地改良区",
-    "irrigated_area_ha": "4500",
+    "irrigated_area_ha": "",
     "representative_point": "明治用水頭首工",
     "point_address": "愛知県豊田市水源町六丁目",
     "wikidata_qid": "Q11512382",
@@ -757,7 +757,7 @@
     "water_source_river_qid": "Q1132256",
     "verified": "1",
     "source_url": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html|https://www.mlit.go.jp/river/basic_info/jigyo_keikaku/gaiyou/seibi/pdf/yahagigawa-5-05.pdf|https://www.pref.aichi.jp/uploaded/attachment/489986.pdf|https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-42.pdf|https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf|https://www.pref.aichi.jp/soshiki/nochi-keikaku/meijiyousui-sekaikanngaisisetuisan.html",
-    "note": "都築弥厚の計画。現頭首工は1958年完成。かんがい面積は約4,500ha（愛知県）"
+    "note": "都築弥厚の計画。現頭首工は1958年完成。かんがい面積は資料で異なる（愛知県：約4,500ha／農林水産省「水土の礎を築いた先人」：約6,000ha）ため空欄"
    }
   },
   {
@@ -790,7 +790,7 @@
     "water_source_river_qid": "Q11660011",
     "verified": "1",
     "source_url": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html|https://www.maff.go.jp/tokai/noson/nn/isan/index.html|https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-45.pdf|https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf|https://www.pref.mie.lg.jp/TOPICS/m0023900007.htm",
-    "note": "全長7km。1729年に南家城井と川口井が統合。かんがい面積は約360ha（農林水産省の施設概要）。管理者は三重県の発表（登録施設の所有者（管理者））による"
+    "note": "全長7km（東海農政局）。農林水産省の施設概要では幹線用水路が約8km。1729年に南家城井と川口井が統合。かんがい面積は約360ha（農林水産省の施設概要）。管理者は三重県の発表（登録施設の所有者（管理者））による"
    }
   },
   {
@@ -856,7 +856,7 @@
     "water_source_river_qid": "Q11646415",
     "verified": "1",
     "source_url": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html|https://www.maff.go.jp/j/nousin/sekkei/museum/m_kakuti/46_manno/index.html|https://www.pref.kagawa.lg.jp/tochikai/about_tameike/introduction/mannouike.html|https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-52.pdf|https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf|https://www.mlit.go.jp/sogoseisaku/region/infratourism/assets/pdf/meiji/shikoku08.pdf",
-    "note": "821年に空海が修築。貯水量1,540万m3。管理者は国土交通省の資料による"
+    "note": "821年に空海が修築。貯水量1,540万m3。管理者は国土交通省の資料による。かんがい面積は3,239ha（農林水産省）。香川県は3,003haとする"
    }
   },
   {
@@ -881,15 +881,15 @@
     "facility_type": "水路",
     "water_source_river": "球磨川",
     "managing_org": "幸野溝土地改良区（幸野溝）",
-    "irrigated_area_ha": "",
+    "irrigated_area_ha": "2871",
     "representative_point": "幸野ダム（幸野溝の取水口）",
     "point_address": "熊本県水上村大字岩野",
     "wikidata_qid": "Q142328479",
     "wikidata_related": "Q11484089;Q17225723",
     "water_source_river_qid": "Q1358183",
     "verified": "1",
-    "source_url": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html | https://www.maff.go.jp/kyusyu/syohianzen/attach/pdf/Heya250609-2.pdf | https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-55.pdf | https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf",
-    "note": "管理者は、農林水産省の施設概要に幸野溝土地改良区による維持管理の記載があるもの。百太郎溝の管理者は同資料に記載なし"
+    "source_url": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html | https://www.maff.go.jp/kyusyu/syohianzen/attach/pdf/Heya250609-2.pdf | https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-55.pdf | https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf | https://www.town.taragi.lg.jp/material/files/group/3/bunkazai.pdf",
+    "note": "管理者は、農林水産省の施設概要に幸野溝土地改良区による維持管理の記載があるもの。百太郎溝の管理者は同資料に記載なし。かんがい面積は幸野溝1,381ha＋百太郎溝1,490ha（多良木町）の合計"
    }
   },
   {
@@ -922,7 +922,7 @@
     "water_source_river_qid": "Q5359180",
     "verified": "1",
     "source_url": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html | https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-25.pdf | https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf",
-    "note": "延長約16kmの開水路で、水田約8,300haに用水を供給（農林水産省）"
+    "note": "延長約16kmの開水路で、水田約8,300haに用水を供給（農林水産省）。造った年は、調べた資料では確かめられなかった。東北農政局の年表に「土渕堰（現長瀬堰）」が1639年に完成したとあるが、同じ施設かどうかわからないため採らなかった"
    }
   },
   {
@@ -1021,7 +1021,7 @@
     "water_source_river_qid": "Q1042624",
     "verified": "1",
     "source_url": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html | https://www.maff.go.jp/j/nousin/sekkei/museum/m_bunka/yuukei8/index.html | https://www.maff.go.jp/j/nousin/sekkei/museum/m_bunka/yuukei7/index.html | https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-49.pdf | https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf",
-    "note": "大畑才蔵が開削。かんがい面積約610ha"
+    "note": "大畑才蔵が開削。かんがい面積約610ha。農林水産省の施設概要は1710年の建設とする"
    }
   },
   {
@@ -1054,7 +1054,7 @@
     "water_source_river_qid": "Q11598238",
     "verified": "1",
     "source_url": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html | https://www.maff.go.jp/tohoku/nouson/seibi/rekisi/6story05.html | https://www.pref.yamagata.jp/documents/38328/07_01_kitadateoozeki.pdf | https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-28.pdf | https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf",
-    "note": "開削で約5,000haの新田（東北農政局）。登録区間は北楯頭首工〜二俣分水工4.9km"
+    "note": "開削で約5,000haの新田（東北農政局）。登録区間は北楯頭首工〜二俣分水工4.9km。開削した水路は約10km、工期は4か月（農林水産省の施設概要）。いまのかんがい面積は資料になく空欄"
    }
   },
   {
@@ -1073,21 +1073,21 @@
     "prefecture": "長野県",
     "municipality": "佐久市",
     "registered_year": "2018",
-    "built_year": "",
-    "built_year_basis": "",
+    "built_year": "1631",
+    "built_year_basis": "完成（農林水産省 aff 2024年9月号）",
     "built_period": "",
     "facility_type": "水路",
-    "water_source_river": "",
+    "water_source_river": "鹿曲川",
     "managing_org": "",
     "irrigated_area_ha": "",
     "representative_point": "浅科頭首工",
     "point_address": "長野県佐久市春日",
     "wikidata_qid": "Q21653080",
     "wikidata_related": "",
-    "water_source_river_qid": "",
+    "water_source_river_qid": "Q109359154",
     "verified": "1",
-    "source_url": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html | https://www.maff.go.jp/kanto/syo_an/seikatsu/tenji/attach/pdf/tokubetutennji-22.pdf | https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-35.pdf | https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf",
-    "note": ""
+    "source_url": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html | https://www.maff.go.jp/kanto/syo_an/seikatsu/tenji/attach/pdf/tokubetutennji-22.pdf | https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-35.pdf | https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf | https://www.maff.go.jp/j/pr/aff/2409/spe1_03.html | https://www.maff.go.jp/j/nousin/sekkei/midori/m_walk/course3/042gor/index.html",
+    "note": "市川五郎兵衛が寛永3（1626）年に小諸藩の許可を得て、5年ほどで造った（佐久市）。全長約20km。蓼科山に水源を見つけ、鹿曲川から取水した（農林水産省）"
    }
   },
   {
@@ -1112,7 +1112,7 @@
     "facility_type": "水路",
     "water_source_river": "大和川",
     "managing_org": "築留土地改良区",
-    "irrigated_area_ha": "",
+    "irrigated_area_ha": "226",
     "representative_point": "築留二番樋",
     "point_address": "大阪府柏原市上市三丁目",
     "wikidata_qid": "Q142918106",
@@ -1120,7 +1120,7 @@
     "water_source_river_qid": "Q9001527",
     "verified": "1",
     "source_url": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html | https://www.pref.osaka.lg.jp/chubunm/chubu_nm/tukidome.html | https://www.maff.go.jp/j/nousin/keityo/kikaku/k_panf2002/pdf/15.pdf | https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-47.pdf | https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf",
-    "note": "長瀬川・玉串川。2002年の農水省資料では約320ha"
+    "note": "長瀬川・玉串川。大和川の付け替え（1704年、8か月）の翌年に使い始めた。造ったころは75の村の4,000ha、いまは約226ha（大阪府）"
    }
   },
   {
@@ -1186,7 +1186,7 @@
     "water_source_river_qid": "",
     "verified": "1",
     "source_url": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html|https://www.maff.go.jp/kanto/syo_an/seikatsu/tenji/attach/pdf/tokubetutennji-22.pdf|https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-29.pdf|https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf|https://www.pref.ibaraki.jp/nourinsuisan/nokeikaku/kikaku/20190904zikkokubori.html",
-    "note": "約13km。かんがい面積は約78ha（茨城県）"
+    "note": "約13km。かんがい面積は約78ha（茨城県）。集水域の異なる2つの沢をつないで水源にした（農林水産省の施設概要）。沢の名前は資料にない"
    }
   },
   {
@@ -1219,7 +1219,7 @@
     "water_source_river_qid": "Q177452",
     "verified": "1",
     "source_url": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html | https://www.maff.go.jp/kanto/syo_an/seikatsu/tenji/attach/pdf/tokubetutennji-22.pdf | https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-32.pdf | https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf",
-    "note": "約80km。関東農政局資料・農林水産省の施設概要に受益15,000ha（新田・既存田の合計）"
+    "note": "延長は約80km（農林水産省の施設概要）。埼玉県は用水路の全長を約60kmとする。造ったころの受益は15,000ha。いまのかんがい面積は、確かめられる資料がなく空欄"
    }
   },
   {
@@ -1304,8 +1304,8 @@
     "prefecture": "群馬県",
     "municipality": "前橋市他",
     "registered_year": "2020",
-    "built_year": "",
-    "built_year_basis": "",
+    "built_year": "1604",
+    "built_year_basis": "完成（群馬県の資料に記載）",
     "built_period": "",
     "facility_type": "水路",
     "water_source_river": "利根川",
@@ -1318,7 +1318,7 @@
     "water_source_river_qid": "Q177452",
     "verified": "1",
     "source_url": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html | https://www.pref.gunma.jp/site/nougyou/9892.html | https://www.maff.go.jp/kanto/syo_an/seikatsu/tenji/attach/pdf/tokubetutennji-22.pdf | https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/his-5.pdf | https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf",
-    "note": "総社藩主秋元長朝が開削（群馬県）。年は公的資料で未確認のため空欄"
+    "note": "総社藩主秋元長朝が開削（群馬県）。1604年に水路が完成し、代官堀までの総計23kmは1610年に完成した（農林水産省の施設概要）"
    }
   },
   {
@@ -1384,7 +1384,7 @@
     "water_source_river_qid": "Q994562",
     "verified": "1",
     "source_url": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html | https://www.maff.go.jp/hokuriku/kokuei/nishihoku/attach/pdf/koho-100.pdf | https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/his-14.pdf | https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf",
-    "note": "デ・レーケ提唱の左岸12取水口の合口。かんがい面積約3,300ha"
+    "note": "デ・レーケ提唱の左岸12取水口の合口。かんがい面積約3,300ha。ただしこの値の資料は、いまは公開されていない。造ったころは約5,000ha（農林水産省の施設概要）"
    }
   },
   {
@@ -1442,7 +1442,7 @@
     "facility_type": "用水群",
     "water_source_river": "駅館川",
     "managing_org": "",
-    "irrigated_area_ha": "240",
+    "irrigated_area_ha": "",
     "representative_point": "平田頭首工",
     "point_address": "大分県宇佐市大字中原",
     "wikidata_qid": "Q142918253",
@@ -1450,7 +1450,7 @@
     "water_source_river_qid": "Q11668226",
     "verified": "1",
     "source_url": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html | https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-4.pdf | https://www.maff.go.jp/kyusyu/syohianzen/attach/pdf/Heya250609-2.pdf",
-    "note": "かんがい面積は九州農政局の資料の「併せて約240haの水田開発」による"
+    "note": "平田井路と広瀬井路で約240haの水田を開いた（農林水産省の施設概要）。いまのかんがい面積は資料になく空欄"
    }
   },
   {
@@ -1508,15 +1508,15 @@
     "facility_type": "水路",
     "water_source_river": "天竜川",
     "managing_org": "寺谷用水土地改良区",
-    "irrigated_area_ha": "2000",
+    "irrigated_area_ha": "1504",
     "representative_point": "大圦樋跡（寺谷用水取水口碑）",
     "point_address": "静岡県磐田市寺谷",
     "wikidata_qid": "Q142918293",
     "wikidata_related": "",
     "water_source_river_qid": "Q13667",
     "verified": "1",
-    "source_url": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html | https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-7.pdf",
-    "note": ""
+    "source_url": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html | https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-7.pdf | https://www.maff.go.jp/kanto/syo_an/seikatsu/tenji/attach/pdf/tokubetutnejir5-8.pdf",
+    "note": "かんがい面積は1,504ha（関東農政局の展示資料）。1590年にできたころは2,000haの水田を潤した（農林水産省の施設概要）"
    }
   },
   {
@@ -1537,7 +1537,7 @@
     "registered_year": "2022",
     "built_year": "",
     "built_year_basis": "",
-    "built_period": "",
+    "built_period": "約800年前から存在（1316年の絵図に描かれている）",
     "facility_type": "水路",
     "water_source_river": "樫井川",
     "managing_org": "",
@@ -1570,11 +1570,11 @@
     "registered_year": "2023",
     "built_year": "",
     "built_year_basis": "",
-    "built_period": "",
+    "built_period": "400年の歴史",
     "facility_type": "用水群",
     "water_source_river": "馬見ヶ崎川",
     "managing_org": "最上川中流土地改良区（馬見ヶ崎川合口頭首工）",
-    "irrigated_area_ha": "2400",
+    "irrigated_area_ha": "",
     "representative_point": "馬見ヶ崎川合口頭首工（山形五堰へ水を取り込むための起点取水施設）",
     "point_address": "山形県山形市大字釈迦堂",
     "wikidata_qid": "Q11468370",
@@ -1582,7 +1582,7 @@
     "water_source_river_qid": "Q11668059",
     "verified": "1",
     "source_url": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html|https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-1.pdf|https://www.pref.yamagata.jp/documents/3770/p10-p11sekaikanngaiisan.pdf|https://www.pref.yamagata.jp/documents/22595/14-15v40.pdf",
-    "note": "かんがい面積は農林水産省の施設概要の「約2,400haの水田を潤してきた」による（山形県の資料には「100ha以上の農地に水を供給」とある）"
+    "note": "かつて約2,400haの水田を潤してきた（農林水産省の施設概要）。いまのかんがい面積は、値のはっきりした資料がなく空欄（山形県の資料には「100ha以上の農地に水を供給」とあった。いまは公開されていない）"
    }
   },
   {
@@ -1673,7 +1673,7 @@
     "facility_type": "堰",
     "water_source_river": "旭川",
     "managing_org": "",
-    "irrigated_area_ha": "",
+    "irrigated_area_ha": "100",
     "representative_point": "建部井堰",
     "point_address": "岡山県岡山市北区建部町品田",
     "wikidata_qid": "Q28689899",
@@ -1681,7 +1681,7 @@
     "water_source_river_qid": "Q2866291",
     "verified": "1",
     "source_url": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html | https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-12.pdf | https://www.city.okayama.jp/shisei/cmsfiles/contents/0000054/54378/20231107_2.pdf",
-    "note": "1721年には存在（岡山市）。全長650m。かんがい面積100ha超"
+    "note": "1721年には存在（岡山市）。全長650m。かんがい面積は「およそ100ヘクタール」（岡山市）"
    }
   },
   {
@@ -1704,7 +1704,7 @@
     "built_year_basis": "",
     "built_period": "約380年前",
     "facility_type": "水路",
-    "water_source_river": "",
+    "water_source_river": "東遠鈴沢、ワカタチ沢（大谷川の支流）",
     "managing_org": "南原穴堰水利組合",
     "irrigated_area_ha": "",
     "representative_point": "取水堰・取入口",
@@ -1713,7 +1713,7 @@
     "wikidata_related": "",
     "water_source_river_qid": "",
     "verified": "1",
-    "source_url": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html|https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-15.pdf|https://www.city.osaki.miyagi.jp/material/files/group/4/202410_koho0203.pdf|https://www.pref.miyagi.jp/soshiki/nh-sgsin-ns/minamihara-mizumonogatari.html|https://www.pref.miyagi.jp/documents/18449/nndayori35.pdf",
+    "source_url": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html | https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-15.pdf | https://www.city.osaki.miyagi.jp/material/files/group/4/202410_koho0203.pdf | https://www.pref.miyagi.jp/soshiki/nh-sgsin-ns/minamihara-mizumonogatari.html | https://www.pref.miyagi.jp/documents/18449/nndayori35.pdf | https://www.pref.miyagi.jp/soshiki/nh-sgsin-ns/minamihara-tech.html",
     "note": "約380年前。水路1,880m（うち隧道1,330m）。問い合わせ先：大崎市産業経済部農村環境整備課。管理者は大崎市の広報（2024年10月号）の維持管理の記載による。かんがい面積は資料で異なる（宮城県：水田約13ha（2023年）／宮城県北部地方振興事務所：農地約25ha（2024年））ため空欄"
    }
   },
@@ -1832,21 +1832,21 @@
     "prefecture": "大分県",
     "municipality": "竹田市",
     "registered_year": "2025",
-    "built_year": "",
-    "built_year_basis": "",
+    "built_year": "1663",
+    "built_year_basis": "城原井路の築造（21本の用水路のうち、資料に年がある最も古いもの。明正井路は1924年）",
     "built_period": "",
     "facility_type": "用水群",
-    "water_source_river": "",
+    "water_source_river": "大野川の上流",
     "managing_org": "",
-    "irrigated_area_ha": "",
+    "irrigated_area_ha": "2562",
     "representative_point": "城原井路の神田頭首工",
     "point_address": "大分県竹田市大字福原",
     "wikidata_qid": "Q142918440",
     "wikidata_related": "",
-    "water_source_river_qid": "",
+    "water_source_river_qid": "Q3594042",
     "verified": "1",
-    "source_url": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html | https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-23.pdf",
-    "note": ""
+    "source_url": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html | https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-23.pdf | https://committees.jsce.or.jp/heritage/node/247",
+    "note": "大小21本の用水路。1663〜1924年に造られ、いまも2,562haの水田を潤す（農林水産省の施設概要）。明正井路は緒方川から取水（土木学会）"
    }
   },
   {
@@ -1912,7 +1912,7 @@
     "water_source_river_qid": "",
     "verified": "1",
     "source_url": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html | https://www.maff.go.jp/j/press/nousin/sekkei/attach/pdf/260821-5.pdf | https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/085/031/09_0821nouchiseibi.pdf | https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-58.pdf",
-    "note": "構成10施設（用水路3、ため池7）：加茂用水・十内圦・嶺田用水と、地域を代表する7か所のため池（静岡県の発表資料）。谷田大池は県の資料で1895年、農林水産省の資料では導水トンネルが1896年"
+    "note": "構成10施設（用水路3、ため池7）：加茂用水・十内圦・嶺田用水と、地域を代表する7か所のため池（静岡県の発表資料）。谷田大池は県の資料で1895年、農林水産省の資料では導水トンネルが1896年。嶺田用水の年は資料で異なる（農林水産省の施設概要：1678年／農林水産省のプレスリリース：1625年／静岡県：1600年代前半）"
    }
   },
   {
@@ -1933,7 +1933,7 @@
     "registered_year": "2026",
     "built_year": "",
     "built_year_basis": "",
-    "built_period": "",
+    "built_period": "1234年以降",
     "facility_type": "用水群",
     "water_source_river": "",
     "managing_org": "",

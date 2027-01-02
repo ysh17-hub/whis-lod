@@ -2,6 +2,8 @@
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix res: <https://w3id.org/whis-lod/resource/> .
 @prefix schema: <https://schema.org/> .
@@ -21,7 +23,7 @@ res:WHIS-JP-040 a whis:HeritageIrrigationStructure ;
         <https://www.maff.go.jp/kanto/syo_an/seikatsu/tenji/attach/pdf/tokubetutennji-22.pdf>,
         <https://www.pref.gunma.jp/site/nougyou/9892.html> ;
     geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-040#geometry> ;
-    rdfs:comment "総社藩主秋元長朝が開削（群馬県）。年は公的資料で未確認のため空欄"@ja ;
+    rdfs:comment "総社藩主秋元長朝が開削（群馬県）。1604年に水路が完成し、代官堀までの総計23kmは1610年に完成した（農林水産省の施設概要）"@ja ;
     rdfs:seeAlso <https://ja.wikipedia.org/wiki/%E5%A4%A9%E7%8B%97%E5%B2%A9%E7%94%A8%E6%B0%B4> ;
     owl:sameAs wd:Q123201481 ;
     wgs84:lat 36.464045 ;
@@ -35,6 +37,8 @@ res:WHIS-JP-040 a whis:HeritageIrrigationStructure ;
         wd:Q129499 ;
     schema:name "Tenguiwa Irrigation System"@en,
         "天狗岩用水"@ja ;
+    whis:builtYear "1604"^^xsd:gYear ;
+    whis:builtYearBasis "完成（群馬県の資料に記載）"@ja ;
     whis:caretaking <https://w3id.org/whis-lod/resource/WHIS-JP-040#care> ;
     whis:contributor <https://w3id.org/whis-lod/people#WHIS-P-056>,
         <https://w3id.org/whis-lod/people#WHIS-P-057>,
@@ -53,6 +57,10 @@ res:WHIS-JP-040 a whis:HeritageIrrigationStructure ;
     whis:prefectureCode "JP-10" ;
     whis:registeredYear "2020"^^xsd:gYear ;
     whis:representativePoint "坂東大堰"@ja ;
+    whis:sourcedValue <https://w3id.org/whis-lod/resource/WHIS-JP-040#fact-1>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-040#fact-2>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-040#fact-3>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-040#fact-4> ;
     whis:waterSource wd:Q177452 ;
     whis:waterSourceName "利根川"@ja .
 
@@ -66,6 +74,46 @@ res:WHIS-JP-040 a whis:HeritageIrrigationStructure ;
     whis:caretakerEvidence "記載"@ja ;
     whis:caretakerName "天狗岩堰土地改良区"@ja ;
     whis:caretakerType whis:care-farmers .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-040#fact-1> a whis:SourcedValue ;
+    rdfs:label "できた年 1604年"@ja ;
+    dcterms:source <https://www.pref.gunma.jp/site/nougyou/9892.html> ;
+    rdf:value "1604"^^xsd:gYear ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "1604年、水路が完成した"@ja ;
+    whis:valueKind whis:kind-complete .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-040#fact-2> a whis:SourcedValue ;
+    rdfs:label "代官堀まで：できた年 1610年"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/his-5.pdf> ;
+    rdf:value "1610"^^xsd:gYear ;
+    whis:checkedBy "画像"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "総計23kmの用水路が1610年に完成"@ja ;
+    whis:valueKind whis:kind-complete ;
+    whis:valuePart "代官堀まで"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-040#fact-3> a whis:SourcedValue ;
+    rdfs:label "工期 3年"@ja ;
+    dcterms:source <https://www.pref.gunma.jp/site/nougyou/9892.html> ;
+    qudt:unit <http://qudt.org/vocab/unit/MO> ;
+    rdf:value 36.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "三年間、必死に掘り続け"@ja ;
+    whis:valueKind whis:kind-duration .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-040#fact-4> a whis:SourcedValue ;
+    rdfs:label "代官堀まで：長さ 23km"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/his-5.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/KiloM> ;
+    rdf:value 23.0 ;
+    whis:checkedBy "画像"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "総計23kmの用水路が1610年に完成"@ja ;
+    whis:valueKind whis:kind-length ;
+    whis:valuePart "代官堀まで"@ja .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-040#geometry> a geo:Geometry ;
     rdfs:label "天狗岩用水の代表地点の座標"@ja ;

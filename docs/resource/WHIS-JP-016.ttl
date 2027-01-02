@@ -2,6 +2,8 @@
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix res: <https://w3id.org/whis-lod/resource/> .
 @prefix schema: <https://schema.org/> .
@@ -60,6 +62,14 @@ res:WHIS-JP-016 a whis:HeritageIrrigationStructure ;
     whis:prefectureCode "JP-07" ;
     whis:registeredYear "2016"^^xsd:gYear ;
     whis:representativePoint "十六橋水門"@ja ;
+    whis:sourcedValue <https://w3id.org/whis-lod/resource/WHIS-JP-016#fact-1>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-016#fact-2>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-016#fact-3>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-016#fact-4>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-016#fact-5>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-016#fact-6>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-016#fact-7>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-016#fact-8> ;
     whis:waterSource wd:Q1140672 ;
     whis:waterSourceName "猪苗代湖"@ja .
 
@@ -87,6 +97,87 @@ res:WHIS-JP-016 a whis:HeritageIrrigationStructure ;
     whis:caretakerEvidence "記載"@ja ;
     whis:caretakerName "安積疏水土地改良区"@ja ;
     whis:caretakerType whis:care-farmers .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-016#fact-1> a whis:SourcedValue ;
+    rdfs:label "始めた年 1879年"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-6.pdf> ;
+    rdf:value "1879"^^xsd:gYear ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "明治12年に着工"@ja ;
+    whis:valueKind whis:kind-start .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-016#fact-2> a whis:SourcedValue ;
+    rdfs:label "できた年 1882年"@ja ;
+    dcterms:source <https://www.maff.go.jp/tohoku/nouson/seibi/rekisi/6story06.html> ;
+    rdf:value "1882"^^xsd:gYear ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "明治15年10月1日に完成した"@ja ;
+    whis:valueKind whis:kind-complete .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-016#fact-3> a whis:SourcedValue ;
+    rdfs:label "工期 3年"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-6.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/MO> ;
+    rdf:value 36.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "僅か3年で127kmに及ぶ水路が完成"@ja ;
+    whis:valueKind whis:kind-duration .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-016#fact-4> a whis:SourcedValue ;
+    rdfs:label "長さ 127km"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-6.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/KiloM> ;
+    rdf:value 127.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "127kmに及ぶ水路が完成"@ja ;
+    whis:valueKind whis:kind-length .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-016#fact-5> a whis:SourcedValue ;
+    rdfs:label "長さ 130km（造ったころ）"@ja ;
+    dcterms:source <https://www.maff.go.jp/tohoku/nouson/seibi/rekisi/6story06.html> ;
+    qudt:unit <http://qudt.org/vocab/unit/KiloM> ;
+    rdf:value 130.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "水路延長130km"@ja ;
+    whis:valueKind whis:kind-length ;
+    whis:valueTime whis:time-then .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-016#fact-6> a whis:SourcedValue ;
+    rdfs:label "働いた人 延べ85万人"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/meiji150/toti/10.html> ;
+    qudt:unit <http://qudt.org/vocab/unit/NUM> ;
+    rdf:value 850000.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "延べ85万人の労働力"@ja ;
+    whis:valueKind whis:kind-workers .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-016#fact-7> a whis:SourcedValue ;
+    rdfs:label "かんがい面積 3,000ha（造ったころ）"@ja ;
+    dcterms:source <https://www.maff.go.jp/tohoku/nouson/seibi/rekisi/6story06.html> ;
+    qudt:unit <http://qudt.org/vocab/unit/HA> ;
+    rdf:value 3000.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "3,000haの水田を潤すのみ"@ja ;
+    whis:valueKind whis:kind-area ;
+    whis:valueTime whis:time-then .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-016#fact-8> a whis:SourcedValue ;
+    rdfs:label "かんがい面積 9,570ha（いま）"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/meiji150/toti/10.html> ;
+    qudt:unit <http://qudt.org/vocab/unit/HA> ;
+    rdf:value 9570.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "水田約9,570haに用水を供給"@ja ;
+    whis:valueKind whis:kind-area ;
+    whis:valueTime whis:time-now .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-016#geometry> a geo:Geometry ;
     rdfs:label "安積疏水の代表地点の座標"@ja ;

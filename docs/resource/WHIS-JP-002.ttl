@@ -2,6 +2,8 @@
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix res: <https://w3id.org/whis-lod/resource/> .
 @prefix schema: <https://schema.org/> .
@@ -18,9 +20,10 @@ res:WHIS-JP-002 a whis:HeritageIrrigationStructure ;
     dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html>,
         <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-30.pdf>,
         <https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf>,
-        <https://www.maff.go.jp/kanto/syo_an/seikatsu/tenji/attach/pdf/tokubetutennji-22.pdf> ;
+        <https://www.maff.go.jp/kanto/syo_an/seikatsu/tenji/attach/pdf/tokubetutennji-22.pdf>,
+        <https://www.pref.gunma.jp/page/9649.html> ;
     geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-002#geometry> ;
-    rdfs:comment "関東農政局資料に約400年前とある。年は未確定のため空欄"@ja ;
+    rdfs:comment "関東農政局資料に約400年前とある。年は未確定のため空欄。水源は稲含山から流れ出す雄川（群馬県）。かんがい面積は、造ったころの大堰が水田200ha（農林水産省）。いまの面積は資料になく空欄"@ja ;
     owl:sameAs wd:Q142328462 ;
     wgs84:lat 36.236364 ;
     wgs84:long 138.919235 ;
@@ -46,7 +49,11 @@ res:WHIS-JP-002 a whis:HeritageIrrigationStructure ;
     whis:pointMunicipality <http://data.e-stat.go.jp/lod/sac/C10384-19840901> ;
     whis:prefectureCode "JP-10" ;
     whis:registeredYear "2014"^^xsd:gYear ;
-    whis:representativePoint "吹上の石樋"@ja .
+    whis:representativePoint "吹上の石樋"@ja ;
+    whis:sourcedValue <https://w3id.org/whis-lod/resource/WHIS-JP-002#fact-1>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-002#fact-2> ;
+    whis:waterSource wd:Q11659214 ;
+    whis:waterSourceName "雄川"@ja .
 
 <https://lod.furrow.land/id/area/10384> rdfs:label "甘楽町"@ja .
 
@@ -59,6 +66,29 @@ res:WHIS-JP-002 a whis:HeritageIrrigationStructure ;
     whis:caretakerEvidence "記載"@ja ;
     whis:caretakerName "地区の住民"@ja ;
     whis:caretakerType whis:care-residents .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-002#fact-1> a whis:SourcedValue ;
+    rdfs:label "大堰：長さ 7km"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/sekkei/museum/m_siki/18_ogawa/index.html> ;
+    qudt:unit <http://qudt.org/vocab/unit/KiloM> ;
+    rdf:value 7.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "雄川堰約7km"@ja ;
+    whis:valueKind whis:kind-length ;
+    whis:valuePart "大堰"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-002#fact-2> a whis:SourcedValue ;
+    rdfs:label "大堰：かんがい面積 200ha（造ったころ）"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/sekkei/museum/m_siki/18_ogawa/index.html> ;
+    qudt:unit <http://qudt.org/vocab/unit/HA> ;
+    rdf:value 200.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "北部の水田200haの灌漑用水"@ja ;
+    whis:valueKind whis:kind-area ;
+    whis:valuePart "大堰"@ja ;
+    whis:valueTime whis:time-then .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-002#geometry> a geo:Geometry ;
     rdfs:label "雄川堰の代表地点の座標"@ja ;

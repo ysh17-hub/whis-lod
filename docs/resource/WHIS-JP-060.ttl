@@ -2,6 +2,8 @@
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix res: <https://w3id.org/whis-lod/resource/> .
 @prefix schema: <https://schema.org/> .
@@ -45,7 +47,12 @@ res:WHIS-JP-060 a whis:HeritageIrrigationStructure ;
     whis:pointMunicipality <http://data.e-stat.go.jp/lod/sac/C29204-19700401> ;
     whis:prefectureCode "JP-29" ;
     whis:registeredYear "2026"^^xsd:gYear ;
-    whis:representativePoint "崇神天皇陵"@ja .
+    whis:representativePoint "崇神天皇陵"@ja ;
+    whis:sourcedValue <https://w3id.org/whis-lod/resource/WHIS-JP-060#fact-1>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-060#fact-2>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-060#fact-3>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-060#fact-4>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-060#fact-5> .
 
 <https://lod.furrow.land/id/area/29204> rdfs:label "天理市"@ja .
 
@@ -56,6 +63,59 @@ res:WHIS-JP-060 a whis:HeritageIrrigationStructure ;
     dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-60.pdf> ;
     rdfs:comment "問い合わせ先は市。守っている団体は、調べた資料ではわからない。"@ja ;
     whis:caretakerType whis:care-unknown .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-060#fact-1> a whis:SourcedValue ;
+    rdfs:label "江戸時代の改修：始めた年 1864年"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-60.pdf> ;
+    rdf:value "1864"^^xsd:gYear ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "1864年9月から1865年4月にかけて"@ja ;
+    whis:valueKind whis:kind-start ;
+    whis:valuePart "江戸時代の改修"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-060#fact-2> a whis:SourcedValue ;
+    rdfs:label "江戸時代の改修：できた年 1865年"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-60.pdf> ;
+    rdf:value "1865"^^xsd:gYear ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "1864年9月から1865年4月にかけて"@ja ;
+    whis:valueKind whis:kind-complete ;
+    whis:valuePart "江戸時代の改修"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-060#fact-3> a whis:SourcedValue ;
+    rdfs:label "江戸時代の改修：工期 8か月"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-60.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/MO> ;
+    rdf:value 8.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "1864年9月から1865年4月にかけて"@ja ;
+    whis:valueKind whis:kind-duration ;
+    whis:valuePart "江戸時代の改修"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-060#fact-4> a whis:SourcedValue ;
+    rdfs:label "江戸時代の改修：働いた人 延べ5万8,000人"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-60.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/NUM> ;
+    rdf:value 58000.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "延べ約58,000人を動員"@ja ;
+    whis:valueKind whis:kind-workers ;
+    whis:valuePart "江戸時代の改修"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-060#fact-5> a whis:SourcedValue ;
+    rdfs:label "かんがい面積 140ha（造ったころ）"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-60.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/HA> ;
+    rdf:value 140.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "当時の水田約140ha"@ja ;
+    whis:valueKind whis:kind-area ;
+    whis:valueTime whis:time-then .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-060#geometry> a geo:Geometry ;
     rdfs:label "崇神天皇陵堀の代表地点の座標"@ja ;

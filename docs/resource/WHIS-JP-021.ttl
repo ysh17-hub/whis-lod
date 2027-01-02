@@ -2,6 +2,8 @@
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix res: <https://w3id.org/whis-lod/resource/> .
 @prefix schema: <https://schema.org/> .
@@ -32,6 +34,7 @@ res:WHIS-JP-021 a whis:HeritageIrrigationStructure ;
         wd:Q131320 ;
     schema:name "Genbegawa Irrigation Canal"@en,
         "源兵衛川"@ja ;
+    whis:builtPeriod "16世紀に建設"@ja ;
     whis:caretaking <https://w3id.org/whis-lod/resource/WHIS-JP-021#care> ;
     whis:contributor <https://w3id.org/whis-lod/people#WHIS-P-032> ;
     whis:curriculumItem <https://w3id.org/jp-cos/8220243412000000> ;
@@ -48,6 +51,7 @@ res:WHIS-JP-021 a whis:HeritageIrrigationStructure ;
     whis:prefectureCode "JP-22" ;
     whis:registeredYear "2016"^^xsd:gYear ;
     whis:representativePoint "小浜池"@ja ;
+    whis:sourcedValue <https://w3id.org/whis-lod/resource/WHIS-JP-021#fact-1> ;
     whis:waterSource "小浜池（湧水）"@ja ;
     whis:waterSourceName "小浜池（湧水）"@ja .
 
@@ -62,6 +66,17 @@ res:WHIS-JP-021 a whis:HeritageIrrigationStructure ;
     whis:caretakerEvidence "記載"@ja ;
     whis:caretakerName "農家と市民"@ja ;
     whis:caretakerType whis:care-shared .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-021#fact-1> a whis:SourcedValue ;
+    rdfs:label "かんがい面積 142ha（いま）"@ja ;
+    dcterms:source <https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/052/570/pamphlet.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/HA> ;
+    rdf:value 142.0 ;
+    whis:checkedBy "画像"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "142haに農業用水を配水"@ja ;
+    whis:valueKind whis:kind-area ;
+    whis:valueTime whis:time-now .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-021#geometry> a geo:Geometry ;
     rdfs:label "源兵衛川の代表地点の座標"@ja ;

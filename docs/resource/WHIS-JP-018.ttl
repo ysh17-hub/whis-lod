@@ -2,6 +2,8 @@
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix res: <https://w3id.org/whis-lod/resource/> .
 @prefix schema: <https://schema.org/> .
@@ -21,9 +23,10 @@ res:WHIS-JP-018 a whis:HeritageIrrigationStructure ;
         <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/his-16.pdf>,
         <https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf>,
         <https://www.maff.go.jp/kanto/syo_an/seikatsu/tenji/attach/pdf/tokubetutennji-22.pdf>,
-        <https://www.pref.yamanashi.jp/documents/63240/kouki3_p2-3.pdf> ;
+        <https://www.pref.yamanashi.jp/documents/63240/kouki3_p2-3.pdf>,
+        <https://www.pref.yamanashi.jp/water/megumi/rekishibunka/seki.html> ;
     geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-018#geometry> ;
-    rdfs:comment "関東農政局資料に約1,000年前とある。かんがい面積は資料で異なる（山梨県「月見里農業紀行」：約480ha／北杜市の資料：約550ha）ため空欄"@ja ;
+    rdfs:comment "西暦900年から1000年頃にかけて開削された（北杜市）。川俣川の上流を水源とし、吐竜の滝の水も取り込む（山梨県）。かんがい面積は資料で異なる（山梨県「月見里農業紀行」：約480ha／北杜市の資料：約550ha）ため空欄"@ja ;
     owl:sameAs wd:Q142328467 ;
     wgs84:lat 35.911329 ;
     wgs84:long 138.419575 ;
@@ -33,6 +36,7 @@ res:WHIS-JP-018 a whis:HeritageIrrigationStructure ;
         wd:Q132720 ;
     schema:name "Murayama Rokkamura-segi Irrigation Canal"@en,
         "村山六ヶ村堰疏水"@ja ;
+    whis:builtPeriod "1,000年前に建設"@ja ;
     whis:caretaking <https://w3id.org/whis-lod/resource/WHIS-JP-018#care> ;
     whis:facilityCategory whis:type-canal ;
     whis:facilityType "水路"@ja ;
@@ -46,7 +50,12 @@ res:WHIS-JP-018 a whis:HeritageIrrigationStructure ;
     whis:pointMunicipality <http://data.e-stat.go.jp/lod/sac/C19209-20060315> ;
     whis:prefectureCode "JP-19" ;
     whis:registeredYear "2016"^^xsd:gYear ;
-    whis:representativePoint "東沢頭首工（東沢取水口）"@ja .
+    whis:representativePoint "東沢頭首工（東沢取水口）"@ja ;
+    whis:sourcedValue <https://w3id.org/whis-lod/resource/WHIS-JP-018#fact-1>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-018#fact-2>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-018#fact-3> ;
+    whis:waterSource "川俣川"@ja ;
+    whis:waterSourceName "川俣川"@ja .
 
 <https://lod.furrow.land/id/area/19209> rdfs:label "北杜市"@ja .
 
@@ -56,6 +65,38 @@ res:WHIS-JP-018 a whis:HeritageIrrigationStructure ;
     whis:caretakerEvidence "問い合わせ先"@ja ;
     whis:caretakerName "村山六ヶ村堰土地改良区"@ja ;
     whis:caretakerType whis:care-farmers .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-018#fact-1> a whis:SourcedValue ;
+    rdfs:label "長さ 16km"@ja ;
+    dcterms:source <https://www.city.hokuto.yamanashi.jp/fs/4/2/1/9/8/8/_/_2_______________.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/KiloM> ;
+    rdf:value 16.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "全長約16kmの水利施設"@ja ;
+    whis:valueKind whis:kind-length .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-018#fact-2> a whis:SourcedValue ;
+    rdfs:label "かんがい面積 550ha（いま）"@ja ;
+    dcterms:source <https://www.city.hokuto.yamanashi.jp/fs/4/2/1/9/8/8/_/_2_______________.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/HA> ;
+    rdf:value 550.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "農地約550haと集落を潤す"@ja ;
+    whis:valueKind whis:kind-area ;
+    whis:valueTime whis:time-now .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-018#fact-3> a whis:SourcedValue ;
+    rdfs:label "かんがい面積 480ha（いま）"@ja ;
+    dcterms:source <https://www.pref.yamanashi.jp/documents/63240/kouki3_p2-3.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/HA> ;
+    rdf:value 480.0 ;
+    whis:checkedBy "画像"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "約480ha"@ja ;
+    whis:valueKind whis:kind-area ;
+    whis:valueTime whis:time-now .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-018#geometry> a geo:Geometry ;
     rdfs:label "村山六ヶ村堰疏水の代表地点の座標"@ja ;

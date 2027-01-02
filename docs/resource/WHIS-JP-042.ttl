@@ -2,6 +2,8 @@
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix res: <https://w3id.org/whis-lod/resource/> .
 @prefix schema: <https://schema.org/> .
@@ -20,7 +22,7 @@ res:WHIS-JP-042 a whis:HeritageIrrigationStructure ;
         <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/his-14.pdf>,
         <https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf> ;
     geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-042#geometry> ;
-    rdfs:comment "デ・レーケ提唱の左岸12取水口の合口。かんがい面積約3,300ha"@ja ;
+    rdfs:comment "デ・レーケ提唱の左岸12取水口の合口。かんがい面積約3,300ha。ただしこの値の資料は、いまは公開されていない。造ったころは約5,000ha（農林水産省の施設概要）"@ja ;
     rdfs:seeAlso <https://ja.wikipedia.org/wiki/%E5%B8%B8%E8%A5%BF%E5%90%88%E5%8F%A3%E7%94%A8%E6%B0%B4>,
         <https://www.openstreetmap.org/relation/18909583> ;
     owl:sameAs wd:Q28687180 ;
@@ -52,6 +54,13 @@ res:WHIS-JP-042 a whis:HeritageIrrigationStructure ;
     whis:prefectureCode "JP-16" ;
     whis:registeredYear "2020"^^xsd:gYear ;
     whis:representativePoint "新庄排砂水門"@ja ;
+    whis:sourcedValue <https://w3id.org/whis-lod/resource/WHIS-JP-042#fact-1>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-042#fact-2>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-042#fact-3>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-042#fact-4>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-042#fact-5>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-042#fact-6>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-042#fact-7> ;
     whis:waterSource wd:Q994562 ;
     whis:waterSourceName "常願寺川"@ja .
 
@@ -65,6 +74,78 @@ res:WHIS-JP-042 a whis:HeritageIrrigationStructure ;
     whis:caretakerEvidence "記載"@ja ;
     whis:caretakerName "常西合口用水土地改良区"@ja ;
     whis:caretakerType whis:care-farmers .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-042#fact-1> a whis:SourcedValue ;
+    rdfs:label "できた年 1893年"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/sekkei/museum/m_izin/toyama_02/index.html> ;
+    rdf:value "1893"^^xsd:gYear ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "1893年(明治26年)常西合口として完成"@ja ;
+    whis:valueKind whis:kind-complete .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-042#fact-2> a whis:SourcedValue ;
+    rdfs:label "工期 2年"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/his-14.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/MO> ;
+    rdf:value 24.0 ;
+    whis:checkedBy "画像"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "わずか2ヶ年という短期間で1893年に完成"@ja ;
+    whis:valueKind whis:kind-duration .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-042#fact-3> a whis:SourcedValue ;
+    rdfs:label "幹線水路：長さ 12km"@ja ;
+    dcterms:source <https://www.mlit.go.jp/sogoseisaku/region/infratourism/assets/pdf/meiji/hokuriku05.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/KiloM> ;
+    rdf:value 12.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "延長は約12キロメートル"@ja ;
+    whis:valueKind whis:kind-length ;
+    whis:valuePart "幹線水路"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-042#fact-4> a whis:SourcedValue ;
+    rdfs:label "働いた人 延べ1万人"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/his-14.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/NUM> ;
+    rdf:value 10000.0 ;
+    whis:checkedBy "画像"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "1万人以上の作業員を動員"@ja ;
+    whis:valueKind whis:kind-workers .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-042#fact-5> a whis:SourcedValue ;
+    rdfs:label "かんがい面積 5,000ha（造ったころ）"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/his-14.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/HA> ;
+    rdf:value 5000.0 ;
+    whis:checkedBy "画像"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "当時の受益面積は約5,000ha"@ja ;
+    whis:valueKind whis:kind-area ;
+    whis:valueTime whis:time-then .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-042#fact-6> a whis:SourcedValue ;
+    rdfs:label "かんがい面積 3,300ha（いま）"@ja ;
+    dcterms:source <https://www.maff.go.jp/hokuriku/kokuei/nishihoku/attach/pdf/koho-100.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/HA> ;
+    rdf:value 3300.0 ;
+    whis:checkedBy "消失"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "約3,300haの農地を潤す"@ja ;
+    whis:valueKind whis:kind-area ;
+    whis:valueTime whis:time-now .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-042#fact-7> a whis:SourcedValue ;
+    rdfs:label "かんがい面積 5,000ha"@ja ;
+    dcterms:source <https://www.mlit.go.jp/sogoseisaku/region/infratourism/assets/pdf/meiji/hokuriku05.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/HA> ;
+    rdf:value 5000.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "約5000ヘクタールの富山平野が潤されている"@ja ;
+    whis:valueKind whis:kind-area .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-042#geometry> a geo:Geometry ;
     rdfs:label "常西合口用水の代表地点の座標"@ja ;

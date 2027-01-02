@@ -2,6 +2,8 @@
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix res: <https://w3id.org/whis-lod/resource/> .
 @prefix schema: <https://schema.org/> .
@@ -52,6 +54,10 @@ res:WHIS-JP-004 a whis:HeritageIrrigationStructure ;
     whis:prefectureCode "JP-17" ;
     whis:registeredYear "2014"^^xsd:gYear ;
     whis:representativePoint "大水門"@ja ;
+    whis:sourcedValue <https://w3id.org/whis-lod/resource/WHIS-JP-004#fact-1>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-004#fact-2>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-004#fact-3>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-004#fact-4> ;
     whis:waterSource wd:Q11496932 ;
     whis:waterSourceName "手取川"@ja .
 
@@ -66,6 +72,47 @@ res:WHIS-JP-004 a whis:HeritageIrrigationStructure ;
     whis:caretakerEvidence "記載"@ja ;
     whis:caretakerName "手取川七ヶ用水土地改良区・国"@ja ;
     whis:caretakerType whis:care-shared .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-004#fact-1> a whis:SourcedValue ;
+    rdfs:label "七つの取り入れ口をまとめる工事：始めた年 1898年"@ja ;
+    dcterms:source <https://www.pref.ishikawa.lg.jp/kisya/r5kyoui/documents/zyubunnositei.pdf> ;
+    rdf:value "1898"^^xsd:gYear ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "明治31年(1898)に起工し"@ja ;
+    whis:valueKind whis:kind-start ;
+    whis:valuePart "七つの取り入れ口をまとめる工事"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-004#fact-2> a whis:SourcedValue ;
+    rdfs:label "七つの取り入れ口をまとめる工事：できた年 1903年"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-38.pdf> ;
+    rdf:value "1903"^^xsd:gYear ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "「合口事業」が1903年に完成"@ja ;
+    whis:valueKind whis:kind-complete ;
+    whis:valuePart "七つの取り入れ口をまとめる工事"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-004#fact-3> a whis:SourcedValue ;
+    rdfs:label "幹線水路：長さ 7.8km"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/meiji150/toti/20.html> ;
+    qudt:unit <http://qudt.org/vocab/unit/KiloM> ;
+    rdf:value 7.8 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "7.8kmの幹線水路"@ja ;
+    whis:valueKind whis:kind-length ;
+    whis:valuePart "幹線水路"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-004#fact-4> a whis:SourcedValue ;
+    rdfs:label "働いた人 延べ10万人"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-38.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/NUM> ;
+    rdf:value 100000.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "延べ10万人が投入され"@ja ;
+    whis:valueKind whis:kind-workers .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-004#geometry> a geo:Geometry ;
     rdfs:label "七ヶ用水の代表地点の座標"@ja ;

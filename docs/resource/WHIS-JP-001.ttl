@@ -2,6 +2,8 @@
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix res: <https://w3id.org/whis-lod/resource/> .
 @prefix schema: <https://schema.org/> .
@@ -22,7 +24,7 @@ res:WHIS-JP-001 a whis:HeritageIrrigationStructure ;
         <https://www.maff.go.jp/j/nousin/sekkei/museum/suido/attach/pdf/170425-2.pdf>,
         <https://www.pref.aomori.lg.jp/soshiki/nourin/ka-nosui/files/inaoigawawalk2024.pdf> ;
     geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-001#geometry> ;
-    rdfs:comment "1859年完成。かんがい面積は資料で異なる（農水省『先人』ページ：約5,900haの水田／農水省『水土を守る人々』2017：改良区受益地約5,200ha）ため空欄"@ja ;
+    rdfs:comment "1859年完成。かんがい面積は農林水産省「水土の礎を築いた先人」の約5,900ha。農林水産省の別の資料（2017年。いまは公開されていない）には、改良区の受益地が約5,200haとあった"@ja ;
     rdfs:seeAlso <https://ja.wikipedia.org/wiki/%E7%A8%B2%E7%94%9F%E5%B7%9D>,
         <https://www.openstreetmap.org/relation/18667788> ;
     owl:sameAs wd:Q11596736 ;
@@ -43,6 +45,7 @@ res:WHIS-JP-001 a whis:HeritageIrrigationStructure ;
     whis:facilityCategory whis:type-canal ;
     whis:facilityType "水路"@ja ;
     whis:farmlandArea <https://lod.furrow.land/id/area/02206> ;
+    whis:irrigatedArea 5900.0 ;
     whis:managedBy "稲生川土地改良区"@ja ;
     whis:origin <https://w3id.org/whis-lod/resource/WHIS-JP-001#origin> ;
     whis:pointAddress "青森県十和田市大字法量"@ja ;
@@ -53,6 +56,12 @@ res:WHIS-JP-001 a whis:HeritageIrrigationStructure ;
     whis:prefectureCode "JP-02" ;
     whis:registeredYear "2014"^^xsd:gYear ;
     whis:representativePoint "稲生川頭首工"@ja ;
+    whis:sourcedValue <https://w3id.org/whis-lod/resource/WHIS-JP-001#fact-1>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-001#fact-2>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-001#fact-3>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-001#fact-4>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-001#fact-5>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-001#fact-6> ;
     whis:waterSource wd:Q1156064,
         wd:Q1196132 ;
     whis:waterSourceName "奥入瀬川（十和田湖）"@ja .
@@ -68,6 +77,67 @@ res:WHIS-JP-001 a whis:HeritageIrrigationStructure ;
     whis:caretakerEvidence "記載"@ja ;
     whis:caretakerName "稲生川土地改良区・地域の人たち・企業"@ja ;
     whis:caretakerType whis:care-shared .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-001#fact-1> a whis:SourcedValue ;
+    rdfs:label "始めた年 1855年"@ja ;
+    dcterms:source <https://www.pref.aomori.lg.jp/soshiki/nourin/ka-nosui/files/inaoigawawalk2024.pdf> ;
+    rdf:value "1855"^^xsd:gYear ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "1855年に着工した"@ja ;
+    whis:valueKind whis:kind-start .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-001#fact-2> a whis:SourcedValue ;
+    rdfs:label "できた年 1859年"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-24.pdf> ;
+    rdf:value "1859"^^xsd:gYear ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "1859年の稲生川用水路システムの建設"@ja ;
+    whis:valueKind whis:kind-complete .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-001#fact-3> a whis:SourcedValue ;
+    rdfs:label "工期 4年"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/sekkei/museum/m_izin/aomori/index.html> ;
+    qudt:unit <http://qudt.org/vocab/unit/MO> ;
+    rdf:value 48.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "4年もの歳月をかけて"@ja ;
+    whis:valueKind whis:kind-duration .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-001#fact-4> a whis:SourcedValue ;
+    rdfs:label "支流も合わせた総延長：長さ 70km"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/sekkei/museum/m_izin/aomori/index.html> ;
+    qudt:unit <http://qudt.org/vocab/unit/KiloM> ;
+    rdf:value 70.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "支流も合わせた総延長は70km"@ja ;
+    whis:valueKind whis:kind-length ;
+    whis:valuePart "支流も合わせた総延長"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-001#fact-5> a whis:SourcedValue ;
+    rdfs:label "かんがい面積 2,500ha（計画）"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/sekkei/museum/m_izin/aomori/index.html> ;
+    qudt:unit <http://qudt.org/vocab/unit/HA> ;
+    rdf:value 2500.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "2,500haの水田を開発する計画"@ja ;
+    whis:valueKind whis:kind-area ;
+    whis:valueTime whis:time-plan .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-001#fact-6> a whis:SourcedValue ;
+    rdfs:label "かんがい面積 5,900ha（いま）"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/sekkei/museum/m_izin/aomori/index.html> ;
+    qudt:unit <http://qudt.org/vocab/unit/HA> ;
+    rdf:value 5900.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "現在では約5,900haの水田を潤す"@ja ;
+    whis:valueKind whis:kind-area ;
+    whis:valueTime whis:time-now .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-001#geometry> a geo:Geometry ;
     rdfs:label "稲生川の代表地点の座標"@ja ;

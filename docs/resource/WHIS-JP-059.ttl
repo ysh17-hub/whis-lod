@@ -30,6 +30,7 @@ res:WHIS-JP-059 a whis:HeritageIrrigationStructure ;
         wd:Q122723 ;
     schema:name "Irrigation Canal System of Hineno-sho Ogi"@en,
         "日根荘大木のかんがい用水群"@ja ;
+    whis:builtPeriod "1234年以降"@ja ;
     whis:caretaking <https://w3id.org/whis-lod/resource/WHIS-JP-059#care> ;
     whis:facilityCategory whis:type-irrigation-system ;
     whis:facilityType "用水群"@ja ;

@@ -2,6 +2,8 @@
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix res: <https://w3id.org/whis-lod/resource/> .
 @prefix schema: <https://schema.org/> .
@@ -22,7 +24,7 @@ res:WHIS-JP-023 a whis:HeritageIrrigationStructure ;
         <https://www.pref.aichi.jp/soshiki/nochi-keikaku/meijiyousui-sekaikanngaisisetuisan.html>,
         <https://www.pref.aichi.jp/uploaded/attachment/489986.pdf> ;
     geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-023#geometry> ;
-    rdfs:comment "都築弥厚の計画。現頭首工は1958年完成。かんがい面積は約4,500ha（愛知県）"@ja ;
+    rdfs:comment "都築弥厚の計画。現頭首工は1958年完成。かんがい面積は資料で異なる（愛知県：約4,500ha／農林水産省「水土の礎を築いた先人」：約6,000ha）ため空欄"@ja ;
     rdfs:seeAlso <https://ja.wikipedia.org/wiki/%E6%98%8E%E6%B2%BB%E7%94%A8%E6%B0%B4> ;
     owl:sameAs wd:Q11512382 ;
     wgs84:lat 35.045993 ;
@@ -46,7 +48,6 @@ res:WHIS-JP-023 a whis:HeritageIrrigationStructure ;
     whis:facilityCategory whis:type-canal ;
     whis:facilityType "水路"@ja ;
     whis:farmlandArea <https://lod.furrow.land/id/area/23211> ;
-    whis:irrigatedArea 4500.0 ;
     whis:managedBy "明治用水土地改良区"@ja ;
     whis:origin <https://w3id.org/whis-lod/resource/WHIS-JP-023#origin> ;
     whis:pointAddress "愛知県豊田市水源町六丁目"@ja ;
@@ -57,6 +58,10 @@ res:WHIS-JP-023 a whis:HeritageIrrigationStructure ;
     whis:prefectureCode "JP-23" ;
     whis:registeredYear "2016"^^xsd:gYear ;
     whis:representativePoint "明治用水頭首工"@ja ;
+    whis:sourcedValue <https://w3id.org/whis-lod/resource/WHIS-JP-023#fact-1>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-023#fact-2>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-023#fact-3>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-023#fact-4> ;
     whis:waterSource wd:Q1132256 ;
     whis:waterSourceName "矢作川"@ja .
 
@@ -70,6 +75,46 @@ res:WHIS-JP-023 a whis:HeritageIrrigationStructure ;
     whis:caretakerEvidence "記載"@ja ;
     whis:caretakerName "明治用水土地改良区"@ja ;
     whis:caretakerType whis:care-farmers .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-023#fact-1> a whis:SourcedValue ;
+    rdfs:label "始めた年 1879年"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/sekkei/museum/m_izin/aiti/index.html> ;
+    rdf:value "1879"^^xsd:gYear ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "1879年(明治12年)から昼夜兼行で進められた"@ja ;
+    whis:valueKind whis:kind-start .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-023#fact-2> a whis:SourcedValue ;
+    rdfs:label "できた年 1880年"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-42.pdf> ;
+    rdf:value "1880"^^xsd:gYear ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "1880年に建設"@ja ;
+    whis:valueKind whis:kind-complete .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-023#fact-3> a whis:SourcedValue ;
+    rdfs:label "かんがい面積 4,500ha（いま）"@ja ;
+    dcterms:source <https://www.pref.aichi.jp/soshiki/nochi-keikaku/meijiyousui-sekaikanngaisisetuisan.html> ;
+    qudt:unit <http://qudt.org/vocab/unit/HA> ;
+    rdf:value 4500.0 ;
+    whis:checkedBy "画像"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "受益面積約4,500haを潤しています"@ja ;
+    whis:valueKind whis:kind-area ;
+    whis:valueTime whis:time-now .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-023#fact-4> a whis:SourcedValue ;
+    rdfs:label "かんがい面積 6,000ha（いま）"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/sekkei/museum/m_izin/aiti/index.html> ;
+    qudt:unit <http://qudt.org/vocab/unit/HA> ;
+    rdf:value 6000.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "約6,000ヘクタールの農地をかんがい"@ja ;
+    whis:valueKind whis:kind-area ;
+    whis:valueTime whis:time-now .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-023#geometry> a geo:Geometry ;
     rdfs:label "明治用水の代表地点の座標"@ja ;

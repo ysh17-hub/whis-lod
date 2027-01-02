@@ -2,6 +2,8 @@
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix res: <https://w3id.org/whis-lod/resource/> .
 @prefix schema: <https://schema.org/> .
@@ -20,7 +22,7 @@ res:WHIS-JP-003 a whis:HeritageIrrigationStructure ;
         <https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf>,
         <https://www.maff.go.jp/kanto/syo_an/seikatsu/tenji/attach/pdf/tokubetutennji-22.pdf> ;
     geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-003#geometry> ;
-    rdfs:comment "代表地点の座標は国土地理院の地名検索で「深良水門」とされる地点（航空写真で確認）。"@ja ;
+    rdfs:comment "代表地点の座標は国土地理院の地名検索で「深良水門」とされる地点（航空写真で確認）。トンネルの完成は1670年2月（静岡県）。建設年は、農林水産省の施設概要の「1666年に建設」による"@ja ;
     rdfs:seeAlso <https://ja.wikipedia.org/wiki/%E6%B7%B1%E8%89%AF%E7%94%A8%E6%B0%B4>,
         <https://sws.geonames.org/1863353/> ;
     owl:sameAs wd:Q11560257 ;
@@ -54,6 +56,11 @@ res:WHIS-JP-003 a whis:HeritageIrrigationStructure ;
     whis:prefectureCode "JP-22" ;
     whis:registeredYear "2014"^^xsd:gYear ;
     whis:representativePoint "深良水門"@ja ;
+    whis:sourcedValue <https://w3id.org/whis-lod/resource/WHIS-JP-003#fact-1>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-003#fact-2>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-003#fact-3>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-003#fact-4>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-003#fact-5> ;
     whis:waterSource wd:Q187053 ;
     whis:waterSourceName "芦ノ湖"@ja .
 
@@ -74,6 +81,57 @@ res:WHIS-JP-003 a whis:HeritageIrrigationStructure ;
     whis:caretakerEvidence "問い合わせ先"@ja ;
     whis:caretakerName "静岡県芦湖水利組合"@ja ;
     whis:caretakerType whis:care-farmers .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-003#fact-1> a whis:SourcedValue ;
+    rdfs:label "始めた年 1666年"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-36.pdf> ;
+    rdf:value "1666"^^xsd:gYear ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "用水路が1666年に建設された際"@ja ;
+    whis:valueKind whis:kind-start .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-003#fact-2> a whis:SourcedValue ;
+    rdfs:label "トンネル：できた年 1670年"@ja ;
+    dcterms:source <https://www.pref.shizuoka.jp/kensei/introduction/soshiki/1002123/1041030/1074520/1074551/1074552/1074566.html> ;
+    rdf:value "1670"^^xsd:gYear ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "寛文10年(1670年)2月にトンネルは完成しました"@ja ;
+    whis:valueKind whis:kind-complete ;
+    whis:valuePart "トンネル"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-003#fact-3> a whis:SourcedValue ;
+    rdfs:label "トンネル：工期 3年半"@ja ;
+    dcterms:source <https://www.pref.shizuoka.jp/kensei/introduction/soshiki/1002123/1041030/1074520/1074551/1074552/1074566.html> ;
+    qudt:unit <http://qudt.org/vocab/unit/MO> ;
+    rdf:value 42.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "3年半の歳月"@ja ;
+    whis:valueKind whis:kind-duration ;
+    whis:valuePart "トンネル"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-003#fact-4> a whis:SourcedValue ;
+    rdfs:label "トンネル：長さ 1.28km"@ja ;
+    dcterms:source <https://www.pref.shizuoka.jp/kensei/introduction/soshiki/1002123/1041030/1074520/1074551/1074552/1074566.html> ;
+    qudt:unit <http://qudt.org/vocab/unit/KiloM> ;
+    rdf:value 1.28 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "総延長約1,280m"@ja ;
+    whis:valueKind whis:kind-length ;
+    whis:valuePart "トンネル"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-003#fact-5> a whis:SourcedValue ;
+    rdfs:label "働いた人 延べ84万人"@ja ;
+    dcterms:source <https://www.pref.shizuoka.jp/kensei/introduction/soshiki/1002123/1041030/1074520/1074551/1074552/1074566.html> ;
+    qudt:unit <http://qudt.org/vocab/unit/NUM> ;
+    rdf:value 840000.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "延べ約84万人"@ja ;
+    whis:valueKind whis:kind-workers .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-003#geometry> a geo:Geometry ;
     rdfs:label "深良用水の代表地点の座標"@ja ;

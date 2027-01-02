@@ -2,6 +2,8 @@
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix res: <https://w3id.org/whis-lod/resource/> .
 @prefix schema: <https://schema.org/> .
@@ -18,8 +20,11 @@ res:WHIS-JP-033 a whis:HeritageIrrigationStructure ;
     dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html>,
         <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-35.pdf>,
         <https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf>,
+        <https://www.maff.go.jp/j/nousin/sekkei/midori/m_walk/course3/042gor/index.html>,
+        <https://www.maff.go.jp/j/pr/aff/2409/spe1_03.html>,
         <https://www.maff.go.jp/kanto/syo_an/seikatsu/tenji/attach/pdf/tokubetutennji-22.pdf> ;
     geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-033#geometry> ;
+    rdfs:comment "市川五郎兵衛が寛永3（1626）年に小諸藩の許可を得て、5年ほどで造った（佐久市）。全長約20km。蓼科山に水源を見つけ、鹿曲川から取水した（農林水産省）"@ja ;
     rdfs:seeAlso <https://ja.wikipedia.org/wiki/%E4%BA%94%E9%83%8E%E5%85%B5%E8%A1%9B%E7%94%A8%E6%B0%B4> ;
     owl:sameAs wd:Q21653080 ;
     wgs84:lat 36.228835 ;
@@ -33,6 +38,8 @@ res:WHIS-JP-033 a whis:HeritageIrrigationStructure ;
         <https://commons.wikimedia.org/wiki/File:Gorob%C4%93_Y%C5%8Dsui_01.jpg> ;
     schema:name "Gorobe Irrigation Canal"@en,
         "五郎兵衛用水"@ja ;
+    whis:builtYear "1631"^^xsd:gYear ;
+    whis:builtYearBasis "完成（農林水産省 aff 2024年9月号）"@ja ;
     whis:caretaking <https://w3id.org/whis-lod/resource/WHIS-JP-033#care> ;
     whis:contributor <https://w3id.org/whis-lod/people#WHIS-P-046> ;
     whis:curriculumItem <https://w3id.org/jp-cos/8220243412000000> ;
@@ -47,7 +54,13 @@ res:WHIS-JP-033 a whis:HeritageIrrigationStructure ;
     whis:pointMunicipality <http://data.e-stat.go.jp/lod/sac/C20217-20130201> ;
     whis:prefectureCode "JP-20" ;
     whis:registeredYear "2018"^^xsd:gYear ;
-    whis:representativePoint "浅科頭首工"@ja .
+    whis:representativePoint "浅科頭首工"@ja ;
+    whis:sourcedValue <https://w3id.org/whis-lod/resource/WHIS-JP-033#fact-1>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-033#fact-2>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-033#fact-3>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-033#fact-4> ;
+    whis:waterSource wd:Q109359154 ;
+    whis:waterSourceName "鹿曲川"@ja .
 
 <https://commons.wikimedia.org/wiki/File:Former_Gorob%C4%93_Y%C5%8Dsui_02.jpg> a schema:ImageObject ;
     schema:about wd:Q21653080 ;
@@ -72,6 +85,46 @@ res:WHIS-JP-033 a whis:HeritageIrrigationStructure ;
     dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-35.pdf> ;
     rdfs:comment "問い合わせ先は市の記念館。守っている団体は、調べた資料ではわからない。"@ja ;
     whis:caretakerType whis:care-unknown .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-033#fact-1> a whis:SourcedValue ;
+    rdfs:label "小諸藩の許可：始めた年 1626年"@ja ;
+    dcterms:source <https://www.city.saku.nagano.jp/bunka/sakubun/gorobekinenkan/mamechisiki/mamechisiki27.files/WWWWWW.pdf> ;
+    rdf:value "1626"^^xsd:gYear ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "寛永3(1626)年に許可を得て"@ja ;
+    whis:valueKind whis:kind-start ;
+    whis:valuePart "小諸藩の許可"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-033#fact-2> a whis:SourcedValue ;
+    rdfs:label "できた年 1631年"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/pr/aff/2409/spe1_03.html> ;
+    rdf:value "1631"^^xsd:gYear ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "江戸初期の1631年に完成させた"@ja ;
+    whis:valueKind whis:kind-complete .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-033#fact-3> a whis:SourcedValue ;
+    rdfs:label "工期 5年"@ja ;
+    dcterms:source <https://www.city.saku.nagano.jp/bunka/sakubun/gorobekinenkan/mamechisiki/mamechisiki27.files/WWWWWW.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/MO> ;
+    rdf:value 60.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "5年ほど"@ja ;
+    whis:valueKind whis:kind-duration .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-033#fact-4> a whis:SourcedValue ;
+    rdfs:label "長さ 20km（造ったころ）"@ja ;
+    dcterms:source <https://www.city.saku.nagano.jp/bunka/sakubun/gorobekinenkan/mamechisiki/mamechisiki27.files/WWWWWW.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/KiloM> ;
+    rdf:value 20.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "全長約20km(完成当時)"@ja ;
+    whis:valueKind whis:kind-length ;
+    whis:valueTime whis:time-then .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-033#geometry> a geo:Geometry ;
     rdfs:label "五郎兵衛用水の代表地点の座標"@ja ;

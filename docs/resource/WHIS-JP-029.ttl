@@ -2,6 +2,8 @@
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix res: <https://w3id.org/whis-lod/resource/> .
 @prefix schema: <https://schema.org/> .
@@ -56,6 +58,11 @@ res:WHIS-JP-029 a whis:HeritageIrrigationStructure ;
     whis:prefectureCode "JP-09" ;
     whis:registeredYear "2017"^^xsd:gYear ;
     whis:representativePoint "西岩崎頭首工"@ja ;
+    whis:sourcedValue <https://w3id.org/whis-lod/resource/WHIS-JP-029#fact-1>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-029#fact-2>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-029#fact-3>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-029#fact-4>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-029#fact-5> ;
     whis:waterSource wd:Q1076983 ;
     whis:waterSourceName "那珂川"@ja .
 
@@ -69,6 +76,59 @@ res:WHIS-JP-029 a whis:HeritageIrrigationStructure ;
     whis:caretakerEvidence "記載"@ja ;
     whis:caretakerName "那須野ヶ原土地改良区連合"@ja ;
     whis:caretakerType whis:care-farmers .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-029#fact-1> a whis:SourcedValue ;
+    rdfs:label "できた年 1885年"@ja ;
+    dcterms:source <https://www.env.go.jp/water/junkan/case2/pdf/42.pdf> ;
+    rdf:value "1885"^^xsd:gYear ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "明治18年、矢板武、印南丈作らの手によって"@ja ;
+    whis:valueKind whis:kind-complete .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-029#fact-2> a whis:SourcedValue ;
+    rdfs:label "幹線水路：工期 5か月"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-5.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/MO> ;
+    rdf:value 5.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "約5ヶ月で完成させる"@ja ;
+    whis:valueKind whis:kind-duration ;
+    whis:valuePart "幹線水路"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-029#fact-3> a whis:SourcedValue ;
+    rdfs:label "幹線水路：長さ 16km"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-5.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/KiloM> ;
+    rdf:value 16.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "延長約16kmの幹線用水路"@ja ;
+    whis:valueKind whis:kind-length ;
+    whis:valuePart "幹線水路"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-029#fact-4> a whis:SourcedValue ;
+    rdfs:label "幹線水路：長さ 16.3km"@ja ;
+    dcterms:source <https://www.env.go.jp/water/junkan/case2/pdf/42.pdf> ;
+    qudt:unit <http://qudt.org/vocab/unit/KiloM> ;
+    rdf:value 16.3 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "那須疏水本幹16.3km"@ja ;
+    whis:valueKind whis:kind-length ;
+    whis:valuePart "幹線水路"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-029#fact-5> a whis:SourcedValue ;
+    rdfs:label "かんがい面積 2,600ha（いま）"@ja ;
+    dcterms:source <https://www.pref.tochigi.lg.jp/g07/sekaikangaishisetuisan.html> ;
+    qudt:unit <http://qudt.org/vocab/unit/HA> ;
+    rdf:value 2600.0 ;
+    whis:checkedBy "本文"@ja ;
+    whis:checkedOn "2027-01-02"^^xsd:date ;
+    whis:quotation "約2,600haの田畑を潤し"@ja ;
+    whis:valueKind whis:kind-area ;
+    whis:valueTime whis:time-now .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-029#geometry> a geo:Geometry ;
     rdfs:label "那須疏水の代表地点の座標"@ja ;
