@@ -56,8 +56,8 @@ whis:certainty a rdf:Property ;
         "確かさ（記載＝資料が事実として書いている、伝承＝資料が「といわれる」などと書いている）"@ja .
 
 whis:checkedBy a rdf:Property ;
-    rdfs:label "how the quotation was checked: matched by program, read from an image by AI and re-checked with OCR or a second reading, or source no longer online"@en,
-        "確かめ方（本文＝引用が出典の本文にあることをプログラムで確かめた、画像＝生成AIが画像などから読み取り、文字認識などで確かめ直した、消失＝公開元から消えた資料）"@ja .
+    rdfs:label "how the quotation was checked: matched by program, read and checked by eye, or source no longer online"@en,
+        "確かめ方（本文＝引用が出典の本文にあることをプログラムで確かめた、画像＝目で読んで確かめた、消失＝公開元から消えた資料）"@ja .
 
 whis:checkedOn a rdf:Property ;
     rdfs:label "date checked"@en,
@@ -3563,7 +3563,7 @@ wd:Q999162 rdfs:label "大阪湾"@ja .
     rdfs:label "CSV から RDF・サイトを作り、SHACL でチェックする処理（lod.py build）"@ja ;
     prov:endedAtTime "2027-01-02"^^xsd:date ;
     prov:used <https://github.com/ysh17-hub/whis-lod>,
-        <https://github.com/ysh17-hub/whis-lod/commit/7800dacb871757d14ff1f8ceb8b4cc0aaeee64db> .
+        <https://github.com/ysh17-hub/whis-lod/commit/47664f8d5babc6cf023a4653844de7867e854ad3> .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-001#care> a prov:Activity ;
     rdfs:label "稲生川のいまの管理"@ja ;

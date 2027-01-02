@@ -2813,7 +2813,7 @@
     "@id": "https://github.com/ysh17-hub/whis-lod"
    },
    {
-    "@id": "https://github.com/ysh17-hub/whis-lod/commit/7800dacb871757d14ff1f8ceb8b4cc0aaeee64db"
+    "@id": "https://github.com/ysh17-hub/whis-lod/commit/47664f8d5babc6cf023a4653844de7867e854ad3"
    }
   ]
  },
@@ -3234,11 +3234,11 @@
   "http://www.w3.org/2000/01/rdf-schema#label": [
    {
     "@language": "en",
-    "@value": "how the quotation was checked: matched by program, read from an image by AI and re-checked with OCR or a second reading, or source no longer online"
+    "@value": "how the quotation was checked: matched by program, read and checked by eye, or source no longer online"
    },
    {
     "@language": "ja",
-    "@value": "確かめ方（本文＝引用が出典の本文にあることをプログラムで確かめた、画像＝生成AIが画像などから読み取り、文字認識などで確かめ直した、消失＝公開元から消えた資料）"
+    "@value": "確かめ方（本文＝引用が出典の本文にあることをプログラムで確かめた、画像＝目で読んで確かめた、消失＝公開元から消えた資料）"
    }
   ]
  },

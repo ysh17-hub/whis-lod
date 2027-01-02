@@ -325,7 +325,7 @@
 <https://w3id.org/whis-lod/dataset#build> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Activity> .
 <https://w3id.org/whis-lod/dataset#build> <http://www.w3.org/2000/01/rdf-schema#label> "CSV から RDF・サイトを作り、SHACL でチェックする処理（lod.py build）"@ja .
 <https://w3id.org/whis-lod/dataset#build> <http://www.w3.org/ns/prov#endedAtTime> "2027-01-02"^^<http://www.w3.org/2001/XMLSchema#date> .
-<https://w3id.org/whis-lod/dataset#build> <http://www.w3.org/ns/prov#used> <https://github.com/ysh17-hub/whis-lod/commit/7800dacb871757d14ff1f8ceb8b4cc0aaeee64db> .
+<https://w3id.org/whis-lod/dataset#build> <http://www.w3.org/ns/prov#used> <https://github.com/ysh17-hub/whis-lod/commit/47664f8d5babc6cf023a4653844de7867e854ad3> .
 <https://w3id.org/whis-lod/dataset#build> <http://www.w3.org/ns/prov#used> <https://github.com/ysh17-hub/whis-lod> .
 <https://w3id.org/whis-lod/dataset> <http://purl.org/dc/terms/creator> "abe" .
 <https://w3id.org/whis-lod/dataset> <http://purl.org/dc/terms/identifier> "https://doi.org/10.5281/zenodo.24633762" .
@@ -596,8 +596,8 @@
 <https://w3id.org/whis-lod/ontology#certainty> <http://www.w3.org/2000/01/rdf-schema#label> "certainty: stated as fact in the source, or reported as tradition"@en .
 <https://w3id.org/whis-lod/ontology#certainty> <http://www.w3.org/2000/01/rdf-schema#label> "確かさ（記載＝資料が事実として書いている、伝承＝資料が「といわれる」などと書いている）"@ja .
 <https://w3id.org/whis-lod/ontology#checkedBy> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
-<https://w3id.org/whis-lod/ontology#checkedBy> <http://www.w3.org/2000/01/rdf-schema#label> "how the quotation was checked: matched by program, read from an image by AI and re-checked with OCR or a second reading, or source no longer online"@en .
-<https://w3id.org/whis-lod/ontology#checkedBy> <http://www.w3.org/2000/01/rdf-schema#label> "確かめ方（本文＝引用が出典の本文にあることをプログラムで確かめた、画像＝生成AIが画像などから読み取り、文字認識などで確かめ直した、消失＝公開元から消えた資料）"@ja .
+<https://w3id.org/whis-lod/ontology#checkedBy> <http://www.w3.org/2000/01/rdf-schema#label> "how the quotation was checked: matched by program, read and checked by eye, or source no longer online"@en .
+<https://w3id.org/whis-lod/ontology#checkedBy> <http://www.w3.org/2000/01/rdf-schema#label> "確かめ方（本文＝引用が出典の本文にあることをプログラムで確かめた、画像＝目で読んで確かめた、消失＝公開元から消えた資料）"@ja .
 <https://w3id.org/whis-lod/ontology#checkedOn> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
 <https://w3id.org/whis-lod/ontology#checkedOn> <http://www.w3.org/2000/01/rdf-schema#label> "date checked"@en .
 <https://w3id.org/whis-lod/ontology#checkedOn> <http://www.w3.org/2000/01/rdf-schema#label> "確かめた日"@ja .
