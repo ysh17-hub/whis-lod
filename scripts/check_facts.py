@@ -6,7 +6,7 @@ data/facts.csv の引用が、出典のページや PDF に本当にあるかを
 
 - checked が「本文」の行だけを調べる。出典を1つずつ取ってきて、引用（quote_ja）が本文にあるかを見る。
 - 空白・全角半角・「,」「、」・漢字の部首だけの文字（⻑ など）の違いは、そろえてから比べる。
-- checked が「画像」の行（文字を取り出せない画像の資料と、プログラムでは取れないページを、生成AIが読み取ったもの）と、
+- checked が「画像」の行（文字を取り出せない画像の資料と、プログラムでは取れないページを、目で読んだもの）と、
   「消失」の行（公開元から消えた資料）は調べず、数だけを出す。
 - PDF を読むには pypdf がいる（pip install pypdf）。ほかは標準ライブラリだけで動く。
 """
@@ -74,7 +74,7 @@ def main():
         else:
             missing.append(r)
     print(f"調べた行 {len(target)}：引用が本文にあった {ok}、見つからない {len(missing)}、出典を開けない {len(closed)}")
-    print("画像などから読み取った行", sum(r["checked"] == "画像" for r in rows), "／消えた資料の行", sum(r["checked"] == "消失" for r in rows))
+    print("目で読んだ行", sum(r["checked"] == "画像" for r in rows), "／消えた資料の行", sum(r["checked"] == "消失" for r in rows))
     for r in missing:
         print("  見つからない:", r["id"], r["kind"], r["quote_ja"], r["source_url"])
     for u in sorted({r["source_url"] for r in closed}):
