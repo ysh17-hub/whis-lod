@@ -375,7 +375,7 @@ def page(rows, facts, page_css):
 {CSS}</style></head><body>
 <nav><a href="index.html">地図</a><a href="people.html">造った人</a><a href="origins.html">始めた人と守る人</a><a href="watersystems.html">水系</a><a href="sparql.html">SPARQL</a><a href="quality.html">検証</a><a href="ontology.html">語彙</a><a href="en.html">English</a></nav>
 <h1><span>3か月で掘った用水、</span><span>130年かけた用水</span></h1>
-<p class="lead">長野県の拾ヶ堰は、約15kmの水路をわずか3か月で掘りました。新潟県の上江用水路は、地元の農民が3期130年にわたって掘り継ぎ、約26kmをつなぎました。どちらも、いまは農家の団体が守っています。</p>
+<p class="lead">長野県の拾ヶ堰は、約15kmの水路をわずか3か月で掘りました。新潟県の上江用水路は、地元の農民が130年（約200年とする資料もあります）にわたって掘り継ぎ、約26kmをつなぎました。どちらも、いまは農家の団体が守っています。</p>
 <p class="lead">工期がわかる{st['works']}の工事をならべると、1年以内に終えたと資料に書かれているものが{st['fast']}、10年以上かかったものが{st['slow']}ありました。</p>
 <div class="fig">
 <ul class="key"><li><i></i>資料に書いてある工期</li><li><i class="c"></i>始めた年とできた年から計算</li></ul>
