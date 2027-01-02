@@ -14,7 +14,8 @@ res:WHIS-JP-045 a whis:HeritageIrrigationStructure ;
         "香貫用水"@ja ;
     dcterms:identifier "WHIS-JP-045" ;
     dcterms:isPartOf <https://w3id.org/whis-lod/dataset> ;
-    dcterms:source <https://www.city.numazu.shizuoka.jp/shisei/pr/press/pdf/2022/20221006_4.pdf>,
+    dcterms:source <https://www.city.numazu.shizuoka.jp/shisei/office/ichiran/sangyo/norin/kanukiyousui.htm>,
+        <https://www.city.numazu.shizuoka.jp/shisei/pr/press/pdf/2022/20221006_4.pdf>,
         <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html>,
         <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-9.pdf> ;
     geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-045/geometry> ;

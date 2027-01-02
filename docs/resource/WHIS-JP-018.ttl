@@ -15,6 +15,7 @@ res:WHIS-JP-018 a whis:HeritageIrrigationStructure ;
     dcterms:identifier "WHIS-JP-018" ;
     dcterms:isPartOf <https://w3id.org/whis-lod/dataset> ;
     dcterms:source <https://www.city.hokuto.yamanashi.jp/fs/1/0/7/3/8/_/rokkamura_siryou2.pdf>,
+        <https://www.city.hokuto.yamanashi.jp/fs/4/2/1/9/8/8/_/_2_______________.pdf>,
         <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html>,
         <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/his-16.pdf>,
         <https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf>,

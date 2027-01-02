@@ -1551,7 +1551,7 @@
   "http://purl.org/dc/terms/modified": [
    {
     "@type": "http://www.w3.org/2001/XMLSchema#date",
-    "@value": "2026-12-24"
+    "@value": "2027-01-02"
    }
   ],
   "http://purl.org/dc/terms/source": [
@@ -1562,6 +1562,9 @@
     "@id": "https://www.city.hokuto.yamanashi.jp/fs/1/0/7/3/8/_/rokkamura_siryou2.pdf"
    },
    {
+    "@id": "https://www.city.hokuto.yamanashi.jp/fs/4/2/1/9/8/8/_/_2_______________.pdf"
+   },
+   {
     "@id": "https://www.city.kobe.lg.jp/a83166/kanko/bunka/bunkazai/history/isan/ougososui.html"
    },
    {
@@ -1569,6 +1572,9 @@
    },
    {
     "@id": "https://www.city.kumamoto.jp/kiji00319258/index.html"
+   },
+   {
+    "@id": "https://www.city.numazu.shizuoka.jp/shisei/office/ichiran/sangyo/norin/kanukiyousui.htm"
    },
    {
     "@id": "https://www.city.numazu.shizuoka.jp/shisei/pr/press/pdf/2022/20221006_4.pdf"
@@ -1949,7 +1955,7 @@
     "@id": "https://www.pref.saitama.lg.jp/documents/265674/28001-6_bizenkyo.pdf"
    },
    {
-    "@id": "https://www.pref.saitama.lg.jp/documents/3475/051001kairyoukumeibo2.pdf"
+    "@id": "https://www.pref.saitama.lg.jp/documents/3475/reiwa8meibokoukai.pdf"
    },
    {
     "@id": "https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/052/570/pamphlet.pdf"
@@ -2036,7 +2042,7 @@
   ],
   "http://www.w3.org/ns/dcat#version": [
    {
-    "@value": "2026-12-24"
+    "@value": "2027-01-02"
    }
   ],
   "http://www.w3.org/ns/prov#wasDerivedFrom": [
@@ -2082,7 +2088,7 @@
   "http://www.w3.org/ns/prov#endedAtTime": [
    {
     "@type": "http://www.w3.org/2001/XMLSchema#date",
-    "@value": "2026-12-24"
+    "@value": "2027-01-02"
    }
   ],
   "http://www.w3.org/ns/prov#used": [
@@ -2090,7 +2096,7 @@
     "@id": "https://github.com/ysh17-hub/whis-lod"
    },
    {
-    "@id": "https://github.com/ysh17-hub/whis-lod/commit/0ece68bcd3b324ad4353d698b23907b6b0208cd5"
+    "@id": "https://github.com/ysh17-hub/whis-lod/commit/c83b1427b9ad126d745a2057911bf6b3687fd72c"
    }
   ]
  },
@@ -6155,6 +6161,9 @@
   "http://purl.org/dc/terms/source": [
    {
     "@id": "https://www.city.hokuto.yamanashi.jp/fs/1/0/7/3/8/_/rokkamura_siryou2.pdf"
+   },
+   {
+    "@id": "https://www.city.hokuto.yamanashi.jp/fs/4/2/1/9/8/8/_/_2_______________.pdf"
    },
    {
     "@id": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html"
@@ -10747,7 +10756,7 @@
     "@id": "https://www.pref.saitama.lg.jp/documents/265674/28001-6_bizenkyo.pdf"
    },
    {
-    "@id": "https://www.pref.saitama.lg.jp/documents/3475/051001kairyoukumeibo2.pdf"
+    "@id": "https://www.pref.saitama.lg.jp/documents/3475/reiwa8meibokoukai.pdf"
    }
   ],
   "http://www.opengis.net/ont/geosparql#hasGeometry": [
@@ -11533,6 +11542,9 @@
    }
   ],
   "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.city.numazu.shizuoka.jp/shisei/office/ichiran/sangyo/norin/kanukiyousui.htm"
+   },
    {
     "@id": "https://www.city.numazu.shizuoka.jp/shisei/pr/press/pdf/2022/20221006_4.pdf"
    },

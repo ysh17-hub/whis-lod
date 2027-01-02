@@ -11,11 +11,14 @@
    各レコードの出典（source_url）に示した資料の著作権・利用条件は、それぞれの資料の提供者に従います。
    Rights in the source documents listed in source_url belong to their respective publishers.
 
+   写真（docs/img/ と、Wikimedia Commons から表示している写真）は対象外です。各写真のライセンスに従います。
+   Photographs (docs/img/ and those shown from Wikimedia Commons) are excluded; see each photo's own license.
+
 2. プログラム（scripts/、tools/、docs/index.html）
 
 MIT License
 
-Copyright (c) 2026 abe
+Copyright (c) 2026-2027 abe
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

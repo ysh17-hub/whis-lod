@@ -16,6 +16,9 @@
   ],
   "http://purl.org/dc/terms/source": [
    {
+    "@id": "https://www.city.numazu.shizuoka.jp/shisei/office/ichiran/sangyo/norin/kanukiyousui.htm"
+   },
+   {
     "@id": "https://www.city.numazu.shizuoka.jp/shisei/pr/press/pdf/2022/20221006_4.pdf"
    },
    {

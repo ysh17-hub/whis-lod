@@ -19,7 +19,7 @@ res:WHIS-JP-041 a whis:HeritageIrrigationStructure ;
         <https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf>,
         <https://www.maff.go.jp/kanto/syo_an/seikatsu/tenji/attach/pdf/tokubetutnejir5-8.pdf>,
         <https://www.pref.saitama.lg.jp/documents/265674/28001-6_bizenkyo.pdf>,
-        <https://www.pref.saitama.lg.jp/documents/3475/051001kairyoukumeibo2.pdf> ;
+        <https://www.pref.saitama.lg.jp/documents/3475/reiwa8meibokoukai.pdf> ;
     geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-041/geometry> ;
     rdfs:comment "当初の水源は烏川。1930年に利根川堤外導水路で現在の取水位置へ（埼玉県）。かんがい面積は1,400ha（関東農政局の展示資料）。埼玉県の土地改良区名簿では備前渠用水路土地改良区の地区面積1,371ha"@ja ;
     rdfs:seeAlso <https://ja.wikipedia.org/wiki/%E5%82%99%E5%89%8D%E6%B8%A0%E7%94%A8%E6%B0%B4>,

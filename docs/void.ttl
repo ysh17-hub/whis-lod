@@ -190,7 +190,7 @@
         <https://w3id.org/whis-lod/void.ttl#seeAlso-ndl>,
         <https://w3id.org/whis-lod/void.ttl#seeAlso-osm>,
         <https://w3id.org/whis-lod/void.ttl#waterSource-wikidata> ;
-    void:triples 2811 ;
+    void:triples 2815 ;
     void:uriSpace "https://w3id.org/whis-lod/resource/" ;
     void:vocabulary dcterms:,
         geo:,

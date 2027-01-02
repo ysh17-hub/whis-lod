@@ -4,8 +4,8 @@
 
 日本にある「世界かんがい施設遺産」60施設（2014〜2026年に認定・登録）の基本情報を、出典付きで、コンピュータが読み取って他のデータとつなげられる形（Linked Open Data）にまとめたデータセットと地図です。
 
-- 地図：<https://w3id.org/whis-lod/>（背景を航空写真・色別標高図に切り替え、1945〜1978年の空中写真を重ねて今と比べられます）
-- 水系でみる：https://w3id.org/whis-lod/watersystems.html ／ 検証レポート：https://w3id.org/whis-lod/quality.html ／ English：https://w3id.org/whis-lod/en.html
+- はじめのページと地図：<https://w3id.org/whis-lod/>（背景を航空写真・色別標高図に切り替え、1945〜1978年の空中写真を重ねて今と比べられます）
+- 水系でみる（水源の川がどの海へ注ぐかを地図で）：https://w3id.org/whis-lod/watersystems.html ／ 検証レポート：https://w3id.org/whis-lod/quality.html ／ English：https://w3id.org/whis-lod/en.html
 - SPARQL（ブラウザの中で問い合わせ）：https://w3id.org/whis-lod/sparql.html
 - データ：[Turtle](docs/whis_japan.ttl)／[JSON-LD](docs/whis_japan.jsonld)／[N-Triples](docs/whis_japan.nt)／[GeoJSON](docs/whis_japan.geojson)／[CSV](data/whis_japan.csv)
 - ライセンス：データは CC BY 4.0、プログラムは MIT（[LICENSE](LICENSE)）
@@ -40,16 +40,16 @@
 | 管理者 | 41 | 土地改良区など |
 | 英語名 | 59 | 農林水産省の英語の紹介資料にある施設一覧（World Heritage Irrigation Structures）と、各施設の施設概要PDFにある英語表記。どちらにも英語表記がない施設は空欄 |
 | かんがい面積 | 29 | 資料によって値が違うものは空欄にし、注記に両方の値を書いた |
-| Wikidata へのリンク（同じ施設） | 60 | 遺産と同じ範囲の項目だと確認できたものだけ。60施設を確認し、同じ範囲の項目が見つからなかったのは0施設 |
+| Wikidata へのリンク（同じ施設） | 60 | 遺産と同じ範囲の項目だと確認できたものだけ。60施設を確認し、このうち31施設は Wikidata に項目がなかったので、作成者が2026年11〜12月に項目を新しく作った。同じ範囲の項目がない施設は0施設 |
 | Wikidata へのリンク（構成施設） | 12 | 遺産の一部分（用水群の中の水路、水路橋、水門など）だけが Wikidata にある場合は、「同じ」とせず構成施設として結んだ |
 | Wikidata からこのデータへのリンク | 60 | Wikidata の項目の「詳細情報URL」（P973）から、このデータの施設ページにリンクしている施設。Wikidata で日本の世界かんがい施設遺産として記録されている項目は60件（2027-01-01に確認。毎月確認し、検証レポートに出す） |
 | 写真 | 17 | つながっている Wikidata の項目に登録されている Wikimedia Commons の写真（22枚）。撮影者とライセンスを一緒に記録し、ページでは押すと大きく表示される |
 | ほかのデータベース・百科事典 | 37 | つながっている Wikidata の項目にある外部ID・記事（ウィキペディア日本語版、OpenStreetMap、GeoNames、国立国会図書館典拠、国指定文化財等データベース、文化遺産オンライン。73件） |
-| 出典URL | 60 | すべての施設に1つ以上。重複を除くと139の資料 |
+| 出典URL | 60 | すべての施設に1つ以上。重複を除くと141の資料 |
 
 ### このデータでわかること（例）
 
-- **利根川は4つの遺産の水源**です（見沼代用水・天狗岩用水・備前渠用水路・葛西用水）。水源を Wikidata の「利根川」の項目につないでいるので、[SPARQLのページ](https://w3id.org/whis-lod/sparql.html)で同じ川の遺産をまとめて取り出せ、Wikidata にある川の長さや流域面積とも組み合わせられます。
+- **利根川は4つの遺産の水源**です（見沼代用水・天狗岩用水・備前渠用水路・葛西用水）。水源を Wikidata の「利根川」の項目につないでいるので、[SPARQLのページ](https://w3id.org/whis-lod/sparql.html)で同じ川の遺産をまとめて取り出せ、Wikidata にある川の長さや流域面積とも組み合わせられます。支流の烏川から水を引く長野堰用水を合わせると、**利根川水系の水を引く遺産は5つ**です（[水系でみる](https://w3id.org/whis-lod/watersystems.html)）。
 - **建設の年が一つに決まる施設のうち、最も古いのは久米田池（738年）**です。年が一つに決まらない施設は、建設年を空欄にして、資料の表現を「建設時期」に記録しています。その中には、崇神天皇陵堀（4世紀前半に築造）、狭山池（1,400年前に築造）、満濃池（大宝年間＝701〜704年に築造）のように、さらに古いものがあります。
 - **都道府県別では、静岡県が7施設で最も多い**です（2026年認定の小笠地域かんがい用水群を含む）。
 - **代表地点の標高は、約6mから約1,218mまで**あります。いちばん高いのは滝之湯堰・大河原堰（長野県茅野市、約1,218m）、次が村山六ヶ村堰疏水の東沢頭首工（山梨県北杜市、約1,165m）です。いちばん低いのは葛西用水の松伏溜井（約6m）と小笠地域かんがい用水群の十内圦（約6m）です。いずれも「代表地点1点」の標高で、施設全体の高さの範囲ではありません。
@@ -165,6 +165,7 @@ data/external_links.csv    ほかのデータベース・百科事典へのリ�
 data/point_terrain.csv     代表地点の標高と、昔の空中写真があるか（地理院タイルから。取得日つき）
 data/address_links.csv     代表地点の住所LOD・統計LOD（標準地域コード）の IRI（取得日つき）
 data/river_flow.csv        水源の川がどこへ流れるか（Wikidata の P403 を写したもの。取得日つき）
+data/river_mouth.csv       海へ注ぐ川の河口の座標（Wikidata の P625 を写したもの。取得日つき）
 data/wikidata_labels.csv   水源の川・湖の Wikidata の日本語名（取得日つき）
 docs/                      GitHub Pages で公開するもの（build_site.py が作る）
   index.html               地図（登録年のスライダー、再生、水源・名前での絞り込み、現在地から近い順、写真を押すと拡大、背景の切り替え、昔の空中写真の重ね合わせ）
@@ -198,15 +199,15 @@ requirements.txt           使うライブラリと版（固定）
 ## 出典と利用条件
 
 - 主な出典：農林水産省「世界かんがい施設遺産 登録施設の概要」（https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html ）と各施設の概要PDF、農林水産省「令和8年度世界かんがい施設遺産の認定について」（2026年8月21日、https://www.maff.go.jp/j/press/nousin/sekkei/260821.html ）、地方農政局・都道府県・市町村・土地改良区の公開資料。施設ごとの出典は、各行の `source_url` にあります。
-- 「作成の目的」と「このデータでわかること」の出典：関東農政局「世界かんがい施設遺産」展示資料（https://www.maff.go.jp/kanto/syo_an/seikatsu/tenji/attach/pdf/tokubetutennji-22.pdf ）、農林水産省「観光戦略づくりの手引き（概要版）」（https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-8.pdf ）、香川県「香川県で一番古いダム（貯水池）はどこにあるのですか？」（https://www.pref.kagawa.lg.jp/kasensabo/dam/kabagawa/kiso/ippan05.html ）。
+- 「作成の目的」と「このデータでわかること」の出典：関東農政局「世界かんがい施設遺産」展示資料（https://www.maff.go.jp/kanto/syo_an/seikatsu/tenji/attach/pdf/tokubetutennji7-10.pdf 、2027年1月2日確認）、農林水産省「観光戦略づくりの手引き（概要版）」（https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-8.pdf ）、香川県「香川県で一番古いダム（貯水池）はどこにあるのですか？」（https://www.pref.kagawa.lg.jp/kasensabo/dam/kabagawa/kiso/ippan05.html ）。
 - 各施設のデータは、資料から名称・年・面積などの事実だけを取り出したもので、資料の文章・図・写真は載せていません。
-- **写真は、このデータセットのライセンス（CC BY 4.0）の対象外**です。Wikimedia Commons にあるファイルを表示しているだけで、各写真の撮影者とライセンス（CC BY、CC BY-SA、パブリックドメインなど）は、写真の下と `data/images.csv` に書いています。使うときは、各写真のライセンスに従ってください。
+- **写真は、このデータセットのライセンス（CC BY 4.0）の対象外**です。Wikimedia Commons にあるファイルを表示しています（はじめのページの通潤橋の写真 `docs/img/tsujunkyo.jpg` だけは、縮小したものをこのリポジトリに置いています。撮影：masamic、CC BY-SA 3.0、https://commons.wikimedia.org/wiki/File:Tsujyunkyo.jpg ）。各写真の撮影者とライセンス（CC BY、CC BY-SA、パブリックドメインなど）は、写真の下と `data/images.csv` に書いています。使うときは、各写真のライセンスに従ってください。
 - 代表地点の住所：国土地理院の逆ジオコーダ（地理院地図で使われている、座標から住所を求める機能）の結果をもとに作成者が整理しました（60地点、2026年11月取得）。地理院地図から呼び出すサーバ側の機能は主に地理院地図からの利用を想定していると、地理院地図の GitHub リポジトリの issue で回答されているため（https://github.com/gsi-cyberjapan/gsimaps/issues/29 ）、自動更新では呼び出していません。
 - 農林水産省ウェブサイトのコンテンツは、出典を記載し、編集・加工した場合はそのことを記載すれば利用できます（農林水産省「リンクについて・著作権」https://www.maff.go.jp/j/use/link.html ）。このデータセットは、農林水産省などの資料をもとに作成者が編集・加工して作成したもので、国や自治体が作成したものではありません。
 - 地図の背景・航空写真・空中写真・色別標高図・陰影起伏図・標高：地理院タイル（国土地理院、https://maps.gsi.go.jp/development/ichiran.html ）。地理院タイルをリアルタイムで読み込んで表示するウェブサイトは、出典を示せば申請なしで利用できます（国土地理院「承認申請Q&A」Q1-12、https://www.gsi.go.jp/LAW/2930-qa.html ）。色別標高図は「海域部は海上保安庁海洋情報部の資料を使用して作成」、全国最新写真は「GRUS画像（© Axelspace）」を含むことを、地図の出典表示に書いています（地理院タイル一覧の求めによる）。
 - 住所LOD（https://uedayou.net/loa/ ）と統計LOD（https://data.e-stat.go.jp/lodw/ 、CC BY 4.0）は、IRI を参照しているだけで、内容は写していません。
 - 施設の種類の対応先：AGROVOC（国連食糧農業機関 FAO、https://agrovoc.fao.org/ ）の概念のURIを参照しているだけで、AGROVOC の内容は写していません。
-- Wikidata のデータは CC0 です。水源の川の流れのつながり（P403）と川・湖の日本語名は Wikidata から写し、`data/river_flow.csv`・`data/wikidata_labels.csv` に取得日と一緒に保存しています。SPARQL のページでは、Wikidata の公開 SPARQL サービス（https://query.wikidata.org/ ）に問い合わせます。
+- Wikidata のデータは CC0 です。水源の川の流れのつながり（P403）、川・湖の日本語名、河口の座標（P625 のうち「河口」と書かれたもの。その区別がない金倉川・駅館川・球磨川は、ただ1つある座標）は Wikidata から写し、`data/river_flow.csv`・`data/river_mouth.csv`・`data/wikidata_labels.csv` に取得日と一緒に保存しています。SPARQL のページでは、Wikidata の公開 SPARQL サービス（https://query.wikidata.org/ ）に問い合わせます。
 - SPARQL のページで使っている Oxigraph（https://github.com/oxigraph/oxigraph ）は MIT または Apache-2.0 ライセンスです。
 - 地図に使っている Leaflet 1.9.4（https://leafletjs.com/ ）は BSD 2-Clause License です。外部の配信サイトに頼らないよう、docs/vendor/leaflet/ に同梱しています。
 
@@ -216,7 +217,7 @@ abe
 
 代表地点の座標と Wikidata とのつながりは、作成者が航空写真と Wikidata のページを見て1件ずつ確認しました。数値は、各行の出典URLの資料にもとづいています。
 
-（最終更新：2026-12-24）
+（最終更新：2027-01-02）
 
 ---
 

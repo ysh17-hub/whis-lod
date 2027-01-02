@@ -755,6 +755,7 @@ res:WHIS-JP-018 a whis:HeritageIrrigationStructure ;
     dcterms:identifier "WHIS-JP-018" ;
     dcterms:isPartOf <https://w3id.org/whis-lod/dataset> ;
     dcterms:source <https://www.city.hokuto.yamanashi.jp/fs/1/0/7/3/8/_/rokkamura_siryou2.pdf>,
+        <https://www.city.hokuto.yamanashi.jp/fs/4/2/1/9/8/8/_/_2_______________.pdf>,
         <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html>,
         <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/his-16.pdf>,
         <https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf>,
@@ -1624,7 +1625,7 @@ res:WHIS-JP-041 a whis:HeritageIrrigationStructure ;
         <https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf>,
         <https://www.maff.go.jp/kanto/syo_an/seikatsu/tenji/attach/pdf/tokubetutnejir5-8.pdf>,
         <https://www.pref.saitama.lg.jp/documents/265674/28001-6_bizenkyo.pdf>,
-        <https://www.pref.saitama.lg.jp/documents/3475/051001kairyoukumeibo2.pdf> ;
+        <https://www.pref.saitama.lg.jp/documents/3475/reiwa8meibokoukai.pdf> ;
     geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-041/geometry> ;
     rdfs:comment "当初の水源は烏川。1930年に利根川堤外導水路で現在の取水位置へ（埼玉県）。かんがい面積は1,400ha（関東農政局の展示資料）。埼玉県の土地改良区名簿では備前渠用水路土地改良区の地区面積1,371ha"@ja ;
     rdfs:seeAlso <https://ja.wikipedia.org/wiki/%E5%82%99%E5%89%8D%E6%B8%A0%E7%94%A8%E6%B0%B4>,
@@ -1769,7 +1770,8 @@ res:WHIS-JP-045 a whis:HeritageIrrigationStructure ;
         "香貫用水"@ja ;
     dcterms:identifier "WHIS-JP-045" ;
     dcterms:isPartOf <https://w3id.org/whis-lod/dataset> ;
-    dcterms:source <https://www.city.numazu.shizuoka.jp/shisei/pr/press/pdf/2022/20221006_4.pdf>,
+    dcterms:source <https://www.city.numazu.shizuoka.jp/shisei/office/ichiran/sangyo/norin/kanukiyousui.htm>,
+        <https://www.city.numazu.shizuoka.jp/shisei/pr/press/pdf/2022/20221006_4.pdf>,
         <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html>,
         <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-9.pdf> ;
     geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-045/geometry> ;
@@ -2605,9 +2607,9 @@ wd:Q999162 rdfs:label "大阪湾"@ja .
 
 <https://w3id.org/whis-lod/dataset#build> a prov:Activity ;
     rdfs:label "CSV から RDF・サイトを作り、SHACL でチェックする処理（lod.py build）"@ja ;
-    prov:endedAtTime "2026-12-24"^^xsd:date ;
+    prov:endedAtTime "2027-01-02"^^xsd:date ;
     prov:used <https://github.com/ysh17-hub/whis-lod>,
-        <https://github.com/ysh17-hub/whis-lod/commit/0ece68bcd3b324ad4353d698b23907b6b0208cd5> .
+        <https://github.com/ysh17-hub/whis-lod/commit/c83b1427b9ad126d745a2057911bf6b3687fd72c> .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-001/geometry> a geo:Geometry ;
     geo:asWKT "POINT(141.097605 40.592154)"^^geo:wktLiteral .
@@ -2897,12 +2899,14 @@ whis:type-canal a skos:Concept ;
     dcterms:identifier "https://doi.org/10.5281/zenodo.24633762" ;
     dcterms:language <http://id.loc.gov/vocabulary/iso639-1/ja> ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
-    dcterms:modified "2026-12-24"^^xsd:date ;
+    dcterms:modified "2027-01-02"^^xsd:date ;
     dcterms:source <https://www.cgr.mlit.go.jp/okakawa/kouhou/hyakenkaitiku/history/pdf/tsuda_nagatada.pdf>,
         <https://www.city.hokuto.yamanashi.jp/fs/1/0/7/3/8/_/rokkamura_siryou2.pdf>,
+        <https://www.city.hokuto.yamanashi.jp/fs/4/2/1/9/8/8/_/_2_______________.pdf>,
         <https://www.city.kobe.lg.jp/a83166/kanko/bunka/bunkazai/history/isan/ougososui.html>,
         <https://www.city.kumamoto.jp/kiji00319258/5_19258_313287_up_3YT166OX.pdf>,
         <https://www.city.kumamoto.jp/kiji00319258/index.html>,
+        <https://www.city.numazu.shizuoka.jp/shisei/office/ichiran/sangyo/norin/kanukiyousui.htm>,
         <https://www.city.numazu.shizuoka.jp/shisei/pr/press/pdf/2022/20221006_4.pdf>,
         <https://www.city.okayama.jp/jigyosha/0000009053.html>,
         <https://www.city.okayama.jp/shisei/cmsfiles/contents/0000054/54378/20231107_2.pdf>,
@@ -3029,7 +3033,7 @@ whis:type-canal a skos:Concept ;
         <https://www.pref.osaka.lg.jp/senshunm/gyoumu/kumedaike.html>,
         <https://www.pref.saitama.lg.jp/a0906/news/page/news2026082103.html>,
         <https://www.pref.saitama.lg.jp/documents/265674/28001-6_bizenkyo.pdf>,
-        <https://www.pref.saitama.lg.jp/documents/3475/051001kairyoukumeibo2.pdf>,
+        <https://www.pref.saitama.lg.jp/documents/3475/reiwa8meibokoukai.pdf>,
         <https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/052/570/pamphlet.pdf>,
         <https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/085/031/09_0821nouchiseibi.pdf>,
         <https://www.pref.tochigi.lg.jp/g07/sekaikangaishisetuisan.html>,
@@ -3051,7 +3055,7 @@ whis:type-canal a skos:Concept ;
         "世界かんがい施設遺産"@ja,
         "農業水利"@ja ;
     dcat:landingPage <https://w3id.org/whis-lod/> ;
-    dcat:version "2026-12-24" ;
+    dcat:version "2027-01-02" ;
     prov:wasDerivedFrom <https://agrovoc.fao.org/>,
         <https://commons.wikimedia.org/>,
         <https://data.e-stat.go.jp/lodw/>,
