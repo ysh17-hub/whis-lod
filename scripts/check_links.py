@@ -27,13 +27,15 @@ def collect():
                 if u.strip():
                     out.append(("出典", u.strip(), r["id"]))
     for name, col, kind in [("external_links.csv", "url", "外部リンク"), ("images.csv", "file_page", "写真"),
-                            ("address_links.csv", "loa_uri", "住所LOD")]:
+                            ("address_links.csv", "loa_uri", "住所LOD"), ("builders.csv", "source_url", "造った人の出典"),
+                            ("builders_unknown.csv", "source_url", "造った人の出典"), ("farmland_links.csv", "area_uri", "農地取引価格LOD"),
+                            ("curriculum_links.csv", "uri", "学習指導要領LOD")]:
         p = ROOT / "data" / name
         if p.exists():
             with open(p, encoding="utf-8-sig") as f:
                 for r in csv.DictReader(f):
                     if r.get(col):
-                        out.append((kind, r[col], r["id"]))
+                        out.append((kind, r[col], r.get("id", "")))
     dead = set()
     sp = ROOT / "data" / "source_status.csv"
     if sp.exists():
@@ -92,6 +94,11 @@ def main(opener=urllib.request.urlopen, sleep=0.5):
         wikidata_sync.main()
     except Exception as e:
         print(f"（Wikidata の確認はできませんでした：{e}）")
+    try:   # 農地取引価格LOD の値も、毎月あわせて新しくする
+        import farmland_links
+        farmland_links.main()
+    except Exception as e:
+        print(f"（農地取引価格LOD の確認はできませんでした：{e}。前の値を使います）")
     return 0
 
 

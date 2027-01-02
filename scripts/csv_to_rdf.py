@@ -18,8 +18,11 @@
   whis:waterSource で Wikidata の IRI に結ぶ。名前は whis:waterSourceName に必ず残す。
   （自動で候補を探しても、本人が確かめるまでは「同じもの」とは言わない）
 - 座標がない行も RDF には出す。GeoJSON（地図用）には座標がある行だけ出す。
-- 語彙は schema.org / GeoSPARQL / W3C Basic Geo / DCMI / DCAT を使い、
+- 語彙は schema.org / GeoSPARQL / W3C Basic Geo / DCMI / DCAT / PROV-O を使い、
   足りない分だけ独自語彙 whis: を最小限で定義する。
+- 施設・人物・座標など、このデータで作る URI は、すべてブラウザで開ける形にする（# より前が公開しているページになる）。
+- 造った人（計画・設計・工事・命令・改修などで関わった人）は、data/people.csv（人物）と data/builders.csv（施設との関わり。
+  1件ごとに出典つき）に書き、prov:qualifiedAttribution で結ぶ。資料に名前がない施設は data/builders_unknown.csv に書く。
 """
 import argparse
 import os
@@ -61,6 +64,18 @@ FACILITY_TYPE_CONCEPTS = {
                  "ポンプで水をくみ上げて用水路へ送る施設。",
                  [("closeMatch", AGROVOC["c_535a6d71"]), ("closeMatch", WD["Q446013"])]),
 }
+
+# 造った人の役割（SKOS の概念）
+BUILDER_ROLES = {
+    # 記号: (日本語, 英語, 説明)
+    "plan": ("計画・提案", "planning", "水を引くことを考え、計画をたてたり、願い出たりした。"),
+    "design": ("設計", "design", "測量や設計をした。"),
+    "construction": ("工事", "construction", "工事を指揮して造った。または、造る事業を進めた。"),
+    "order": ("命令・許可", "commission or permission", "領主などとして、造ることを命じた、または許した。"),
+    "rebuild": ("改修・拡張", "rebuilding or extension", "すでにあった施設を、直した、広げた、または築き直した。"),
+    "prerequisite": ("きっかけの工事", "related prior works", "施設が造られるきっかけになった、別の工事に取り組んだ。"),
+}
+CERTAINTY = {"記載", "伝承"}   # 記載＝資料が事実として書いている。伝承＝資料が「といわれる」「とされる」などと書いている
 
 # 標高を求めた標高タイル（地理院タイル）
 DEM_TILES = {
@@ -166,6 +181,56 @@ def validate(rows):
     return problems
 
 
+def validate_builders(rows, people, builders, unknown):
+    """造った人の表（people.csv・builders.csv・builders_unknown.csv）の穴と矛盾を一覧にする。"""
+    problems = []
+    ids, pids = {r["id"] for r in rows}, [p["person_id"] for p in people]
+    name = {p["person_id"]: p["name_ja"] for p in people}
+    if len(pids) != len(set(pids)):
+        problems.append("people.csv: person_id が重複しています")
+    for p in people:
+        k = p["person_id"]
+        if not re.fullmatch(r"WHIS-P-\d{3}", k):
+            problems.append(f"{k}: person_id の形が正しくありません")
+        if p["kind"] not in ("人", "組織"):
+            problems.append(f"{k}: kind は「人」か「組織」で（{p['kind']}）")
+        if p["wikidata_qid"] and not re.fullmatch(r"Q\d+", p["wikidata_qid"]):
+            problems.append(f"{k}: wikidata_qid の形が正しくありません（{p['wikidata_qid']}）")
+        for c in ("birth_year", "death_year"):
+            if p[c] and not p[c].isdigit():
+                problems.append(f"{k}: {c} は西暦の整数で（{p[c]}）")
+        if (p["birth_year"] or p["death_year"]) and not p["life_source_url"].startswith("http"):
+            problems.append(f"{k}: 生没年の出典（life_source_url）が空です")
+    seen = set()
+    for b in builders:
+        k = f"{b['id']}・{b['person_name']}"
+        if b["id"] not in ids:
+            problems.append(f"{k}: 施設の id がありません")
+        if name.get(b["person_id"]) != b["person_name"]:
+            problems.append(f"{k}: people.csv の名前と合いません（{b['person_id']}）")
+        if (b["id"], b["person_id"]) in seen:
+            problems.append(f"{k}: 同じ施設と人物の行が2つあります")
+        seen.add((b["id"], b["person_id"]))
+        for r in b["role"].split(";"):
+            if r not in BUILDER_ROLES:
+                problems.append(f"{k}: role『{r}』は決めた役割にありません")
+        if b["certainty"] not in CERTAINTY:
+            problems.append(f"{k}: certainty は {sorted(CERTAINTY)} のどれか（{b['certainty']}）")
+        if not b["what_ja"] or not b["source_url"].startswith("http"):
+            problems.append(f"{k}: したこと（what_ja）か出典（source_url）が空です")
+        if not (b["century"].isdigit() and 1 <= int(b["century"]) <= 21):
+            problems.append(f"{k}: century（世紀）が正しくありません（{b['century']}）")
+    for p in people:
+        if p["person_id"] not in {b["person_id"] for b in builders}:
+            problems.append(f"{p['person_id']} {p['name_ja']}: どの施設にもつながっていません")
+    known, unk = {b["id"] for b in builders}, {u["id"] for u in unknown}
+    if known & unk:
+        problems.append(f"造った人の名前があるのに builders_unknown.csv にもある施設：{sorted(known & unk)}")
+    if ids - known - unk:
+        problems.append(f"造った人の名前も、名前がないという記録もない施設：{sorted(ids - known - unk)}")
+    return problems
+
+
 def load_rows(path):
     """CSV をそのまま行のリストで読む（なければ空）。"""
     if path and Path(path).exists():
@@ -185,7 +250,11 @@ def load_optional_csv(path):
 
 
 def build_graph(rows, base, pref_qids, dataset_meta, images=None, extlinks=None, terrain=None, addrlinks=None,
-                river_flow=None, wd_labels=None):
+                river_flow=None, wd_labels=None, people=None, builders=None, farmland=None, curriculum=None):
+    people, farmland, curriculum = people or [], farmland or {}, curriculum or []
+    by_facility = {}
+    for b in (builders or []):
+        by_facility.setdefault(b["id"], []).append(b)
     addrlinks = addrlinks or {}
     river_flow = river_flow or []
     images = images or {}
@@ -194,6 +263,11 @@ def build_graph(rows, base, pref_qids, dataset_meta, images=None, extlinks=None,
     base = base.rstrip("/") + "/"
     RES = Namespace(base + "resource/")
     WHIS = Namespace(base + "ontology#")
+    PROV = Namespace("http://www.w3.org/ns/prov#")
+    FURROW = Namespace("https://lod.furrow.land/id/area/")
+
+    def person_uri(pid):
+        return URIRef(base + "people#" + pid)
 
     g = Graph()
     for p, ns in [("schema", SCHEMA), ("geo", GEO), ("wgs84", WGS), ("wd", WD), ("whis", WHIS),
@@ -231,12 +305,24 @@ def build_graph(rows, base, pref_qids, dataset_meta, images=None, extlinks=None,
          "municipality of the representative point (standard area code in e-Stat statistical LOD)", None),
         (WHIS.pointElevationSource, "標高を求めた数値標高モデル（DEM1A＝1mメッシュ・航空レーザ測量、DEM5A＝5mメッシュ など）",
          "digital elevation model used for the elevation", XSD.string),
+        (WHIS.contributor, "造ることに関わった人・組織（計画・設計・工事・命令・改修など。役割と出典は prov:qualifiedAttribution）",
+         "person or organization involved in creating the structure (see prov:qualifiedAttribution for role and source)", None),
+        (WHIS.contribution, "その人がしたこと（資料をもとにまとめ直した文）", "what the person did, summarized from the source", None),
+        (WHIS.contributionPeriod, "いつのことか（資料の年や時代）", "when it happened, as given in the source", None),
+        (WHIS.certainty, "確かさ（記載＝資料が事実として書いている、伝承＝資料が「といわれる」などと書いている）",
+         "certainty: stated as fact in the source, or reported as tradition", None),
+        (WHIS.curriculumItem, "関係する学習指導要領の項目（学習指導要領LOD の IRI。つなぐ判断は作成者）",
+         "related item of the Japanese Course of Study (linked by the dataset author)", None),
+        (WHIS.farmlandArea, "代表地点がある市区町村の、農地取引価格LOD の項目（市区町村全体の値で、施設の受益地の値ではない）",
+         "municipality of the representative point in the Farmland Price LOD Japan", None),
     ]:
         g.add((prop, RDF.type, RDF.Property))
         g.add((prop, RDFS.label, Literal(ja, lang="ja")))
         g.add((prop, RDFS.label, Literal(en, lang="en")))
         if rng is not None:
             g.add((prop, RDFS.range, rng))
+    g.add((WHIS.contributor, RDFS.subPropertyOf, PROV.wasAttributedTo))
+    g.add((WHIS.contributor, RDFS.subPropertyOf, DCTERMS.contributor))
 
     # --- 施設の種類（SKOS） ---
     scheme = WHIS["facilityTypeScheme"]
@@ -255,6 +341,43 @@ def build_graph(rows, base, pref_qids, dataset_meta, images=None, extlinks=None,
         g.add((c, SKOS.definition, Literal(definition, lang="ja")))
         for rel, target in matches:
             g.add((c, getattr(SKOS, rel), target))
+
+    # --- 造った人の役割（SKOS） ---
+    roles = WHIS["builderRoleScheme"]
+    g.add((roles, RDF.type, SKOS.ConceptScheme))
+    g.add((roles, SKOS.prefLabel, Literal("造った人の役割", lang="ja")))
+    g.add((roles, SKOS.prefLabel, Literal("Roles in creating the structures", lang="en")))
+    for slug, (ja, en, definition) in BUILDER_ROLES.items():
+        c = WHIS["role-" + slug]
+        g.add((c, RDF.type, SKOS.Concept))
+        g.add((c, RDF.type, PROV.Role))
+        g.add((c, SKOS.inScheme, roles))
+        g.add((c, SKOS.topConceptOf, roles))
+        g.add((roles, SKOS.hasTopConcept, c))
+        g.add((c, SKOS.prefLabel, Literal(ja, lang="ja")))
+        g.add((c, SKOS.prefLabel, Literal(en, lang="en")))
+        g.add((c, SKOS.definition, Literal(definition, lang="ja")))
+
+    # --- 造った人（data/people.csv）。Wikidata は、名前に加えて説明・生没年・関わった施設が合うものだけを同じ人とした ---
+    for p in people:
+        u = person_uri(p["person_id"])
+        g.add((u, RDF.type, SCHEMA.Organization if p["kind"] == "組織" else SCHEMA.Person))
+        g.add((u, DCTERMS.identifier, Literal(p["person_id"])))
+        g.add((u, SCHEMA.name, Literal(p["name_ja"], lang="ja")))
+        g.add((u, RDFS.label, Literal(p["name_ja"], lang="ja")))
+        for alt in [x.strip() for x in p["name_alt"].split(";") if x.strip()]:
+            g.add((u, SCHEMA.alternateName, Literal(alt, lang="ja")))
+        if p["position"]:
+            g.add((u, SCHEMA.description, Literal(p["position"], lang="ja")))
+        for col, prop in [("birth_year", SCHEMA.birthDate), ("death_year", SCHEMA.deathDate)]:
+            if p[col]:
+                g.add((u, prop, Literal(p[col].zfill(4), datatype=XSD.gYear)))
+        if p["life_source_url"]:
+            g.add((u, DCTERMS.source, URIRef(p["life_source_url"])))
+        if p["wikidata_qid"]:
+            g.add((u, OWL.sameAs, WD[p["wikidata_qid"]]))
+    for c in curriculum:     # つなぐ先の項目の文（学習指導要領LOD、CC BY 4.0）
+        g.add((URIRef(c["uri"]), RDFS.label, Literal(c["label_ja"], lang="ja")))
 
     # --- 水源の川がどこへ流れるか（Wikidata の「河口・流出先」P403 を写したもの。Wikidata は CC0） ---
     # 手元の SPARQL だけで「同じ水系の遺産」を調べられるようにする。data/river_flow.csv
@@ -284,13 +407,13 @@ def build_graph(rows, base, pref_qids, dataset_meta, images=None, extlinks=None,
         g.add((ds, DCTERMS.identifier, Literal("https://doi.org/" + dataset_meta["doi"])))
         g.add((ds, RDFS.seeAlso, URIRef("https://doi.org/" + dataset_meta["doi"])))
     # 版と来歴（W3C PROV-O）：このデータが何から、いつ、どのプログラムで作られたか
-    PROV = Namespace("http://www.w3.org/ns/prov#")
     g.bind("prov", PROV)
     g.add((ds, DCAT.version, Literal(dataset_meta["modified"])))
     for src in ["https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html",   # 農林水産省 登録施設の概要
                 "https://maps.gsi.go.jp/development/ichiran.html",                 # 地理院タイル（標高・空中写真）
                 "https://www.wikidata.org/", "https://commons.wikimedia.org/",
-                "https://uedayou.net/loa/", "https://data.e-stat.go.jp/lodw/", "https://agrovoc.fao.org/"]:
+                "https://uedayou.net/loa/", "https://data.e-stat.go.jp/lodw/", "https://agrovoc.fao.org/",
+                "https://w3id.org/jp-cos/", "https://lod.furrow.land/"]:
         g.add((ds, PROV.wasDerivedFrom, URIRef(src)))
     act = URIRef(base + "dataset#build")
     g.add((ds, PROV.wasGeneratedBy, act))
@@ -367,6 +490,28 @@ def build_graph(rows, base, pref_qids, dataset_meta, images=None, extlinks=None,
                 g.add((s, WHIS.pointAddressArea, URIRef(al["loa_uri"])))
             if al.get("sac_uri"):
                 g.add((s, WHIS.pointMunicipality, URIRef(al["sac_uri"])))
+        # 代表地点がある市区町村の農地のデータ（農地取引価格LOD の IRI。data/farmland_links.csv）
+        for fl in farmland.get(r["id"], [])[:1]:
+            g.add((s, WHIS.farmlandArea, URIRef(fl["area_uri"])))
+            g.add((URIRef(fl["area_uri"]), RDFS.label, Literal(fl["area_name"], lang="ja")))
+        # 造った人（data/builders.csv）。1人ずつ、役割・したこと・いつ・確かさ・出典をつける
+        for n, b in enumerate(by_facility.get(r["id"], []), 1):
+            who, a = person_uri(b["person_id"]), URIRef(f"{s}#who-{n}")
+            g.add((s, WHIS.contributor, who))
+            g.add((s, PROV.qualifiedAttribution, a))
+            g.add((a, RDF.type, PROV.Attribution))
+            g.add((a, RDFS.label, Literal(f"{r['name_ja']}と{b['person_name']}", lang="ja")))
+            g.add((a, PROV.agent, who))
+            for role in b["role"].split(";"):
+                g.add((a, PROV.hadRole, WHIS["role-" + role]))
+            g.add((a, WHIS.contribution, Literal(b["what_ja"], lang="ja")))
+            if b["period"]:
+                g.add((a, WHIS.contributionPeriod, Literal(b["period"], lang="ja")))
+            g.add((a, WHIS.certainty, Literal(b["certainty"], lang="ja")))
+            g.add((a, DCTERMS.source, URIRef(b["source_url"])))
+        if by_facility.get(r["id"]):   # 小学校4年の社会「地域の発展に尽くした先人」
+            for c in curriculum:
+                g.add((s, WHIS.curriculumItem, URIRef(c["uri"])))
         # 代表地点の標高（data/point_terrain.csv。地理院タイルの標高タイルから求めた値）
         # 座標を直したのに標高が古いままにならないよう、求めたときの座標が今の座標と同じときだけ使う
         for t in terrain.get(r["id"], [])[:1]:
@@ -397,8 +542,11 @@ def build_graph(rows, base, pref_qids, dataset_meta, images=None, extlinks=None,
         if lat is not None and lon is not None:
             g.add((s, WGS.lat, Literal(str(lat), datatype=XSD.decimal)))
             g.add((s, WGS.long, Literal(str(lon), datatype=XSD.decimal)))
-            geom = URIRef(str(s) + "/geometry")
+            # 座標のノードは # つきの URI にする（# より前が施設のページなので、そのまま開ける。
+            # 2027-01-02 までは「…/WHIS-JP-001/geometry」で、どのページにもつながらず開けなかった）
+            geom = URIRef(str(s) + "#geometry")
             g.add((s, GEO.hasGeometry, geom))
+            g.add((geom, RDFS.label, Literal(f"{r['name_ja']}の代表地点の座標", lang="ja")))
             g.add((geom, RDF.type, GEO.Geometry))
             g.add((geom, GEO.asWKT, Literal(f"POINT({lon} {lat})", datatype=GEO.wktLiteral)))
 
@@ -463,6 +611,10 @@ def main(argv=None):
     ap.add_argument("--addrlinks", default=None)
     ap.add_argument("--riverflow", default=None)
     ap.add_argument("--wdlabels", default=None)
+    ap.add_argument("--people", default=None)
+    ap.add_argument("--builders", default=None)
+    ap.add_argument("--farmland", default=None)
+    ap.add_argument("--curriculum", default=None)
     ap.add_argument("--doi", default="", help="Zenodo などで付いた DOI（例：10.5281/zenodo.1234567）")
     a = ap.parse_args(argv)
 
@@ -488,7 +640,8 @@ def main(argv=None):
     g = build_graph(rows, a.base, load_pref_qids(a.prefqid), meta,
                     load_optional_csv(a.images), load_optional_csv(a.extlinks), load_optional_csv(a.terrain),
                     load_optional_csv(a.addrlinks), load_rows(a.riverflow),
-                    load_rows(a.wdlabels))
+                    load_rows(a.wdlabels), load_rows(a.people), load_rows(a.builders), load_optional_csv(a.farmland),
+                    load_rows(a.curriculum))
     Path(a.out_ttl).parent.mkdir(parents=True, exist_ok=True)
     g.serialize(destination=a.out_ttl, format="turtle")
     Path(a.out_geojson).parent.mkdir(parents=True, exist_ok=True)
