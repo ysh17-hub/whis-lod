@@ -23,7 +23,7 @@ KINDS = {
     "できた年": ("complete", "year completed or opened", "年", "", "完成した年、造られた年、使い始めた年。"),
     "工期": ("duration", "construction period", "か月", "MO", "工事にかかった期間。資料の「3年半」は42か月のように、月に直した。"),
     "長さ": ("length", "length", "km", "KiloM", "水路・トンネル・堰の長さ。"),
-    "働いた人": ("workers", "labour (cumulative number of people)", "人", "NUM", "工事で働いた人の延べの数。"),
+    "働いた人": ("workers", "labour (number of people)", "人", "NUM", "工事で働いた人の数。多くは延べの数で、資料が延べと書いているかは引用でわかる。"),
     "かんがい面積": ("area", "irrigated area", "ha", "HA", "水を引いている（いた）田畑の広さ。"),
     "貯水量": ("storage", "storage capacity", "m3", "M3", "ため池にためられる水の量。"),
 }
@@ -102,8 +102,15 @@ def validate(rows, facts):
     return problems
 
 
+def years_differ(ps):
+    """同じ工事の、資料に書かれた工期と、始めた年・できた年の差が、1年より違うか（曽代用水：「10年」と 1663〜1669年）。"""
+    v = {k: [num(f) for f in ps if f["kind"] == k] for k in ("始めた年", "できた年", "工期")}
+    return all(v.values()) and min(abs(d / 12 - (b - a)) for d in v["工期"] for a in v["始めた年"] for b in v["できた年"]) > 1
+
+
 def works(facts):
-    """工期のわかる工事を、短い順に並べる。資料に工期がなければ、始めた年とできた年の差を使う（calc）。"""
+    """工期のわかる工事を、短い順に並べる。資料に工期がなければ、始めた年とできた年の差を使う（calc）。
+    資料の工期と年の差が1年より違うときは、両方を端にした幅で示す。"""
     out = []
     for i, fs in by_id(facts).items():
         parts = defaultdict(list)
@@ -114,7 +121,11 @@ def works(facts):
             got = [f for f in ps if f["kind"] == "工期"]
             years = {k: sorted(num(f) for f in ps if f["kind"] == k) for k in ("始めた年", "できた年")}
             if got:
-                out.append({"id": i, "part": part, "lo": min(map(num, got)), "hi": max(map(num, got)), "calc": False, "facts": got})
+                m = [num(f) for f in got]
+                if years_differ(ps):
+                    m.append(12 * (years["できた年"][-1] - years["始めた年"][0]))
+                    got = got + [f for f in ps if f["kind"] in years]
+                out.append({"id": i, "part": part, "lo": min(m), "hi": max(m), "calc": False, "facts": got})
             elif years["始めた年"] and years["できた年"] and years["できた年"][-1] > years["始めた年"][0]:
                 m = 12 * (years["できた年"][-1] - years["始めた年"][0])
                 out.append({"id": i, "part": part, "lo": m, "hi": m, "calc": True,
@@ -133,7 +144,13 @@ def conflicts(facts):
         v = [num(f) for f in fs]
         if max(v) > min(v) if fs[0]["unit"] == "年" else max(v) > 1.1 * min(v):
             out.append((key, sorted(fs, key=num)))
-    return out
+    parts = defaultdict(list)
+    for f in facts:
+        parts[(f["id"], f["part_ja"])].append(f)
+    for (i, part), ps in parts.items():
+        if years_differ(ps):
+            out.append(((i, "工期", part, ""), [f for f in ps if f["kind"] in ("始めた年", "できた年", "工期")]))
+    return sorted(out, key=lambda x: x[0][0])
 
 
 def changes(facts):
@@ -170,7 +187,8 @@ def show(f):
     if u == "か月":
         return months(v)
     if u == "人":
-        return f"延べ{v // 10000}万人" if v % 10000 == 0 else f"延べ{v // 10000}万{v % 10000:,}人" if v > 10000 else f"延べ{v:,}人"
+        n = f"{v // 10000}万" + (f"{v % 10000:,}" if v % 10000 else "") if v >= 10000 else f"{v:,}"
+        return ("延べ" if "延べ" in f["quote_ja"] else "") + n + "人"
     if u == "m3":
         return (f"{v // 10000:,}万m³" if v % 10000 == 0 else f"{v:,}m³")
     return f"{v}年" if u == "年" else f"{v:,}{u}"
@@ -375,7 +393,7 @@ def page(rows, facts, page_css):
 <p>面積は、同じ用水でも「造ったころ」と「いま」で大きく違います。資料のなかで混ざりやすいので、このデータでは、いつの値かを分けて記録しました。両方がわかる施設はこのとおりです。</p>
 <div class="wide"><table><tr><th>施設</th><th>昔</th><th>いま</th><th>昔とくらべて</th></tr>{ch}</table></div>
 <h2>同じ用水なのに、資料で数字が違う</h2>
-<p>国や自治体の資料どうしでも、数字が合わないことがあります。年が違うか、値が1割より違うところが{st['fact_conflicts']}か所ありました。どちらが正しいかは、ここでは決めていません。どちらも消さずに、出典をつけて残しました。</p>
+<p>国や自治体の資料どうしでも、数字が合わないことがあります。年が違うところ、値が1割より違うところ、工期が始めた年・できた年と合わないところは、合わせて{st['fact_conflicts']}か所ありました。どちらが正しいかは、ここでは決めていません。どちらも消さずに、出典をつけて残しました。</p>
 <div class="wide"><table><tr><th>施設</th><th>何の数字か</th><th>資料の数字</th></tr>{cf}</table></div>
 <h2>数字の集め方</h2>
 <p>国や自治体などの資料{len(st['fact_sources'])}件から、{st['facts_fac']}施設の{st['facts']}の数字を集めました。1つの数字ごとに、資料の言葉の短い抜き書きと出典をつけています。</p>
