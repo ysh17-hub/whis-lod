@@ -49,3 +49,11 @@ SELECT ?pref (COUNT(?s) AS ?n) WHERE {
 #   OPTIONAL { ?item wdt:P625 ?coord . }        # P625 = 座標
 #   SERVICE wikibase:label { bd:serviceParam wikibase:language "ja,en". }
 # }
+
+# --- Q7: 始めた側と、いま守っている側の組み合わせごとの施設の数（origins.html の図のもと） ---
+# SELECT ?origin ?care ?evidence (COUNT(?s) AS ?n) WHERE {
+#   ?s whis:origin/whis:originType/<http://www.w3.org/2004/02/skos/core#prefLabel> ?origin ; whis:caretaking ?c .
+#   ?c whis:caretakerType/<http://www.w3.org/2004/02/skos/core#prefLabel> ?care .
+#   OPTIONAL { ?c whis:caretakerEvidence ?evidence }
+#   FILTER(LANG(?origin) = "ja" && LANG(?care) = "ja")
+# } GROUP BY ?origin ?care ?evidence ORDER BY ?origin DESC(?n)
