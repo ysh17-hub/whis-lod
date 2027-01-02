@@ -3,8 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>世界かんがい施設遺産（日本）Linked Open Data マップ</title>
+<title>世界かんがい施設遺産（日本）｜地図と Linked Open Data</title>
 <meta name="description" content="日本の世界かんがい施設遺産（2014〜2026年登録・60施設）を、出典付きの Linked Open Data（RDF / JSON-LD / GeoJSON / CSV）として公開した地図です。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="世界かんがい施設遺産（日本）｜地図と Linked Open Data">
+<meta property="og:description" content="日本の田畑を支えてきた用水路・ため池・堰などの世界かんがい施設遺産を、出典つきの地図とデータで。">
+<meta property="og:url" content="https://w3id.org/whis-lod/">
+<meta property="og:image" content="https://ysh17-hub.github.io/whis-lod/img/tsujunkyo.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" type="text/turtle" href="whis_japan.ttl">
 <link rel="alternate" hreflang="en" href="en.html">
 <link rel="alternate" type="application/ld+json" href="whis_japan.jsonld">
@@ -73,10 +79,47 @@
 }
 </script>
 <style>
-  html, body { margin: 0; height: 100%; font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif; }
-  #app { display: grid; grid-template-rows: auto 1fr auto; height: 100%; }
-  header { padding: 10px 14px; border-bottom: 1px solid #ddd; }
-  header h1 { font-size: 17px; margin: 0 0 6px; }
+  :root { --sumi: #1c2b31; --mizu: #0e5273; --ishi: #edf2f1; --line: #cfd9d8; --usui: #50626a; }
+  html { scroll-behavior: smooth; }
+  html, body { margin: 0; font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif; }
+  body { color: var(--sumi); }
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #e0a100; outline-offset: 2px; }
+  /* はじめの画面：写真と、なぜ大切か */
+  #top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px; padding: 12px clamp(16px, 3vw, 44px); font-size: 14px; }
+  #top b { font-size: 15px; margin-right: auto; }
+  #top a { color: var(--mizu); text-underline-offset: 3px; }
+  #hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); background: var(--ishi); }
+  #hero .say { padding: 36px clamp(16px, 3vw, 44px); align-self: center; }
+  #hero h1 { font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", "Noto Serif JP", serif; font-weight: 600; font-size: clamp(27px, 2.9vw, 46px); line-height: 1.5; margin: 0 0 18px; }
+  #hero h1 span.l { display: inline-block; }
+  #hero p { font-size: 15px; line-height: 1.95; margin: 0 0 12px; max-width: 36em; }
+  #hero .go { display: flex; flex-wrap: wrap; gap: 12px 22px; align-items: center; margin-top: 22px; }
+  .btn { display: inline-block; background: var(--mizu); color: #fff; text-decoration: none; padding: 11px 24px; border-radius: 4px; font-weight: 600; }
+  .btn:hover { background: #0a3f59; }
+  #hero a:not(.btn), #uses a { color: var(--mizu); text-underline-offset: 3px; }
+  #hero figure { margin: 0; display: flex; flex-direction: column; min-height: 470px; }
+  #hero img { flex: 1 1 0; min-height: 0; width: 100%; object-fit: cover; object-position: 50% 70%; display: block; }
+  #hero figcaption { font-size: 12px; line-height: 1.6; padding: 7px 14px; color: var(--usui); }
+  /* 使い方 */
+  #uses { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 36px clamp(28px, 4vw, 64px); padding: 44px clamp(16px, 3vw, 44px) 48px; }
+  #uses h2 { font-size: 19px; margin: 0 0 6px; }
+  #uses p { font-size: 15px; line-height: 1.85; margin: 0 0 8px; max-width: 38em; }
+  #uses .ways > div + div { border-top: 1px solid var(--line); margin-top: 20px; padding-top: 20px; }
+  #uses small { color: var(--usui); font-size: 12px; line-height: 1.6; }
+  #uses .files { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  #cmp { --cut: 50%; position: relative; aspect-ratio: 3 / 2; overflow: hidden; background: #cfd9d8; margin: 4px 0 12px; }
+  #cmp .ph { position: absolute; top: 0; left: 0; width: 108%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  #cmp .ph img { display: block; width: 100%; height: auto; aspect-ratio: 1; }
+  #cmp .old { clip-path: inset(0 calc(100% - var(--cut) / 1.08) 0 0); }
+  #cmp .bar0 { position: absolute; top: 0; bottom: 0; left: var(--cut); width: 3px; margin-left: -1.5px; background: #fff; pointer-events: none; }
+  #cmp .bar0::after { content: "◀ ▶"; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: #fff; color: var(--mizu); font-size: 11px; letter-spacing: 1px; white-space: nowrap; padding: 9px 9px; border-radius: 20px; }
+  #cmp span { position: absolute; top: 10px; background: rgba(20, 32, 37, .78); color: #fff; font-size: 13px; padding: 3px 10px; pointer-events: none; }
+  #cmp input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+  #cmp:focus-within { outline: 3px solid #e0a100; outline-offset: 2px; }
+  /* 地図 */
+  #app { display: grid; grid-template-rows: auto 1fr auto; height: clamp(620px, 100vh, 980px); border-top: 1px solid var(--line); }
+  header { padding: 14px clamp(14px, 3vw, 44px) 10px; border-bottom: 1px solid #ddd; }
+  header h2 { font-size: 19px; margin: 0 0 6px; }
   #controls { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; font-size: 14px; }
   #main { display: grid; grid-template-columns: 1fr 420px; min-height: 0; }
   #map { min-height: 320px; }
@@ -92,8 +135,7 @@
   #msg { color: #b00; font-size: 13px; }
   .legend { background: #fff; padding: 6px 8px; font-size: 12px; line-height: 1.5; border-radius: 4px; }
   .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
-  #about { font-size: 13px; color: #333; margin: 0 0 6px; }
-  #about a { margin-left: 6px; }
+  #about { font-size: 13px; color: #333; margin: 0 0 8px; }
   .pbtn { font-size: 12px; margin: 4px 4px 0 0; }
   .dist { font-size: 11px; color: #2f855a; margin-left: 4px; }
   .pimg { display: block; width: 240px; height: 150px; object-fit: cover; border-radius: 4px; margin: 4px 0 2px; cursor: zoom-in; }
@@ -107,15 +149,57 @@
   footer { font-size: 12px; padding: 6px 14px; border-top: 1px solid #ddd; color: #444; }
   footer a { margin-right: 10px; }
   @media (max-width: 800px) { .pimg { width: 200px; height: 110px; } }
-  @media (max-width: 800px) { #main { grid-template-columns: 1fr; grid-template-rows: 55vh auto; } #side { border-left: 0; } }
+  @media (max-width: 800px) {
+    #hero, #uses { grid-template-columns: minmax(0, 1fr); }
+    #hero figure { order: -1; min-height: 0; }
+    #hero img { flex: none; height: auto; aspect-ratio: 3 / 2; }
+    #hero .say { padding-top: 22px; }
+    #uses { padding-top: 30px; }
+    #app { height: auto; }
+    #main { grid-template-columns: 1fr; grid-template-rows: 62vh auto; }
+    #side { border-left: 0; max-height: 70vh; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
+<nav id="top" aria-label="このサイトのページ"><b>世界かんがい施設遺産（日本）</b><a href="#app">地図</a><a href="watersystems.html">水系でみる</a><a href="sparql.html">SPARQLで調べる</a><a href="quality.html">検証レポート</a><a href="ontology.html">語彙</a><a href="en.html" lang="en">English</a><a href="https://github.com/ysh17-hub/whis-lod">GitHub</a></nav>
+<main>
+<section id="hero">
+  <div class="say">
+    <h1><span class="l">日本の田畑を支えてきた、</span><span class="l"><span data-n="facilities">60</span>の水の遺産</span></h1>
+    <p>用水路、ため池、堰など、建設から100年以上たつ歴史的なかんがい施設を、国際かんがい排水委員会（ICID）が認定したものが「世界かんがい施設遺産」です。日本の施設は世界で最も多く、2025年10月の時点で200施設のうち56施設でした（<a href="https://www.maff.go.jp/kanto/syo_an/seikatsu/tenji/attach/pdf/tokubetutennji7-10.pdf">関東農政局の資料</a>）。</p>
+    <p>ところが農林水産省の<a href="https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-8.pdf">手引き</a>には「世間一般からの認知度は低く」とあります。そこで、国や自治体などの資料<span data-n="sources">141</span>件を1施設ずつ読み、場所、年代、水源を、出典つきの地図とデータにしました。</p>
+    <p class="go"><a class="btn" href="#app">地図でさがす</a><a href="#data">データを使う</a></p>
+  </div>
+  <figure>
+    <img src="img/tsujunkyo.jpg" width="1600" height="1064" alt="石造りのアーチ橋、通潤橋。手前の田の水面に橋が映っている。">
+    <figcaption>通潤橋（熊本県山都町）。170haの農地を潤す、<a href="resource/WHIS-JP-009.html">通潤用水</a>の水路橋。写真：masamic（2007年）／<a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a>／<a href="https://commons.wikimedia.org/wiki/File:Tsujyunkyo.jpg">Wikimedia Commons</a>（縮小して掲載）</figcaption>
+  </figure>
+</section>
+<section id="uses" aria-label="使い方">
+  <div>
+    <h2>昔と今をくらべる</h2>
+    <p>まわりの田畑が住宅地に変わっても、ため池は残っています。線を左右に動かしてみてください。</p>
+    <div id="cmp">
+      <div class="ph new"></div><div class="ph old"></div><div class="bar0"></div>
+      <span style="left:10px">1961〜1969年</span><span style="right:10px">最新の写真</span>
+      <input type="range" min="0" max="100" value="50" aria-label="昔の写真を見せる幅">
+    </div>
+    <p><a href="resource/WHIS-JP-006.html">狭山池</a>（大阪府大阪狭山市）。農林水産省の資料には「1,400年前に築造」とあります。すべての施設で、昔の空中写真を今の地図に重ねられます。<br><small>出典：<a href="https://maps.gsi.go.jp/development/ichiran.html">国土地理院（地理院タイル）</a>の年代別の写真と全国最新写真</small></p>
+  </div>
+  <div class="ways">
+    <div><h2>近くの遺産をさがす</h2><p>名前、市町村、水源の川でさがせます。現在地から近い順に並べることもできます。</p><p><a href="#app">地図を開く</a></p></div>
+    <div><h2>水のつながりをたどる</h2><p>見沼代用水や葛西用水など<span data-n="tone">5</span>つの遺産は、同じ利根川水系の水を引いています。水源の川がどの海へ注ぐかを、全国の地図でたどれます。</p><p><a href="watersystems.html?basin=Q177452">利根川水系の遺産を見る</a></p></div>
+    <div id="data"><h2>データとして使う</h2><p>全施設のデータは、出典つきで自由に使えます（<a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a>）。Wikidata や、国勢調査などを載せた統計LODとつながっているので、ほかのデータと組み合わせられます。</p>
+      <p class="files"><a href="whis_japan.csv">CSV</a><a href="whis_japan.geojson">GeoJSON</a><a href="whis_japan.ttl">Turtle</a><a href="whis_japan.jsonld">JSON-LD</a><a href="sparql.html">SPARQLで調べる</a></p></div>
+  </div>
+</section>
+</main>
 <div id="app">
   <header>
-    <h1>世界かんがい施設遺産（日本）— Linked Open Data マップ</h1>
-    <p id="about">日本の世界かんがい施設遺産を、出典つきの Linked Open Data にしました。<span id="stats"></span>
-      <a href="sparql.html">SPARQLで調べる</a><a href="ontology.html">語彙</a><a href="watersystems.html">水系でみる</a><a href="quality.html">検証レポート</a><a href="en.html" lang="en">English</a><a href="https://github.com/ysh17-hub/whis-lod">GitHub</a></p>
+    <h2>地図でさがす</h2>
+    <p id="about"><span id="stats"></span></p>
     <div id="controls">
       <label>登録年 <input id="year" type="range" min="2014" max="2026" value="2026" step="1"> <b id="yearLabel">2026</b> 年まで</label>
       <label><input id="play" type="checkbox"> 2014年から順に再生</label>
@@ -148,7 +232,10 @@
 <script src="gsi_layers.js"></script>
 <script>
   const COLORS = { "水路": "#2b6cb0", "用水群": "#2f855a", "ため池": "#c05621", "堰": "#6b46c1", "揚水機場": "#b83280" };
-  const map = L.map('map').setView([36.2, 137.5], 5);
+  const map = L.map('map', { scrollWheelZoom: false }).setView([36.2, 137.5], 5);
+  // ページを下へ送る途中で地図が拡大・縮小しないよう、地図を押してからホイールを効かせる
+  map.on('click popupopen', () => map.scrollWheelZoom.enable());
+  map.on('mouseout', () => map.scrollWheelZoom.disable());
   // 背景（淡色・標準・航空写真・色別標高図）の切り替えと、昔の航空写真の重ね合わせ（gsi_layers.js）
   const GSI = window.WHIS_GSI ? WHIS_GSI.setup(map, { base: '淡色地図', collapsed: window.innerWidth < 800 })
     : (L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png', {
@@ -316,6 +403,18 @@
       s.value = Number(s.value) + 1; render();
     }, 900);
   });
+
+  // 昔と今をくらべる（狭山池。1961〜1969年の空中写真と最新の写真を、同じ範囲で重ねる）
+  (() => {
+    const box = document.getElementById('cmp'), X = 57442, Y = 26067;
+    for (const [cls, id, ext] of [['new', 'seamlessphoto', 'jpg'], ['old', 'ort_old10', 'png']]) {
+      let h = '';
+      for (let y = 0; y < 3; y++) for (let x = 0; x < 4; x++)
+        h += `<img src="https://cyberjapandata.gsi.go.jp/xyz/${id}/16/${X + x}/${Y + y}.${ext}" alt="" width="256" height="256" draggable="false">`;
+      box.querySelector('.' + cls).innerHTML = h;
+    }
+    box.querySelector('input').addEventListener('input', e => box.style.setProperty('--cut', e.target.value + '%'));
+  })();
 
   // 写真の一覧（なくても地図は動く）
   const imgsReady = fetch('images.csv').then(r => r.ok ? r.text() : '').then(t => {
