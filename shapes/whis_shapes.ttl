@@ -88,7 +88,23 @@ whisx:StructureShape
         [ sh:path <REPLACE_BASE/ontology#origin> ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:node whisx:OriginShape ;
           sh:message "始まりは1つで、種類・根拠・出典が必要（わからないときは「不明」と記録する）"@ja ] ,
         [ sh:path <REPLACE_BASE/ontology#caretaking> ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:node whisx:CareShape ;
-          sh:message "いまの管理は1つで、種類・出典が必要（わからないときは「不明」と記録する）"@ja ] .
+          sh:message "いまの管理は1つで、種類・出典が必要（わからないときは「不明」と記録する）"@ja ] ,
+        [ sh:path <REPLACE_BASE/ontology#sourcedValue> ; sh:nodeKind sh:IRI ; sh:node whisx:SourcedValueShape ;
+          sh:message "資料に書かれた数字には、値・種類・引用・確かめ方・出典が1つずつ必要"@ja ] .
+
+whisx:SourcedValueShape
+    a sh:NodeShape ;
+    rdfs:label "資料に書かれた数字1件の形"@ja ;
+    sh:property
+        [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:decimal ] [ sh:datatype xsd:gYear ] ) ] ,
+        [ sh:path <REPLACE_BASE/ontology#valueKind> ; sh:minCount 1 ; sh:maxCount 1 ; sh:class skos:Concept ] ,
+        [ sh:path <REPLACE_BASE/ontology#valueTime> ; sh:maxCount 1 ; sh:class skos:Concept ] ,
+        [ sh:path <http://qudt.org/schema/qudt/unit> ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:pattern "^http://qudt\\.org/vocab/unit/" ] ,
+        [ sh:path <REPLACE_BASE/ontology#valuePart> ; sh:maxCount 1 ; sh:datatype rdf:langString ] ,
+        [ sh:path <REPLACE_BASE/ontology#quotation> ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype rdf:langString ] ,
+        [ sh:path <REPLACE_BASE/ontology#checkedBy> ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "本文"@ja "画像"@ja "消失"@ja ) ] ,
+        [ sh:path <REPLACE_BASE/ontology#checkedOn> ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:date ] ,
+        [ sh:path dcterms:source ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] .
 
 whisx:OriginShape
     a sh:NodeShape ;
