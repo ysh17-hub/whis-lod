@@ -18,6 +18,7 @@ import argparse
 import csv
 import html
 import json
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -302,7 +303,9 @@ def resource_page(r, base, creator, imgs=None, exts=None, terrain=None, addr=Non
     dead = dead_sources()
     srcs = "".join(
         f'<li><a href="{e(u)}">{e(u)}</a>'
-        + (f' <small>（リンク切れ：公開元から削除されました。{e(dead[u]["checked"])}確認。データ作成時に参照した資料）</small>' if u in dead else "")
+        + (f' <small>（リンク切れ：公開元から削除されました。{e(dead[u]["checked"])}確認。データ作成時に参照した資料'
+           + (f'。<a href="{e(dead[u]["archive_url"])}">保存版（Internet Archive）</a>' if dead[u].get("archive_url") else "")
+           + '）</small>' if u in dead else "")
         + '</li>' for u in conv.split_urls(r.get("source_url")))
     ld = json.dumps(add_media(jsonld_for(r, base), imgs, exts), ensure_ascii=False, indent=1).replace("</", "<\\/")
     return f"""<!DOCTYPE html>
@@ -580,10 +583,33 @@ def quality_page(rows, base, terrain, addr, imgs, g, today):
 """
 
 
-def watersystem_page(rows, flow):
-    """水系のページ：遺産の水源の川が、どの本流を通ってどの海（湖）へ注ぐかで遺産をまとめる。"""
-    e = html.escape
+def water_chains(rows, flow):
+    """各施設の水源の川を、Wikidata の「河口・流出先」（P403）で海・湖までたどる。
+    返すもの：[{"row", "chain"（QID の並び。最後が海・湖）, "basin"（海へ注ぐ川。湖から直接引くときは None）}] と、水源の川が項目につながっていない施設。"""
     nxt = {f["from_qid"]: f["to_qid"] for f in flow}
+    out, no_qid = [], []
+    for r in rows:
+        qs = conv.split_qids(r.get("water_source_river_qid"))
+        if not qs:
+            no_qid.append(r)
+        for i, q in enumerate(qs):
+            chain = [q]
+            while chain[-1] in nxt and nxt[chain[-1]] not in chain:
+                chain.append(nxt[chain[-1]])
+            out.append({"row": r, "index": i, "chain": chain, "basin": chain[-2] if len(chain) > 1 else None})
+    return out, no_qid
+
+
+def shared_basins(rows, flow):
+    """2つ以上の遺産が水を引いている水系を、多い順に返す：[(海へ注ぐ川の QID, [施設の行])]。"""
+    b = {}
+    for c in water_chains(rows, flow)[0]:
+        if c["basin"] and c["row"] not in b.setdefault(c["basin"], []):
+            b[c["basin"]].append(c["row"])
+    return sorted(((q, rs) for q, rs in b.items() if len(rs) > 1), key=lambda x: (-len(x[1]), x[1][0]["id"]))
+
+
+def river_labels(flow):
     label = {}
     lab_csv = ROOT / "data" / "wikidata_labels.csv"
     if lab_csv.exists():
@@ -592,44 +618,170 @@ def watersystem_page(rows, flow):
     for f in flow:
         label[f["from_qid"]] = f["from_label"]
         label[f["to_qid"]] = f["to_label"]
-    groups, no_qid = {}, []
+    return label
+
+
+WATER_CSS = """body{max-width:1040px}p{max-width:46em}h1{margin-bottom:.3em}
+.lead{font-size:18px;line-height:1.8}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 10px}
+.pick button,.see{font:inherit;font-size:14px;color:#0e5273;background:#fff;border:1px solid #0e5273;border-radius:4px;padding:5px 12px;cursor:pointer}
+.pick button[aria-pressed=true]{background:#0e5273;color:#fff}
+.see{font-size:12px;font-weight:400;padding:2px 9px;margin-left:10px;vertical-align:3px}
+button:focus-visible,a:focus-visible{outline:3px solid #e0a100;outline-offset:2px}
+#wmap{height:min(620px,78vh);border:1px solid #cfd9d8;background:#fff}.mul{mix-blend-mode:multiply}
+#wsay{min-height:1.7em;margin:10px 0 2px}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13px;color:#444;margin:8px 0 4px;padding:0;list-style:none}
+.key i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px;box-sizing:border-box}
+.seas{columns:2;column-gap:40px}.seas section{break-inside:avoid;padding-bottom:6px}.seas h2{font-size:17px;margin:12px 0 2px}.seas ul{margin:0;padding-left:1.2em}
+.leaflet-tooltip.mouth{background:#0e5273;color:#fff;border:0;font-weight:600}.leaflet-tooltip.mouth:before,.leaflet-tooltip.fname:before{display:none}
+.leaflet-tooltip.fname{border:0;box-shadow:0 0 0 1px #b4531f;color:#1c2b31;font-weight:600;padding:2px 7px}
+@media (max-width:700px){.leaflet-tooltip.fname,.leaflet-tooltip.mouth{font-size:11px;padding:1px 5px}}
+@media (max-width:700px){.seas{columns:1}#wmap{height:64vh}}"""
+
+WATER_JS = """(function () {
+  const D = JSON.parse(document.getElementById('wdata').textContent), say = document.getElementById('wsay');
+  if (!window.L) { document.getElementById('wmap').textContent = '地図を読み込めませんでした。下の一覧をご覧ください。'; return; }
+  const narrow = document.getElementById('wmap').clientWidth < 600;   // せまい画面では、名札が地図の外に出ないように置く
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const map = L.map('wmap', { scrollWheelZoom: false, zoomSnap: .25, minZoom: 5, maxZoom: 14 });
+  map.on('click', () => map.scrollWheelZoom.enable()); map.on('mouseout', () => map.scrollWheelZoom.disable());
+  // 山と谷の形がわかる陰影起伏図に、海岸線と県境の白地図を重ねる（道路などの線がなく、水のつながりが見やすい）
+  L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/hillshademap/{z}/{x}/{y}.png', { maxZoom: 14, opacity: .45 }).addTo(map);
+  L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/blank/{z}/{x}/{y}.png', { maxZoom: 14, opacity: .8, className: 'mul',
+    attribution: '<a href="https://maps.gsi.go.jp/development/ichiran.html">地理院タイル</a>｜河口・流れのつながり：<a href="https://www.wikidata.org/">Wikidata</a>' }).addTo(map);
+  // 施設と河口を結ぶ、ゆるく曲げた線（目安。川の実際の流れではない）
+  const bend = (a, b) => { const p = [], k = .14, mx = (a[0] + b[0]) / 2 + (b[1] - a[1]) * k, my = (a[1] + b[1]) / 2 - (b[0] - a[0]) * k;
+    for (let i = 0; i <= 24; i++) { const t = i / 24, u = 1 - t; p.push([u * u * a[0] + 2 * u * t * mx + t * t * b[0], u * u * a[1] + 2 * u * t * my + t * t * b[1]]); } return p; };
+  const items = [], mouths = {};
+  for (const f of D.facilities) {
+    const link = `<b>${esc(f.name)}</b>` + f.ways.map(w => '<br>' + esc(w.text)).join('') + `<br><a href="resource/${esc(f.id)}.html">この施設のページ</a>`;
+    for (const w of f.ways) if (w.basin) items.push({ basin: w.basin, sea: w.sea, pts: [f.at, D.basins[w.basin].at],
+      line: L.polyline(bend(f.at, D.basins[w.basin].at), { color: '#0e5273', weight: 2, opacity: .75, interactive: false }).addTo(map) });
+    const none = !f.ways.length;
+    const dot = L.circleMarker(f.at, none ? { radius: 4, weight: 1, color: '#777', fillColor: '#fff', fillOpacity: 1 }
+      : { radius: 6, weight: 1.5, color: '#fff', fillColor: '#b4531f', fillOpacity: 1 })
+      .bindPopup(link).addTo(map);
+    items.push({ dot, at: f.at, ways: f.ways, name: f.name,
+      tip: none ? esc(f.name) + '（水源の川は未接続）' : `<b>${esc(f.name)}</b>` + f.ways.map(w => '<br>' + esc(w.text)).join('') });
+  }
+  for (const [q, b] of Object.entries(D.basins)) mouths[q] = L.circleMarker(b.at, { radius: 4.5, weight: 2, color: '#0e5273', fillColor: '#fff', fillOpacity: 1 })
+    .bindTooltip(`${esc(b.name)}の河口（${esc(b.sea)}）`).addTo(map);
+  const all = L.latLngBounds(D.facilities.map(f => f.at)).pad(.04);
+  function pick(kind, key, label) {
+    const hit = w => kind === 'all' || w[kind] === key, names = [];
+    let box = L.latLngBounds([]);
+    // せまい画面で名札が重ならないよう、4つ以上のときは名札を出さず、地図の下に名前を並べる
+    const tags = kind !== 'all' && !(narrow && items.filter(i => i.dot && i.ways.some(hit)).length > 3);
+    for (const i of items) {
+      if (i.line) { const on = hit(i); i.line.setStyle({ opacity: on ? .85 : .08, weight: kind !== 'all' && on ? 3.5 : 2 }); if (on) i.pts.forEach(p => box.extend(p)); }
+      else { const on = kind === 'all' || i.ways.some(hit); i.dot.setStyle({ opacity: on ? 1 : .25, fillOpacity: on ? 1 : .18 }); 
+        i.dot.unbindTooltip(); i.dot.bindTooltip(on && tags ? esc(i.name) : i.tip, on && tags ? { permanent: true, direction: 'left', offset: [-6, 0], className: 'fname' } : {});
+        if (on && kind !== 'all') { names.push(i.name); box.extend(i.at); i.dot.bringToFront(); } }
+    }
+    for (const [q, m] of Object.entries(mouths)) {
+      const on = kind === 'all' || (kind === 'basin' ? q === key : D.basins[q].seaq === key);
+      m.setStyle({ opacity: on ? 1 : .1, fillOpacity: on ? 1 : .1 }); m.unbindTooltip();
+      const name = `${esc(D.basins[q].name)}の河口`;
+      if (on && kind === 'basin') m.bindTooltip(name, { permanent: true, direction: narrow ? 'bottom' : 'right', offset: narrow ? [0, 6] : [6, 0], className: 'mouth' }); else m.bindTooltip(`${name}（${esc(D.basins[q].sea)}）`);
+    }
+    map.fitBounds(kind === 'all' ? all : box, { maxZoom: 11, paddingTopLeft: kind === 'all' ? [0, 0] : [!tags ? 30 : narrow ? 96 : 150, 40], paddingBottomRight: kind === 'all' ? [0, 0] : [narrow ? 50 : 130, 50], animate: false });   // 動きの途中に次のボタンが押されると Leaflet が移動を無視するので、すぐ切り替える
+    document.querySelectorAll('.pick button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.kind === kind && (b.dataset.key || '') === (key || ''))));
+    say.textContent = kind === 'all' ? D.allText : `${label}：${names.join('、')}`;
+  }
+  document.querySelectorAll('button[data-kind]').forEach(b => b.addEventListener('click', () => {
+    pick(b.dataset.kind, b.dataset.key || null, b.dataset.label || '');
+    if (b.classList.contains('see')) document.getElementById('wmap').scrollIntoView({ block: 'center' });
+  }));
+  map.fitBounds(all); pick('all', null, '');
+  const h = new URLSearchParams(location.search).get('basin'), b = h && document.querySelector(`.pick button[data-key="${CSS.escape(h)}"]`);
+  if (b) b.click();
+})();"""
+
+
+def watersystem_page(rows, flow, mouths):
+    """水系のページ：遺産の水源の川が、どの本流を通ってどの海（湖）へ注ぐかを、地図と一覧で見せる。"""
+    e = html.escape
+    label = river_labels(flow)
+    chains, no_qid = water_chains(rows, flow)
+    mouth = {m["river_qid"]: m for m in mouths}
+    groups, fac, basins = {}, {}, {}
     for r in rows:
-        qs = conv.split_qids(r.get("water_source_river_qid"))
-        if not qs:
-            no_qid.append(r)
-            continue
+        if r.get("lat") and r.get("lon"):
+            fac[r["id"]] = {"id": r["id"], "name": r["name_ja"], "at": [float(r["lat"]), float(r["lon"])], "ways": []}
+    for c in chains:
+        r, chain, basin = c["row"], c["chain"], c["basin"]
         names = [n.strip() for n in (r.get("water_source_river") or "").replace("、", ";").split(";")]
-        for i, q in enumerate(qs):
-            chain, seen = [q], {q}
-            while chain[-1] in nxt and nxt[chain[-1]] not in seen:
-                seen.add(nxt[chain[-1]])
-                chain.append(nxt[chain[-1]])
-            term = chain[-1]
-            lab = lambda x: label.get(x) or (names[i] if x == q and i < len(names) else x)
-            path = " → ".join(e(lab(x)) for x in chain[:-1]) if len(chain) > 1 else ""
-            groups.setdefault(term, []).append((path, r, lab(term)))
+
+        def lab(q):
+            return label.get(q) or (names[c["index"]] if q == chain[0] and c["index"] < len(names) else q)
+        sea = lab(chain[-1])
+        text = " → ".join(lab(q) for q in chain) if basin else f"{sea}から直接"
+        groups.setdefault(chain[-1], []).append((text, r, sea, basin))
+        if basin and basin in mouth:
+            basins[basin] = {"name": lab(basin), "sea": sea, "seaq": chain[-1],
+                             "at": [float(mouth[basin]["lat"]), float(mouth[basin]["lon"])]}
+        if r["id"] in fac:
+            fac[r["id"]]["ways"].append({"text": text, "sea": chain[-1], "basin": basin if basin in mouth else None})
     sec = []
     for term, items in sorted(groups.items(), key=lambda kv: (-len({x[1]["id"] for x in kv[1]}), kv[1][0][2])):
-        n = len({x[1]["id"] for x in items})
-        tl = items[0][2]
-        lis = "".join(
-            f'<li><a href="resource/{e(r["id"])}.html">{e(r["name_ja"])}</a>'
-            f'{"（" + path + " → " + e(tl) + "）" if path else "（" + e(tl) + "から直接）"}</li>'
-            for path, r, _ in sorted(items, key=lambda x: x[0]))
-        sec.append(f'<h2>{e(tl)}（{n}施設）</h2><ul>{lis}</ul>')
+        n, sea = len({x[1]["id"] for x in items}), items[0][2]
+        lis = "".join(f'<li><a href="resource/{e(r["id"])}.html">{e(r["name_ja"])}</a>（{e(text)}）</li>'
+                      for text, r, _, _ in sorted(items, key=lambda x: x[0]))
+        see = (f'<button type="button" class="see" data-kind="sea" data-key="{e(term)}" data-label="{e(sea)}へ注ぐ川から水を引く遺産">地図で見る</button>'
+               if any(x[3] in mouth for x in items) else "")
+        sec.append(f'<section><h2>{e(sea)}（{n}施設）{see}</h2><ul>{lis}</ul></section>')
+    shared = shared_basins(rows, flow)
+    top = shared[0] if shared else None
+    lead = (f'{"・".join(e(r["name_ja"]) for r in top[1])}の{len(top[1])}つの遺産は、同じ<b>{e(label[top[0]])}水系</b>の水を引いています。' if top else "")
+    btns = "".join(f'<button type="button" data-kind="basin" data-key="{e(q)}" aria-pressed="false" data-label="{e(label[q])}水系の水を引く遺産">'
+                   f'{e(label[q])}水系（{len(rs)}）</button>' for q, rs in shared)
+    n_linked = len({c["row"]["id"] for c in chains})
+    when = max((m["retrieved"] for m in mouths), default="")
+    data = {"facilities": list(fac.values()), "basins": basins,
+            "allText": f"全国：水源の川・湖がわかる{n_linked}施設と、その川が注ぐ{len(basins)}の河口。"}
+    data_json = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     rest = "、".join(f'<a href="resource/{e(r["id"])}.html">{e(r["name_ja"])}</a>' for r in no_qid)
     return f"""<!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>水系でみる｜世界かんがい施設遺産（日本）LOD</title><style>{PAGE_CSS}</style></head><body>
+<title>水系でみる｜世界かんがい施設遺産（日本）LOD</title>
+<meta name="description" content="日本の世界かんがい施設遺産が、どの川の水を引き、その川がどの海へ注ぐかを地図で見るページです。">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=">
+<style>{PAGE_CSS}
+{WATER_CSS}</style></head><body>
 <nav><a href="index.html">地図</a><a href="sparql.html">SPARQL</a><a href="quality.html">検証</a><a href="ontology.html">語彙</a><a href="en.html">English</a></nav>
 <h1>水系でみる世界かんがい施設遺産</h1>
-<p>遺産が水を引く川・湖を Wikidata の項目につなぎ、Wikidata の「河口・流出先」（P403）をたどって、どの本流を通ってどの海・湖へ注ぐかでまとめました。
-同じ海・本流にまとまる遺産は、同じ水系の水を分け合っています。<small>（川の流れのつながりは Wikidata（CC0）から {e(flow[0]["retrieved"]) if flow else ""} に写したもの。data/river_flow.csv。）</small></p>
-{"".join(sec)}
+<p class="lead">{lead}水源の川を海までたどると、離れた遺産どうしのつながりが見えてきます。</p>
+<div class="pick" role="group" aria-label="地図で見る水系"><button type="button" data-kind="all" aria-pressed="true">全国</button>{btns}</div>
+<div id="wmap" role="region" aria-label="遺産と河口の地図"></div>
+<p id="wsay" aria-live="polite"></p>
+<ul class="key"><li><i style="background:#b4531f"></i>遺産（代表地点）</li><li><i style="border:2.5px solid #0e5273"></i>水源の川の河口</li><li><i style="border:1px solid #777;transform:scale(.8)"></i>水源の川が Wikidata の項目につながっていない遺産</li></ul>
+<p><small>線は、遺産の代表地点と、水源の川が海へ出る河口を結んだ目安で、川の実際の流れではありません。流れのつながり（P403）は {e(flow[0]["retrieved"]) if flow else ""}、河口の座標（P625）は {e(when)} に Wikidata（CC0）から写しました（<a href="river_flow.csv">river_flow.csv</a>、<a href="river_mouth.csv">river_mouth.csv</a>）。</small></p>
+<h2>注ぐ海・湖ごとの一覧</h2>
+<p>同じ本流に合流する川から水を引く遺産は、同じ水系の水を分け合っています。同じ海にまとめた遺産でも、水系は違うことがあります。</p>
+<div class="seas">{"".join(sec)}</div>
 <h2>水源の川・湖が Wikidata の項目につながっていない施設（{len(no_qid)}施設）</h2>
 <p><small>湧水・地下水、小さな川など、Wikidata に項目が見つからなかったもの。</small><br>{rest}</p>
+<script type="application/json" id="wdata">{data_json}</script>
+<script src="vendor/leaflet/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="></script>
+<script>
+{WATER_JS}
+</script>
 </body></html>
 """
+
+
+def fill_index_numbers(docs, rows, flow):
+    """トップページ（docs/index.html）の文の中の件数を、いまのデータの数に合わせる（<span data-n="…"> の中だけを書き換える）。"""
+    p = docs / "index.html"
+    if not p.exists():
+        return
+    shared = {river_labels(flow)[q]: len(rs) for q, rs in shared_basins(rows, flow)}
+    nums = {"facilities": len(rows), "sources": len({u for r in rows for u in conv.split_urls(r.get("source_url"))}),
+            "tone": shared.get("利根川", 0)}
+    old = p.read_text(encoding="utf-8")
+    new = re.sub(r'(<span data-n="(\w+)">)\d*(</span>)', lambda m: f"{m[1]}{nums[m[2]]}{m[3]}", old)
+    if new != old:
+        p.write_text(new, encoding="utf-8")
 
 
 def quality_ttl(rows, base, terrain, addr, imgs, today):
@@ -718,6 +870,7 @@ def main(argv=None):
     ap.add_argument("--terrain", default=str(ROOT / "data" / "point_terrain.csv"))
     ap.add_argument("--addrlinks", default=str(ROOT / "data" / "address_links.csv"))
     ap.add_argument("--riverflow", default=str(ROOT / "data" / "river_flow.csv"))
+    ap.add_argument("--rivermouth", default=str(ROOT / "data" / "river_mouth.csv"))
     a = ap.parse_args(argv)
     base = a.base.rstrip("/") + "/"
     docs = Path(a.docs)
@@ -741,7 +894,8 @@ def main(argv=None):
     terrain = conv.load_optional_csv(a.terrain)
     addr = conv.load_optional_csv(a.addrlinks)
     flow = conv.load_rows(a.riverflow)
-    for src in [a.images, a.extlinks, a.terrain, a.addrlinks, a.riverflow, str(ROOT / "data" / "wikidata_labels.csv")]:
+    mouths = conv.load_rows(a.rivermouth)
+    for src in [a.images, a.extlinks, a.terrain, a.addrlinks, a.riverflow, a.rivermouth, str(ROOT / "data" / "wikidata_labels.csv")]:
         if Path(src).exists():
             shutil.copyfile(src, docs / Path(src).name)
     # 地図の部品（背景の切り替え・昔の航空写真の重ね合わせ）
@@ -774,7 +928,8 @@ def main(argv=None):
         (docs / "resource" / f"{r['id']}.jsonld").write_text(stable_jsonld(sub), encoding="utf-8")
     (docs / "ontology.html").write_text(ontology_page(base), encoding="utf-8")
     (docs / "en.html").write_text(english_page(rows, base, terrain, images), encoding="utf-8")
-    (docs / "watersystems.html").write_text(watersystem_page(rows, flow), encoding="utf-8")
+    (docs / "watersystems.html").write_text(watersystem_page(rows, flow, mouths), encoding="utf-8")
+    fill_index_numbers(docs, rows, flow)
     (docs / "quality.ttl").write_text(quality_ttl(rows, base, terrain, addr, images, a.modified), encoding="utf-8")
     (docs / "quality.html").write_text(quality_page(rows, base, terrain, addr, images, g, a.modified), encoding="utf-8")
     print(f"施設ページ {len(rows)} 件（HTML・Turtle・JSON-LD）、ontology.html、JSON-LD、CSV を {docs} に出力しました")
