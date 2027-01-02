@@ -140,10 +140,10 @@ def people_page(rows, base, people, builders, unknown, curriculum, page_css):
 <script type="application/ld+json">
 {ld}
 </script></head><body>
-<nav><a href="index.html">地図</a><a href="watersystems.html">水系</a><a href="sparql.html">SPARQL</a><a href="quality.html">検証</a><a href="ontology.html">語彙</a><a href="en.html">English</a></nav>
+<nav><a href="index.html">地図</a><a href="origins.html">始めた人と守る人</a><a href="watersystems.html">水系</a><a href="sparql.html">SPARQL</a><a href="quality.html">検証</a><a href="ontology.html">語彙</a><a href="en.html">English</a></nav>
 <h1>水をひいた人びと</h1>
 <p class="lead">{len(rows)}の遺産を、だれが造ったのか。1施設ずつ資料を読むと、{st['named']}施設で名前が見つかりました。藩主や武士だけでなく、村の名主、商人、農民、僧、外国の技術者もいます。計画した人、工事をした人、あとから直した人の{st['persons']}人{orgs}を、時代の順に並べました。</p>
-<p>いちばん多くの遺産に名前が出てくるのは<a href="#{e(top['person_id'])}">{e(top['name_ja'])}</a>（{e(top['position'])}）で、{st['top_n']}施設に関わっています。</p>
+<p>いちばん多くの遺産に名前が出てくるのは<a href="#{e(top['person_id'])}">{e(top['name_ja'])}</a>（{e(top['position'])}）で、{st['top_n']}施設に関わっています。藩や幕府が始めた用水を、いまは地元の人たちが守っています。<a href="origins.html">始めた人と守る人をくらべる</a></p>
 <div class="find"><label>都道府県 <select id="pref"><option value="">すべて</option>{opts}</select></label>
 <label>さがす <input id="pq" type="search" placeholder="名前・施設・市町村"></label></div>
 <p id="psay" aria-live="polite"></p>
