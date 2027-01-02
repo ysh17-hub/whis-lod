@@ -119,6 +119,10 @@ def counts(rows):
     for k in ("persons", "orgs", "links", "named", "unknown", "wikidata", "tradition", "top_n"):
         c["N_WHO_" + k.upper()] = st[k]
     c["WHO_TOP"] = st["top"]["name_ja"]
+    import origins_page
+    for k, v in origins_page.stats(*(csv_to_rdf.load_rows(str(ROOT / "data" / f"{n}.csv")) for n in ("origins", "caretakers"))).items():
+        if isinstance(v, int):
+            c["N_O_" + k.upper()] = v
     c["N_FARM"] = len(fl)
     c["N_FARM_PRICE"] = sum(1 for r in fl if r["median_price_yen_per_10a"])
     c["N_FARM_RICE"] = sum(1 for r in fl if r["rice_people_ratio"])
@@ -297,6 +301,8 @@ def cmd_build():
     d = ROOT / "data"
     problems = csv_to_rdf.validate(rows) + csv_to_rdf.validate_builders(
         rows, *(csv_to_rdf.load_rows(str(d / f"{n}.csv")) for n in ("people", "builders", "builders_unknown")))
+    import origins_page
+    problems += origins_page.validate(rows, *(csv_to_rdf.load_rows(str(d / f"{n}.csv")) for n in ("people", "origins", "caretakers")))
     if problems:
         print("データに問題があります（直してから、もう一度 build してください）：")
         for p in problems:

@@ -8,8 +8,9 @@ abstract: >-
   against official sources, and every record carries its source URLs. The dataset provides persistent URIs
   (w3id.org), Turtle, JSON-LD, N-Triples, GeoJSON and CSV, SHACL shapes, and links to Wikidata, AGROVOC,
   the Japanese address LOD, the e-Stat statistical LOD, the Japanese Course of Study LOD and the Farmland
-  Price LOD Japan. It also records who planned, designed, built, commissioned or rebuilt each structure.
-  日本の世界かんがい施設遺産60施設を、公的資料で1施設ずつ確かめ、だれが造ったかも含めて出典付きでまとめた Linked Open Data です。
+  Price LOD Japan. It also records who planned, designed, built, commissioned or rebuilt each structure, who
+  first initiated it, and who looks after it today.
+  日本の世界かんがい施設遺産60施設を、公的資料で1施設ずつ確かめ、だれが始め、だれが造り、いまだれが守っているかも含めて出典付きでまとめた Linked Open Data です。
 authors:
   - name: "abe"
 license: CC-BY-4.0
