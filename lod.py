@@ -314,7 +314,7 @@ def cmd_build():
     c = counts(rows)
     doi = (cfg.get("doi") or "").strip()
     values = dict(c, BASE=base_url(cfg), SHACL=("合格" if conforms else "未実施"), REPO_URL=repo_url(cfg), CREATOR=cfg["creator"], TODAY=today,
-                  YEAR=today[:4],
+                  YEAR=("2026" if today[:4] == "2026" else f"2026-{today[:4]}"),
                   DOI_LINE=(f"- 長期保存：Zenodo（DOI：[{doi}](https://doi.org/{doi})）\n" if doi else ""),
                   DOI_CITE=(f"Zenodo にも保存しています（DOI：https://doi.org/{doi} ）。" if doi else ""),
                   CREATOR_LINE=cfg["creator"] + (f"（{cfg['affiliation']}）" if cfg.get("affiliation") else ""))
