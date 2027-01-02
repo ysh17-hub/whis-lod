@@ -35,7 +35,7 @@ WHENS = {
 }
 CHECKED = {
     "本文": "引用が出典の本文にあることを、プログラムで確かめた",
-    "画像": "文字が画像になっている資料か、プログラムでは取れない資料なので、目で読んだ",
+    "画像": "文字が画像になっている資料か、プログラムでは取れない資料。生成AIが読み取り、文字認識などで確かめ直した",
     "消失": "公開元から消えた資料",
 }
 REWORK = re.compile("築き直し|改修|付け替え|まとめる")     # はじめて造った工事ではないもの
@@ -226,8 +226,8 @@ def add_to_graph(g, base, facts):
         (W.valueTime, "いつの値か（SKOS の概念。いま、造ったころ、昔、計画）", "when the figure applies (SKOS concept)"),
         (W.valuePart, "施設のどの部分の値か（空なら全体）", "which part of the structure the figure is about"),
         (W.quotation, "出典の文の短い抜き書き", "short quotation from the source"),
-        (W.checkedBy, "確かめ方（本文＝引用が出典の本文にあることをプログラムで確かめた、画像＝目で読んだ、消失＝公開元から消えた資料）",
-         "how the quotation was checked: by program, by eye, or source no longer online"),
+        (W.checkedBy, "確かめ方（本文＝引用が出典の本文にあることをプログラムで確かめた、画像＝生成AIが画像などから読み取り、文字認識などで確かめ直した、消失＝公開元から消えた資料）",
+         "how the quotation was checked: matched by program, read from an image by AI and re-checked with OCR or a second reading, or source no longer online"),
         (W.checkedOn, "確かめた日", "date checked"),
     ]:
         g.add((prop, RDF.type, RDF.Property))
@@ -277,7 +277,7 @@ def facility_html(r, facts):
     trs = ""
     for f in fs:
         sub = "、".join(x for x in [f["part_ja"], f["when_ja"]] if x)
-        how = "" if f["checked"] == "本文" else f"　<small>（{'画像などを目で読んだ' if f['checked'] == '画像' else '公開元から消えた資料'}）</small>"
+        how = "" if f["checked"] == "本文" else f"　<small>（{'画像などから読み取り' if f['checked'] == '画像' else '公開元から消えた資料'}）</small>"
         trs += (f'<tr id="fact-{e(f["no"])}"><th>{e(f["kind"])}' + (f'<br><small>{e(sub)}</small>' if sub else "") + '</th>'
                 f'<td><b>{e(show(f))}</b>　「{e(f["quote_ja"])}」{how}<br><small>{src(f)}</small></td></tr>')
     return (f'<h2>資料に書かれた数字</h2><table>{trs}</table>'
@@ -397,7 +397,7 @@ def page(rows, facts, page_css):
 <div class="wide"><table><tr><th>施設</th><th>何の数字か</th><th>資料の数字</th></tr>{cf}</table></div>
 <h2>数字の集め方</h2>
 <p>国や自治体などの資料{len(st['fact_sources'])}件から、{st['facts_fac']}施設の{st['facts']}の数字を集めました。1つの数字ごとに、資料の言葉の短い抜き書きと出典をつけています。</p>
-<p>そのうち{st['fact_text']}は、抜き書きが出典の本文にあることをプログラムで確かめました（<a href="https://github.com/ysh17-hub/whis-lod/blob/main/scripts/check_facts.py">check_facts.py</a>。だれでも同じ確かめ方ができます）。{st['fact_image']}は、文字が画像になっているなどの理由で、目で読んだものです。{st['fact_lost']}は、公開元から消えた資料の数字です。資料の読み取りと下書きには生成AI（Claude）を使いました。</p>
+<p>そのうち{st['fact_text']}は、抜き書きが出典の本文にあることをプログラムで確かめました（<a href="https://github.com/ysh17-hub/whis-lod/blob/main/scripts/check_facts.py">check_facts.py</a>。だれでも同じ確かめ方ができます）。{st['fact_image']}は、文字が画像になっているなどの理由で、この方法では確かめられません。生成AI（Claude）が読み取ったあと、文字認識（OCR）などでもう一度確かめました。{st['fact_lost']}は、公開元から消えた資料の数字です。ほかの数字も、資料の読み取りと下書きには生成AIを使っています。</p>
 <div class="wide"><table><tr><th>数字の種類</th><th>数字の数</th><th>施設の数</th><th>説明</th></tr>{kinds}</table></div>
 <h2>データ</h2>
 <p><a href="facts.csv">facts.csv</a>。RDF では、施設のURIから <code>whis:sourcedValue</code> でたどれます（<a href="whis_japan.ttl">Turtle</a>、<a href="ontology.html#valueKindScheme">語彙</a>）。単位は <a href="https://qudt.org/">QUDT</a> の URI です。<a href="sparql.html">SPARQL の画面</a>の例からも、工期の表を出せます。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
