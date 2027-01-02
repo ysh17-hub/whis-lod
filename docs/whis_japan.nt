@@ -305,7 +305,7 @@
 <https://w3id.org/whis-lod/dataset#build> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Activity> .
 <https://w3id.org/whis-lod/dataset#build> <http://www.w3.org/2000/01/rdf-schema#label> "CSV から RDF・サイトを作り、SHACL でチェックする処理（lod.py build）"@ja .
 <https://w3id.org/whis-lod/dataset#build> <http://www.w3.org/ns/prov#endedAtTime> "2027-01-02"^^<http://www.w3.org/2001/XMLSchema#date> .
-<https://w3id.org/whis-lod/dataset#build> <http://www.w3.org/ns/prov#used> <https://github.com/ysh17-hub/whis-lod/commit/42a36892a5226673b5edfe79deafc6dd265696ab> .
+<https://w3id.org/whis-lod/dataset#build> <http://www.w3.org/ns/prov#used> <https://github.com/ysh17-hub/whis-lod/commit/dce11088b6e40185d342710e6253120759ab913a> .
 <https://w3id.org/whis-lod/dataset#build> <http://www.w3.org/ns/prov#used> <https://github.com/ysh17-hub/whis-lod> .
 <https://w3id.org/whis-lod/dataset> <http://purl.org/dc/terms/creator> "abe" .
 <https://w3id.org/whis-lod/dataset> <http://purl.org/dc/terms/identifier> "https://doi.org/10.5281/zenodo.24633762" .
