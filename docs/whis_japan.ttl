@@ -3563,7 +3563,7 @@ wd:Q999162 rdfs:label "大阪湾"@ja .
     rdfs:label "CSV から RDF・サイトを作り、SHACL でチェックする処理（lod.py build）"@ja ;
     prov:endedAtTime "2027-01-02"^^xsd:date ;
     prov:used <https://github.com/ysh17-hub/whis-lod>,
-        <https://github.com/ysh17-hub/whis-lod/commit/5564c153c1ca16deaa0e691457bcccf7c425f88e> .
+        <https://github.com/ysh17-hub/whis-lod/commit/7800dacb871757d14ff1f8ceb8b4cc0aaeee64db> .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-001#care> a prov:Activity ;
     rdfs:label "稲生川のいまの管理"@ja ;
