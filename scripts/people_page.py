@@ -156,7 +156,7 @@ def people_page(rows, base, people, builders, unknown, curriculum, page_css):
 <ul>{school}</ul>
 <p>上の「都道府県」で地元を選ぶと、その都道府県の先人だけが残ります。このページのURLの最後に <code>?pref=熊本県</code> のように付けると、選んだ状態で開けます。</p>
 <h2 id="how">調べ方とデータ</h2>
-<p>農林水産省の施設概要と、国・県・市町村などの資料を読み、造ることに関わったと書かれている人だけを載せました。「したこと」は、資料の文を写さず、短くまとめ直した文です。読み取りと下書きには生成AI（Claude）を使い、人名・年・数字が資料の本文にあることをプログラムで照合しました。資料が「といわれる」などと書いていることには「言い伝え」と付けました（{st['tradition']}件）。生没年は、資料に書かれているときだけ載せています。Wikidata とは、名前に加えて、立場や生没年、関わった施設が合う{st['wikidata']}人だけをつなぎました。</p>
+<p>農林水産省の施設概要と、国・県・市町村などの資料を読み、造ることに関わったと書かれている人だけを載せました。「したこと」は、資料の文を写さず、短くまとめ直した文です。人名・年・数字が資料の本文にあることをプログラムで照合しました。資料が「といわれる」などと書いていることには「言い伝え」と付けました（{st['tradition']}件）。生没年は、資料に書かれているときだけ載せています。Wikidata とは、名前に加えて、立場や生没年、関わった施設が合う{st['wikidata']}人だけをつなぎました。</p>
 <p>データ：<a href="people.ttl">Turtle</a>、<a href="people.csv">people.csv</a>（人物）、<a href="builders.csv">builders.csv</a>（施設との関わり、{st['links']}件）、<a href="builders_unknown.csv">builders_unknown.csv</a>（名前が見つからなかった施設）。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
 <script>
 {PEOPLE_JS}
