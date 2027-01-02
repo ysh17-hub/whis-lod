@@ -23,10 +23,10 @@ th{background:#f6f6f6}
 </style>
 </head>
 <body>
-<nav><a href="index.html">地図</a><a href="ontology.html">語彙</a><a href="whis_japan.ttl">Turtle</a><a href="shapes.ttl">SHACL</a><a href="https://github.com/ysh17-hub/whis-lod">GitHub</a></nav>
+<nav><a href="index.html">地図</a><a href="people.html">造った人</a><a href="ontology.html">語彙</a><a href="whis_japan.ttl">Turtle</a><a href="shapes.ttl">SHACL</a><a href="https://github.com/ysh17-hub/whis-lod">GitHub</a></nav>
 <h1>SPARQLで調べる</h1>
 <p>このページの中で、データ全体（<a href="whis_japan.ttl">whis_japan.ttl</a>）を読み込んで SPARQL を実行します。サーバーは使わず、ブラウザの中だけで動きます（<a href="https://github.com/oxigraph/oxigraph">Oxigraph</a> の WebAssembly 版を使用）。<br>
-下の「Wikidata と組み合わせる」では、このデータから取り出した Wikidata の項目を使って、Wikidata の公開 SPARQL サービスに問い合わせます。</p>
+下の「ほかの LOD と組み合わせる」では、このデータから取り出した項目を使って、Wikidata と<a href="https://lod.furrow.land/">農地取引価格LOD</a> の公開 SPARQL サービスに問い合わせます。</p>
 <p id="status">データを読み込んでいます…</p>
 
 <h2>このデータに問い合わせる</h2>
@@ -37,17 +37,17 @@ th{background:#f6f6f6}
   <div id="result"></div>
 </div>
 
-<h2>Wikidata と組み合わせる</h2>
+<h2>ほかの LOD と組み合わせる（Wikidata、農地取引価格LOD）</h2>
 <div class="box">
   <label>例：<select id="wdExamples"></select></label>
   <p class="muted" id="wdDesc"></p>
-  <button id="wdRun">Wikidata に問い合わせる</button>
+  <button id="wdRun">問い合わせる</button>
   <a id="wdOpen" target="_blank" rel="noopener">Wikidata Query Service で開く</a>
   <span class="muted" id="wdCount"></span>
   <div id="wdResult"></div>
 </div>
 
-<p class="muted">データ：CC BY 4.0。Wikidata のデータは CC0。Oxigraph は MIT または Apache-2.0 ライセンスです。</p>
+<p class="muted">データ：CC BY 4.0。Wikidata のデータは CC0。農地取引価格LOD は CC BY 4.0（Furrow。もとの資料は国土交通省「不動産取引価格情報」、農林水産省「作物統計調査」「食料需給表」、総務省統計局「令和7年国勢調査」）。Oxigraph は MIT または Apache-2.0 ライセンスです。</p>
 
 <script src="site_base.js"></script>
 <script type="module">
@@ -63,10 +63,29 @@ PREFIX wgs84: <http://www.w3.org/2003/01/geo/wgs84_pos#>
 PREFIX geo: <http://www.opengis.net/ont/geosparql#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
 PREFIX wdt: <http://www.wikidata.org/prop/direct/>
 `;
 
 const EXAMPLES = [
+  ["造った人と、したこと（時代や役割、出典つき）", `SELECT ?施設 ?人 ?役割 ?いつ ?したこと ?確かさ ?出典 WHERE {
+  ?s a whis:HeritageIrrigationStructure ; schema:name ?施設 ; prov:qualifiedAttribution ?a .
+  ?a prov:agent/schema:name ?人 ; prov:hadRole/skos:prefLabel ?役割 ;
+     whis:contribution ?したこと ; whis:certainty ?確かさ ; dcterms:source ?出典 .
+  OPTIONAL { ?a whis:contributionPeriod ?いつ }
+  FILTER(LANG(?施設) = "ja" && LANG(?役割) = "ja")
+} ORDER BY ?s ?a`],
+  ["2つ以上の遺産に関わった人", `SELECT ?人 (COUNT(DISTINCT ?s) AS ?施設の数) (GROUP_CONCAT(DISTINCT ?施設; separator="、") AS ?関わった施設) WHERE {
+  ?s whis:contributor ?p ; schema:name ?施設 .
+  ?p schema:name ?人 .
+  FILTER(LANG(?施設) = "ja")
+} GROUP BY ?p ?人 HAVING (COUNT(DISTINCT ?s) > 1) ORDER BY DESC(?施設の数)`],
+  ["地元の先人をさがす（都道府県の名前を変えて使う）", `SELECT ?人 ?立場 ?施設 ?したこと WHERE {
+  ?s schema:addressRegion ?県 ; schema:name ?施設 ; prov:qualifiedAttribution ?a .
+  ?a prov:agent ?p ; whis:contribution ?したこと .
+  ?p schema:name ?人 . OPTIONAL { ?p schema:description ?立場 }
+  FILTER(CONTAINS(STR(?県), "熊本県") && LANG(?施設) = "ja")
+}`],
   ["都道府県ごとの件数", `SELECT ?都道府県 (COUNT(?s) AS ?件数) WHERE {
   ?s a whis:HeritageIrrigationStructure ; schema:addressRegion ?都道府県 .
 } GROUP BY ?都道府県 ORDER BY DESC(?件数)`],
@@ -139,6 +158,36 @@ const EXAMPLES = [
 ];
 
 const WD_EXAMPLES = [
+  {
+    title: "造った人の生年・没年・肖像・ウィキペディアの記事（Wikidata）",
+    desc: "このデータで Wikidata とつないだ人物について、Wikidata にある生年・没年・画像（P18）と、日本語版ウィキペディアの記事を取り出します。",
+    local: `SELECT DISTINCT ?q WHERE { ?s whis:contributor ?p . ?p owl:sameAs ?q }`,
+    wd: (values) => `SELECT ?人 ?人Label (SAMPLE(YEAR(?b)) AS ?生年) (SAMPLE(YEAR(?d)) AS ?没年) (SAMPLE(?p) AS ?画像) (SAMPLE(?a) AS ?記事) WHERE {
+  VALUES ?人 { ${values} }
+  OPTIONAL { ?人 wdt:P569 ?b }
+  OPTIONAL { ?人 wdt:P570 ?d }
+  OPTIONAL { ?人 wdt:P18 ?p }
+  OPTIONAL { ?a schema:about ?人 ; schema:isPartOf <https://ja.wikipedia.org/> }
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "ja,en". }
+} GROUP BY ?人 ?人Label ORDER BY ?生年`
+  },
+  {
+    title: "遺産がある市区町村の農地の値段と、とれる米（農地取引価格LOD）",
+    desc: "代表地点がある市区町村について、農地の取引価格の中央値（10アールあたり円、2021年〜2026年6月）と、2025年にとれた米が人口の何倍の人の1年分にあたるかを取り出します。市区町村全体の値で、施設が水を送る農地だけの値ではありません。",
+    endpoint: "https://lod.furrow.land/sparql",
+    local: `SELECT ?q ?n WHERE { ?s whis:farmlandArea ?q ; schema:name ?n . FILTER(LANG(?n) = "ja") } ORDER BY ?s`,
+    value: (m) => `(<${m.get("q").value}> "${m.get("n").value}")`,
+    wd: (values) => `PREFIX n: <https://lod.furrow.land/ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dim: <http://purl.org/linked-data/sdmx/2009/dimension#>
+SELECT ?施設 ?市区町村 ?農地の価格 ?取引件数 ?米は人口の何倍分か ?area WHERE {
+  VALUES (?area ?施設) { ${values} }
+  ?area rdfs:label ?市区町村 . FILTER(LANG(?市区町村) = "ja")
+  OPTIONAL { ?p a n:PriceObservation ; n:area ?area ; dim:refPeriod <https://lod.furrow.land/code#p2021-2026Q2> ;
+                n:medianPrice ?農地の価格 ; n:transactionCount ?取引件数 . }
+  OPTIONAL { ?s a n:SupplyObservation ; n:area ?area ; n:supplyRatio ?米は人口の何倍分か . }
+} ORDER BY DESC(?米は人口の何倍分か)`
+  },
   {
     title: "水源の川はどこへ流れていくか（Wikidata の「河口」P403 を4段までたどる）",
     desc: "このデータで水源につないだ川・湖について、Wikidata の「河口・流出先」（P403）を順にたどり、どの本流・海へ注ぐかを見ます。同じ水系の遺産がわかります。",
@@ -227,7 +276,7 @@ function runLocal() {
 function wdQueryFor(i) {
   const ex = WD_EXAMPLES[i];
   const res = store.query(PREFIX + ex.local);
-  const values = res.map((m) => "wd:" + m.get("q").value.split("/").pop()).join(" ");
+  const values = res.map(ex.value || ((m) => "wd:" + m.get("q").value.split("/").pop())).join(" ");
   return ex.wd(values);
 }
 
@@ -236,21 +285,25 @@ async function runWikidata() {
   const q = wdQueryFor(i);
   $("wdResult").innerHTML = '<p class="muted">問い合わせ中…</p>';
   try {
-    const r = await fetch("https://query.wikidata.org/sparql?format=json&query=" + encodeURIComponent(q),
-      { headers: { Accept: "application/sparql-results+json" } });
+    const headers = { Accept: "application/sparql-results+json" };
+    const r = WD_EXAMPLES[i].endpoint
+      ? await fetch(WD_EXAMPLES[i].endpoint, { method: "POST", headers, body: new URLSearchParams({ query: q }) })
+      : await fetch("https://query.wikidata.org/sparql?format=json&query=" + encodeURIComponent(q), { headers });
+    if (!r.ok) throw new Error(`相手のサービスの応答：${r.status}`);
     const j = await r.json();
     const vars = j.head.vars;
     const rows = j.results.bindings.map((b) => Object.fromEntries(vars.map((v) => [v, b[v] ? { value: b[v].value, termType: b[v].type === "uri" ? "NamedNode" : "Literal" } : null])));
     $("wdCount").textContent = `${rows.length} 件`;
     renderTable($("wdResult"), vars, rows);
   } catch (e) {
-    $("wdResult").innerHTML = `<p class="err">Wikidata に問い合わせできませんでした：${esc(e.message || e)}<br>「Wikidata Query Service で開く」からも実行できます。</p>`;
+    $("wdResult").innerHTML = `<p class="err">問い合わせできませんでした：${esc(e.message || e)}<br>少し待ってから、もう一度実行してください。${WD_EXAMPLES[i].endpoint ? "" : "「Wikidata Query Service で開く」からも実行できます。"}</p>`;
   }
 }
 
 function updateWdLink() {
   const i = +$("wdExamples").value;
   $("wdDesc").textContent = WD_EXAMPLES[i].desc;
+  $("wdOpen").hidden = !!WD_EXAMPLES[i].endpoint;
   $("wdOpen").href = "https://query.wikidata.org/#" + encodeURIComponent(wdQueryFor(i));
 }
 

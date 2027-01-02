@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>世界かんがい施設遺産（日本）｜地図と Linked Open Data</title>
-<meta name="description" content="日本の世界かんがい施設遺産（2014〜2026年登録・60施設）を、出典付きの Linked Open Data（RDF / JSON-LD / GeoJSON / CSV）として公開した地図です。">
+<meta name="description" content="日本の世界かんがい施設遺産（2014〜2026年登録・60施設）を、だれが、いつ、どの川の水を引いて造ったか。出典付きの地図と Linked Open Data（RDF / JSON-LD / GeoJSON / CSV）で公開しています。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="世界かんがい施設遺産（日本）｜地図と Linked Open Data">
 <meta property="og:description" content="日本の田畑を支えてきた用水路・ため池・堰などの世界かんがい施設遺産を、出典つきの地図とデータで。">
@@ -21,7 +21,7 @@
  "@type": "Dataset",
  "name": "世界かんがい施設遺産（日本）Linked Open Data",
  "alternateName": "World Heritage Irrigation Structures in Japan as Linked Open Data",
- "description": "国際かんがい排水委員会（ICID）が2014〜2026年に登録した日本の世界かんがい施設遺産60施設を、すべての行に出典URLをつけた Linked Open Data（RDF/Turtle・JSON-LD・GeoJSON・CSV）として公開したデータセットです。代表地点の座標と標高、Wikidata・AGROVOC とのつながり、写真（Wikimedia Commons）を含みます。",
+ "description": "国際かんがい排水委員会（ICID）が2014〜2026年に登録した日本の世界かんがい施設遺産60施設を、すべての行に出典URLをつけた Linked Open Data（RDF/Turtle・JSON-LD・GeoJSON・CSV）として公開したデータセットです。造った人とその役割、代表地点の座標と標高、Wikidata・AGROVOC・学習指導要領LOD・農地取引価格LOD とのつながり、写真（Wikimedia Commons）を含みます。",
  "url": "https://ysh17-hub.github.io/whis-lod/",
  "sameAs": "https://github.com/ysh17-hub/whis-lod",
  "license": "https://creativecommons.org/licenses/by/4.0/",
@@ -40,6 +40,7 @@
   "ICID",
   "かんがい",
   "農業水利",
+  "郷土の先人",
   "Linked Open Data",
   "Wikidata",
   "AGROVOC"
@@ -100,6 +101,17 @@
   #hero figure { margin: 0; display: flex; flex-direction: column; min-height: 470px; }
   #hero img { flex: 1 1 0; min-height: 0; width: 100%; object-fit: cover; object-position: 50% 70%; display: block; }
   #hero figcaption { font-size: 12px; line-height: 1.6; padding: 7px 14px; color: var(--usui); }
+  /* だれが造ったか */
+  #who { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px clamp(28px, 4vw, 64px); padding: 48px clamp(16px, 3vw, 44px) 44px; border-bottom: 1px solid var(--line); }
+  #who h2, #who h3 { font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", "Noto Serif JP", serif; font-weight: 600; margin: 0; }
+  #who h2 { font-size: clamp(23px, 2.2vw, 33px); line-height: 1.5; margin-bottom: 14px; }
+  #who h3 { font-size: 21px; line-height: 1.4; }
+  #who p { font-size: 15px; line-height: 1.95; margin: 0 0 12px; max-width: 38em; }
+  #who .one { display: grid; grid-template-columns: 9em minmax(0, 1fr); gap: 2px 20px; padding: 0 0 16px; }
+  #who .one + .one { border-top: 1px solid var(--line); padding-top: 16px; }
+  #who .one p { margin: 0; line-height: 1.85; }
+  #who a { color: var(--mizu); text-underline-offset: 3px; }
+  #who a.btn { color: #fff; }
   /* 使い方 */
   #uses { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 36px clamp(28px, 4vw, 64px); padding: 44px clamp(16px, 3vw, 44px) 48px; }
   #uses h2 { font-size: 19px; margin: 0 0 6px; }
@@ -150,7 +162,9 @@
   footer a { margin-right: 10px; }
   @media (max-width: 800px) { .pimg { width: 200px; height: 110px; } }
   @media (max-width: 800px) {
-    #hero, #uses { grid-template-columns: minmax(0, 1fr); }
+    #hero, #who, #uses { grid-template-columns: minmax(0, 1fr); }
+    #who { padding-top: 32px; }
+    #who .one { grid-template-columns: minmax(0, 1fr); }
     #hero figure { order: -1; min-height: 0; }
     #hero img { flex: none; height: auto; aspect-ratio: 3 / 2; }
     #hero .say { padding-top: 22px; }
@@ -163,19 +177,32 @@
 </style>
 </head>
 <body>
-<nav id="top" aria-label="このサイトのページ"><b>世界かんがい施設遺産（日本）</b><a href="#app">地図</a><a href="watersystems.html">水系でみる</a><a href="sparql.html">SPARQLで調べる</a><a href="quality.html">検証レポート</a><a href="ontology.html">語彙</a><a href="en.html" lang="en">English</a><a href="https://github.com/ysh17-hub/whis-lod">GitHub</a></nav>
+<nav id="top" aria-label="このサイトのページ"><b>世界かんがい施設遺産（日本）</b><a href="#app">地図</a><a href="people.html">造った人</a><a href="watersystems.html">水系でみる</a><a href="sparql.html">SPARQLで調べる</a><a href="quality.html">検証レポート</a><a href="ontology.html">語彙</a><a href="en.html" lang="en">English</a><a href="https://github.com/ysh17-hub/whis-lod">GitHub</a></nav>
 <main>
 <section id="hero">
   <div class="say">
     <h1><span class="l">日本の田畑を支えてきた、</span><span class="l"><span data-n="facilities">60</span>の水の遺産</span></h1>
     <p>用水路、ため池、堰など、建設から100年以上たつ歴史的なかんがい施設を、国際かんがい排水委員会（ICID）が認定したものが「世界かんがい施設遺産」です。日本の施設は世界で最も多く、2025年10月の時点で200施設のうち56施設でした（<a href="https://www.maff.go.jp/kanto/syo_an/seikatsu/tenji/attach/pdf/tokubetutennji7-10.pdf">関東農政局の資料</a>）。</p>
-    <p>ところが農林水産省の<a href="https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-8.pdf">手引き</a>には「世間一般からの認知度は低く」とあります。そこで、国や自治体などの資料<span data-n="sources">141</span>件を1施設ずつ読み、場所、年代、水源を、出典つきの地図とデータにしました。</p>
+    <p>ところが農林水産省の<a href="https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-8.pdf">手引き</a>には「世間一般からの認知度は低く」とあります。そこで、国や自治体などの資料<span data-n="sources">170</span>件を1施設ずつ読み、場所、年代、水源、そして造った人を、出典つきの地図とデータにしました。</p>
     <p class="go"><a class="btn" href="#app">地図でさがす</a><a href="#data">データを使う</a></p>
   </div>
   <figure>
     <img src="img/tsujunkyo.jpg" width="1600" height="1064" alt="石造りのアーチ橋、通潤橋。手前の田の水面に橋が映っている。">
-    <figcaption>通潤橋（熊本県山都町）。170haの農地を潤す、<a href="resource/WHIS-JP-009.html">通潤用水</a>の水路橋。写真：masamic（2007年）／<a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a>／<a href="https://commons.wikimedia.org/wiki/File:Tsujyunkyo.jpg">Wikimedia Commons</a>（縮小して掲載）</figcaption>
+    <figcaption>通潤橋（熊本県山都町）。170haの農地を潤す、<a href="resource/WHIS-JP-009.html">通潤用水</a>の水路橋。江戸時代の終わりに、惣庄屋の<a href="people.html#WHIS-P-014">布田保之助</a>が架けた。写真：masamic（2007年）／<a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a>／<a href="https://commons.wikimedia.org/wiki/File:Tsujyunkyo.jpg">Wikimedia Commons</a>（縮小して掲載）</figcaption>
   </figure>
+</section>
+<section id="who" aria-labelledby="whoh">
+  <div>
+    <h2 id="whoh">だれが、この水を引いたのか</h2>
+    <p>資料を1施設ずつ読むと、<span data-n="facilities">60</span>施設のうち<span data-n="named">49</span>施設で、造った人の名前が見つかりました。藩主や武士だけでなく、村の名主、商人、農民もいます。</p>
+    <p>計画した人、工事をした人、あとから直した人。<span data-n="persons">73</span>人と<span data-n="orgs">1</span>つの藩を、時代の順に並べました。都道府県で選べるので、地元の先人をさがせます。</p>
+    <p style="margin-top:20px"><a class="btn" href="people.html">水をひいた人びとを見る</a></p>
+  </div>
+  <div>
+    <div class="one"><h3><a href="people.html#WHIS-P-017">下鳥冨次郎</a></h3><p>祖父、父に続く3代目として、用水を掘り継いだ。自分の田畑を売って工事の費用にあて、完成させた。（<a href="resource/WHIS-JP-010.html">上江用水路</a>、新潟県）</p></div>
+    <div class="one"><h3><a href="people.html#WHIS-P-073">中条右近太夫</a></h3><p>嶺田の農民。用水の計画が聞き入れられず、幕府に直接訴えた。用水は造られることになったが、直訴の罪で処刑された。（<a href="resource/WHIS-JP-058.html">小笠地域かんがい用水群</a>、静岡県）</p></div>
+    <div class="one"><h3><a href="people.html#WHIS-P-033">都築弥厚</a></h3><p>反対にあいながら5年かけて台地を測量し、幕府に願い出た。実現を見ずに亡くなり、その志を<a href="people.html#WHIS-P-034">岡本兵松</a>と<a href="people.html#WHIS-P-035">伊豫田与八郎</a>が継いだ。（<a href="resource/WHIS-JP-023.html">明治用水</a>、愛知県）</p></div>
+  </div>
 </section>
 <section id="uses" aria-label="使い方">
   <div>
@@ -189,9 +216,10 @@
     <p><a href="resource/WHIS-JP-006.html">狭山池</a>（大阪府大阪狭山市）。農林水産省の資料には「1,400年前に築造」とあります。すべての施設で、昔の空中写真を今の地図に重ねられます。<br><small>出典：<a href="https://maps.gsi.go.jp/development/ichiran.html">国土地理院（地理院タイル）</a>の年代別の写真と全国最新写真</small></p>
   </div>
   <div class="ways">
-    <div><h2>近くの遺産をさがす</h2><p>名前、市町村、水源の川でさがせます。現在地から近い順に並べることもできます。</p><p><a href="#app">地図を開く</a></p></div>
+    <div><h2>近くの遺産をさがす</h2><p>名前、市町村、水源の川、造った人でさがせます。現在地から近い順に並べることもできます。</p><p><a href="#app">地図を開く</a></p></div>
     <div><h2>水のつながりをたどる</h2><p>見沼代用水や葛西用水など<span data-n="tone">5</span>つの遺産は、同じ利根川水系の水を引いています。水源の川がどの海へ注ぐかを、全国の地図でたどれます。</p><p><a href="watersystems.html?basin=Q177452">利根川水系の遺産を見る</a></p></div>
-    <div id="data"><h2>データとして使う</h2><p>全施設のデータは、出典つきで自由に使えます（<a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a>）。Wikidata や、国勢調査などを載せた統計LODとつながっているので、ほかのデータと組み合わせられます。</p>
+    <div id="data"><h2>データとして使う</h2><p>全施設のデータは、出典つきで自由に使えます（<a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a>）。Wikidata、国勢調査などを載せた統計LOD、市区町村ごとの農地の値段を載せた<a href="https://lod.furrow.land/">農地取引価格LOD</a>とつながっているので、ほかのデータと組み合わせられます。</p>
+      <p id="build"><small>データの作り方は <a href="https://github.com/ysh17-hub/whis-lod#readme">README</a> に、確かめた結果は<a href="quality.html">検証レポート</a>に書いています。</small></p>
       <p class="files"><a href="whis_japan.csv">CSV</a><a href="whis_japan.geojson">GeoJSON</a><a href="whis_japan.ttl">Turtle</a><a href="whis_japan.jsonld">JSON-LD</a><a href="sparql.html">SPARQLで調べる</a></p></div>
   </div>
 </section>
@@ -204,7 +232,7 @@
       <label>登録年 <input id="year" type="range" min="2014" max="2026" value="2026" step="1"> <b id="yearLabel">2026</b> 年まで</label>
       <label><input id="play" type="checkbox"> 2014年から順に再生</label>
       <label>水源 <select id="river"><option value="">すべて</option></select></label>
-      <label>さがす <input id="q" type="search" placeholder="名前・市町村・川" style="width:9em"></label>
+      <label>さがす <input id="q" type="search" placeholder="名前・市町村・川・造った人" style="width:13em;max-width:100%"></label>
       <button id="near" type="button" title="位置情報はこのブラウザの中だけで使い、どこにも送りません">現在地から近い順</button>
       <span id="count" class="muted"></span>
       <span id="msg"></span>
@@ -259,7 +287,7 @@
     const h = Math.sin(dLat / 2) ** 2 + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin(dLon / 2) ** 2;
     return 2 * R * Math.asin(Math.sqrt(h));
   }
-  let ROWS = [], IMGS = {}, sortKey = 'registered_year', sortAsc = true, timer = null;
+  let ROWS = [], IMGS = {}, WHO = {}, sortKey = 'registered_year', sortAsc = true, timer = null;
 
   function escapeHtml(s) {
     return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -311,6 +339,7 @@
         : (p.built_period ? `<br>建設: ${escapeHtml(p.built_period)}` : '')) +
       (p.facility_type ? `<br>種類: ${escapeHtml(p.facility_type)}` : '') +
       (p.water_source_river ? `<br>水源: ${escapeHtml(p.water_source_river)}` : '') +
+      (WHO[p.id] ? `<br>造った人: ${WHO[p.id].slice(0, 3).map(b => `<a href="people.html#${escapeHtml(b.person_id)}">${escapeHtml(b.person_name)}</a>`).join('、')}${WHO[p.id].length > 3 ? ' ほか' : ''}` : '') +
       (p.managing_org ? `<br>管理: ${escapeHtml(p.managing_org)}` : '') +
       (p.irrigated_area_ha ? `<br>かんがい面積: 約${escapeHtml(p.irrigated_area_ha)}ha` : '') +
       `<br>Wikidata: ${wd}` + (parts ? `<br>構成施設: ${parts}` : '') + `<br><a href="resource/${escapeHtml(p.id)}.html">詳しく（出典つき）</a>` +
@@ -324,7 +353,7 @@
     document.getElementById('yearLabel').textContent = y;
     layer.clearLayers();
     const q = document.getElementById('q').value.trim().toLowerCase();
-    const hit = r => !q || [r.name_ja, r.name_en, r.prefecture, r.municipality, r.point_address, r.water_source_river, r.representative_point]
+    const hit = r => !q || [r.name_ja, r.name_en, r.prefecture, r.municipality, r.point_address, r.water_source_river, r.representative_point, ...(WHO[r.id] || []).map(b => b.person_name)]
       .some(v => (v || '').toLowerCase().includes(q));
     ROWS.forEach(r => { r._dist = (HERE && r.lat) ? km(HERE, [+r.lat, +r.lon]).toFixed(1) : ''; });
     const shown = ROWS.filter(r => Number(r.registered_year) <= y && (!river || r.water_source_river === river) && hit(r));
@@ -420,9 +449,13 @@
   const imgsReady = fetch('images.csv').then(r => r.ok ? r.text() : '').then(t => {
     if (t) parseCSV(t).forEach(im => (IMGS[im.id] = IMGS[im.id] || []).push(im));
   }).catch(() => {});
+  // 造った人（なくても地図は動く）
+  const whoReady = fetch('builders.csv').then(r => r.ok ? r.text() : '').then(t => {
+    if (t) parseCSV(t).forEach(b => (WHO[b.id] = WHO[b.id] || []).push(b));
+  }).catch(() => {});
   fetch('whis_japan.csv')
     .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
-    .then(t => imgsReady.then(() => { ROWS = parseCSV(t); setup(); }))
+    .then(t => Promise.all([imgsReady, whoReady]).then(() => { ROWS = parseCSV(t); setup(); }))
     .catch(() => {
       document.getElementById('msg').textContent =
         'データを読み込めませんでした。GitHub Pages などのWebサーバーに置いて開いてください（ファイルを直接開くと読み込めません）。';
