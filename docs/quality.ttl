@@ -194,7 +194,7 @@ whis:metric-wikidata-same-coverage a dqv:Metric ;
     dcterms:date "2027-01-02"^^xsd:date ;
     dqv:computedOn <https://w3id.org/whis-lod/dataset> ;
     dqv:isMeasurementOf whis:metric-link-health ;
-    dqv:value 0.9871 .
+    dqv:value 0.9874 .
 
 <https://w3id.org/whis-lod/quality.ttl#origin-coverage> a dqv:QualityMeasurement ;
     dcterms:date "2027-01-02"^^xsd:date ;
