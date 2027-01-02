@@ -17,7 +17,7 @@ res:WHIS-JP-051 a whis:HeritageIrrigationStructure ;
     dcterms:source <https://www.city.okayama.jp/shisei/cmsfiles/contents/0000054/54378/20231107_2.pdf>,
         <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html>,
         <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-12.pdf> ;
-    geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-051/geometry> ;
+    geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-051#geometry> ;
     rdfs:comment "1721年には存在（岡山市）。全長650m。かんがい面積100ha超"@ja ;
     rdfs:seeAlso <https://ja.wikipedia.org/wiki/%E5%BB%BA%E9%83%A8%E4%BA%95%E5%A0%B0> ;
     owl:sameAs wd:Q28689899 ;
@@ -32,6 +32,7 @@ res:WHIS-JP-051 a whis:HeritageIrrigationStructure ;
     whis:builtPeriod "1721年には既に存在"@ja ;
     whis:facilityCategory whis:type-weir ;
     whis:facilityType "堰"@ja ;
+    whis:farmlandArea <https://lod.furrow.land/id/area/33101> ;
     whis:pointAddress "岡山県岡山市北区建部町品田"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/岡山県岡山市北区建部町品田> ;
     whis:pointElevation 61.4 ;
@@ -43,6 +44,9 @@ res:WHIS-JP-051 a whis:HeritageIrrigationStructure ;
     whis:waterSource wd:Q2866291 ;
     whis:waterSourceName "旭川"@ja .
 
-<https://w3id.org/whis-lod/resource/WHIS-JP-051/geometry> a geo:Geometry ;
+<https://lod.furrow.land/id/area/33101> rdfs:label "岡山市北区"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-051#geometry> a geo:Geometry ;
+    rdfs:label "建部井堰の代表地点の座標"@ja ;
     geo:asWKT "POINT(133.891593 34.883876)"^^geo:wktLiteral .
 

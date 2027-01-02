@@ -1,6 +1,7 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix res: <https://w3id.org/whis-lod/resource/> .
 @prefix schema: <https://schema.org/> .
@@ -18,13 +19,15 @@ res:WHIS-JP-003 a whis:HeritageIrrigationStructure ;
         <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-36.pdf>,
         <https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf>,
         <https://www.maff.go.jp/kanto/syo_an/seikatsu/tenji/attach/pdf/tokubetutennji-22.pdf> ;
-    geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-003/geometry> ;
+    geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-003#geometry> ;
     rdfs:comment "代表地点の座標は国土地理院の地名検索で「深良水門」とされる地点（航空写真で確認）。"@ja ;
     rdfs:seeAlso <https://ja.wikipedia.org/wiki/%E6%B7%B1%E8%89%AF%E7%94%A8%E6%B0%B4>,
         <https://sws.geonames.org/1863353/> ;
     owl:sameAs wd:Q11560257 ;
     wgs84:lat 35.230123 ;
     wgs84:long 138.984754 ;
+    prov:qualifiedAttribution <https://w3id.org/whis-lod/resource/WHIS-JP-003#who-1>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-003#who-2> ;
     schema:addressLocality "裾野市他"@ja ;
     schema:addressRegion "静岡県"@ja ;
     schema:containedInPlace <http://data.e-stat.go.jp/lod/sac/C22000-19700401>,
@@ -34,8 +37,12 @@ res:WHIS-JP-003 a whis:HeritageIrrigationStructure ;
         "深良用水"@ja ;
     whis:builtYear "1666"^^xsd:gYear ;
     whis:builtYearBasis "建設（農林水産省の資料に記載）"@ja ;
+    whis:contributor <https://w3id.org/whis-lod/people#WHIS-P-003>,
+        <https://w3id.org/whis-lod/people#WHIS-P-004> ;
+    whis:curriculumItem <https://w3id.org/jp-cos/8220243412000000> ;
     whis:facilityCategory whis:type-canal ;
     whis:facilityType "水路"@ja ;
+    whis:farmlandArea <https://lod.furrow.land/id/area/14382> ;
     whis:managedBy "静岡県芦湖水利組合"@ja ;
     whis:pointAddress "神奈川県箱根町元箱根"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/神奈川県足柄下郡箱根町元箱根> ;
@@ -55,6 +62,43 @@ res:WHIS-JP-003 a whis:HeritageIrrigationStructure ;
     schema:license <https://creativecommons.org/licenses/by-sa/4.0> ;
     schema:name "深良用水3.JPG" .
 
-<https://w3id.org/whis-lod/resource/WHIS-JP-003/geometry> a geo:Geometry ;
+<https://lod.furrow.land/id/area/14382> rdfs:label "箱根町"@ja .
+
+<https://w3id.org/jp-cos/8220243412000000> rdfs:label "地域の発展に尽くした先人は，様々な苦心や努力により当時の生活の向上に貢献したことを理解すること。"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-003#geometry> a geo:Geometry ;
+    rdfs:label "深良用水の代表地点の座標"@ja ;
     geo:asWKT "POINT(138.984754 35.230123)"^^geo:wktLiteral .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-003#who-1> a prov:Attribution ;
+    rdfs:label "深良用水と大庭源之丞"@ja ;
+    dcterms:source <https://www.pref.shizuoka.jp/kensei/introduction/soshiki/1002123/1041030/1074520/1074551/1074552/1074566.html> ;
+    prov:agent <https://w3id.org/whis-lod/people#WHIS-P-003> ;
+    prov:hadRole whis:role-plan ;
+    whis:certainty "記載"@ja ;
+    whis:contribution "日照りの被害を防ぐため、芦ノ湖の水を引くことを考え、友野与右衛門に工事を頼んだ。"@ja ;
+    whis:contributionPeriod "1666年着工"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-003#who-2> a prov:Attribution ;
+    rdfs:label "深良用水と友野与右衛門"@ja ;
+    dcterms:source <https://www.pref.shizuoka.jp/kensei/introduction/soshiki/1002123/1041030/1074520/1074551/1074552/1074566.html> ;
+    prov:agent <https://w3id.org/whis-lod/people#WHIS-P-004> ;
+    prov:hadRole whis:role-construction,
+        whis:role-plan ;
+    whis:certainty "記載"@ja ;
+    whis:contribution "湖尻峠にトンネルを掘る計画をたて、資金を集めて幕府の許可を得て、約3年半でトンネルを完成させた。"@ja ;
+    whis:contributionPeriod "1666〜1670年"@ja .
+
+<https://w3id.org/whis-lod/people#WHIS-P-003> a schema:Person ;
+    rdfs:label "大庭源之丞"@ja ;
+    dcterms:identifier "WHIS-P-003" ;
+    schema:description "深良村の名主"@ja ;
+    schema:name "大庭源之丞"@ja .
+
+<https://w3id.org/whis-lod/people#WHIS-P-004> a schema:Person ;
+    rdfs:label "友野与右衛門"@ja ;
+    dcterms:identifier "WHIS-P-004" ;
+    owl:sameAs wd:Q11410400 ;
+    schema:description "江戸浅草の商人"@ja ;
+    schema:name "友野与右衛門"@ja .
 

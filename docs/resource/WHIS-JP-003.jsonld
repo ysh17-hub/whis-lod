@@ -31,6 +31,87 @@
   ]
  },
  {
+  "@id": "https://lod.furrow.land/id/area/14382",
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "箱根町"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/jp-cos/8220243412000000",
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "地域の発展に尽くした先人は，様々な苦心や努力により当時の生活の向上に貢献したことを理解すること。"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/people#WHIS-P-003",
+  "@type": [
+   "https://schema.org/Person"
+  ],
+  "http://purl.org/dc/terms/identifier": [
+   {
+    "@value": "WHIS-P-003"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "大庭源之丞"
+   }
+  ],
+  "https://schema.org/description": [
+   {
+    "@language": "ja",
+    "@value": "深良村の名主"
+   }
+  ],
+  "https://schema.org/name": [
+   {
+    "@language": "ja",
+    "@value": "大庭源之丞"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/people#WHIS-P-004",
+  "@type": [
+   "https://schema.org/Person"
+  ],
+  "http://purl.org/dc/terms/identifier": [
+   {
+    "@value": "WHIS-P-004"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "友野与右衛門"
+   }
+  ],
+  "http://www.w3.org/2002/07/owl#sameAs": [
+   {
+    "@id": "http://www.wikidata.org/entity/Q11410400"
+   }
+  ],
+  "https://schema.org/description": [
+   {
+    "@language": "ja",
+    "@value": "江戸浅草の商人"
+   }
+  ],
+  "https://schema.org/name": [
+   {
+    "@language": "ja",
+    "@value": "友野与右衛門"
+   }
+  ]
+ },
+ {
   "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-003",
   "@type": [
    "https://w3id.org/whis-lod/ontology#HeritageIrrigationStructure"
@@ -61,7 +142,7 @@
   ],
   "http://www.opengis.net/ont/geosparql#hasGeometry": [
    {
-    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-003/geometry"
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-003#geometry"
    }
   ],
   "http://www.w3.org/2000/01/rdf-schema#comment": [
@@ -103,6 +184,14 @@
    {
     "@type": "http://www.w3.org/2001/XMLSchema#decimal",
     "@value": "138.984754"
+   }
+  ],
+  "http://www.w3.org/ns/prov#qualifiedAttribution": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-003#who-1"
+   },
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-003#who-2"
    }
   ],
   "https://schema.org/addressLocality": [
@@ -152,6 +241,19 @@
     "@value": "建設（農林水産省の資料に記載）"
    }
   ],
+  "https://w3id.org/whis-lod/ontology#contributor": [
+   {
+    "@id": "https://w3id.org/whis-lod/people#WHIS-P-003"
+   },
+   {
+    "@id": "https://w3id.org/whis-lod/people#WHIS-P-004"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#curriculumItem": [
+   {
+    "@id": "https://w3id.org/jp-cos/8220243412000000"
+   }
+  ],
   "https://w3id.org/whis-lod/ontology#facilityCategory": [
    {
     "@id": "https://w3id.org/whis-lod/ontology#type-canal"
@@ -161,6 +263,11 @@
    {
     "@language": "ja",
     "@value": "水路"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#farmlandArea": [
+   {
+    "@id": "https://lod.furrow.land/id/area/14382"
    }
   ],
   "https://w3id.org/whis-lod/ontology#managedBy": [
@@ -226,7 +333,7 @@
   ]
  },
  {
-  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-003/geometry",
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-003#geometry",
   "@type": [
    "http://www.opengis.net/ont/geosparql#Geometry"
   ],
@@ -234,6 +341,105 @@
    {
     "@type": "http://www.opengis.net/ont/geosparql#wktLiteral",
     "@value": "POINT(138.984754 35.230123)"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "深良用水の代表地点の座標"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-003#who-1",
+  "@type": [
+   "http://www.w3.org/ns/prov#Attribution"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.pref.shizuoka.jp/kensei/introduction/soshiki/1002123/1041030/1074520/1074551/1074552/1074566.html"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "深良用水と大庭源之丞"
+   }
+  ],
+  "http://www.w3.org/ns/prov#agent": [
+   {
+    "@id": "https://w3id.org/whis-lod/people#WHIS-P-003"
+   }
+  ],
+  "http://www.w3.org/ns/prov#hadRole": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#role-plan"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#certainty": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#contribution": [
+   {
+    "@language": "ja",
+    "@value": "日照りの被害を防ぐため、芦ノ湖の水を引くことを考え、友野与右衛門に工事を頼んだ。"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#contributionPeriod": [
+   {
+    "@language": "ja",
+    "@value": "1666年着工"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-003#who-2",
+  "@type": [
+   "http://www.w3.org/ns/prov#Attribution"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.pref.shizuoka.jp/kensei/introduction/soshiki/1002123/1041030/1074520/1074551/1074552/1074566.html"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "深良用水と友野与右衛門"
+   }
+  ],
+  "http://www.w3.org/ns/prov#agent": [
+   {
+    "@id": "https://w3id.org/whis-lod/people#WHIS-P-004"
+   }
+  ],
+  "http://www.w3.org/ns/prov#hadRole": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#role-construction"
+   },
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#role-plan"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#certainty": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#contribution": [
+   {
+    "@language": "ja",
+    "@value": "湖尻峠にトンネルを掘る計画をたて、資金を集めて幕府の許可を得て、約3年半でトンネルを完成させた。"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#contributionPeriod": [
+   {
+    "@language": "ja",
+    "@value": "1666〜1670年"
    }
   ]
  }

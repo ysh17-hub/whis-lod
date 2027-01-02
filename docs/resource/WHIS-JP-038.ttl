@@ -1,6 +1,7 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix res: <https://w3id.org/whis-lod/resource/> .
 @prefix schema: <https://schema.org/> .
@@ -19,11 +20,14 @@ res:WHIS-JP-038 a whis:HeritageIrrigationStructure ;
         <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html>,
         <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-50.pdf>,
         <https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf> ;
-    geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-038/geometry> ;
+    geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-038#geometry> ;
     rdfs:comment "倉田新田・沖新田の干拓2,200ha超。吉井水門は現存最古の閘門式水門"@ja ;
     owl:sameAs wd:Q142918194 ;
     wgs84:lat 34.718043 ;
     wgs84:long 134.095709 ;
+    prov:qualifiedAttribution <https://w3id.org/whis-lod/resource/WHIS-JP-038#who-1>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-038#who-2>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-038#who-3> ;
     schema:addressLocality "岡山市"@ja ;
     schema:addressRegion "岡山県"@ja ;
     schema:containedInPlace <http://data.e-stat.go.jp/lod/sac/C33000-19700401>,
@@ -35,8 +39,13 @@ res:WHIS-JP-038 a whis:HeritageIrrigationStructure ;
         "倉安川・百間川かんがい排水施設群"@ja ;
     whis:builtYear "1679"^^xsd:gYear ;
     whis:builtYearBasis "倉安川完成（百間川は1686築造開始）"@ja ;
+    whis:contributor <https://w3id.org/whis-lod/people#WHIS-P-053>,
+        <https://w3id.org/whis-lod/people#WHIS-P-054>,
+        <https://w3id.org/whis-lod/people#WHIS-P-055> ;
+    whis:curriculumItem <https://w3id.org/jp-cos/8220243412000000> ;
     whis:facilityCategory whis:type-irrigation-system ;
     whis:facilityType "用水群"@ja ;
+    whis:farmlandArea <https://lod.furrow.land/id/area/33103> ;
     whis:pointAddress "岡山県岡山市東区吉井"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/岡山県岡山市東区吉井> ;
     whis:pointElevation 7.3 ;
@@ -62,6 +71,63 @@ res:WHIS-JP-038 a whis:HeritageIrrigationStructure ;
     schema:license <http://creativecommons.org/licenses/by-sa/3.0/> ;
     schema:name "Hyakken River 11.JPG" .
 
-<https://w3id.org/whis-lod/resource/WHIS-JP-038/geometry> a geo:Geometry ;
+<https://lod.furrow.land/id/area/33103> rdfs:label "岡山市東区"@ja .
+
+<https://w3id.org/jp-cos/8220243412000000> rdfs:label "地域の発展に尽くした先人は，様々な苦心や努力により当時の生活の向上に貢献したことを理解すること。"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-038#geometry> a geo:Geometry ;
+    rdfs:label "倉安川・百間川かんがい排水施設群の代表地点の座標"@ja ;
     geo:asWKT "POINT(134.095709 34.718043)"^^geo:wktLiteral .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-038#who-1> a prov:Attribution ;
+    rdfs:label "倉安川・百間川かんがい排水施設群と熊沢蕃山"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/sekkei/museum/m_izin/okayama/index.html> ;
+    prov:agent <https://w3id.org/whis-lod/people#WHIS-P-053> ;
+    prov:hadRole whis:role-plan ;
+    whis:certainty "記載"@ja ;
+    whis:contribution "旭川の洪水を防ぐため、新しい川（のちの百間川）を掘ることを考えた。"@ja ;
+    whis:contributionPeriod "1654年"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-038#who-2> a prov:Attribution ;
+    rdfs:label "倉安川・百間川かんがい排水施設群と池田光政"@ja ;
+    dcterms:source <https://www.city.okayama.jp/jigyosha/0000009053.html> ;
+    prov:agent <https://w3id.org/whis-lod/people#WHIS-P-054> ;
+    prov:hadRole whis:role-order ;
+    whis:certainty "記載"@ja ;
+    whis:contribution "岡山藩主として、津田永忠に倉安川の開削を命じた。"@ja ;
+    whis:contributionPeriod "1679年"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-038#who-3> a prov:Attribution ;
+    rdfs:label "倉安川・百間川かんがい排水施設群と津田永忠"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/sekkei/museum/m_izin/okayama/index.html> ;
+    prov:agent <https://w3id.org/whis-lod/people#WHIS-P-055> ;
+    prov:hadRole whis:role-construction ;
+    whis:certainty "記載"@ja ;
+    whis:contribution "百間川を掘って城下を洪水から守り、倉安川を1年で完成させた。"@ja ;
+    whis:contributionPeriod "倉安川は1679年。百間川は資料により1669年または1686年"@ja .
+
+<https://w3id.org/whis-lod/people#WHIS-P-053> a schema:Person ;
+    rdfs:label "熊沢蕃山"@ja ;
+    dcterms:identifier "WHIS-P-053" ;
+    owl:sameAs wd:Q1037304 ;
+    schema:alternateName "熊山蕃山（農林水産省のページの表記）"@ja ;
+    schema:description "津田永忠の師"@ja ;
+    schema:name "熊沢蕃山"@ja .
+
+<https://w3id.org/whis-lod/people#WHIS-P-054> a schema:Person ;
+    rdfs:label "池田光政"@ja ;
+    dcterms:identifier "WHIS-P-054" ;
+    owl:sameAs wd:Q3148401 ;
+    schema:description "岡山藩主"@ja ;
+    schema:name "池田光政"@ja .
+
+<https://w3id.org/whis-lod/people#WHIS-P-055> a schema:Person ;
+    rdfs:label "津田永忠"@ja ;
+    dcterms:identifier "WHIS-P-055" ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/sekkei/museum/m_izin/okayama/index.html> ;
+    owl:sameAs wd:Q11556313 ;
+    schema:birthDate "1640"^^xsd:gYear ;
+    schema:deathDate "1707"^^xsd:gYear ;
+    schema:description "岡山藩士"@ja ;
+    schema:name "津田永忠"@ja .
 

@@ -1,6 +1,7 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix res: <https://w3id.org/whis-lod/resource/> .
 @prefix schema: <https://schema.org/> .
@@ -20,11 +21,12 @@ res:WHIS-JP-020 a whis:HeritageIrrigationStructure ;
         <https://www.maff.go.jp/kanto/syo_an/seikatsu/tenji/attach/pdf/tokubetutennji-22.pdf>,
         <https://www.pref.nagano.lg.jp/nochi/documents/20161109press.pdf>,
         <https://www.pref.nagano.lg.jp/seisaku-hyoka/koukyoujigyouhyouka/h28shinki/documents/documents/y2-1_ogawara.pdf> ;
-    geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-020/geometry> ;
+    geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-020#geometry> ;
     rdfs:comment "1700年代後期に坂本養川が開削（関東農政局資料）。かんがい面積は滝之湯堰456ha＋大河原堰315ha（長野県の発表、2016年）の合計。大河原堰は長野県の公共事業評価（2016年）では受益面積314ha。管理者は同発表による"@ja ;
     owl:sameAs wd:Q142328475 ;
     wgs84:lat 36.036036 ;
     wgs84:long 138.271034 ;
+    prov:qualifiedAttribution <https://w3id.org/whis-lod/resource/WHIS-JP-020#who-1> ;
     schema:addressLocality "茅野市"@ja ;
     schema:addressRegion "長野県"@ja ;
     schema:containedInPlace <http://data.e-stat.go.jp/lod/sac/C20000-19700401>,
@@ -32,8 +34,11 @@ res:WHIS-JP-020 a whis:HeritageIrrigationStructure ;
     schema:name "Takinoyusegi and Ohkawarasegi Irrigation System"@en,
         "滝之湯堰・大河原堰"@ja ;
     whis:builtPeriod "1700年代後期に開削"@ja ;
+    whis:contributor <https://w3id.org/whis-lod/people#WHIS-P-031> ;
+    whis:curriculumItem <https://w3id.org/jp-cos/8220243412000000> ;
     whis:facilityCategory whis:type-canal ;
     whis:facilityType "水路"@ja ;
+    whis:farmlandArea <https://lod.furrow.land/id/area/20214> ;
     whis:irrigatedArea 771.0 ;
     whis:managedBy "茅野市滝之湯堰土地改良区（滝之湯堰）・茅野市大河原堰土地改良区（大河原堰）"@ja ;
     whis:pointAddress "長野県茅野市北山"@ja ;
@@ -45,6 +50,30 @@ res:WHIS-JP-020 a whis:HeritageIrrigationStructure ;
     whis:registeredYear "2016"^^xsd:gYear ;
     whis:representativePoint "滝之湯堰・大河原堰"@ja .
 
-<https://w3id.org/whis-lod/resource/WHIS-JP-020/geometry> a geo:Geometry ;
+<https://lod.furrow.land/id/area/20214> rdfs:label "茅野市"@ja .
+
+<https://w3id.org/jp-cos/8220243412000000> rdfs:label "地域の発展に尽くした先人は，様々な苦心や努力により当時の生活の向上に貢献したことを理解すること。"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-020#geometry> a geo:Geometry ;
+    rdfs:label "滝之湯堰・大河原堰の代表地点の座標"@ja ;
     geo:asWKT "POINT(138.271034 36.036036)"^^geo:wktLiteral .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-020#who-1> a prov:Attribution ;
+    rdfs:label "滝之湯堰・大河原堰と坂本養川"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/sekkei/museum/m_izin/nagano/index.html> ;
+    prov:agent <https://w3id.org/whis-lod/people#WHIS-P-031> ;
+    prov:hadRole whis:role-construction,
+        whis:role-plan ;
+    whis:certainty "記載"@ja ;
+    whis:contribution "水の豊かな川から足りない地域へ順に水を送る「繰越堰」を考え、高島藩に何度も願い出て、11年かけて実現させた。"@ja ;
+    whis:contributionPeriod "1775年に請願、1785年に実現"@ja .
+
+<https://w3id.org/whis-lod/people#WHIS-P-031> a schema:Person ;
+    rdfs:label "坂本養川"@ja ;
+    dcterms:identifier "WHIS-P-031" ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/sekkei/museum/m_izin/nagano/index.html> ;
+    owl:sameAs wd:Q56348486 ;
+    schema:birthDate "1736"^^xsd:gYear ;
+    schema:deathDate "1809"^^xsd:gYear ;
+    schema:name "坂本養川"@ja .
 

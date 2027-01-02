@@ -1,6 +1,6 @@
 このリポジトリのライセンス / Licenses for this repository
 
-1. データ（data/ と docs/ の whis_japan.* および docs/resource/、docs/ontology.html）
+1. データ（data/ と docs/ の whis_japan.* および docs/resource/、docs/people.*、docs/ontology.html）
    Creative Commons Attribution 4.0 International (CC BY 4.0)
    https://creativecommons.org/licenses/by/4.0/legalcode.ja （日本語）
    https://creativecommons.org/licenses/by/4.0/legalcode （English）
@@ -10,6 +10,11 @@
 
    各レコードの出典（source_url）に示した資料の著作権・利用条件は、それぞれの資料の提供者に従います。
    Rights in the source documents listed in source_url belong to their respective publishers.
+
+   data/farmland_links.csv の値は「農地取引価格LOD」（Furrow、https://lod.furrow.land/ 、CC BY 4.0）から、
+   data/curriculum_links.csv の文は「学習指導要領LOD」（https://w3id.org/jp-cos/ 、CC BY 4.0）から写したものです。
+   Values in data/farmland_links.csv are from Farmland Price LOD Japan (Furrow, CC BY 4.0); the text in
+   data/curriculum_links.csv is from the Japanese Course of Study LOD (CC BY 4.0).
 
    写真（docs/img/ と、Wikimedia Commons から表示している写真）は対象外です。各写真のライセンスに従います。
    Photographs (docs/img/ and those shown from Wikimedia Commons) are excluded; see each photo's own license.

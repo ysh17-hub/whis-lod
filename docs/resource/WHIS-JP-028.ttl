@@ -17,7 +17,7 @@ res:WHIS-JP-028 a whis:HeritageIrrigationStructure ;
     dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html>,
         <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-25.pdf>,
         <https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf> ;
-    geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-028/geometry> ;
+    geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-028#geometry> ;
     rdfs:comment "延長約16kmの開水路で、水田約8,300haに用水を供給（農林水産省）"@ja ;
     rdfs:seeAlso <https://sws.geonames.org/8412802/> ;
     owl:sameAs wd:Q34962967 ;
@@ -31,6 +31,7 @@ res:WHIS-JP-028 a whis:HeritageIrrigationStructure ;
         "土淵堰"@ja ;
     whis:facilityCategory whis:type-canal ;
     whis:facilityType "水路"@ja ;
+    whis:farmlandArea <https://lod.furrow.land/id/area/02202> ;
     whis:irrigatedArea 8300.0 ;
     whis:managedBy "西津軽土地改良区"@ja ;
     whis:pointAddress "青森県弘前市大字中崎"@ja ;
@@ -44,6 +45,9 @@ res:WHIS-JP-028 a whis:HeritageIrrigationStructure ;
     whis:waterSource wd:Q5359180 ;
     whis:waterSourceName "岩木川"@ja .
 
-<https://w3id.org/whis-lod/resource/WHIS-JP-028/geometry> a geo:Geometry ;
+<https://lod.furrow.land/id/area/02202> rdfs:label "弘前市"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-028#geometry> a geo:Geometry ;
+    rdfs:label "土淵堰の代表地点の座標"@ja ;
     geo:asWKT "POINT(140.46079 40.652053)"^^geo:wktLiteral .
 

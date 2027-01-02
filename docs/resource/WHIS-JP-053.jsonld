@@ -1,5 +1,14 @@
 [
  {
+  "@id": "https://lod.furrow.land/id/area/25441",
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "豊郷町"
+   }
+  ]
+ },
+ {
   "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-053",
   "@type": [
    "https://w3id.org/whis-lod/ontology#HeritageIrrigationStructure"
@@ -24,7 +33,7 @@
   ],
   "http://www.opengis.net/ont/geosparql#hasGeometry": [
    {
-    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-053/geometry"
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-053#geometry"
    }
   ],
   "http://www.w3.org/2000/01/rdf-schema#label": [
@@ -107,6 +116,11 @@
     "@value": "揚水機場"
    }
   ],
+  "https://w3id.org/whis-lod/ontology#farmlandArea": [
+   {
+    "@id": "https://lod.furrow.land/id/area/25441"
+   }
+  ],
   "https://w3id.org/whis-lod/ontology#pointAddress": [
    {
     "@language": "ja",
@@ -165,7 +179,7 @@
   ]
  },
  {
-  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-053/geometry",
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-053#geometry",
   "@type": [
    "http://www.opengis.net/ont/geosparql#Geometry"
   ],
@@ -173,6 +187,12 @@
    {
     "@type": "http://www.opengis.net/ont/geosparql#wktLiteral",
     "@value": "POINT(136.237933 35.201256)"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "龍ケ池揚水機場の代表地点の座標"
    }
   ]
  }

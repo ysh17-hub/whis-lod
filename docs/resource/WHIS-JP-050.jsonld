@@ -1,5 +1,125 @@
 [
  {
+  "@id": "https://lod.furrow.land/id/area/22207",
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "富士宮市"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/jp-cos/8220243412000000",
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "地域の発展に尽くした先人は，様々な苦心や努力により当時の生活の向上に貢献したことを理解すること。"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/people#WHIS-P-057",
+  "@type": [
+   "https://schema.org/Person"
+  ],
+  "http://purl.org/dc/terms/identifier": [
+   {
+    "@value": "WHIS-P-057"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "伊奈忠次"
+   }
+  ],
+  "http://www.w3.org/2002/07/owl#sameAs": [
+   {
+    "@id": "http://www.wikidata.org/entity/Q3387913"
+   }
+  ],
+  "https://schema.org/description": [
+   {
+    "@language": "ja",
+    "@value": "徳川家康の家臣。関東郡代"
+   }
+  ],
+  "https://schema.org/name": [
+   {
+    "@language": "ja",
+    "@value": "伊奈忠次"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/people#WHIS-P-064",
+  "@type": [
+   "https://schema.org/Person"
+  ],
+  "http://purl.org/dc/terms/identifier": [
+   {
+    "@value": "WHIS-P-064"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "徳川家康"
+   }
+  ],
+  "http://www.w3.org/2002/07/owl#sameAs": [
+   {
+    "@id": "http://www.wikidata.org/entity/Q171977"
+   }
+  ],
+  "https://schema.org/description": [
+   {
+    "@language": "ja",
+    "@value": "江戸幕府の初代将軍"
+   }
+  ],
+  "https://schema.org/name": [
+   {
+    "@language": "ja",
+    "@value": "徳川家康"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/people#WHIS-P-068",
+  "@type": [
+   "https://schema.org/Person"
+  ],
+  "http://purl.org/dc/terms/identifier": [
+   {
+    "@value": "WHIS-P-068"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "井出正次"
+   }
+  ],
+  "http://www.w3.org/2002/07/owl#sameAs": [
+   {
+    "@id": "http://www.wikidata.org/entity/Q92685671"
+   }
+  ],
+  "https://schema.org/description": [
+   {
+    "@language": "ja",
+    "@value": "代官"
+   }
+  ],
+  "https://schema.org/name": [
+   {
+    "@language": "ja",
+    "@value": "井出正次"
+   }
+  ]
+ },
+ {
   "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-050",
   "@type": [
    "https://w3id.org/whis-lod/ontology#HeritageIrrigationStructure"
@@ -24,7 +144,7 @@
   ],
   "http://www.opengis.net/ont/geosparql#hasGeometry": [
    {
-    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-050/geometry"
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-050#geometry"
    }
   ],
   "http://www.w3.org/2000/01/rdf-schema#comment": [
@@ -63,6 +183,17 @@
    {
     "@type": "http://www.w3.org/2001/XMLSchema#decimal",
     "@value": "138.605576"
+   }
+  ],
+  "http://www.w3.org/ns/prov#qualifiedAttribution": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-050#who-1"
+   },
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-050#who-2"
+   },
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-050#who-3"
    }
   ],
   "https://schema.org/addressLocality": [
@@ -107,6 +238,22 @@
     "@value": "建設"
    }
   ],
+  "https://w3id.org/whis-lod/ontology#contributor": [
+   {
+    "@id": "https://w3id.org/whis-lod/people#WHIS-P-057"
+   },
+   {
+    "@id": "https://w3id.org/whis-lod/people#WHIS-P-064"
+   },
+   {
+    "@id": "https://w3id.org/whis-lod/people#WHIS-P-068"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#curriculumItem": [
+   {
+    "@id": "https://w3id.org/jp-cos/8220243412000000"
+   }
+  ],
   "https://w3id.org/whis-lod/ontology#facilityCategory": [
    {
     "@id": "https://w3id.org/whis-lod/ontology#type-canal"
@@ -116,6 +263,11 @@
    {
     "@language": "ja",
     "@value": "水路"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#farmlandArea": [
+   {
+    "@id": "https://lod.furrow.land/id/area/22207"
    }
   ],
   "https://w3id.org/whis-lod/ontology#irrigatedArea": [
@@ -187,7 +339,7 @@
   ]
  },
  {
-  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-050/geometry",
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-050#geometry",
   "@type": [
    "http://www.opengis.net/ont/geosparql#Geometry"
   ],
@@ -195,6 +347,141 @@
    {
     "@type": "http://www.opengis.net/ont/geosparql#wktLiteral",
     "@value": "POINT(138.605576 35.29095)"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "北山用水の代表地点の座標"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-050#who-1",
+  "@type": [
+   "http://www.w3.org/ns/prov#Attribution"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-20.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "北山用水と徳川家康"
+   }
+  ],
+  "http://www.w3.org/ns/prov#agent": [
+   {
+    "@id": "https://w3id.org/whis-lod/people#WHIS-P-064"
+   }
+  ],
+  "http://www.w3.org/ns/prov#hadRole": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#role-order"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#certainty": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#contribution": [
+   {
+    "@language": "ja",
+    "@value": "水路を造ることを命じた。"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#contributionPeriod": [
+   {
+    "@language": "ja",
+    "@value": "1582年"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-050#who-2",
+  "@type": [
+   "http://www.w3.org/ns/prov#Attribution"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-20.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "北山用水と井出正次"
+   }
+  ],
+  "http://www.w3.org/ns/prov#agent": [
+   {
+    "@id": "https://w3id.org/whis-lod/people#WHIS-P-068"
+   }
+  ],
+  "http://www.w3.org/ns/prov#hadRole": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#role-construction"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#certainty": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#contribution": [
+   {
+    "@language": "ja",
+    "@value": "代官として、長さ8kmの水路を造った。"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#contributionPeriod": [
+   {
+    "@language": "ja",
+    "@value": "1582年"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-050#who-3",
+  "@type": [
+   "http://www.w3.org/ns/prov#Attribution"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-20.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "北山用水と伊奈忠次"
+   }
+  ],
+  "http://www.w3.org/ns/prov#agent": [
+   {
+    "@id": "https://w3id.org/whis-lod/people#WHIS-P-057"
+   }
+  ],
+  "http://www.w3.org/ns/prov#hadRole": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#role-rebuild"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#certainty": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#contribution": [
+   {
+    "@language": "ja",
+    "@value": "井出正次が造った水路を延ばした。"
    }
   ]
  }

@@ -1,6 +1,7 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix res: <https://w3id.org/whis-lod/resource/> .
 @prefix schema: <https://schema.org/> .
@@ -19,11 +20,13 @@ res:WHIS-JP-031 a whis:HeritageIrrigationStructure ;
         <https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf>,
         <https://www.maff.go.jp/j/nousin/sekkei/museum/m_bunka/yuukei7/index.html>,
         <https://www.maff.go.jp/j/nousin/sekkei/museum/m_bunka/yuukei8/index.html> ;
-    geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-031/geometry> ;
+    geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-031#geometry> ;
     rdfs:comment "大畑才蔵が開削。かんがい面積約610ha"@ja ;
     owl:sameAs wd:Q142541611 ;
     wgs84:lat 34.283105 ;
     wgs84:long 135.448278 ;
+    prov:qualifiedAttribution <https://w3id.org/whis-lod/resource/WHIS-JP-031#who-1>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-031#who-2> ;
     schema:addressLocality "橋本市他"@ja ;
     schema:addressRegion "和歌山県"@ja ;
     schema:containedInPlace <http://data.e-stat.go.jp/lod/sac/C30000-19700401>,
@@ -32,8 +35,12 @@ res:WHIS-JP-031 a whis:HeritageIrrigationStructure ;
         "小田井用水路"@ja ;
     whis:builtYear "1707"^^xsd:gYear ;
     whis:builtYearBasis "開削（宝永4年）"@ja ;
+    whis:contributor <https://w3id.org/whis-lod/people#WHIS-P-043>,
+        <https://w3id.org/whis-lod/people#WHIS-P-044> ;
+    whis:curriculumItem <https://w3id.org/jp-cos/8220243412000000> ;
     whis:facilityCategory whis:type-canal ;
     whis:facilityType "水路"@ja ;
+    whis:farmlandArea <https://lod.furrow.land/id/area/30341> ;
     whis:irrigatedArea 610.0 ;
     whis:managedBy "小田井土地改良区"@ja ;
     whis:pointAddress "和歌山県かつらぎ町大字高田"@ja ;
@@ -47,6 +54,47 @@ res:WHIS-JP-031 a whis:HeritageIrrigationStructure ;
     whis:waterSource wd:Q1042624 ;
     whis:waterSourceName "紀の川"@ja .
 
-<https://w3id.org/whis-lod/resource/WHIS-JP-031/geometry> a geo:Geometry ;
+<https://lod.furrow.land/id/area/30341> rdfs:label "かつらぎ町"@ja .
+
+<https://w3id.org/jp-cos/8220243412000000> rdfs:label "地域の発展に尽くした先人は，様々な苦心や努力により当時の生活の向上に貢献したことを理解すること。"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-031#geometry> a geo:Geometry ;
+    rdfs:label "小田井用水路の代表地点の座標"@ja ;
     geo:asWKT "POINT(135.448278 34.283105)"^^geo:wktLiteral .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-031#who-1> a prov:Attribution ;
+    rdfs:label "小田井用水路と徳川吉宗"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/sekkei/museum/m_bunka/yuukei7/index.html> ;
+    prov:agent <https://w3id.org/whis-lod/people#WHIS-P-043> ;
+    prov:hadRole whis:role-order ;
+    whis:certainty "記載"@ja ;
+    whis:contribution "紀州藩主として、大畑才蔵に用水を開くよう命じた。"@ja ;
+    whis:contributionPeriod "1707年"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-031#who-2> a prov:Attribution ;
+    rdfs:label "小田井用水路と大畑才蔵"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/sekkei/museum/m_bunka/yuukei7/index.html> ;
+    prov:agent <https://w3id.org/whis-lod/people#WHIS-P-044> ;
+    prov:hadRole whis:role-construction,
+        whis:role-design ;
+    whis:certainty "記載"@ja ;
+    whis:contribution "正確な水準測量と、水路橋やサイフォンで川をこえる技術を使って水路を開いた。"@ja ;
+    whis:contributionPeriod "1707年"@ja .
+
+<https://w3id.org/whis-lod/people#WHIS-P-043> a schema:Person ;
+    rdfs:label "徳川吉宗"@ja ;
+    dcterms:identifier "WHIS-P-043" ;
+    owl:sameAs wd:Q319664 ;
+    schema:description "紀州藩主（のちの将軍）"@ja ;
+    schema:name "徳川吉宗"@ja .
+
+<https://w3id.org/whis-lod/people#WHIS-P-044> a schema:Person ;
+    rdfs:label "大畑才蔵"@ja ;
+    dcterms:identifier "WHIS-P-044" ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/sekkei/museum/m_izin/wakayama/index.html> ;
+    owl:sameAs wd:Q20039135 ;
+    schema:birthDate "1642"^^xsd:gYear ;
+    schema:deathDate "1720"^^xsd:gYear ;
+    schema:description "農家に生まれ、紀州藩の役人"@ja ;
+    schema:name "大畑才蔵"@ja .
 

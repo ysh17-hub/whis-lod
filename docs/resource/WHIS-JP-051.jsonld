@@ -1,5 +1,14 @@
 [
  {
+  "@id": "https://lod.furrow.land/id/area/33101",
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "岡山市北区"
+   }
+  ]
+ },
+ {
   "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-051",
   "@type": [
    "https://w3id.org/whis-lod/ontology#HeritageIrrigationStructure"
@@ -27,7 +36,7 @@
   ],
   "http://www.opengis.net/ont/geosparql#hasGeometry": [
    {
-    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-051/geometry"
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-051#geometry"
    }
   ],
   "http://www.w3.org/2000/01/rdf-schema#comment": [
@@ -115,6 +124,11 @@
     "@value": "堰"
    }
   ],
+  "https://w3id.org/whis-lod/ontology#farmlandArea": [
+   {
+    "@id": "https://lod.furrow.land/id/area/33101"
+   }
+  ],
   "https://w3id.org/whis-lod/ontology#pointAddress": [
    {
     "@language": "ja",
@@ -172,7 +186,7 @@
   ]
  },
  {
-  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-051/geometry",
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-051#geometry",
   "@type": [
    "http://www.opengis.net/ont/geosparql#Geometry"
   ],
@@ -180,6 +194,12 @@
    {
     "@type": "http://www.opengis.net/ont/geosparql#wktLiteral",
     "@value": "POINT(133.891593 34.883876)"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "建部井堰の代表地点の座標"
    }
   ]
  }

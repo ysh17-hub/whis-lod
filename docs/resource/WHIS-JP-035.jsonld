@@ -1,5 +1,133 @@
 [
  {
+  "@id": "https://w3id.org/jp-cos/8220243412000000",
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "地域の発展に尽くした先人は，様々な苦心や努力により当時の生活の向上に貢献したことを理解すること。"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/people#WHIS-P-048",
+  "@type": [
+   "https://schema.org/Person"
+  ],
+  "http://purl.org/dc/terms/identifier": [
+   {
+    "@value": "WHIS-P-048"
+   }
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/j/nousin/sekkei/museum/m_izin/kumamoto/index.html"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "加藤清正"
+   }
+  ],
+  "http://www.w3.org/2002/07/owl#sameAs": [
+   {
+    "@id": "http://www.wikidata.org/entity/Q1069843"
+   }
+  ],
+  "https://schema.org/birthDate": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#gYear",
+    "@value": "1562"
+   }
+  ],
+  "https://schema.org/deathDate": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#gYear",
+    "@value": "1611"
+   }
+  ],
+  "https://schema.org/description": [
+   {
+    "@language": "ja",
+    "@value": "熊本城主"
+   }
+  ],
+  "https://schema.org/name": [
+   {
+    "@language": "ja",
+    "@value": "加藤清正"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/people#WHIS-P-049",
+  "@type": [
+   "https://schema.org/Person"
+  ],
+  "http://purl.org/dc/terms/identifier": [
+   {
+    "@value": "WHIS-P-049"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "加藤忠広"
+   }
+  ],
+  "http://www.w3.org/2002/07/owl#sameAs": [
+   {
+    "@id": "http://www.wikidata.org/entity/Q8513830"
+   }
+  ],
+  "https://schema.org/description": [
+   {
+    "@language": "ja",
+    "@value": "熊本藩主"
+   }
+  ],
+  "https://schema.org/name": [
+   {
+    "@language": "ja",
+    "@value": "加藤忠広"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/people#WHIS-P-050",
+  "@type": [
+   "https://schema.org/Person"
+  ],
+  "http://purl.org/dc/terms/identifier": [
+   {
+    "@value": "WHIS-P-050"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "細川忠利"
+   }
+  ],
+  "http://www.w3.org/2002/07/owl#sameAs": [
+   {
+    "@id": "http://www.wikidata.org/entity/Q3140918"
+   }
+  ],
+  "https://schema.org/description": [
+   {
+    "@language": "ja",
+    "@value": "熊本藩主"
+   }
+  ],
+  "https://schema.org/name": [
+   {
+    "@language": "ja",
+    "@value": "細川忠利"
+   }
+  ]
+ },
+ {
   "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-035",
   "@type": [
    "https://w3id.org/whis-lod/ontology#HeritageIrrigationStructure"
@@ -36,7 +164,7 @@
   ],
   "http://www.opengis.net/ont/geosparql#hasGeometry": [
    {
-    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-035/geometry"
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-035#geometry"
    }
   ],
   "http://www.w3.org/2000/01/rdf-schema#comment": [
@@ -70,6 +198,17 @@
    {
     "@type": "http://www.w3.org/2001/XMLSchema#decimal",
     "@value": "130.736887"
+   }
+  ],
+  "http://www.w3.org/ns/prov#qualifiedAttribution": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-035#who-1"
+   },
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-035#who-2"
+   },
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-035#who-3"
    }
   ],
   "https://schema.org/addressLocality": [
@@ -111,6 +250,22 @@
    {
     "@language": "ja",
     "@value": "約400年前"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#contributor": [
+   {
+    "@id": "https://w3id.org/whis-lod/people#WHIS-P-048"
+   },
+   {
+    "@id": "https://w3id.org/whis-lod/people#WHIS-P-049"
+   },
+   {
+    "@id": "https://w3id.org/whis-lod/people#WHIS-P-050"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#curriculumItem": [
+   {
+    "@id": "https://w3id.org/jp-cos/8220243412000000"
    }
   ],
   "https://w3id.org/whis-lod/ontology#facilityCategory": [
@@ -193,7 +348,7 @@
   ]
  },
  {
-  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-035/geometry",
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-035#geometry",
   "@type": [
    "http://www.opengis.net/ont/geosparql#Geometry"
   ],
@@ -201,6 +356,150 @@
    {
     "@type": "http://www.opengis.net/ont/geosparql#wktLiteral",
     "@value": "POINT(130.736887 32.812628)"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "白川流域かんがい用水群の代表地点の座標"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-035#who-1",
+  "@type": [
+   "http://www.w3.org/ns/prov#Attribution"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.city.kumamoto.jp/kiji00319258/5_19258_313287_up_3YT166OX.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "白川流域かんがい用水群と加藤清正"
+   }
+  ],
+  "http://www.w3.org/ns/prov#agent": [
+   {
+    "@id": "https://w3id.org/whis-lod/people#WHIS-P-048"
+   }
+  ],
+  "http://www.w3.org/ns/prov#hadRole": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#role-construction"
+   },
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#role-plan"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#certainty": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#contribution": [
+   {
+    "@language": "ja",
+    "@value": "白川の瀬田堰、馬場楠堰、渡鹿堰などを設け、田畑へ水を送る井手を整えた。"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#contributionPeriod": [
+   {
+    "@language": "ja",
+    "@value": "約400年前"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-035#who-2",
+  "@type": [
+   "http://www.w3.org/ns/prov#Attribution"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.city.kumamoto.jp/kiji00319258/5_19258_313287_up_3YT166OX.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "白川流域かんがい用水群と加藤忠広"
+   }
+  ],
+  "http://www.w3.org/ns/prov#agent": [
+   {
+    "@id": "https://w3id.org/whis-lod/people#WHIS-P-049"
+   }
+  ],
+  "http://www.w3.org/ns/prov#hadRole": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#role-construction"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#certainty": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#contribution": [
+   {
+    "@language": "ja",
+    "@value": "清正が改修を始めた下井手を完成させ、清正が構想した上井手の工事を始めた。"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#contributionPeriod": [
+   {
+    "@language": "ja",
+    "@value": "1618年"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-035#who-3",
+  "@type": [
+   "http://www.w3.org/ns/prov#Attribution"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.city.kumamoto.jp/kiji00319258/5_19258_313287_up_3YT166OX.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "白川流域かんがい用水群と細川忠利"
+   }
+  ],
+  "http://www.w3.org/ns/prov#agent": [
+   {
+    "@id": "https://w3id.org/whis-lod/people#WHIS-P-050"
+   }
+  ],
+  "http://www.w3.org/ns/prov#hadRole": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#role-construction"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#certainty": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#contribution": [
+   {
+    "@language": "ja",
+    "@value": "中断していた上井手の工事を引き継いで再開した。"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#contributionPeriod": [
+   {
+    "@language": "ja",
+    "@value": "1637年"
    }
   ]
  }

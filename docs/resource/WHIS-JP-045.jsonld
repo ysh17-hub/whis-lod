@@ -1,5 +1,46 @@
 [
  {
+  "@id": "https://lod.furrow.land/id/area/22203",
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "沼津市"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/jp-cos/8220243412000000",
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "地域の発展に尽くした先人は，様々な苦心や努力により当時の生活の向上に貢献したことを理解すること。"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/people#WHIS-P-063",
+  "@type": [
+   "https://schema.org/Person"
+  ],
+  "http://purl.org/dc/terms/identifier": [
+   {
+    "@value": "WHIS-P-063"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "植田内膳"
+   }
+  ],
+  "https://schema.org/name": [
+   {
+    "@language": "ja",
+    "@value": "植田内膳"
+   }
+  ]
+ },
+ {
   "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-045",
   "@type": [
    "https://w3id.org/whis-lod/ontology#HeritageIrrigationStructure"
@@ -30,7 +71,7 @@
   ],
   "http://www.opengis.net/ont/geosparql#hasGeometry": [
    {
-    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-045/geometry"
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-045#geometry"
    }
   ],
   "http://www.w3.org/2000/01/rdf-schema#comment": [
@@ -64,6 +105,11 @@
    {
     "@type": "http://www.w3.org/2001/XMLSchema#decimal",
     "@value": "138.883284"
+   }
+  ],
+  "http://www.w3.org/ns/prov#qualifiedAttribution": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-045#who-1"
    }
   ],
   "https://schema.org/addressLocality": [
@@ -102,6 +148,16 @@
     "@value": "17世紀初期に建設"
    }
   ],
+  "https://w3id.org/whis-lod/ontology#contributor": [
+   {
+    "@id": "https://w3id.org/whis-lod/people#WHIS-P-063"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#curriculumItem": [
+   {
+    "@id": "https://w3id.org/jp-cos/8220243412000000"
+   }
+  ],
   "https://w3id.org/whis-lod/ontology#facilityCategory": [
    {
     "@id": "https://w3id.org/whis-lod/ontology#type-canal"
@@ -111,6 +167,11 @@
    {
     "@language": "ja",
     "@value": "水路"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#farmlandArea": [
+   {
+    "@id": "https://lod.furrow.land/id/area/22203"
    }
   ],
   "https://w3id.org/whis-lod/ontology#irrigatedArea": [
@@ -182,7 +243,7 @@
   ]
  },
  {
-  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-045/geometry",
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-045#geometry",
   "@type": [
    "http://www.opengis.net/ont/geosparql#Geometry"
   ],
@@ -190,6 +251,57 @@
    {
     "@type": "http://www.opengis.net/ont/geosparql#wktLiteral",
     "@value": "POINT(138.883284 35.100044)"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "香貫用水の代表地点の座標"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-045#who-1",
+  "@type": [
+   "http://www.w3.org/ns/prov#Attribution"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-9.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "香貫用水と植田内膳"
+   }
+  ],
+  "http://www.w3.org/ns/prov#agent": [
+   {
+    "@id": "https://w3id.org/whis-lod/people#WHIS-P-063"
+   }
+  ],
+  "http://www.w3.org/ns/prov#hadRole": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#role-construction"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#certainty": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#contribution": [
+   {
+    "@language": "ja",
+    "@value": "約5kmの用水路を造った。いまも毎年8月15日に供養祭が行われている。"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#contributionPeriod": [
+   {
+    "@language": "ja",
+    "@value": "17世紀初期"
    }
   ]
  }

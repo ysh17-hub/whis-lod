@@ -1,6 +1,7 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix res: <https://w3id.org/whis-lod/resource/> .
 @prefix schema: <https://schema.org/> .
@@ -19,11 +20,12 @@ res:WHIS-JP-005 a whis:HeritageIrrigationStructure ;
         <https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf>,
         <https://www.maff.go.jp/j/nousin/sekkei/museum/m_kakuti/34_tatiba/index.html>,
         <https://www.mlit.go.jp/sogoseisaku/maintenance/03activity/pdf/07_04.pdf> ;
-    geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-005/geometry> ;
+    geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-005#geometry> ;
     rdfs:comment "延長約30km"@ja ;
     owl:sameAs wd:Q142328464 ;
     wgs84:lat 34.459446 ;
     wgs84:long 136.398788 ;
+    prov:qualifiedAttribution <https://w3id.org/whis-lod/resource/WHIS-JP-005#who-1> ;
     schema:addressLocality "多気町他"@ja ;
     schema:addressRegion "三重県"@ja ;
     schema:containedInPlace <http://data.e-stat.go.jp/lod/sac/C24000-19700401>,
@@ -32,8 +34,11 @@ res:WHIS-JP-005 a whis:HeritageIrrigationStructure ;
         "立梅用水"@ja ;
     whis:builtYear "1823"^^xsd:gYear ;
     whis:builtYearBasis "開削（文政6年）"@ja ;
+    whis:contributor <https://w3id.org/whis-lod/people#WHIS-P-007> ;
+    whis:curriculumItem <https://w3id.org/jp-cos/8220243412000000> ;
     whis:facilityCategory whis:type-canal ;
     whis:facilityType "水路"@ja ;
+    whis:farmlandArea <https://lod.furrow.land/id/area/24204> ;
     whis:irrigatedArea 420.0 ;
     whis:managedBy "立梅用水土地改良区"@ja ;
     whis:pointAddress "三重県松阪市飯南町粥見"@ja ;
@@ -47,6 +52,27 @@ res:WHIS-JP-005 a whis:HeritageIrrigationStructure ;
     whis:waterSource wd:Q6447936 ;
     whis:waterSourceName "櫛田川"@ja .
 
-<https://w3id.org/whis-lod/resource/WHIS-JP-005/geometry> a geo:Geometry ;
+<https://lod.furrow.land/id/area/24204> rdfs:label "松阪市"@ja .
+
+<https://w3id.org/jp-cos/8220243412000000> rdfs:label "地域の発展に尽くした先人は，様々な苦心や努力により当時の生活の向上に貢献したことを理解すること。"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-005#geometry> a geo:Geometry ;
+    rdfs:label "立梅用水の代表地点の座標"@ja ;
     geo:asWKT "POINT(136.398788 34.459446)"^^geo:wktLiteral .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-005#who-1> a prov:Attribution ;
+    rdfs:label "立梅用水と西村彦左衛門"@ja ;
+    dcterms:source <https://online.bunka.go.jp/db/heritages/detail/439856> ;
+    prov:agent <https://w3id.org/whis-lod/people#WHIS-P-007> ;
+    prov:hadRole whis:role-plan ;
+    whis:certainty "記載"@ja ;
+    whis:contribution "地元の人たちと用水を計画し、和歌山藩に願い出て工事を実現させた。"@ja ;
+    whis:contributionPeriod "1820〜1823年"@ja .
+
+<https://w3id.org/whis-lod/people#WHIS-P-007> a schema:Person ;
+    rdfs:label "西村彦左衛門"@ja ;
+    dcterms:identifier "WHIS-P-007" ;
+    schema:alternateName "西村彦左衛門為秋"@ja ;
+    schema:description "丹生村の地士"@ja ;
+    schema:name "西村彦左衛門"@ja .
 

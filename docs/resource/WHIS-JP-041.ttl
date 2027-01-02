@@ -1,6 +1,7 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix res: <https://w3id.org/whis-lod/resource/> .
 @prefix schema: <https://schema.org/> .
@@ -20,7 +21,7 @@ res:WHIS-JP-041 a whis:HeritageIrrigationStructure ;
         <https://www.maff.go.jp/kanto/syo_an/seikatsu/tenji/attach/pdf/tokubetutnejir5-8.pdf>,
         <https://www.pref.saitama.lg.jp/documents/265674/28001-6_bizenkyo.pdf>,
         <https://www.pref.saitama.lg.jp/documents/3475/reiwa8meibokoukai.pdf> ;
-    geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-041/geometry> ;
+    geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-041#geometry> ;
     rdfs:comment "当初の水源は烏川。1930年に利根川堤外導水路で現在の取水位置へ（埼玉県）。かんがい面積は1,400ha（関東農政局の展示資料）。埼玉県の土地改良区名簿では備前渠用水路土地改良区の地区面積1,371ha"@ja ;
     rdfs:seeAlso <https://ja.wikipedia.org/wiki/%E5%82%99%E5%89%8D%E6%B8%A0%E7%94%A8%E6%B0%B4>,
         <https://sws.geonames.org/1864699/>,
@@ -28,6 +29,7 @@ res:WHIS-JP-041 a whis:HeritageIrrigationStructure ;
     owl:sameAs wd:Q11387336 ;
     wgs84:lat 36.265623 ;
     wgs84:long 139.181583 ;
+    prov:qualifiedAttribution <https://w3id.org/whis-lod/resource/WHIS-JP-041#who-1> ;
     schema:addressLocality "本庄市他"@ja ;
     schema:addressRegion "埼玉県"@ja ;
     schema:containedInPlace <http://data.e-stat.go.jp/lod/sac/C11000-19700401>,
@@ -36,8 +38,11 @@ res:WHIS-JP-041 a whis:HeritageIrrigationStructure ;
         "備前渠用水路"@ja ;
     whis:builtYear "1604"^^xsd:gYear ;
     whis:builtYearBasis "開削（慶長9年）"@ja ;
+    whis:contributor <https://w3id.org/whis-lod/people#WHIS-P-057> ;
+    whis:curriculumItem <https://w3id.org/jp-cos/8220243412000000> ;
     whis:facilityCategory whis:type-canal ;
     whis:facilityType "水路"@ja ;
+    whis:farmlandArea <https://lod.furrow.land/id/area/11211> ;
     whis:irrigatedArea 1400.0 ;
     whis:managedBy "備前渠用水路土地改良区"@ja ;
     whis:pointAddress "埼玉県本庄市山王堂"@ja ;
@@ -51,6 +56,27 @@ res:WHIS-JP-041 a whis:HeritageIrrigationStructure ;
     whis:waterSource wd:Q177452 ;
     whis:waterSourceName "利根川"@ja .
 
-<https://w3id.org/whis-lod/resource/WHIS-JP-041/geometry> a geo:Geometry ;
+<https://lod.furrow.land/id/area/11211> rdfs:label "本庄市"@ja .
+
+<https://w3id.org/jp-cos/8220243412000000> rdfs:label "地域の発展に尽くした先人は，様々な苦心や努力により当時の生活の向上に貢献したことを理解すること。"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-041#geometry> a geo:Geometry ;
+    rdfs:label "備前渠用水路の代表地点の座標"@ja ;
     geo:asWKT "POINT(139.181583 36.265623)"^^geo:wktLiteral .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-041#who-1> a prov:Attribution ;
+    rdfs:label "備前渠用水路と伊奈忠次"@ja ;
+    dcterms:source <https://www.pref.saitama.lg.jp/documents/265674/28001-6_bizenkyo.pdf> ;
+    prov:agent <https://w3id.org/whis-lod/people#WHIS-P-057> ;
+    prov:hadRole whis:role-construction ;
+    whis:certainty "記載"@ja ;
+    whis:contribution "用水路を開いた。当時の面影を残す、埼玉県で最も古い大規模な用水とされる。"@ja ;
+    whis:contributionPeriod "1604年"@ja .
+
+<https://w3id.org/whis-lod/people#WHIS-P-057> a schema:Person ;
+    rdfs:label "伊奈忠次"@ja ;
+    dcterms:identifier "WHIS-P-057" ;
+    owl:sameAs wd:Q3387913 ;
+    schema:description "徳川家康の家臣。関東郡代"@ja ;
+    schema:name "伊奈忠次"@ja .
 

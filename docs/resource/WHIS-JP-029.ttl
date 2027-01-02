@@ -1,6 +1,7 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix res: <https://w3id.org/whis-lod/resource/> .
 @prefix schema: <https://schema.org/> .
@@ -20,13 +21,15 @@ res:WHIS-JP-029 a whis:HeritageIrrigationStructure ;
         <https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf>,
         <https://www.maff.go.jp/j/nousin/sekkei/museum/m_bunka/jyuuyou5/index.html>,
         <https://www.pref.tochigi.lg.jp/g07/sekaikangaishisetuisan.html> ;
-    geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-029/geometry> ;
+    geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-029#geometry> ;
     rdfs:comment "英語名は、農林水産省の英語の紹介資料では「Nasu Irrigation System」。かんがい面積は約2,600ha（栃木県）。農林水産省の疏水・水利遺産のページにある「那須野ヶ原4万ha」は那須野ヶ原（扇状地）全体の面積（環境省資料：約4万haの複合扇状地）"@ja ;
     rdfs:seeAlso <https://ja.wikipedia.org/wiki/%E9%82%A3%E9%A0%88%E7%96%8F%E6%B0%B4>,
         <https://www.openstreetmap.org/relation/18949446> ;
     owl:sameAs wd:Q11642949 ;
     wgs84:lat 37.038616 ;
     wgs84:long 139.986289 ;
+    prov:qualifiedAttribution <https://w3id.org/whis-lod/resource/WHIS-JP-029#who-1>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-029#who-2> ;
     schema:addressLocality "那須塩原市"@ja ;
     schema:addressRegion "栃木県"@ja ;
     schema:containedInPlace <http://data.e-stat.go.jp/lod/sac/C09000-19700401>,
@@ -35,8 +38,12 @@ res:WHIS-JP-029 a whis:HeritageIrrigationStructure ;
         "那須疏水"@ja ;
     whis:builtYear "1885"^^xsd:gYear ;
     whis:builtYearBasis "完成"@ja ;
+    whis:contributor <https://w3id.org/whis-lod/people#WHIS-P-041>,
+        <https://w3id.org/whis-lod/people#WHIS-P-042> ;
+    whis:curriculumItem <https://w3id.org/jp-cos/8220243412000000> ;
     whis:facilityCategory whis:type-canal ;
     whis:facilityType "水路"@ja ;
+    whis:farmlandArea <https://lod.furrow.land/id/area/09407> ;
     whis:irrigatedArea 2600.0 ;
     whis:managedBy "那須野ヶ原土地改良区連合"@ja ;
     whis:pointAddress "栃木県那須町大字高久乙"@ja ;
@@ -50,6 +57,49 @@ res:WHIS-JP-029 a whis:HeritageIrrigationStructure ;
     whis:waterSource wd:Q1076983 ;
     whis:waterSourceName "那珂川"@ja .
 
-<https://w3id.org/whis-lod/resource/WHIS-JP-029/geometry> a geo:Geometry ;
+<https://lod.furrow.land/id/area/09407> rdfs:label "那須町"@ja .
+
+<https://w3id.org/jp-cos/8220243412000000> rdfs:label "地域の発展に尽くした先人は，様々な苦心や努力により当時の生活の向上に貢献したことを理解すること。"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-029#geometry> a geo:Geometry ;
+    rdfs:label "那須疏水の代表地点の座標"@ja ;
     geo:asWKT "POINT(139.986289 37.038616)"^^geo:wktLiteral .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-029#who-1> a prov:Attribution ;
+    rdfs:label "那須疏水と印南丈作"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-5.pdf> ;
+    prov:agent <https://w3id.org/whis-lod/people#WHIS-P-041> ;
+    prov:hadRole whis:role-plan ;
+    whis:certainty "記載"@ja ;
+    whis:contribution "矢板武とともに、水のない那須野ヶ原に水を引く事業の実現に力をつくした。"@ja ;
+    whis:contributionPeriod "1885年完成"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-029#who-2> a prov:Attribution ;
+    rdfs:label "那須疏水と矢板武"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-5.pdf> ;
+    prov:agent <https://w3id.org/whis-lod/people#WHIS-P-042> ;
+    prov:hadRole whis:role-plan ;
+    whis:certainty "記載"@ja ;
+    whis:contribution "印南丈作とともに、水のない那須野ヶ原に水を引く事業の実現に力をつくした。"@ja ;
+    whis:contributionPeriod "1885年完成"@ja .
+
+<https://w3id.org/whis-lod/people#WHIS-P-041> a schema:Person ;
+    rdfs:label "印南丈作"@ja ;
+    dcterms:identifier "WHIS-P-041" ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/sekkei/museum/m_izin/totigi/index.html> ;
+    owl:sameAs wd:Q11409079 ;
+    schema:birthDate "1831"^^xsd:gYear ;
+    schema:deathDate "1888"^^xsd:gYear ;
+    schema:description "村の有力者"@ja ;
+    schema:name "印南丈作"@ja .
+
+<https://w3id.org/whis-lod/people#WHIS-P-042> a schema:Person ;
+    rdfs:label "矢板武"@ja ;
+    dcterms:identifier "WHIS-P-042" ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/sekkei/museum/m_izin/totigi/index.html> ;
+    owl:sameAs wd:Q17220931 ;
+    schema:birthDate "1849"^^xsd:gYear ;
+    schema:deathDate "1922"^^xsd:gYear ;
+    schema:description "村の有力者"@ja ;
+    schema:name "矢板武"@ja .
 

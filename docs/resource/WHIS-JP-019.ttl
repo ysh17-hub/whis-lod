@@ -1,6 +1,7 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix res: <https://w3id.org/whis-lod/resource/> .
 @prefix schema: <https://schema.org/> .
@@ -18,12 +19,14 @@ res:WHIS-JP-019 a whis:HeritageIrrigationStructure ;
         <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-33.pdf>,
         <https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf>,
         <https://www.maff.go.jp/kanto/syo_an/seikatsu/tenji/attach/pdf/tokubetutennji-22.pdf> ;
-    geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-019/geometry> ;
+    geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-019#geometry> ;
     rdfs:comment "延長約15km。表記は資料により拾ヶ堰／拾ケ堰"@ja ;
     rdfs:seeAlso <https://ja.wikipedia.org/wiki/%E6%8B%BE%E3%83%B6%E5%A0%B0> ;
     owl:sameAs wd:Q11497876 ;
     wgs84:lat 36.253986 ;
     wgs84:long 137.950056 ;
+    prov:qualifiedAttribution <https://w3id.org/whis-lod/resource/WHIS-JP-019#who-1>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-019#who-2> ;
     schema:addressLocality "安曇野市他"@ja ;
     schema:addressRegion "長野県"@ja ;
     schema:containedInPlace <http://data.e-stat.go.jp/lod/sac/C20000-19700401>,
@@ -32,8 +35,12 @@ res:WHIS-JP-019 a whis:HeritageIrrigationStructure ;
         "拾ヶ堰"@ja ;
     whis:builtYear "1816"^^xsd:gYear ;
     whis:builtYearBasis "開削"@ja ;
+    whis:contributor <https://w3id.org/whis-lod/people#WHIS-P-029>,
+        <https://w3id.org/whis-lod/people#WHIS-P-030> ;
+    whis:curriculumItem <https://w3id.org/jp-cos/8220243412000000> ;
     whis:facilityCategory whis:type-canal ;
     whis:facilityType "水路"@ja ;
+    whis:farmlandArea <https://lod.furrow.land/id/area/20202> ;
     whis:irrigatedArea 958.0 ;
     whis:managedBy "長野県拾ケ堰土地改良区"@ja ;
     whis:pointAddress "長野県松本市大字島内"@ja ;
@@ -47,6 +54,37 @@ res:WHIS-JP-019 a whis:HeritageIrrigationStructure ;
     whis:waterSource wd:Q11444998 ;
     whis:waterSourceName "奈良井川"@ja .
 
-<https://w3id.org/whis-lod/resource/WHIS-JP-019/geometry> a geo:Geometry ;
+<https://lod.furrow.land/id/area/20202> rdfs:label "松本市"@ja .
+
+<https://w3id.org/jp-cos/8220243412000000> rdfs:label "地域の発展に尽くした先人は，様々な苦心や努力により当時の生活の向上に貢献したことを理解すること。"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-019#geometry> a geo:Geometry ;
+    rdfs:label "拾ヶ堰の代表地点の座標"@ja ;
     geo:asWKT "POINT(137.950056 36.253986)"^^geo:wktLiteral .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-019#who-1> a prov:Attribution ;
+    rdfs:label "拾ヶ堰と中島輪兵衛"@ja ;
+    dcterms:source <https://www.pref.nagano.lg.jp/azumiken/jimusho/mamechishiki/rekishi.html> ;
+    prov:agent <https://w3id.org/whis-lod/people#WHIS-P-029> ;
+    prov:hadRole whis:role-construction ;
+    whis:certainty "記載"@ja ;
+    whis:contribution "簡単な水準器で土地の高さを測り、きわめてゆるやかな勾配の水路を開いた。"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-019#who-2> a prov:Attribution ;
+    rdfs:label "拾ヶ堰と平倉六郎右衛門"@ja ;
+    dcterms:source <https://www.pref.nagano.lg.jp/azumiken/jimusho/mamechishiki/rekishi.html> ;
+    prov:agent <https://w3id.org/whis-lod/people#WHIS-P-030> ;
+    prov:hadRole whis:role-construction ;
+    whis:certainty "記載"@ja ;
+    whis:contribution "簡単な水準器で土地の高さを測り、きわめてゆるやかな勾配の水路を開いた。"@ja .
+
+<https://w3id.org/whis-lod/people#WHIS-P-029> a schema:Person ;
+    rdfs:label "中島輪兵衛"@ja ;
+    dcterms:identifier "WHIS-P-029" ;
+    schema:name "中島輪兵衛"@ja .
+
+<https://w3id.org/whis-lod/people#WHIS-P-030> a schema:Person ;
+    rdfs:label "平倉六郎右衛門"@ja ;
+    dcterms:identifier "WHIS-P-030" ;
+    schema:name "平倉六郎右衛門"@ja .
 

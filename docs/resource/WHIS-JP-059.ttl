@@ -18,7 +18,7 @@ res:WHIS-JP-059 a whis:HeritageIrrigationStructure ;
         <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-59.pdf>,
         <https://www.maff.go.jp/j/press/nousin/sekkei/260821.html>,
         <https://www.maff.go.jp/j/press/nousin/sekkei/attach/pdf/260821-7.pdf> ;
-    geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-059/geometry> ;
+    geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-059#geometry> ;
     rdfs:comment "認定名は「日根荘大木のかんがい用水群」（2026年4月の申請時名称は「日根荘のかんがい用水群」）。水路11本・ため池10か所・井堰6か所。日根荘成立は1234年"@ja ;
     owl:sameAs wd:Q142918513 ;
     wgs84:lat 34.352746 ;
@@ -31,6 +31,7 @@ res:WHIS-JP-059 a whis:HeritageIrrigationStructure ;
         "日根荘大木のかんがい用水群"@ja ;
     whis:facilityCategory whis:type-irrigation-system ;
     whis:facilityType "用水群"@ja ;
+    whis:farmlandArea <https://lod.furrow.land/id/area/27213> ;
     whis:pointAddress "大阪府泉佐野市大木"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/大阪府泉佐野市大木> ;
     whis:pointElevation 153.0 ;
@@ -40,6 +41,9 @@ res:WHIS-JP-059 a whis:HeritageIrrigationStructure ;
     whis:registeredYear "2026"^^xsd:gYear ;
     whis:representativePoint "東ノ池"@ja .
 
-<https://w3id.org/whis-lod/resource/WHIS-JP-059/geometry> a geo:Geometry ;
+<https://lod.furrow.land/id/area/27213> rdfs:label "泉佐野市"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-059#geometry> a geo:Geometry ;
+    rdfs:label "日根荘大木のかんがい用水群の代表地点の座標"@ja ;
     geo:asWKT "POINT(135.37791 34.352746)"^^geo:wktLiteral .
 

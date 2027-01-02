@@ -1,6 +1,7 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix res: <https://w3id.org/whis-lod/resource/> .
 @prefix schema: <https://schema.org/> .
@@ -18,11 +19,13 @@ res:WHIS-JP-058 a whis:HeritageIrrigationStructure ;
         <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-58.pdf>,
         <https://www.maff.go.jp/j/press/nousin/sekkei/attach/pdf/260821-5.pdf>,
         <https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/085/031/09_0821nouchiseibi.pdf> ;
-    geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-058/geometry> ;
+    geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-058#geometry> ;
     rdfs:comment "構成10施設（用水路3、ため池7）：加茂用水・十内圦・嶺田用水と、地域を代表する7か所のため池（静岡県の発表資料）。谷田大池は県の資料で1895年、農林水産省の資料では導水トンネルが1896年"@ja ;
     owl:sameAs wd:Q142918489 ;
     wgs84:lat 34.674363 ;
     wgs84:long 137.983018 ;
+    prov:qualifiedAttribution <https://w3id.org/whis-lod/resource/WHIS-JP-058#who-1>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-058#who-2> ;
     schema:addressLocality "掛川市、菊川市"@ja ;
     schema:addressRegion "静岡県"@ja ;
     schema:containedInPlace <http://data.e-stat.go.jp/lod/sac/C22000-19700401>,
@@ -31,8 +34,12 @@ res:WHIS-JP-058 a whis:HeritageIrrigationStructure ;
         "小笠地域かんがい用水群"@ja ;
     whis:builtYear "1594"^^xsd:gYear ;
     whis:builtYearBasis "加茂用水が作られた年（十内圦は1646年、嶺田用水は1678年）"@ja ;
+    whis:contributor <https://w3id.org/whis-lod/people#WHIS-P-072>,
+        <https://w3id.org/whis-lod/people#WHIS-P-073> ;
+    whis:curriculumItem <https://w3id.org/jp-cos/8220243412000000> ;
     whis:facilityCategory whis:type-irrigation-system ;
     whis:facilityType "用水群"@ja ;
+    whis:farmlandArea <https://lod.furrow.land/id/area/22213> ;
     whis:irrigatedArea 979.0 ;
     whis:managedBy "大井川右岸土地改良区（申請者）"@ja ;
     whis:pointAddress "静岡県掛川市西大渕"@ja ;
@@ -44,6 +51,43 @@ res:WHIS-JP-058 a whis:HeritageIrrigationStructure ;
     whis:registeredYear "2026"^^xsd:gYear ;
     whis:representativePoint "十内圦"@ja .
 
-<https://w3id.org/whis-lod/resource/WHIS-JP-058/geometry> a geo:Geometry ;
+<https://lod.furrow.land/id/area/22213> rdfs:label "掛川市"@ja .
+
+<https://w3id.org/jp-cos/8220243412000000> rdfs:label "地域の発展に尽くした先人は，様々な苦心や努力により当時の生活の向上に貢献したことを理解すること。"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-058#geometry> a geo:Geometry ;
+    rdfs:label "小笠地域かんがい用水群の代表地点の座標"@ja ;
     geo:asWKT "POINT(137.983018 34.674363)"^^geo:wktLiteral .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-058#who-1> a prov:Attribution ;
+    rdfs:label "小笠地域かんがい用水群と三浦刑部"@ja ;
+    dcterms:source <https://www.pref.shizuoka.jp/kensei/introduction/soshiki/1002123/1041030/1074520/1074551/1074595/1074599.html> ;
+    prov:agent <https://w3id.org/whis-lod/people#WHIS-P-072> ;
+    prov:hadRole whis:role-construction,
+        whis:role-plan ;
+    whis:certainty "記載"@ja ;
+    whis:contribution "加茂用水のために測量や土地の取得、工事を行った。完成の前に亡くなり、2人の息子が完成させた。"@ja ;
+    whis:contributionPeriod "1594年完成"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-058#who-2> a prov:Attribution ;
+    rdfs:label "小笠地域かんがい用水群と中条右近太夫"@ja ;
+    dcterms:source <https://www.pref.shizuoka.jp/kensei/introduction/soshiki/1002123/1041030/1074520/1074551/1074595/1074601.html> ;
+    prov:agent <https://w3id.org/whis-lod/people#WHIS-P-073> ;
+    prov:hadRole whis:role-plan ;
+    whis:certainty "記載"@ja ;
+    whis:contribution "嶺田用水を計画し、聞き入れられないので幕府に直接訴えた。用水は造られることになったが、直訴の罪で処刑された。"@ja ;
+    whis:contributionPeriod "江戸時代初期"@ja .
+
+<https://w3id.org/whis-lod/people#WHIS-P-072> a schema:Person ;
+    rdfs:label "三浦刑部"@ja ;
+    dcterms:identifier "WHIS-P-072" ;
+    schema:description "もと今川義元の武将"@ja ;
+    schema:name "三浦刑部"@ja .
+
+<https://w3id.org/whis-lod/people#WHIS-P-073> a schema:Person ;
+    rdfs:label "中条右近太夫"@ja ;
+    dcterms:identifier "WHIS-P-073" ;
+    owl:sameAs wd:Q109290079 ;
+    schema:description "嶺田の農民"@ja ;
+    schema:name "中条右近太夫"@ja .
 

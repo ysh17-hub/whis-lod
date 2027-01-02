@@ -1,6 +1,7 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix res: <https://w3id.org/whis-lod/resource/> .
 @prefix schema: <https://schema.org/> .
@@ -20,12 +21,15 @@ res:WHIS-JP-023 a whis:HeritageIrrigationStructure ;
         <https://www.mlit.go.jp/river/basic_info/jigyo_keikaku/gaiyou/seibi/pdf/yahagigawa-5-05.pdf>,
         <https://www.pref.aichi.jp/soshiki/nochi-keikaku/meijiyousui-sekaikanngaisisetuisan.html>,
         <https://www.pref.aichi.jp/uploaded/attachment/489986.pdf> ;
-    geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-023/geometry> ;
+    geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-023#geometry> ;
     rdfs:comment "都築弥厚の計画。現頭首工は1958年完成。かんがい面積は約4,500ha（愛知県）"@ja ;
     rdfs:seeAlso <https://ja.wikipedia.org/wiki/%E6%98%8E%E6%B2%BB%E7%94%A8%E6%B0%B4> ;
     owl:sameAs wd:Q11512382 ;
     wgs84:lat 35.045993 ;
     wgs84:long 137.17821 ;
+    prov:qualifiedAttribution <https://w3id.org/whis-lod/resource/WHIS-JP-023#who-1>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-023#who-2>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-023#who-3> ;
     schema:addressLocality "安城市他"@ja ;
     schema:addressRegion "愛知県"@ja ;
     schema:containedInPlace <http://data.e-stat.go.jp/lod/sac/C23000-19700401>,
@@ -34,8 +38,13 @@ res:WHIS-JP-023 a whis:HeritageIrrigationStructure ;
         "明治用水"@ja ;
     whis:builtYear "1880"^^xsd:gYear ;
     whis:builtYearBasis "完成"@ja ;
+    whis:contributor <https://w3id.org/whis-lod/people#WHIS-P-033>,
+        <https://w3id.org/whis-lod/people#WHIS-P-034>,
+        <https://w3id.org/whis-lod/people#WHIS-P-035> ;
+    whis:curriculumItem <https://w3id.org/jp-cos/8220243412000000> ;
     whis:facilityCategory whis:type-canal ;
     whis:facilityType "水路"@ja ;
+    whis:farmlandArea <https://lod.furrow.land/id/area/23211> ;
     whis:irrigatedArea 4500.0 ;
     whis:managedBy "明治用水土地改良区"@ja ;
     whis:pointAddress "愛知県豊田市水源町六丁目"@ja ;
@@ -49,6 +58,58 @@ res:WHIS-JP-023 a whis:HeritageIrrigationStructure ;
     whis:waterSource wd:Q1132256 ;
     whis:waterSourceName "矢作川"@ja .
 
-<https://w3id.org/whis-lod/resource/WHIS-JP-023/geometry> a geo:Geometry ;
+<https://lod.furrow.land/id/area/23211> rdfs:label "豊田市"@ja .
+
+<https://w3id.org/jp-cos/8220243412000000> rdfs:label "地域の発展に尽くした先人は，様々な苦心や努力により当時の生活の向上に貢献したことを理解すること。"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-023#geometry> a geo:Geometry ;
+    rdfs:label "明治用水の代表地点の座標"@ja ;
     geo:asWKT "POINT(137.17821 35.045993)"^^geo:wktLiteral .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-023#who-1> a prov:Attribution ;
+    rdfs:label "明治用水と都築弥厚"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/sekkei/museum/m_izin/aiti/index.html> ;
+    prov:agent <https://w3id.org/whis-lod/people#WHIS-P-033> ;
+    prov:hadRole whis:role-plan ;
+    whis:certainty "記載"@ja ;
+    whis:contribution "矢作川の水を台地に引く計画をたて、反対にあいながら5年かけて測量し、幕府に願い出た。実現を見ずに亡くなった。"@ja ;
+    whis:contributionPeriod "1827年に出願"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-023#who-2> a prov:Attribution ;
+    rdfs:label "明治用水と岡本兵松"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/sekkei/museum/m_izin/aiti/index.html> ;
+    prov:agent <https://w3id.org/whis-lod/people#WHIS-P-034> ;
+    prov:hadRole whis:role-construction ;
+    whis:certainty "記載"@ja ;
+    whis:contribution "都築弥厚の志を継ぎ、反対する農民の説得や費用集めに苦労しながら、水路を実現させた。"@ja ;
+    whis:contributionPeriod "1880年完工"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-023#who-3> a prov:Attribution ;
+    rdfs:label "明治用水と伊豫田与八郎"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/sekkei/museum/m_izin/aiti/index.html> ;
+    prov:agent <https://w3id.org/whis-lod/people#WHIS-P-035> ;
+    prov:hadRole whis:role-construction ;
+    whis:certainty "記載"@ja ;
+    whis:contribution "都築弥厚の志を継ぎ、反対する農民の説得や費用集めに苦労しながら、水路を実現させた。"@ja ;
+    whis:contributionPeriod "1880年完工"@ja .
+
+<https://w3id.org/whis-lod/people#WHIS-P-033> a schema:Person ;
+    rdfs:label "都築弥厚"@ja ;
+    dcterms:identifier "WHIS-P-033" ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/sekkei/museum/m_izin/aiti/index.html> ;
+    owl:sameAs wd:Q118482770 ;
+    schema:birthDate "1765"^^xsd:gYear ;
+    schema:deathDate "1833"^^xsd:gYear ;
+    schema:description "和泉村の地主・酒造家。代官"@ja ;
+    schema:name "都築弥厚"@ja .
+
+<https://w3id.org/whis-lod/people#WHIS-P-034> a schema:Person ;
+    rdfs:label "岡本兵松"@ja ;
+    dcterms:identifier "WHIS-P-034" ;
+    schema:name "岡本兵松"@ja .
+
+<https://w3id.org/whis-lod/people#WHIS-P-035> a schema:Person ;
+    rdfs:label "伊豫田与八郎"@ja ;
+    dcterms:identifier "WHIS-P-035" ;
+    schema:name "伊豫田与八郎"@ja .
 

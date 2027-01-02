@@ -1,6 +1,7 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix res: <https://w3id.org/whis-lod/resource/> .
 @prefix schema: <https://schema.org/> .
@@ -19,11 +20,12 @@ res:WHIS-JP-052 a whis:HeritageIrrigationStructure ;
         <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-15.pdf>,
         <https://www.pref.miyagi.jp/documents/18449/nndayori35.pdf>,
         <https://www.pref.miyagi.jp/soshiki/nh-sgsin-ns/minamihara-mizumonogatari.html> ;
-    geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-052/geometry> ;
+    geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-052#geometry> ;
     rdfs:comment "約380年前。水路1,880m（うち隧道1,330m）。問い合わせ先：大崎市産業経済部農村環境整備課。管理者は大崎市の広報（2024年10月号）の維持管理の記載による。かんがい面積は資料で異なる（宮城県：水田約13ha（2023年）／宮城県北部地方振興事務所：農地約25ha（2024年））ため空欄"@ja ;
     owl:sameAs wd:Q142918345 ;
     wgs84:lat 38.725537 ;
     wgs84:long 140.637317 ;
+    prov:qualifiedAttribution <https://w3id.org/whis-lod/resource/WHIS-JP-052#who-1> ;
     schema:addressLocality "大崎市"@ja ;
     schema:addressRegion "宮城県"@ja ;
     schema:containedInPlace <http://data.e-stat.go.jp/lod/sac/C04000-19700401>,
@@ -31,8 +33,11 @@ res:WHIS-JP-052 a whis:HeritageIrrigationStructure ;
     schema:name "Minamihara-Anazeki Irrigation Canal"@en,
         "南原穴堰"@ja ;
     whis:builtPeriod "約380年前"@ja ;
+    whis:contributor <https://w3id.org/whis-lod/people#WHIS-P-069> ;
+    whis:curriculumItem <https://w3id.org/jp-cos/8220243412000000> ;
     whis:facilityCategory whis:type-canal ;
     whis:facilityType "水路"@ja ;
+    whis:farmlandArea <https://lod.furrow.land/id/area/04215> ;
     whis:managedBy "南原穴堰水利組合"@ja ;
     whis:pointAddress "宮城県大崎市鳴子温泉"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/宮城県大崎市鳴子温泉> ;
@@ -43,6 +48,27 @@ res:WHIS-JP-052 a whis:HeritageIrrigationStructure ;
     whis:registeredYear "2024"^^xsd:gYear ;
     whis:representativePoint "取水堰・取入口"@ja .
 
-<https://w3id.org/whis-lod/resource/WHIS-JP-052/geometry> a geo:Geometry ;
+<https://lod.furrow.land/id/area/04215> rdfs:label "大崎市"@ja .
+
+<https://w3id.org/jp-cos/8220243412000000> rdfs:label "地域の発展に尽くした先人は，様々な苦心や努力により当時の生活の向上に貢献したことを理解すること。"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-052#geometry> a geo:Geometry ;
+    rdfs:label "南原穴堰の代表地点の座標"@ja ;
     geo:asWKT "POINT(140.637317 38.725537)"^^geo:wktLiteral .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-052#who-1> a prov:Attribution ;
+    rdfs:label "南原穴堰と遊佐平左衛門宣次"@ja ;
+    dcterms:source <https://www.pref.miyagi.jp/soshiki/nh-sgsin-ns/minamihara-mizumonogatari.html> ;
+    prov:agent <https://w3id.org/whis-lod/people#WHIS-P-069> ;
+    prov:hadRole whis:role-construction ;
+    whis:certainty "記載"@ja ;
+    whis:contribution "指揮をとり、約1,330mのトンネルを含む水路を手掘りで完成させた。"@ja ;
+    whis:contributionPeriod "1640年代"@ja .
+
+<https://w3id.org/whis-lod/people#WHIS-P-069> a schema:Person ;
+    rdfs:label "遊佐平左衛門宣次"@ja ;
+    dcterms:identifier "WHIS-P-069" ;
+    schema:alternateName "鳴子遊佐家7代平左衛門宣次"@ja ;
+    schema:description "鳴子遊佐家の7代"@ja ;
+    schema:name "遊佐平左衛門宣次"@ja .
 

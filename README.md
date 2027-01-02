@@ -5,6 +5,7 @@
 日本にある「世界かんがい施設遺産」60施設（2014〜2026年に認定・登録）の基本情報を、出典付きで、コンピュータが読み取って他のデータとつなげられる形（Linked Open Data）にまとめたデータセットと地図です。
 
 - はじめのページと地図：<https://w3id.org/whis-lod/>（背景を航空写真・色別標高図に切り替え、1945〜1978年の空中写真を重ねて今と比べられます）
+- 水をひいた人びと（だれが計画し、造り、直したか。都道府県で地元の先人をさがせます）：https://w3id.org/whis-lod/people.html
 - 水系でみる（水源の川がどの海へ注ぐかを地図で）：https://w3id.org/whis-lod/watersystems.html ／ 検証レポート：https://w3id.org/whis-lod/quality.html ／ English：https://w3id.org/whis-lod/en.html
 - SPARQL（ブラウザの中で問い合わせ）：https://w3id.org/whis-lod/sparql.html
 - データ：[Turtle](docs/whis_japan.ttl)／[JSON-LD](docs/whis_japan.jsonld)／[N-Triples](docs/whis_japan.nt)／[GeoJSON](docs/whis_japan.geojson)／[CSV](data/whis_japan.csv)
@@ -45,10 +46,15 @@
 | Wikidata からこのデータへのリンク | 60 | Wikidata の項目の「詳細情報URL」（P973）から、このデータの施設ページにリンクしている施設。Wikidata で日本の世界かんがい施設遺産として記録されている項目は60件（2027-01-01に確認。毎月確認し、検証レポートに出す） |
 | 写真 | 17 | つながっている Wikidata の項目に登録されている Wikimedia Commons の写真（22枚）。撮影者とライセンスを一緒に記録し、ページでは押すと大きく表示される |
 | ほかのデータベース・百科事典 | 37 | つながっている Wikidata の項目にある外部ID・記事（ウィキペディア日本語版、OpenStreetMap、GeoNames、国立国会図書館典拠、国指定文化財等データベース、文化遺産オンライン。73件） |
+| 造った人 | 49 | 計画・設計・工事・命令・改修などで関わった人と組織（73人と1組織、つながり81件）。1件ごとに、役割、いつ、したこと、確かさ（資料が言い伝えとして書いているもの6件は「伝承」）、出典を記録した。名前が見つからなかった11施設も、資料に何が書かれているかを記録した（`data/builders_unknown.csv`）。41人は Wikidata の項目につないだ |
+| 学習指導要領とのつながり | 49 | 造った人の名前がわかる施設を、学習指導要領LODの小学校4年社会「地域の発展に尽くした先人」の項目につないだ（つなぐ判断は作成者） |
+| 農地取引価格LODとのつながり | 59 | 代表地点がある市区町村の、農地取引価格LOD の項目。施設ページには農地の取引価格（33施設）と、米の収量からみた値（56施設）を出典つきで表示。市区町村全体の値で、施設の受益地の値ではない |
 | 出典URL | 60 | すべての施設に1つ以上。重複を除くと141の資料 |
 
 ### このデータでわかること（例）
 
+- **60施設のうち49施設で、造った人の名前が見つかりました。** 藩主や武士だけでなく、村の名主、商人、農民、僧、外国の技術者もいます。たとえば上江用水路（新潟県）の下鳥冨次郎は、祖父、父に続く3代目として、自分の田畑を売って工事の費用にあてました。
+- **いちばん多くの遺産に名前が出てくるのは伊奈忠次で、5施設**に関わっています（天狗岩用水、備前渠用水路、寺谷用水、北山用水、葛西用水）。
 - **利根川は4つの遺産の水源**です（見沼代用水・天狗岩用水・備前渠用水路・葛西用水）。水源を Wikidata の「利根川」の項目につないでいるので、[SPARQLのページ](https://w3id.org/whis-lod/sparql.html)で同じ川の遺産をまとめて取り出せ、Wikidata にある川の長さや流域面積とも組み合わせられます。支流の烏川から水を引く長野堰用水を合わせると、**利根川水系の水を引く遺産は5つ**です（[水系でみる](https://w3id.org/whis-lod/watersystems.html)）。
 - **建設の年が一つに決まる施設のうち、最も古いのは久米田池（738年）**です。年が一つに決まらない施設は、建設年を空欄にして、資料の表現を「建設時期」に記録しています。その中には、崇神天皇陵堀（4世紀前半に築造）、狭山池（1,400年前に築造）、満濃池（大宝年間＝701〜704年に築造）のように、さらに古いものがあります。
 - **都道府県別では、静岡県が7施設で最も多い**です（2026年認定の小笠地域かんがい用水群を含む）。
@@ -74,6 +80,8 @@
 | 代表地点の住所・市区町村 | `whis:pointAddressArea`（住所LOD の IRI）、`whis:pointMunicipality`（統計LOD の標準地域コードの IRI。例：`sac:C04215-20190201`＝大崎市） |
 | 代表地点の標高 | `whis:pointElevation`（m、`xsd:decimal`）、`whis:pointElevationSource`（DEM5A・DEM10B など） |
 | ほかのデータベース | `rdfs:seeAlso`（「同じ施設」の Wikidata 項目にある GeoNames・OpenStreetMap・国立国会図書館典拠などのURL。28施設） |
+| 造った人 | `whis:contributor` → `schema:Person`・`schema:Organization`（https://w3id.org/whis-lod/people#WHIS-P-001 の形）。役割・したこと・いつ・確かさ・出典は `prov:qualifiedAttribution` → `prov:Attribution`（`prov:agent`、`prov:hadRole`＝SKOS の概念、`whis:contribution`、`whis:contributionPeriod`、`whis:certainty`、`dcterms:source`）。人物だけを取り出したものは https://w3id.org/whis-lod/people.ttl |
+| 学習指導要領・農地 | `whis:curriculumItem`（学習指導要領LOD の IRI）、`whis:farmlandArea`（農地取引価格LOD の市区町村の IRI） |
 | データの品質と来歴 | W3C Data Quality Vocabulary（<https://w3id.org/whis-lod/quality.ttl>。出典のある割合、項目ごとの値がある割合、標高の一致率、Wikidata との座標の一致率、リンクが開ける割合など）、PROV-O（`prov:wasDerivedFrom`・`prov:wasGeneratedBy`）、`dcat:version`。変更は [CHANGELOG.md](CHANGELOG.md) |
 | データセット全体の説明 | DCAT（`dcat:Dataset`、`dcat:Distribution`）、`dcterms:license`、`dcterms:creator`、`dcterms:modified`。ほかのデータとのつながりの数は VoID（<https://w3id.org/whis-lod/void.ttl>、`void:Linkset`）で、地図のページには検索エンジン向けに schema.org の `Dataset` を埋め込んでいる |
 
@@ -96,6 +104,7 @@
 - Q5 建設年が古い順（上位10件）
 - Q6 建設から登録までの年数（長い順・上位10件）
 - Q7 施設の種類ごとの件数
+- Q8 2つ以上の遺産に関わった人
 
 ~~~
 pip install rdflib
@@ -135,6 +144,8 @@ for row in g.query("""PREFIX schema: <https://schema.org/> PREFIX whis: <https:/
 9. 代表地点の標高は、国土地理院「標高タイルの詳細仕様」（https://maps.gsi.go.jp/development/demtile.html ）の計算式（画素の色の値 x＝2^16R＋2^8G＋B から、分解能0.01mで標高を求める。無効値は (128, 0, 0)）で、PNG形式の標高タイルから求めました。求めた値は、地理院地図の標高表示（国土地理院の標高API）と照合しました（60地点中60地点で、使われた標高モデルの種類と値（APIの単位に丸めた値）が一致。2026-11-23照合）。
 10. 施設の種類と AGROVOC・Wikidata の対応は、AGROVOC の検索API と Wikidata の項目（ラベル・説明・上位クラス）を見て作成者が決めました。意味の範囲が完全には同じと言えないものは `skos:closeMatch`、相手のほうが広いもの（ため池 → AGROVOC の water reservoirs）は `skos:broadMatch` にしています。
 11. 住所LODの IRI は、代表地点の住所（大字・町丁目）から住所LODの階層（都道府県→市区町村→大字・町丁目）をたどって見つけ、IRI が実際に開けることを確かめました（郡の名前・「大字」の有無・丁目の数字の書き方の違いを合わせた）。統計LODの標準地域コードは、住所LODの住所コードの上5桁（市区町村コード）から、統計LODの SPARQL で発行日がいちばん新しい項目を選びました（2026-11-23）。
+12. 造った人は、農林水産省の施設概要と、国・県・市町村などの資料を1施設ずつ読み、造ることに関わったと書かれている人だけを記録しました。「したこと」は資料の文を写さず、短くまとめ直した文です。資料の読み取りと下書きには生成AI（Claude）を使い、人名・年・数字が資料の本文にあることをプログラムで照合し、合わなかったところは資料を見て確かめました。Wikidata とは、名前に加えて、立場や生没年、関わった施設が合う人だけをつなぎました。
+13. 農地取引価格LOD とは、代表地点の市区町村コードでつなぎ、相手の SPARQL の窓口で項目があることを確かめました（`scripts/farmland_links.py`。毎月のリンク確認のときに値も新しくします）。
 
 ## 続けて公開・更新するための計画
 
@@ -167,12 +178,18 @@ data/address_links.csv     代表地点の住所LOD・統計LOD（標準地域�
 data/river_flow.csv        水源の川がどこへ流れるか（Wikidata の P403 を写したもの。取得日つき）
 data/river_mouth.csv       海へ注ぐ川の河口の座標（Wikidata の P625 を写したもの。取得日つき）
 data/wikidata_labels.csv   水源の川・湖の Wikidata の日本語名（取得日つき）
+data/people.csv            造った人（人物・組織。立場、生没年、Wikidata の項目）
+data/builders.csv          施設と造った人の関わり（役割、いつ、したこと、確かさ、世紀、出典）
+data/builders_unknown.csv  造った人の名前が見つからなかった施設と、資料に書かれていること
+data/farmland_links.csv    代表地点がある市区町村の、農地取引価格LOD の IRI と値（取得日つき）
+data/curriculum_links.csv  学習指導要領LOD の項目
 docs/                      GitHub Pages で公開するもの（build_site.py が作る）
   index.html               地図（登録年のスライダー、再生、水源・名前での絞り込み、現在地から近い順、写真を押すと拡大、背景の切り替え、昔の空中写真の重ね合わせ）
   gsi_layers.js            地図の背景（地理院タイル）と昔の空中写真の切り替え（templates/ から写す）
   resource/*.html          施設ごとのページ（JSON-LD 付き。写真、航空写真・地形の地図、ほかのデータベースへのリンク）
   resource/*.ttl, *.jsonld 施設ごとの機械可読ファイル
   ontology.html            独自語彙と施設の種類（SKOS）の説明
+  people.html / people.ttl 水をひいた人びと（造った人のページと Turtle）
   whis_japan.ttl / .jsonld / .geojson / .csv
   void.ttl                 データセットとほかのデータとのつながりの説明（VoID）
   sparql.html              ブラウザの中で SPARQL を実行するページ（sparql/ に Oxigraph の WebAssembly 版）
@@ -183,6 +200,8 @@ scripts/
   check_links.py           出典URL・外部リンクなどが開けるかを確かめる（毎月 GitHub Actions で実行）
   terrain.py               代表地点の標高と昔の空中写真があるかを地理院タイルから求める（標準ライブラリだけで動く）
   build_site.py            docs/ を一式作る
+  people_page.py           「水をひいた人びと」と、施設ページの「造った人」「いまの農地」を作る
+  farmland_links.py        農地取引価格LOD とのつながりを確かめる（毎月 GitHub Actions で実行）
   fetch_wikidata.py        都道府県の Wikidata 項目と、施設の Wikidata 候補を集める
   run_queries.py           SPARQL の例を実行する
 queries/sample_queries.rq  SPARQL の例（Wikidata 側で実行する例を含む）
@@ -207,6 +226,8 @@ requirements.txt           使うライブラリと版（固定）
 - 地図の背景・航空写真・空中写真・色別標高図・陰影起伏図・標高：地理院タイル（国土地理院、https://maps.gsi.go.jp/development/ichiran.html ）。地理院タイルをリアルタイムで読み込んで表示するウェブサイトは、出典を示せば申請なしで利用できます（国土地理院「承認申請Q&A」Q1-12、https://www.gsi.go.jp/LAW/2930-qa.html ）。色別標高図は「海域部は海上保安庁海洋情報部の資料を使用して作成」、全国最新写真は「GRUS画像（© Axelspace）」を含むことを、地図の出典表示に書いています（地理院タイル一覧の求めによる）。
 - 住所LOD（https://uedayou.net/loa/ ）と統計LOD（https://data.e-stat.go.jp/lodw/ 、CC BY 4.0）は、IRI を参照しているだけで、内容は写していません。
 - 施設の種類の対応先：AGROVOC（国連食糧農業機関 FAO、https://agrovoc.fao.org/ ）の概念のURIを参照しているだけで、AGROVOC の内容は写していません。
+- 学習指導要領LOD（https://w3id.org/jp-cos/ ）は CC BY 4.0 です。項目の IRI と、その項目の文を `data/curriculum_links.csv` に写しました。
+- 農地取引価格LOD（https://lod.furrow.land/ 、Furrow）は CC BY 4.0 です。市区町村の IRI・名前と、農地の取引価格（中央値・件数）、米でまかなえる人数の人口に対する比を `data/farmland_links.csv` に写しました。もとの資料は、国土交通省 不動産情報ライブラリ「不動産取引価格情報」、農林水産省「作物統計調査」「食料需給表」、総務省統計局「令和7年国勢調査」で、Furrow が集計・加工したものです。
 - Wikidata のデータは CC0 です。水源の川の流れのつながり（P403）、川・湖の日本語名、河口の座標（P625 のうち「河口」と書かれたもの。その区別がない金倉川・駅館川・球磨川は、ただ1つある座標）は Wikidata から写し、`data/river_flow.csv`・`data/river_mouth.csv`・`data/wikidata_labels.csv` に取得日と一緒に保存しています。SPARQL のページでは、Wikidata の公開 SPARQL サービス（https://query.wikidata.org/ ）に問い合わせます。
 - SPARQL のページで使っている Oxigraph（https://github.com/oxigraph/oxigraph ）は MIT または Apache-2.0 ライセンスです。
 - 地図に使っている Leaflet 1.9.4（https://leafletjs.com/ ）は BSD 2-Clause License です。外部の配信サイトに頼らないよう、docs/vendor/leaflet/ に同梱しています。
@@ -223,4 +244,4 @@ abe
 
 ### English summary
 
-This repository publishes the 60 World Heritage Irrigation Structures (WHIS) in Japan, recognized by ICID between 2014 and 2026, as Linked Open Data (Turtle, JSON-LD, GeoJSON and CSV), with source URLs for every record. It reuses schema.org, GeoSPARQL, W3C Basic Geo, DCMI Terms and DCAT, and defines a small `whis:` vocabulary only where needed (registration year, built year and its basis, facility type, water source, managing organization, irrigated area, representative point). Values that differ between official sources are left blank, and both values are recorded in a comment. Links to Wikidata (`owl:sameAs`) are added only after manual verification; components that exist in Wikidata are linked with `schema:hasPart`, and water sources are linked to Wikidata river and lake items. Data shapes are validated with SHACL on every build (GitHub Actions), and an in-browser SPARQL page (Oxigraph/WebAssembly) is provided. Photos from Wikimedia Commons (via Wikidata P18) are shown with their creators and licenses (`schema:ImageObject`), and external identifiers found in the linked Wikidata items (OpenStreetMap, GeoNames, NDL, Japanese cultural heritage databases, Japanese Wikipedia) are published as `rdfs:seeAlso` links. Facility types are modelled as a SKOS concept scheme mapped to FAO AGROVOC and Wikidata classes. The elevation of each representative point is derived from GSI DEM tiles (DEM1A, then DEM5A/5B/5C, then DEM10B) and cross-checked against the GSI elevation service. The map lets users switch to current aerial imagery and a colour relief map, and overlay historical aerial photographs (1945–1950, 1961–1969, 1974–1978) from GSI to compare land use around each structure. Linksets are described with VoID, and the landing page embeds a schema.org `Dataset` description. Each representative point is also linked to its address area in Linked Open Addresses Japan and to its municipality's standard area code in the e-Stat statistical LOD, so the data can be joined with official statistics. Data: CC BY 4.0 (photos keep their own licenses). Code: MIT.
+This repository publishes the 60 World Heritage Irrigation Structures (WHIS) in Japan, recognized by ICID between 2014 and 2026, as Linked Open Data (Turtle, JSON-LD, GeoJSON and CSV), with source URLs for every record. For 49 of them it also records who planned, designed, built, commissioned or rebuilt the structure (73 people and 1 organization, each with a role, a source and a mark for oral tradition). It reuses schema.org, GeoSPARQL, W3C Basic Geo, DCMI Terms, DCAT and PROV-O, and defines a small `whis:` vocabulary only where needed (registration year, built year and its basis, facility type, water source, managing organization, irrigated area, representative point). Values that differ between official sources are left blank, and both values are recorded in a comment. Links to Wikidata (`owl:sameAs`) are added only after manual verification; components that exist in Wikidata are linked with `schema:hasPart`, and water sources are linked to Wikidata river and lake items. Data shapes are validated with SHACL on every build (GitHub Actions), and an in-browser SPARQL page (Oxigraph/WebAssembly) is provided. Photos from Wikimedia Commons (via Wikidata P18) are shown with their creators and licenses (`schema:ImageObject`), and external identifiers found in the linked Wikidata items (OpenStreetMap, GeoNames, NDL, Japanese cultural heritage databases, Japanese Wikipedia) are published as `rdfs:seeAlso` links. Facility types are modelled as a SKOS concept scheme mapped to FAO AGROVOC and Wikidata classes. The elevation of each representative point is derived from GSI DEM tiles (DEM1A, then DEM5A/5B/5C, then DEM10B) and cross-checked against the GSI elevation service. The map lets users switch to current aerial imagery and a colour relief map, and overlay historical aerial photographs (1945–1950, 1961–1969, 1974–1978) from GSI to compare land use around each structure. Linksets are described with VoID, and the landing page embeds a schema.org `Dataset` description. Each representative point is also linked to its address area in Linked Open Addresses Japan and to its municipality's standard area code in the e-Stat statistical LOD, so the data can be joined with official statistics. Data: CC BY 4.0 (photos keep their own licenses). Code: MIT.

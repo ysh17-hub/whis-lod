@@ -1,6 +1,7 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix res: <https://w3id.org/whis-lod/resource/> .
 @prefix schema: <https://schema.org/> .
@@ -19,12 +20,13 @@ res:WHIS-JP-032 a whis:HeritageIrrigationStructure ;
         <https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf>,
         <https://www.maff.go.jp/tohoku/nouson/seibi/rekisi/6story05.html>,
         <https://www.pref.yamagata.jp/documents/38328/07_01_kitadateoozeki.pdf> ;
-    geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-032/geometry> ;
+    geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-032#geometry> ;
     rdfs:comment "開削で約5,000haの新田（東北農政局）。登録区間は北楯頭首工〜二俣分水工4.9km"@ja ;
     rdfs:seeAlso <https://ja.wikipedia.org/wiki/%E5%8C%97%E6%A5%AF%E5%A4%A7%E5%A0%B0> ;
     owl:sameAs wd:Q28688082 ;
     wgs84:lat 38.778738 ;
     wgs84:long 140.020452 ;
+    prov:qualifiedAttribution <https://w3id.org/whis-lod/resource/WHIS-JP-032#who-1> ;
     schema:addressLocality "庄内町"@ja ;
     schema:addressRegion "山形県"@ja ;
     schema:containedInPlace <http://data.e-stat.go.jp/lod/sac/C06000-19700401>,
@@ -34,8 +36,11 @@ res:WHIS-JP-032 a whis:HeritageIrrigationStructure ;
         "北楯大堰"@ja ;
     whis:builtYear "1612"^^xsd:gYear ;
     whis:builtYearBasis "開削"@ja ;
+    whis:contributor <https://w3id.org/whis-lod/people#WHIS-P-045> ;
+    whis:curriculumItem <https://w3id.org/jp-cos/8220243412000000> ;
     whis:facilityCategory whis:type-canal ;
     whis:facilityType "水路"@ja ;
+    whis:farmlandArea <https://lod.furrow.land/id/area/06428> ;
     whis:managedBy "山形県（管理者）・最上川土地改良区（使用者）"@ja ;
     whis:pointAddress "山形県庄内町清川"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/山形県東田川郡庄内町> ;
@@ -55,6 +60,28 @@ res:WHIS-JP-032 a whis:HeritageIrrigationStructure ;
     schema:license <https://creativecommons.org/licenses/by/4.0> ;
     schema:name "Kitadate Ozeki.png" .
 
-<https://w3id.org/whis-lod/resource/WHIS-JP-032/geometry> a geo:Geometry ;
+<https://lod.furrow.land/id/area/06428> rdfs:label "庄内町"@ja .
+
+<https://w3id.org/jp-cos/8220243412000000> rdfs:label "地域の発展に尽くした先人は，様々な苦心や努力により当時の生活の向上に貢献したことを理解すること。"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-032#geometry> a geo:Geometry ;
+    rdfs:label "北楯大堰の代表地点の座標"@ja ;
     geo:asWKT "POINT(140.020452 38.778738)"^^geo:wktLiteral .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-032#who-1> a prov:Attribution ;
+    rdfs:label "北楯大堰と北楯大学助利長"@ja ;
+    dcterms:source <https://www.maff.go.jp/tohoku/nouson/seibi/rekisi/6story05.html> ;
+    prov:agent <https://w3id.org/whis-lod/people#WHIS-P-045> ;
+    prov:hadRole whis:role-construction ;
+    whis:certainty "記載"@ja ;
+    whis:contribution "立谷沢川から水を引く堰を開いた。88の新しい村ができたといわれる。"@ja ;
+    whis:contributionPeriod "1612年"@ja .
+
+<https://w3id.org/whis-lod/people#WHIS-P-045> a schema:Person ;
+    rdfs:label "北楯大学助利長"@ja ;
+    dcterms:identifier "WHIS-P-045" ;
+    owl:sameAs wd:Q11402270 ;
+    schema:alternateName "北楯利長"@ja ;
+    schema:description "最上家の家臣"@ja ;
+    schema:name "北楯大学助利長"@ja .
 

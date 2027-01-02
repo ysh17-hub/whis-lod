@@ -1,6 +1,7 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix res: <https://w3id.org/whis-lod/resource/> .
 @prefix schema: <https://schema.org/> .
@@ -19,11 +20,12 @@ res:WHIS-JP-034 a whis:HeritageIrrigationStructure ;
         <https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf>,
         <https://www.maff.go.jp/j/nousin/keityo/kikaku/k_panf2002/pdf/15.pdf>,
         <https://www.pref.osaka.lg.jp/chubunm/chubu_nm/tukidome.html> ;
-    geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-034/geometry> ;
+    geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-034#geometry> ;
     rdfs:comment "長瀬川・玉串川。2002年の農水省資料では約320ha"@ja ;
     owl:sameAs wd:Q142918106 ;
     wgs84:lat 34.580387 ;
     wgs84:long 135.6276 ;
+    prov:qualifiedAttribution <https://w3id.org/whis-lod/resource/WHIS-JP-034#who-1> ;
     schema:addressLocality "柏原市他"@ja ;
     schema:addressRegion "大阪府"@ja ;
     schema:containedInPlace <http://data.e-stat.go.jp/lod/sac/C27000-19700401>,
@@ -36,8 +38,11 @@ res:WHIS-JP-034 a whis:HeritageIrrigationStructure ;
         "大和川分水築留掛かり"@ja ;
     whis:builtYear "1705"^^xsd:gYear ;
     whis:builtYearBasis "供用開始（宝永2年）"@ja ;
+    whis:contributor <https://w3id.org/whis-lod/people#WHIS-P-047> ;
+    whis:curriculumItem <https://w3id.org/jp-cos/8220243412000000> ;
     whis:facilityCategory whis:type-canal ;
     whis:facilityType "水路"@ja ;
+    whis:farmlandArea <https://lod.furrow.land/id/area/27221> ;
     whis:managedBy "築留土地改良区"@ja ;
     whis:pointAddress "大阪府柏原市上市三丁目"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/大阪府柏原市上市3丁目> ;
@@ -64,6 +69,26 @@ res:WHIS-JP-034 a whis:HeritageIrrigationStructure ;
     schema:license <http://creativecommons.org/licenses/by-sa/3.0/> ;
     schema:name "Tamakushi-river 2008 spring01.JPG" .
 
-<https://w3id.org/whis-lod/resource/WHIS-JP-034/geometry> a geo:Geometry ;
+<https://lod.furrow.land/id/area/27221> rdfs:label "柏原市"@ja .
+
+<https://w3id.org/jp-cos/8220243412000000> rdfs:label "地域の発展に尽くした先人は，様々な苦心や努力により当時の生活の向上に貢献したことを理解すること。"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-034#geometry> a geo:Geometry ;
+    rdfs:label "大和川分水築留掛かりの代表地点の座標"@ja ;
     geo:asWKT "POINT(135.6276 34.580387)"^^geo:wktLiteral .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-034#who-1> a prov:Attribution ;
+    rdfs:label "大和川分水築留掛かりと中甚兵衛"@ja ;
+    dcterms:source <https://www.pref.osaka.lg.jp/documents/3078/10quizyamatogawa.pdf> ;
+    prov:agent <https://w3id.org/whis-lod/people#WHIS-P-047> ;
+    prov:hadRole whis:role-prerequisite ;
+    whis:certainty "記載"@ja ;
+    whis:contribution "洪水をくり返していた大和川の付け替えに取り組んだ。この付け替えに伴って2つの用水路が造られた（用水路そのものを造った人の名は、調べた資料にない）。"@ja ;
+    whis:contributionPeriod "1704年に付け替え完成"@ja .
+
+<https://w3id.org/whis-lod/people#WHIS-P-047> a schema:Person ;
+    rdfs:label "中甚兵衛"@ja ;
+    dcterms:identifier "WHIS-P-047" ;
+    owl:sameAs wd:Q11366637 ;
+    schema:name "中甚兵衛"@ja .
 

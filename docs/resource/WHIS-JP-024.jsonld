@@ -1,5 +1,14 @@
 [
  {
+  "@id": "https://lod.furrow.land/id/area/24201",
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "津市"
+   }
+  ]
+ },
+ {
   "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-024",
   "@type": [
    "https://w3id.org/whis-lod/ontology#HeritageIrrigationStructure"
@@ -33,7 +42,7 @@
   ],
   "http://www.opengis.net/ont/geosparql#hasGeometry": [
    {
-    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-024/geometry"
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-024#geometry"
    }
   ],
   "http://www.w3.org/2000/01/rdf-schema#comment": [
@@ -122,6 +131,11 @@
     "@value": "水路"
    }
   ],
+  "https://w3id.org/whis-lod/ontology#farmlandArea": [
+   {
+    "@id": "https://lod.furrow.land/id/area/24201"
+   }
+  ],
   "https://w3id.org/whis-lod/ontology#irrigatedArea": [
    {
     "@type": "http://www.w3.org/2001/XMLSchema#decimal",
@@ -191,7 +205,7 @@
   ]
  },
  {
-  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-024/geometry",
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-024#geometry",
   "@type": [
    "http://www.opengis.net/ont/geosparql#Geometry"
   ],
@@ -199,6 +213,12 @@
    {
     "@type": "http://www.opengis.net/ont/geosparql#wktLiteral",
     "@value": "POINT(136.318668 34.614791)"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "南家城川口井水の代表地点の座標"
    }
   ]
  }

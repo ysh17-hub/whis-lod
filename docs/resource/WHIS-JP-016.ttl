@@ -1,6 +1,7 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix res: <https://w3id.org/whis-lod/resource/> .
 @prefix schema: <https://schema.org/> .
@@ -19,13 +20,16 @@ res:WHIS-JP-016 a whis:HeritageIrrigationStructure ;
         <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html>,
         <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-6.pdf>,
         <https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf> ;
-    geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-016/geometry> ;
+    geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-016#geometry> ;
     rdfs:comment "日本初の国直轄農業水利事業。水路約127km。かんがい面積は約9,570ha（農林水産省「明治150年」安積疏水のページ）"@ja ;
     rdfs:seeAlso <https://id.ndl.go.jp/auth/ndlna/001267172>,
         <https://ja.wikipedia.org/wiki/%E5%AE%89%E7%A9%8D%E7%96%8F%E6%B0%B4> ;
     owl:sameAs wd:Q11451162 ;
     wgs84:lat 37.521342 ;
     wgs84:long 140.024396 ;
+    prov:qualifiedAttribution <https://w3id.org/whis-lod/resource/WHIS-JP-016#who-1>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-016#who-2>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-016#who-3> ;
     schema:addressLocality "郡山市他"@ja ;
     schema:addressRegion "福島県"@ja ;
     schema:containedInPlace <http://data.e-stat.go.jp/lod/sac/C07000-19700401>,
@@ -37,8 +41,13 @@ res:WHIS-JP-016 a whis:HeritageIrrigationStructure ;
         "安積疏水"@ja ;
     whis:builtYear "1879"^^xsd:gYear ;
     whis:builtYearBasis "着工（3年で完成）"@ja ;
+    whis:contributor <https://w3id.org/whis-lod/people#WHIS-P-026>,
+        <https://w3id.org/whis-lod/people#WHIS-P-027>,
+        <https://w3id.org/whis-lod/people#WHIS-P-028> ;
+    whis:curriculumItem <https://w3id.org/jp-cos/8220243412000000> ;
     whis:facilityCategory whis:type-canal ;
     whis:facilityType "水路"@ja ;
+    whis:farmlandArea <https://lod.furrow.land/id/area/07408> ;
     whis:irrigatedArea 9570.0 ;
     whis:managedBy "安積疏水土地改良区"@ja ;
     whis:pointAddress "福島県猪苗代町大字翁沢"@ja ;
@@ -66,6 +75,61 @@ res:WHIS-JP-016 a whis:HeritageIrrigationStructure ;
     schema:license "Public domain" ;
     schema:name "Jyurokkyou-s-r1.jpg" .
 
-<https://w3id.org/whis-lod/resource/WHIS-JP-016/geometry> a geo:Geometry ;
+<https://lod.furrow.land/id/area/07408> rdfs:label "猪苗代町"@ja .
+
+<https://w3id.org/jp-cos/8220243412000000> rdfs:label "地域の発展に尽くした先人は，様々な苦心や努力により当時の生活の向上に貢献したことを理解すること。"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-016#geometry> a geo:Geometry ;
+    rdfs:label "安積疏水の代表地点の座標"@ja ;
     geo:asWKT "POINT(140.024396 37.521342)"^^geo:wktLiteral .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-016#who-1> a prov:Attribution ;
+    rdfs:label "安積疏水と中條政恒"@ja ;
+    dcterms:source <https://www.maff.go.jp/tohoku/nouson/seibi/rekisi/6story06.html> ;
+    prov:agent <https://w3id.org/whis-lod/people#WHIS-P-026> ;
+    prov:hadRole whis:role-plan ;
+    whis:certainty "記載"@ja ;
+    whis:contribution "安積野の開拓と、猪苗代湖の水を引くことを、国に強く求めた。"@ja ;
+    whis:contributionPeriod "1882年完成"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-016#who-2> a prov:Attribution ;
+    rdfs:label "安積疏水とコルネリス・ヨハンネス・ファン・ドールン"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/sekkei/museum/m_izin/hukusima/index.html> ;
+    prov:agent <https://w3id.org/whis-lod/people#WHIS-P-027> ;
+    prov:hadRole whis:role-design ;
+    whis:certainty "記載"@ja ;
+    whis:contribution "猪苗代湖の水位と必要な水の量を測り、疏水の設計をまとめて国に提出した。"@ja ;
+    whis:contributionPeriod "1879年に設計を提出"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-016#who-3> a prov:Attribution ;
+    rdfs:label "安積疏水と山田寅吉"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/sekkei/museum/m_izin/hukusima/index.html> ;
+    prov:agent <https://w3id.org/whis-lod/people#WHIS-P-028> ;
+    prov:hadRole whis:role-design ;
+    whis:certainty "記載"@ja ;
+    whis:contribution "湖の水量を調節する十六橋水門の実施設計をした。"@ja ;
+    whis:contributionPeriod "1880年完成"@ja .
+
+<https://w3id.org/whis-lod/people#WHIS-P-026> a schema:Person ;
+    rdfs:label "中條政恒"@ja ;
+    dcterms:identifier "WHIS-P-026" ;
+    owl:sameAs wd:Q11366250 ;
+    schema:description "福島県の典事（課長職）"@ja ;
+    schema:name "中條政恒"@ja .
+
+<https://w3id.org/whis-lod/people#WHIS-P-027> a schema:Person ;
+    rdfs:label "コルネリス・ヨハンネス・ファン・ドールン"@ja ;
+    dcterms:identifier "WHIS-P-027" ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/sekkei/museum/m_izin/hukusima/index.html> ;
+    owl:sameAs wd:Q2997492 ;
+    schema:alternateName "ファン・ドールン"@ja ;
+    schema:birthDate "1837"^^xsd:gYear ;
+    schema:deathDate "1906"^^xsd:gYear ;
+    schema:description "オランダ人の技術者"@ja ;
+    schema:name "コルネリス・ヨハンネス・ファン・ドールン"@ja .
+
+<https://w3id.org/whis-lod/people#WHIS-P-028> a schema:Person ;
+    rdfs:label "山田寅吉"@ja ;
+    dcterms:identifier "WHIS-P-028" ;
+    schema:name "山田寅吉"@ja .
 

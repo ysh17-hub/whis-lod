@@ -1,6 +1,7 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix res: <https://w3id.org/whis-lod/resource/> .
 @prefix schema: <https://schema.org/> .
@@ -19,12 +20,13 @@ res:WHIS-JP-015 a whis:HeritageIrrigationStructure ;
         <https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf>,
         <https://www.maff.go.jp/j/nousin/kantai/giahs_7/see.html>,
         <https://www.pref.miyagi.jp/soshiki/nosonshin/uchikawa.html> ;
-    geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-015/geometry> ;
+    geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-015#geometry> ;
     rdfs:comment "伊達政宗が開削。かんがい面積は3,300ha超。登録年は、宮城県の発表（2016年11月8日に認定・登録）と、農林水産省の世界農業遺産のページ（2016年に認定）による。農林水産省の「登録施設の概要」ページ（2026年11月24日更新）は「平成27年登録」と書いているが、ほかの資料と合わないため採らなかった"@ja ;
     rdfs:seeAlso <https://ja.wikipedia.org/wiki/%E5%86%85%E5%B7%9D_%28%E5%A4%A7%E5%B4%8E%E5%B8%82%29> ;
     owl:sameAs wd:Q24867232 ;
     wgs84:lat 38.684053 ;
     wgs84:long 140.847135 ;
+    prov:qualifiedAttribution <https://w3id.org/whis-lod/resource/WHIS-JP-015#who-1> ;
     schema:addressLocality "大崎市"@ja ;
     schema:addressRegion "宮城県"@ja ;
     schema:containedInPlace <http://data.e-stat.go.jp/lod/sac/C04000-19700401>,
@@ -33,8 +35,11 @@ res:WHIS-JP-015 a whis:HeritageIrrigationStructure ;
         "内川"@ja ;
     whis:builtYear "1591"^^xsd:gYear ;
     whis:builtYearBasis "開削"@ja ;
+    whis:contributor <https://w3id.org/whis-lod/people#WHIS-P-025> ;
+    whis:curriculumItem <https://w3id.org/jp-cos/8220243412000000> ;
     whis:facilityCategory whis:type-canal ;
     whis:facilityType "水路"@ja ;
+    whis:farmlandArea <https://lod.furrow.land/id/area/04215> ;
     whis:irrigatedArea 3300.0 ;
     whis:managedBy "大崎土地改良区"@ja ;
     whis:pointAddress "宮城県大崎市岩出山下一栗"@ja ;
@@ -46,6 +51,27 @@ res:WHIS-JP-015 a whis:HeritageIrrigationStructure ;
     whis:registeredYear "2016"^^xsd:gYear ;
     whis:representativePoint "大堰頭首工"@ja .
 
-<https://w3id.org/whis-lod/resource/WHIS-JP-015/geometry> a geo:Geometry ;
+<https://lod.furrow.land/id/area/04215> rdfs:label "大崎市"@ja .
+
+<https://w3id.org/jp-cos/8220243412000000> rdfs:label "地域の発展に尽くした先人は，様々な苦心や努力により当時の生活の向上に貢献したことを理解すること。"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-015#geometry> a geo:Geometry ;
+    rdfs:label "内川の代表地点の座標"@ja ;
     geo:asWKT "POINT(140.847135 38.684053)"^^geo:wktLiteral .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-015#who-1> a prov:Attribution ;
+    rdfs:label "内川と伊達政宗"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-27.pdf> ;
+    prov:agent <https://w3id.org/whis-lod/people#WHIS-P-025> ;
+    prov:hadRole whis:role-construction ;
+    whis:certainty "記載"@ja ;
+    whis:contribution "岩出山城の外堀を兼ねた農業用水路として開いた。"@ja ;
+    whis:contributionPeriod "約400年前"@ja .
+
+<https://w3id.org/whis-lod/people#WHIS-P-025> a schema:Person ;
+    rdfs:label "伊達政宗"@ja ;
+    dcterms:identifier "WHIS-P-025" ;
+    owl:sameAs wd:Q311183 ;
+    schema:description "岩出山城の城主"@ja ;
+    schema:name "伊達政宗"@ja .
 

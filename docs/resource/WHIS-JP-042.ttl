@@ -1,6 +1,7 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix res: <https://w3id.org/whis-lod/resource/> .
 @prefix schema: <https://schema.org/> .
@@ -18,13 +19,14 @@ res:WHIS-JP-042 a whis:HeritageIrrigationStructure ;
         <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html>,
         <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/his-14.pdf>,
         <https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf> ;
-    geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-042/geometry> ;
+    geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-042#geometry> ;
     rdfs:comment "デ・レーケ提唱の左岸12取水口の合口。かんがい面積約3,300ha"@ja ;
     rdfs:seeAlso <https://ja.wikipedia.org/wiki/%E5%B8%B8%E8%A5%BF%E5%90%88%E5%8F%A3%E7%94%A8%E6%B0%B4>,
         <https://www.openstreetmap.org/relation/18909583> ;
     owl:sameAs wd:Q28687180 ;
     wgs84:lat 36.693632 ;
     wgs84:long 137.255608 ;
+    prov:qualifiedAttribution <https://w3id.org/whis-lod/resource/WHIS-JP-042#who-1> ;
     schema:addressLocality "富山市"@ja ;
     schema:addressRegion "富山県"@ja ;
     schema:containedInPlace <http://data.e-stat.go.jp/lod/sac/C16000-19700401>,
@@ -33,8 +35,11 @@ res:WHIS-JP-042 a whis:HeritageIrrigationStructure ;
         "常西合口用水"@ja ;
     whis:builtYear "1893"^^xsd:gYear ;
     whis:builtYearBasis "完成"@ja ;
+    whis:contributor <https://w3id.org/whis-lod/people#WHIS-P-059> ;
+    whis:curriculumItem <https://w3id.org/jp-cos/8220243412000000> ;
     whis:facilityCategory whis:type-canal ;
     whis:facilityType "水路"@ja ;
+    whis:farmlandArea <https://lod.furrow.land/id/area/16201> ;
     whis:irrigatedArea 3300.0 ;
     whis:managedBy "常西合口用水土地改良区"@ja ;
     whis:pointAddress "富山県富山市荒川五丁目"@ja ;
@@ -48,6 +53,30 @@ res:WHIS-JP-042 a whis:HeritageIrrigationStructure ;
     whis:waterSource wd:Q994562 ;
     whis:waterSourceName "常願寺川"@ja .
 
-<https://w3id.org/whis-lod/resource/WHIS-JP-042/geometry> a geo:Geometry ;
+<https://lod.furrow.land/id/area/16201> rdfs:label "富山市"@ja .
+
+<https://w3id.org/jp-cos/8220243412000000> rdfs:label "地域の発展に尽くした先人は，様々な苦心や努力により当時の生活の向上に貢献したことを理解すること。"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-042#geometry> a geo:Geometry ;
+    rdfs:label "常西合口用水の代表地点の座標"@ja ;
     geo:asWKT "POINT(137.255608 36.693632)"^^geo:wktLiteral .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-042#who-1> a prov:Attribution ;
+    rdfs:label "常西合口用水とヨハネス・デ・レーケ"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/sekkei/museum/m_izin/toyama_02/index.html> ;
+    prov:agent <https://w3id.org/whis-lod/people#WHIS-P-059> ;
+    prov:hadRole whis:role-plan ;
+    whis:certainty "記載"@ja ;
+    whis:contribution "堤防の弱点になっていた12か所の取水口を上流の1か所にまとめる計画をたて、工事を指導した。"@ja ;
+    whis:contributionPeriod "1891年"@ja .
+
+<https://w3id.org/whis-lod/people#WHIS-P-059> a schema:Person ;
+    rdfs:label "ヨハネス・デ・レーケ"@ja ;
+    dcterms:identifier "WHIS-P-059" ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/sekkei/museum/m_izin/toyama_02/index.html> ;
+    owl:sameAs wd:Q984318 ;
+    schema:birthDate "1842"^^xsd:gYear ;
+    schema:deathDate "1913"^^xsd:gYear ;
+    schema:description "オランダ人の技術者。内務省の技術顧問"@ja ;
+    schema:name "ヨハネス・デ・レーケ"@ja .
 

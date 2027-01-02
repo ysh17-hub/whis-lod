@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>水をひいた人びと｜世界かんがい施設遺産（日本）LOD</title>
+<meta name="description" content="日本の世界かんがい施設遺産を、だれが計画し、造り、直したか。73人と1つの藩を、出典つきで時代の順に並べたページです。">
+<link rel="alternate" type="text/turtle" href="people.ttl">
+<style>body{font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;max-width:820px;margin:24px auto;padding:0 16px;line-height:1.6}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #eee;padding:6px;text-align:left;vertical-align:top}
+th{width:11em;color:#444}code{background:#f4f4f4;padding:1px 4px}nav a{margin-right:12px}small{color:#666}
+.who h3{font-size:17px;margin:14px 0 2px}.who h3 small{font-weight:400;margin-left:6px}.who p{margin:0 0 10px}
+.den{border:1px solid #b4531f;color:#8f3f14;padding:0 5px;font-size:12px;margin-right:6px;white-space:nowrap}
+.gallery{display:flex;flex-wrap:wrap;gap:12px}.gallery figure{margin:0;width:240px}.gallery img{width:240px;height:170px;object-fit:cover;border-radius:4px;cursor:zoom-in;display:block}
+.gallery figcaption{font-size:12px;color:#555;line-height:1.4;margin-top:4px}
+#lb{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:9999;align-items:center;justify-content:center}
+#lb>div{max-width:92vw;max-height:92vh;text-align:center;color:#fff}#lb img{max-width:92vw;max-height:78vh}#lb p{font-size:13px}#lb a{color:#9cf}
+#lb button{font-size:14px;padding:4px 14px}
+a,td,th,code{overflow-wrap:anywhere}
+@media (max-width:600px){th{width:auto;min-width:5.5em}td,th{padding:5px 4px}}
+body{max-width:960px}p{max-width:44em}
+h1,.cen h2,.who h3{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP","Noto Serif JP",serif;font-weight:600}
+h1{font-size:clamp(26px,4vw,38px);line-height:1.4;margin:.7em 0 .5em}.lead{font-size:16px;line-height:1.9}
+.find{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:22px 0 4px;padding:12px 14px;background:#edf2f1}
+.find select,.find input{font-size:15px;padding:5px 7px;max-width:100%}
+#psay{min-height:1.6em;margin:6px 0 0;color:#50626a;font-size:14px}
+.cen{display:grid;grid-template-columns:8.5em minmax(0,1fr);border-top:1px solid #cfd9d8;padding-top:22px;margin-top:26px}
+.cen>h2{margin:0;font-size:17px;color:#0e5273;position:sticky;top:12px;align-self:start}.cen>h2 b{font-size:40px;line-height:1;font-weight:600;margin-right:2px}
+.who{padding:0 0 22px;scroll-margin-top:14px}.who:target{background:#fdf6dc;box-shadow:0 0 0 10px #fdf6dc}
+.who h3{font-size:21px;margin:0;line-height:1.4}.who .pos{margin:2px 0 8px;color:#50626a;font-size:14px}
+.did{margin:0 0 10px;line-height:1.8}.did .at{font-weight:600}.did .meta{display:block;font-size:13px;color:#50626a;line-height:1.6}
+.den{border:1px solid #b4531f;color:#8f3f14;padding:0 5px;font-size:12px;margin-right:6px;white-space:nowrap}
+.none li{margin-bottom:10px;line-height:1.75}.hide{display:none!important}
+@media (max-width:600px){.cen{grid-template-columns:minmax(0,1fr)}.cen>h2{position:static;margin-bottom:12px}.cen>h2 b{font-size:32px}.find label{width:100%}}</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Person",
+   "@id": "https://w3id.org/whis-lod/people#WHIS-P-001",
+   "identifier": "WHIS-P-001",
+   "name": "新渡戸傳",
+   "description": "盛岡藩士",
+   "birthDate": "1793",
+   "deathDate": "1871",
+   "sameAs": "http://www.wikidata.org/entity/Q11502743",
+   "subjectOf": [
+    "https://w3id.org/whis-lod/resource/WHIS-JP-001"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://w3id.org/whis-lod/people#WHIS-P-002",
+   "identifier": "WHIS-P-002",
+   "name": "織田信雄",
+   "description": "織田信長の二男。小幡藩主",
+   "sameAs": "http://www.wikidata.org/entity/Q3044815",
+   "subjectOf": [
+    "https://w3id.org/whis-lod/resource/WHIS-JP-002"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://w3id.org/whis-lod/people#WHIS-P-003",
+   "identifier": "WHIS-P-003",
+   "name": "大庭源之丞",
+   "description": "深良村の名主",
+   "subjectOf": [
+    "https://w3id.org/whis-lod/resource/WHIS-JP-003"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://w3id.org/whis-lod/people#WHIS-P-004",
+   "identifier": "WHIS-P-004",
+   "name": "友野与右衛門",
+   "description": "江戸浅草の商人",
+   "sameAs": "http://www.wikidata.org/entity/Q11410400",
+   "subjectOf": [
+    "https://w3id.org/whis-lod/resource/WHIS-JP-003"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://w3id.org/whis-lod/people#WHIS-P-005",
+   "identifier": "WHIS-P-005",
+   "name": "枝権兵衛",
+   "subjectOf": [
+    "https://w3id.org/whis-lod/resource/WHIS-JP-004"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://w3id.org/whis-lod/people#WHIS-P-006",
+   "identifier": "WHIS-P-006",
+   "name": "小山良左衛門",
+   "subjectOf": [
+    "https://w3id.org/whis-lod/resource/WHIS-JP-004"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://w3id.org/whis-lod/people#WHIS-P-007",
+   "identifier": "WHIS-P-007",
+   "name": "西村彦左衛門",
+   "description": "丹生村の地士",
+   "subjectOf": [
+    "https://w3id.org/whis-lod/resource/WHIS-JP-005"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://w3id.org/whis-lod/people#WHIS-P-008",
+   "identifier": "WHIS-P-008",
+   "name": "行基",
+   "description": "僧",
+   "sameAs": "http://www.wikidata.org/entity/Q1136664",
+   "subjectOf": [
+    "https://w3id.org/whis-lod/resource/WHIS-JP-006",
+    "https://w3id.org/whis-lod/resource/WHIS-JP-013"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://w3id.org/whis-lod/people#WHIS-P-009",
+   "identifier": "WHIS-P-009",
+   "name": "重源",
+   "description": "僧",
+   "sameAs": "http://www.wikidata.org/entity/Q679462",
+   "subjectOf": [
+    "https://w3id.org/whis-lod/resource/WHIS-JP-006"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://w3id.org/whis-lod/people#WHIS-P-010",
+   "identifier": "WHIS-P-010",
+   "name": "片桐且元",
+   "description": "豊臣秀頼の奉行",
+   "sameAs": "http://www.wikidata.org/entity/Q1882775",
+   "subjectOf": [
+    "https://w3id.org/whis-lod/resource/WHIS-JP-006"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://w3id.org/whis-lod/people#WHIS-P-011",
+   "identifier": "WHIS-P-011",
+   "name": "魚住完治",
+   "description": "野寺村の総代",
+   "birthDate": "1828",
+   "deathDate": "1899",
+   "subjectOf": [
+    "https://w3id.org/whis-lod/resource/WHIS-JP-007"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://w3id.org/whis-lod/people#WHIS-P-012",
+   "identifier": "WHIS-P-012",
+   "name": "ヘンリー・スペンサー・パーマー",
+   "description": "イギリス人の技術者",
+   "birthDate": "1838",
+   "deathDate": "1893",
+   "sameAs": "http://www.wikidata.org/entity/Q3074979",
+   "subjectOf": [
+    "https://w3id.org/whis-lod/resource/WHIS-JP-007"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://w3id.org/whis-lod/people#WHIS-P-013",
+   "identifier": "WHIS-P-013",
+   "name": "古賀百工",
+   "description": "下大庭村の庄屋",
+   "birthDate": "1718",
+   "deathDate": "1798",
+   "subjectOf": [
+    "https://w3id.org/whis-lod/resource/WHIS-JP-008"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://w3id.org/whis-lod/people#WHIS-P-014",
+   "identifier": "WHIS-P-014",
+   "name": "布田保之助",
+   "description": "矢部の惣庄屋",
+   "sameAs": "http://www.wikidata.org/entity/Q8050056",
+   "subjectOf": [
+    "https://w3id.org/whis-lod/resource/WHIS-JP-009"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://w3id.org/whis-lod/people#WHIS-P-015",
+   "identifier": "WHIS-P-015",
+   "name": "富里久八郎",
+   "description": "吉木村の農民",
+   "subjectOf": [
+    "https://w3id.org/whis-lod/resource/WHIS-JP-010"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://w3id.org/whis-lod/people#WHIS-P-016",
+   "identifier": "WHIS-P-016",
+   "name": "清水又左衛門",
+   "description": "高野の庄屋",
+   "subjectOf": [
+    "https://w3id.org/whis-lod/resource/WHIS-JP-010"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://w3id.org/whis-lod/people#WHIS-P-017",
+   "identifier": "WHIS-P-017",
+   "name": "下鳥冨次郎",
+   "description": "庄屋",
+   "subjectOf": [
+    "https://w3id.org/whis-lod/resource/WHIS-JP-010"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://w3id.org/whis-lod/people#WHIS-P-018",
+   "identifier": "WHIS-P-018",
+   "name": "喜田吉右衛門",
+   "description": "尾張藩の浪人",
+   "subjectOf": [
+    "https://w3id.org/whis-lod/resource/WHIS-JP-011"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://w3id.org/whis-lod/people#WHIS-P-019",
+   "identifier": "WHIS-P-019",
+   "name": "林幽閑",
+   "description": "尾張藩の浪人。喜田吉右衛門の弟",
+   "subjectOf": [
+    "https://w3id.org/whis-lod/resource/WHIS-JP-011"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://w3id.org/whis-lod/people#WHIS-P-020",
+   "identifier": "WHIS-P-020",
+   "name": "柴山伊兵衛",
+   "description": "地元の豪農",
+   "birthDate": "1611",
+   "deathDate": "1703",
+   "subjectOf": [
+    "https://w3id.org/whis-lod/resource/WHIS-JP-011"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://w3id.org/whis-lod/people#WHIS-P-021",
+   "identifier": "WHIS-P-021",
+   "name": "鈴木作右衛門",
+   "description": "浪人。入鹿六人衆のひとり",
+   "subjectOf": [
+    "https://w3id.org/whis-lod/resource/WHIS-JP-012"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://w3id.org/whis-lod/people#WHIS-P-022",
+   "identifier": "WHIS-P-022",
+   "name": "江崎善左衛門",
+   "description": "浪人。入鹿六人衆のひとり",
+   "sameAs": "http://www.wikidata.org/entity/Q11550862",
+   "subjectOf": [
+    "https://w3id.org/whis-lod/resource/WHIS-JP-012"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://w3id.org/whis-lod/people#WHIS-P-023",
+   "identifier": "WHIS-P-023",
+   "name": "徳川義直",
+   "description": "尾張藩主",
+   "sameAs": "http://www.wikidata.org/entity/Q1136186",
+   "subjectOf": [
+    "https://w3id.org/whis-lod/resource/WHIS-JP-012"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://w3id.org/whis-lod/people#WHIS-P-024",
+   "identifier": "WHIS-P-024",
+   "name": "照井太郎高春",
+   "description": "藤原秀衡の家臣",
+   "subjectOf": [
+    "https://w3id.org/whis-lod/resource/WHIS-JP-014"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://w3id.org/whis-lod/people#WHIS-P-025",
+   "identifier": "WHIS-P-025",
+   "name": "伊達政宗",
+   "description": "岩出山城の城主",
+   "sameAs": "http://www.wikidata.org/entity/Q311183",
+   "subjectOf": [
+    "https://w3id.org/whis-lod/resource/WHIS-JP-015"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://w3id.org/whis-lod/people#WHIS-P-026",
+   "identifier": "WHIS-P-026",
+   "name": "中條政恒",
+   "description": "福島県の典事（課長職）",
+   "sameAs": "http://www.wikidata.org/entity/Q11366250",
+   "subjectOf": [
+    "https://w3id.org/whis-lod/resource/WHIS-JP-016"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://w3id.org/whis-lod/people#WHIS-P-027",
+   "identifier": "WHIS-P-027",
+   "name": "コルネリス・ヨハンネス・ファン・ドールン",
+   "description": "オランダ人の技術者",
+   "birthDate": "1837",
+   "deathDate": "1906",
+   "sameAs": "http://www.wikidata.org/entity/Q2997492",
+   "subjectOf": [
+    "https://w3id.org/whis-lod/resource/WHIS-JP-016"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://w3id.org/whis-lod/people#WHIS-P-028",
+   "identifier": "WHIS-P-028",
+   "name": "山田寅吉",
+   "subjectOf": [
+    "https://w3id.org/whis-lod/resource/WHIS-JP-016"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://w3id.org/whis-lod/people#WHIS-P-029",
+   "identifier": "WHIS-P-029",
+   "name": "中島輪兵衛",
+   "subjectOf": [
+    "https://w3id.org/whis-lod/resource/WHIS-JP-019"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://w3id.org/whis-lod/people#WHIS-P-030",
+   "identifier": "WHIS-P-030",
+   "name": "平倉六郎右衛門",
+   "subjectOf": [
+    "https://w3id.org/whis-lod/resource/WHIS-JP-019"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://w3id.org/whis-lod/people#WHIS-P-031",
+   "identifier": "WHIS-P-031",
+   "name": "坂本養川",
+   "birthDate": "1736",
+   "deathDate": "1809",
+   "sameAs": "http://www.wikidata.org/entity/Q56348486",
+   "subjectOf": [
+    "https://w3id.org/whis-lod/resource/WHIS-JP-020"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://w3id.org/whis-lod/people#WHIS-P-032",
+   "identifier": "WHIS-P-032",
+   "name": "寺尾源兵衛",
+   "description": "地元の有力者",
+   "subjectOf": [
+    "https://w3id.org/whis-lod/resource/WHIS-JP-021"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://w3id.org/whis-lod/people#WHIS-P-033",
+   "identifier": "WHIS-P-033",
+   "name": "都築弥厚",
+   "description": "和泉村の地主・酒造家。代官",
+   "birthDate": "1765",
+   "deathDate": "1833",
+   "sameAs": "http://www.wikidata.org/entity/Q118482770",
+   "subjectOf": [
+    "https://w3id.org/whis-lod/resource/WHIS-JP-023"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://w3id.org/whis-lod/people#WHIS-P-034",
+   "identifier": "WHIS-P-034",
+   "name": "岡本兵松",
+   "subjectOf": [
+    "https://w3id.org/whis-lod/resource/WHIS-JP-023"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://w3id.org/whis-lod/people#WHIS-P-035",
+   "identifier": "WHIS-P-035",
+   "name": "伊豫田与八郎",
+   "subjectOf": [
+    "https://w3id.org/whis-lod/resource/WHIS-JP-023"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://w3id.org/whis-lod/people#WHIS-P-036",
+   "identifier": "WHIS-P-036",
+   "name": "福原広俊",
+   "description": "領主",
+   "subjectOf": [
+    "https://w3id.org/whis-lod/resource/WHIS-JP-025"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://w3id.org/whis-lod/people#WHIS-P-037",
+   "identifier": "WHIS-P-037",
+   "name": "道守朝臣",
+   "description": "讃岐の国守",
+   "subjectOf": [
+    "https://w3id.org/whis-lod/resource/WHIS-JP-026"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://w3id.org/whis-lod/people#WHIS-P-038",
+   "identifier": "WHIS-P-038",
+   "name": "空海",
+   "description": "僧",
+   "sameAs": "http://www.wikidata.org/entity/Q222227",
+   "subjectOf": [
+    "https://w3id.org/whis-lod/resource/WHIS-JP-026"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://w3id.org/whis-lod/people#WHIS-P-039",
+   "identifier": "WHIS-P-039",
+   "name": "西嶋八兵衛",
+   "description": "藤堂藩士",
+   "birthDate": "1596",
+   "deathDate": "1680",
+   "sameAs": "http://www.wikidata.org/entity/Q11628021",
+   "subjectOf": [
+    "https://w3id.org/whis-lod/resource/WHIS-JP-026"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://w3id.org/whis-lod/people#WHIS-P-040",
+   "identifier": "WHIS-P-040",
+   "name": "高橋政重",
+   "description": "相良藩（人吉藩）の藩士",
+   "subjectOf": [
+    "https://w3id.org/whis-lod/resource/WHIS-JP-027"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://w3id.org/whis-lod/people#WHIS-P-041",
+   "identifier": "WHIS-P-041",
+   "name": "印南丈作",
+   "description": "村の有力者",
+   "birthDate": "1831",
+   "deathDate": "1888",
+   "sameAs": "http://www.wikidata.org/entity/Q11409079",
+   "subjectOf": [
+    "https://w3id.org/whis-lod/resource/WHIS-JP-029"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://w3id.org/whis-lod/people#WHIS-P-042",
+   "identifier": "WHIS-P-042",
+   "name": "矢板武",
+   "description": "村の有力者",
+   "birthDate": "1849",
+   "deathDate": "1922",
+   "sameAs": "http://www.wikidata.org/entity/Q17220931",
+   "subjectOf": [
+    "https://w3id.org/whis-lod/resource/WHIS-JP-029"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://w3id.org/whis-lod/people#WHIS-P-043",
+   "identifier": "WHIS-P-043",
+   "name": "徳川吉宗",
+   "description": "紀州藩主（のちの将軍）",
+   "sameAs": "http://www.wikidata.org/entity/Q319664",
+   "subjectOf": [
+    "https://w3id.org/whis-lod/resource/WHIS-JP-031"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://w3id.org/whis-lod/people#WHIS-P-044",
+   "identifier": "WHIS-P-044",
+   "name": "大畑才蔵",
+   "description": "農家に生まれ、紀州藩の役人",
+   "birthDate": "1642",
+   "deathDate": "1720",
+   "sameAs": "http://www.wikidata.org/entity/Q20039135",
+   "subjectOf": [
+    "https://w3id.org/whis-lod/resource/WHIS-JP-031"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://w3id.org/whis-lod/people#WHIS-P-045",
+   "identifier": "WHIS-P-045",
+   "name": "北楯大学助利長",
+   "description": "最上家の家臣",
+   "sameAs": "http://www.wikidata.org/entity/Q11402270",
+   "subjectOf": [
+    "https://w3id.org/whis-lod/resource/WHIS-JP-032"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://w3id.org/whis-lod/people#WHIS-P-046",
+   "identifier": "WHIS-P-046",
+   "name": "市川五郎兵衛",
+   "sameAs": "http://www.wikidata.org/entity/Q55540749",
+   "subjectOf": [
+    "https://w3id.org/whis-lod/resource/WHIS-JP-033"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://w3id.org/whis-lod/people#WHIS-P-047",
+   "identifier": "WHIS-P-047",
+   "name": "中甚兵衛",
+   "sameAs": "http://www.wikidata.org/entity/Q11366637",
+   "subjectOf": [
+    "https://w3id.org/whis-lod/resource/WHIS-JP-034"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://w3id.org/whis-lod/people#WHIS-P-048",
+   "identifier": "WHIS-P-048",
+   "name": "加藤清正",
+   "description": "熊本城主",
+   "birthDate": "1562",
+   "deathDate": "1611",
+   "sameAs": "http://www.wikidata.org/entity/Q1069843",
+   "subjectOf": [
+    "https://w3id.org/whis-lod/resource/WHIS-JP-035",
+    "https://w3id.org/whis-lod/resource/WHIS-JP-039"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://w3id.org/whis-lod/people#WHIS-P-049",
+   "identifier": "WHIS-P-049",
+   "name": "加藤忠広",
+   "description": "熊本藩主",
+   "sameAs": "http://www.wikidata.org/entity/Q8513830",
+   "subjectOf": [
+    "https://w3id.org/whis-lod/resource/WHIS-JP-035"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://w3id.org/whis-lod/people#WHIS-P-050",
+   "identifier": "WHIS-P-050",
+   "name": "細川忠利",
+   "description": "熊本藩主",
+   "sameAs": "http://www.wikidata.org/entity/Q3140918",
+   "subjectOf": [
+    "https://w3id.org/whis-lod/resource/WHIS-JP-035"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://w3id.org/whis-lod/people#WHIS-P-051",
+   "identifier": "WHIS-P-051",
+   "name": "沼田主計",
+   "subjectOf": [
+    "https://w3id.org/whis-lod/resource/WHIS-JP-036"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://w3id.org/whis-lod/people#WHIS-P-052",
+   "identifier": "WHIS-P-052",
+   "name": "井澤弥惣兵衛為永",
+   "description": "幕府の役人",
+   "deathDate": "1738",
+   "sameAs": "http://www.wikidata.org/entity/Q6529909",
+   "subjectOf": [
+    "https://w3id.org/whis-lod/resource/WHIS-JP-037"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://w3id.org/whis-lod/people#WHIS-P-053",
+   "identifier": "WHIS-P-053",
+   "name": "熊沢蕃山",
+   "description": "津田永忠の師",
+   "sameAs": "http://www.wikidata.org/entity/Q1037304",
+   "subjectOf": [
+    "https://w3id.org/whis-lod/resource/WHIS-JP-038"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://w3id.org/whis-lod/people#WHIS-P-054",
+   "identifier": "WHIS-P-054",
+   "name": "池田光政",
+   "description": "岡山藩主",
+   "sameAs": "http://www.wikidata.org/entity/Q3148401",
+   "subjectOf": [
+    "https://w3id.org/whis-lod/resource/WHIS-JP-038"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://w3id.org/whis-lod/people#WHIS-P-055",
+   "identifier": "WHIS-P-055",
+   "name": "津田永忠",
+   "description": "岡山藩士",
+   "birthDate": "1640",
+   "deathDate": "1707",
+   "sameAs": "http://www.wikidata.org/entity/Q11556313",
+   "subjectOf": [
+    "https://w3id.org/whis-lod/resource/WHIS-JP-038"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://w3id.org/whis-lod/people#WHIS-P-056",
+   "identifier": "WHIS-P-056",
+   "name": "秋元長朝",
+   "description": "領主",
+   "sameAs": "http://www.wikidata.org/entity/Q11594876",
+   "subjectOf": [
+    "https://w3id.org/whis-lod/resource/WHIS-JP-040"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://w3id.org/whis-lod/people#WHIS-P-057",
+   "identifier": "WHIS-P-057",
+   "name": "伊奈忠次",
+   "description": "徳川家康の家臣。関東郡代",
+   "sameAs": "http://www.wikidata.org/entity/Q3387913",
+   "subjectOf": [
+    "https://w3id.org/whis-lod/resource/WHIS-JP-046",
+    "https://w3id.org/whis-lod/resource/WHIS-JP-050",
+    "https://w3id.org/whis-lod/resource/WHIS-JP-057",
+    "https://w3id.org/whis-lod/resource/WHIS-JP-040",
+    "https://w3id.org/whis-lod/resource/WHIS-JP-041"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://w3id.org/whis-lod/people#WHIS-P-058",
+   "identifier": "WHIS-P-058",
+   "name": "江原源左衛門",
+   "subjectOf": [
+    "https://w3id.org/whis-lod/resource/WHIS-JP-040"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://w3id.org/whis-lod/people#WHIS-P-059",
+   "identifier": "WHIS-P-059",
+   "name": "ヨハネス・デ・レーケ",
+   "description": "オランダ人の技術者。内務省の技術顧問",
+   "birthDate": "1842",
+   "deathDate": "1913",
+   "sameAs": "http://www.wikidata.org/entity/Q984318",
+   "subjectOf": [
+    "https://w3id.org/whis-lod/resource/WHIS-JP-042"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://w3id.org/whis-lod/people#WHIS-P-060",
+   "identifier": "WHIS-P-060",
+   "name": "中村与次兵衛",
+   "subjectOf": [
+    "https://w3id.org/whis-lod/resource/WHIS-JP-043"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://w3id.org/whis-lod/people#WHIS-P-061",
+   "identifier": "WHIS-P-061",
+   "name": "南一郎平",
+   "description": "庄屋",
+   "sameAs": "http://www.wikidata.org/entity/Q18011706",
+   "subjectOf": [
+    "https://w3id.org/whis-lod/resource/WHIS-JP-044"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://w3id.org/whis-lod/people#WHIS-P-062",
+   "identifier": "WHIS-P-062",
+   "name": "広瀬久兵衛",
+   "birthDate": "1790",
+   "deathDate": "1871",
+   "sameAs": "http://www.wikidata.org/entity/Q104529444",
+   "subjectOf": [
+    "https://w3id.org/whis-lod/resource/WHIS-JP-044"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://w3id.org/whis-lod/people#WHIS-P-063",
+   "identifier": "WHIS-P-063",
+   "name": "植田内膳",
+   "subjectOf": [
+    "https://w3id.org/whis-lod/resource/WHIS-JP-045"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://w3id.org/whis-lod/people#WHIS-P-064",
+   "identifier": "WHIS-P-064",
+   "name": "徳川家康",
+   "description": "江戸幕府の初代将軍",
+   "sameAs": "http://www.wikidata.org/entity/Q171977",
+   "subjectOf": [
+    "https://w3id.org/whis-lod/resource/WHIS-JP-046",
+    "https://w3id.org/whis-lod/resource/WHIS-JP-050"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://w3id.org/whis-lod/people#WHIS-P-065",
+   "identifier": "WHIS-P-065",
+   "name": "平野重定",
+   "description": "代官",
+   "subjectOf": [
+    "https://w3id.org/whis-lod/resource/WHIS-JP-046"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://w3id.org/whis-lod/people#WHIS-P-066",
+   "identifier": "WHIS-P-066",
+   "name": "鳥居忠政",
+   "description": "山形藩主",
+   "sameAs": "http://www.wikidata.org/entity/Q846206",
+   "subjectOf": [
+    "https://w3id.org/whis-lod/resource/WHIS-JP-048"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://w3id.org/whis-lod/people#WHIS-P-067",
+   "identifier": "WHIS-P-067",
+   "name": "天野三郎兵衛康景",
+   "description": "興国寺城主",
+   "sameAs": "http://www.wikidata.org/entity/Q4352847",
+   "subjectOf": [
+    "https://w3id.org/whis-lod/resource/WHIS-JP-049"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://w3id.org/whis-lod/people#WHIS-P-068",
+   "identifier": "WHIS-P-068",
+   "name": "井出正次",
+   "description": "代官",
+   "sameAs": "http://www.wikidata.org/entity/Q92685671",
+   "subjectOf": [
+    "https://w3id.org/whis-lod/resource/WHIS-JP-050"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://w3id.org/whis-lod/people#WHIS-P-069",
+   "identifier": "WHIS-P-069",
+   "name": "遊佐平左衛門宣次",
+   "description": "鳴子遊佐家の7代",
+   "subjectOf": [
+    "https://w3id.org/whis-lod/resource/WHIS-JP-052"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://w3id.org/whis-lod/people#WHIS-P-070",
+   "identifier": "WHIS-P-070",
+   "name": "遠山弥二兵衛",
+   "description": "手永の総責任者",
+   "subjectOf": [
+    "https://w3id.org/whis-lod/resource/WHIS-JP-055"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://w3id.org/whis-lod/people#WHIS-P-071",
+   "identifier": "WHIS-P-071",
+   "name": "矢島義一",
+   "description": "技師",
+   "subjectOf": [
+    "https://w3id.org/whis-lod/resource/WHIS-JP-056"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://w3id.org/whis-lod/people#WHIS-P-072",
+   "identifier": "WHIS-P-072",
+   "name": "三浦刑部",
+   "description": "もと今川義元の武将",
+   "subjectOf": [
+    "https://w3id.org/whis-lod/resource/WHIS-JP-058"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://w3id.org/whis-lod/people#WHIS-P-073",
+   "identifier": "WHIS-P-073",
+   "name": "中条右近太夫",
+   "description": "嶺田の農民",
+   "sameAs": "http://www.wikidata.org/entity/Q109290079",
+   "subjectOf": [
+    "https://w3id.org/whis-lod/resource/WHIS-JP-058"
+   ]
+  },
+  {
+   "@type": "Organization",
+   "@id": "https://w3id.org/whis-lod/people#WHIS-P-074",
+   "identifier": "WHIS-P-074",
+   "name": "柳本藩",
+   "description": "大和の藩（12代藩主は織田信成）",
+   "subjectOf": [
+    "https://w3id.org/whis-lod/resource/WHIS-JP-060"
+   ]
+  }
+ ]
+}
+</script></head><body>
+<nav><a href="index.html">地図</a><a href="watersystems.html">水系</a><a href="sparql.html">SPARQL</a><a href="quality.html">検証</a><a href="ontology.html">語彙</a><a href="en.html">English</a></nav>
+<h1>水をひいた人びと</h1>
+<p class="lead">60の遺産を、だれが造ったのか。1施設ずつ資料を読むと、49施設で名前が見つかりました。藩主や武士だけでなく、村の名主、商人、農民、僧、外国の技術者もいます。計画した人、工事をした人、あとから直した人の73人と1つの藩を、時代の順に並べました。</p>
+<p>いちばん多くの遺産に名前が出てくるのは<a href="#WHIS-P-057">伊奈忠次</a>（徳川家康の家臣。関東郡代）で、5施設に関わっています。</p>
+<div class="find"><label>都道府県 <select id="pref"><option value="">すべて</option><option value="青森県">青森県（1）</option><option value="岩手県">岩手県（1）</option><option value="宮城県">宮城県（2）</option><option value="山形県">山形県（2）</option><option value="福島県">福島県（3）</option><option value="茨城県">茨城県（1）</option><option value="栃木県">栃木県（2）</option><option value="群馬県">群馬県（4）</option><option value="埼玉県">埼玉県（2）</option><option value="新潟県">新潟県（3）</option><option value="富山県">富山県（1）</option><option value="石川県">石川県（2）</option><option value="長野県">長野県（4）</option><option value="岐阜県">岐阜県（3）</option><option value="静岡県">静岡県（11）</option><option value="愛知県">愛知県（6）</option><option value="三重県">三重県（1）</option><option value="大阪府">大阪府（5）</option><option value="兵庫県">兵庫県（2）</option><option value="奈良県">奈良県（1）</option><option value="和歌山県">和歌山県（2）</option><option value="岡山県">岡山県（3）</option><option value="山口県">山口県（1）</option><option value="香川県">香川県（3）</option><option value="福岡県">福岡県（1）</option><option value="熊本県">熊本県（6）</option><option value="大分県">大分県（3）</option></select></label>
+<label>さがす <input id="pq" type="search" placeholder="名前・施設・市町村"></label></div>
+<p id="psay" aria-live="polite"></p>
+<section class="cen"><h2><b>8</b>世紀</h2><div><div class="who" id="WHIS-P-008" data-pref="大阪府" data-text="行基  僧 狭山池 大阪府 大阪狭山市 久米田池 大阪府 岸和田市"><h3>行基</h3><p class="pos">僧　<a href="https://www.wikidata.org/wiki/Q1136664">Wikidata</a></p><p class="did"><a class="at" href="resource/WHIS-JP-006.html">狭山池</a>（大阪府）　飛鳥時代に造られた池の改修にたずさわった。<span class="meta">改修・拡張　奈良時代　<a href="https://www.pref.osaka.lg.jp/shisetsu/o130110/shisetsu_000024.html">出典（www.pref.osaka.lg.jp）</a></span></p><p class="did"><a class="at" href="resource/WHIS-JP-013.html">久米田池</a>（大阪府）　地域の人たちと天皇に願い出て、14年をかけて池を完成させた。<span class="meta">計画・提案、工事　725年から14年　<a href="https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-46.pdf">出典（www.maff.go.jp）</a></span></p></div><div class="who" id="WHIS-P-037" data-pref="香川県" data-text="道守朝臣  讃岐の国守 満濃池 香川県 まんのう町"><h3>道守朝臣</h3><p class="pos">讃岐の国守</p><p class="did"><a class="at" href="resource/WHIS-JP-026.html">満濃池</a>（香川県）　金倉川の上流をせき止めて池を築いた。<span class="meta">工事　701〜704年　<a href="https://www.pref.kagawa.lg.jp/tochikai/about_tameike/introduction/mannouike.html">出典（www.pref.kagawa.lg.jp）</a></span></p></div></div></section><section class="cen"><h2><b>9</b>世紀</h2><div><div class="who" id="WHIS-P-038" data-pref="香川県" data-text="空海  僧 満濃池 香川県 まんのう町"><h3>空海</h3><p class="pos">僧　<a href="https://www.wikidata.org/wiki/Q222227">Wikidata</a></p><p class="did"><a class="at" href="resource/WHIS-JP-026.html">満濃池</a>（香川県）　決壊した池を、アーチ型の堤防などの新しい工法を使って2か月あまりで築き直した。<span class="meta">改修・拡張　821年　<a href="https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-52.pdf">出典（www.maff.go.jp）</a></span></p></div></div></section><section class="cen"><h2><b>12</b>世紀</h2><div><div class="who" id="WHIS-P-024" data-pref="岩手県" data-text="照井太郎高春  藤原秀衡の家臣 照井堰用水 岩手県 一関市他"><h3>照井太郎高春</h3><p class="pos">藤原秀衡の家臣</p><p class="did"><a class="at" href="resource/WHIS-JP-014.html">照井堰用水</a>（岩手県）　この地に用水路を完成させ、下流を豊かな水田にした。その名が「照井堰」の名の由来になった。<span class="meta">工事　平安時代（約850年前）　<a href="https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-26.pdf">出典（www.maff.go.jp）</a></span></p></div></div></section><section class="cen"><h2><b>13</b>世紀</h2><div><div class="who" id="WHIS-P-009" data-pref="大阪府" data-text="重源  僧 狭山池 大阪府 大阪狭山市"><h3>重源</h3><p class="pos">僧　<a href="https://www.wikidata.org/wiki/Q679462">Wikidata</a></p><p class="did"><a class="at" href="resource/WHIS-JP-006.html">狭山池</a>（大阪府）　池を改修した。江戸時代の樋の石材から、この改修を記した碑が見つかっている。<span class="meta">改修・拡張　1202年　<a href="https://www.city.osakasayama.osaka.jp/material/files/group/52/72401574.pdf">出典（www.city.osakasayama.osaka.jp）</a></span></p></div></div></section><section class="cen"><h2><b>16</b>世紀</h2><div><div class="who" id="WHIS-P-025" data-pref="宮城県" data-text="伊達政宗  岩出山城の城主 内川 宮城県 大崎市"><h3>伊達政宗</h3><p class="pos">岩出山城の城主　<a href="https://www.wikidata.org/wiki/Q311183">Wikidata</a></p><p class="did"><a class="at" href="resource/WHIS-JP-015.html">内川</a>（宮城県）　岩出山城の外堀を兼ねた農業用水路として開いた。<span class="meta">工事　約400年前　<a href="https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-27.pdf">出典（www.maff.go.jp）</a></span></p></div><div class="who" id="WHIS-P-032" data-pref="静岡県" data-text="寺尾源兵衛  地元の有力者 源兵衛川 静岡県 三島市"><h3>寺尾源兵衛</h3><p class="pos">地元の有力者</p><p class="did"><a class="at" href="resource/WHIS-JP-021.html">源兵衛川</a>（静岡県）　湧き水を引く水路を造り、中郷地域を豊かな水田に変えた。<span class="meta">工事　16世紀　<a href="https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/his-15.pdf">出典（www.maff.go.jp）</a></span></p></div><div class="who" id="WHIS-P-048" data-pref="熊本県" data-text="加藤清正  熊本城主 白川流域かんがい用水群 熊本県 熊本市他 菊池のかんがい用水群 熊本県 菊池市"><h3>加藤清正</h3><p class="pos">熊本城主、1562〜1611年　<a href="https://www.wikidata.org/wiki/Q1069843">Wikidata</a></p><p class="did"><a class="at" href="resource/WHIS-JP-035.html">白川流域かんがい用水群</a>（熊本県）　白川の瀬田堰、馬場楠堰、渡鹿堰などを設け、田畑へ水を送る井手を整えた。<span class="meta">計画・提案、工事　約400年前　<a href="https://www.city.kumamoto.jp/kiji00319258/5_19258_313287_up_3YT166OX.pdf">出典（www.city.kumamoto.jp）</a></span></p><p class="did"><a class="at" href="resource/WHIS-JP-039.html">菊池のかんがい用水群</a>（熊本県）　<span class="den" title="資料が「といわれる」「とされる」などと書いていること">言い伝え</span>菊池の井手を造らせたとされる。<span class="meta">工事　<a href="https://www.mlit.go.jp/tagengo-db/common/001653612.pdf">出典（www.mlit.go.jp）</a></span></p></div><div class="who" id="WHIS-P-057" data-pref="静岡県 埼玉県 群馬県" data-text="伊奈忠次  徳川家康の家臣。関東郡代 寺谷用水 静岡県 磐田市 北山用水 静岡県 富士宮市 葛西用水 埼玉県 羽生市他 天狗岩用水 群馬県 前橋市他 備前渠用水路 埼玉県 本庄市他"><h3>伊奈忠次</h3><p class="pos">徳川家康の家臣。関東郡代　<a href="https://www.wikidata.org/wiki/Q3387913">Wikidata</a></p><p class="did"><a class="at" href="resource/WHIS-JP-046.html">寺谷用水</a>（静岡県）　徳川家康の命を受け、堤防と水路を一体で造る事業を企画した。<span class="meta">計画・提案　1590年完成　<a href="https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-7.pdf">出典（www.maff.go.jp）</a></span></p><p class="did"><a class="at" href="resource/WHIS-JP-050.html">北山用水</a>（静岡県）　井出正次が造った水路を延ばした。<span class="meta">改修・拡張　<a href="https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-20.pdf">出典（www.maff.go.jp）</a></span></p><p class="did"><a class="at" href="resource/WHIS-JP-057.html">葛西用水</a>（埼玉県）　徳川家康から総責任者に任じられ、用水の始まりとなる亀有溜井を築いた。<span class="meta">工事　1592〜1595年　<a href="https://www.maff.go.jp/j/press/nousin/sekkei/attach/pdf/260821-8.pdf">出典（www.maff.go.jp）</a></span></p><p class="did"><a class="at" href="resource/WHIS-JP-040.html">天狗岩用水</a>（群馬県）　天狗岩用水を、玉村（いまの玉村町）まで延ばした。<span class="meta">改修・拡張　<a href="https://www.pref.gunma.jp/site/nougyou/9892.html">出典（www.pref.gunma.jp）</a></span></p><p class="did"><a class="at" href="resource/WHIS-JP-041.html">備前渠用水路</a>（埼玉県）　用水路を開いた。当時の面影を残す、埼玉県で最も古い大規模な用水とされる。<span class="meta">工事　1604年　<a href="https://www.pref.saitama.lg.jp/documents/265674/28001-6_bizenkyo.pdf">出典（www.pref.saitama.lg.jp）</a></span></p></div><div class="who" id="WHIS-P-064" data-pref="静岡県" data-text="徳川家康  江戸幕府の初代将軍 寺谷用水 静岡県 磐田市 北山用水 静岡県 富士宮市"><h3>徳川家康</h3><p class="pos">江戸幕府の初代将軍　<a href="https://www.wikidata.org/wiki/Q171977">Wikidata</a></p><p class="did"><a class="at" href="resource/WHIS-JP-046.html">寺谷用水</a>（静岡県）　農業開発のため、水路を造ることを命じた。<span class="meta">命令・許可　1590年完成　<a href="https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-7.pdf">出典（www.maff.go.jp）</a></span></p><p class="did"><a class="at" href="resource/WHIS-JP-050.html">北山用水</a>（静岡県）　水路を造ることを命じた。<span class="meta">命令・許可　1582年　<a href="https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-20.pdf">出典（www.maff.go.jp）</a></span></p></div><div class="who" id="WHIS-P-065" data-pref="静岡県" data-text="平野重定  代官 寺谷用水 静岡県 磐田市"><h3>平野重定</h3><p class="pos">代官</p><p class="did"><a class="at" href="resource/WHIS-JP-046.html">寺谷用水</a>（静岡県）　代官として工事を始め、完成後は73か村で水を分け合い水路を守る組合「井組」をつくった。<span class="meta">工事　1590年完成　<a href="https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-7.pdf">出典（www.maff.go.jp）</a></span></p></div><div class="who" id="WHIS-P-068" data-pref="静岡県" data-text="井出正次  代官 北山用水 静岡県 富士宮市"><h3>井出正次</h3><p class="pos">代官　<a href="https://www.wikidata.org/wiki/Q92685671">Wikidata</a></p><p class="did"><a class="at" href="resource/WHIS-JP-050.html">北山用水</a>（静岡県）　代官として、長さ8kmの水路を造った。<span class="meta">工事　1582年　<a href="https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-20.pdf">出典（www.maff.go.jp）</a></span></p></div><div class="who" id="WHIS-P-072" data-pref="静岡県" data-text="三浦刑部  もと今川義元の武将 小笠地域かんがい用水群 静岡県 掛川市、菊川市"><h3>三浦刑部</h3><p class="pos">もと今川義元の武将</p><p class="did"><a class="at" href="resource/WHIS-JP-058.html">小笠地域かんがい用水群</a>（静岡県）　加茂用水のために測量や土地の取得、工事を行った。完成の前に亡くなり、2人の息子が完成させた。<span class="meta">計画・提案、工事　1594年完成　<a href="https://www.pref.shizuoka.jp/kensei/introduction/soshiki/1002123/1041030/1074520/1074551/1074595/1074599.html">出典（www.pref.shizuoka.jp）</a></span></p></div></div></section><section class="cen"><h2><b>17</b>世紀</h2><div><div class="who" id="WHIS-P-002" data-pref="群馬県" data-text="織田信雄  織田信長の二男。小幡藩主 雄川堰 群馬県 甘楽町"><h3>織田信雄</h3><p class="pos">織田信長の二男。小幡藩主　<a href="https://www.wikidata.org/wiki/Q3044815">Wikidata</a></p><p class="did"><a class="at" href="resource/WHIS-JP-002.html">雄川堰</a>（群馬県）　<span class="den" title="資料が「といわれる」「とされる」などと書いていること">言い伝え</span>小幡に陣屋を築いたとき、水田に水を送る大堰と、生活用水の小堰を整えたといわれる。<span class="meta">工事　1615年　<a href="https://www.maff.go.jp/j/nousin/sekkei/museum/m_siki/18_ogawa/index.html">出典（www.maff.go.jp）</a></span></p></div><div class="who" id="WHIS-P-003" data-pref="静岡県" data-text="大庭源之丞  深良村の名主 深良用水 静岡県 裾野市他"><h3>大庭源之丞</h3><p class="pos">深良村の名主</p><p class="did"><a class="at" href="resource/WHIS-JP-003.html">深良用水</a>（静岡県）　日照りの被害を防ぐため、芦ノ湖の水を引くことを考え、友野与右衛門に工事を頼んだ。<span class="meta">計画・提案　1666年着工　<a href="https://www.pref.shizuoka.jp/kensei/introduction/soshiki/1002123/1041030/1074520/1074551/1074552/1074566.html">出典（www.pref.shizuoka.jp）</a></span></p></div><div class="who" id="WHIS-P-004" data-pref="静岡県" data-text="友野与右衛門  江戸浅草の商人 深良用水 静岡県 裾野市他"><h3>友野与右衛門</h3><p class="pos">江戸浅草の商人　<a href="https://www.wikidata.org/wiki/Q11410400">Wikidata</a></p><p class="did"><a class="at" href="resource/WHIS-JP-003.html">深良用水</a>（静岡県）　湖尻峠にトンネルを掘る計画をたて、資金を集めて幕府の許可を得て、約3年半でトンネルを完成させた。<span class="meta">計画・提案、工事　1666〜1670年　<a href="https://www.pref.shizuoka.jp/kensei/introduction/soshiki/1002123/1041030/1074520/1074551/1074552/1074566.html">出典（www.pref.shizuoka.jp）</a></span></p></div><div class="who" id="WHIS-P-010" data-pref="大阪府" data-text="片桐且元  豊臣秀頼の奉行 狭山池 大阪府 大阪狭山市"><h3>片桐且元</h3><p class="pos">豊臣秀頼の奉行　<a href="https://www.wikidata.org/wiki/Q1882775">Wikidata</a></p><p class="did"><a class="at" href="resource/WHIS-JP-006.html">狭山池</a>（大阪府）　豊臣秀頼による大改修で奉行をつとめた。<span class="meta">改修・拡張　1608年　<a href="https://www.city.osakasayama.osaka.jp/material/files/group/52/72401574.pdf">出典（www.city.osakasayama.osaka.jp）</a></span></p></div><div class="who" id="WHIS-P-015" data-pref="新潟県" data-text="富里久八郎 吉木村久八郎 吉木村の農民 上江用水路 新潟県 上越市他"><h3>富里久八郎</h3><p class="pos">吉木村の農民</p><p class="did"><a class="at" href="resource/WHIS-JP-010.html">上江用水路</a>（新潟県）　<span class="den" title="資料が「といわれる」「とされる」などと書いていること">言い伝え</span>西条村の七兵衛・仁右衛門、新保村の惣左衛門とともに領主に願い出て、農民の手で小さな水路を掘ったといわれる。<span class="meta">計画・提案、工事　1644〜1648年（第1期）　<a href="https://www.pref.niigata.lg.jp/sec/jouetsu_norin/1356862347206.html">出典（www.pref.niigata.lg.jp）</a></span></p></div><div class="who" id="WHIS-P-016" data-pref="新潟県" data-text="清水又左衛門  高野の庄屋 上江用水路 新潟県 上越市他"><h3>清水又左衛門</h3><p class="pos">高野の庄屋</p><p class="did"><a class="at" href="resource/WHIS-JP-010.html">上江用水路</a>（新潟県）　水路を掘り継ぐ許可を得るために力をつくし、工事の総責任者をつとめた。<span class="meta">工事　1693年ごろ（第2期）　<a href="https://www.pref.niigata.lg.jp/sec/jouetsu_norin/1356862347206.html">出典（www.pref.niigata.lg.jp）</a></span></p></div><div class="who" id="WHIS-P-018" data-pref="岐阜県" data-text="喜田吉右衛門  尾張藩の浪人 曽代用水 岐阜県 関市他"><h3>喜田吉右衛門</h3><p class="pos">尾張藩の浪人</p><p class="did"><a class="at" href="resource/WHIS-JP-011.html">曽代用水</a>（岐阜県）　水不足を見かねて、長良川から水を引く用水を弟の林幽閑、柴山伊兵衛と計画し、自分の財産を使い果たした。<span class="meta">計画・提案、工事　1663年に計画　<a href="https://www.maff.go.jp/j/nousin/sekkei/museum/m_izin/gihu/index.html">出典（www.maff.go.jp）</a></span></p></div><div class="who" id="WHIS-P-019" data-pref="岐阜県" data-text="林幽閑  尾張藩の浪人。喜田吉右衛門の弟 曽代用水 岐阜県 関市他"><h3>林幽閑</h3><p class="pos">尾張藩の浪人。喜田吉右衛門の弟</p><p class="did"><a class="at" href="resource/WHIS-JP-011.html">曽代用水</a>（岐阜県）　兄の喜田吉右衛門、柴山伊兵衛と用水を計画し、自分の財産を使い果たした。<span class="meta">計画・提案、工事　1663年に計画　<a href="https://www.maff.go.jp/j/nousin/sekkei/museum/m_izin/gihu/index.html">出典（www.maff.go.jp）</a></span></p></div><div class="who" id="WHIS-P-020" data-pref="岐阜県" data-text="柴山伊兵衛  地元の豪農 曽代用水 岐阜県 関市他"><h3>柴山伊兵衛</h3><p class="pos">地元の豪農、1611〜1703年</p><p class="did"><a class="at" href="resource/WHIS-JP-011.html">曽代用水</a>（岐阜県）　ほかの2人が離れたあとも工事を続け、着工から10年で約17kmの用水を完成させた。<span class="meta">計画・提案、工事　着工から10年で完成　<a href="https://www.maff.go.jp/j/nousin/sekkei/museum/m_izin/gihu/index.html">出典（www.maff.go.jp）</a></span></p></div><div class="who" id="WHIS-P-021" data-pref="愛知県" data-text="鈴木作右衛門  浪人。入鹿六人衆のひとり 入鹿池 愛知県 犬山市"><h3>鈴木作右衛門</h3><p class="pos">浪人。入鹿六人衆のひとり</p><p class="did"><a class="at" href="resource/WHIS-JP-012.html">入鹿池</a>（愛知県）　台地を田畑にするため、入鹿六人衆と呼ばれる仲間とため池を計画した。<span class="meta">計画・提案　1628年　<a href="https://www.maff.go.jp/j/nousin/sekkei/museum/m_kakuti/26_iruka/index.html">出典（www.maff.go.jp）</a></span></p></div><div class="who" id="WHIS-P-022" data-pref="愛知県" data-text="江崎善左衛門  浪人。入鹿六人衆のひとり 入鹿池 愛知県 犬山市"><h3>江崎善左衛門</h3><p class="pos">浪人。入鹿六人衆のひとり　<a href="https://www.wikidata.org/wiki/Q11550862">Wikidata</a></p><p class="did"><a class="at" href="resource/WHIS-JP-012.html">入鹿池</a>（愛知県）　台地を田畑にするため、入鹿六人衆と呼ばれる仲間とため池を計画した。<span class="meta">計画・提案　1628年　<a href="https://www.maff.go.jp/j/nousin/sekkei/museum/m_kakuti/26_iruka/index.html">出典（www.maff.go.jp）</a></span></p></div><div class="who" id="WHIS-P-023" data-pref="愛知県" data-text="徳川義直  尾張藩主 入鹿池 愛知県 犬山市"><h3>徳川義直</h3><p class="pos">尾張藩主　<a href="https://www.wikidata.org/wiki/Q1136186">Wikidata</a></p><p class="did"><a class="at" href="resource/WHIS-JP-012.html">入鹿池</a>（愛知県）　入鹿六人衆の計画を、藩の事業として実施した。<span class="meta">命令・許可　1633年完成　<a href="https://www.maff.go.jp/j/nousin/sekkei/museum/m_kakuti/26_iruka/index.html">出典（www.maff.go.jp）</a></span></p></div><div class="who" id="WHIS-P-036" data-pref="山口県" data-text="福原広俊  領主 常盤湖 山口県 宇部市"><h3>福原広俊</h3><p class="pos">領主</p><p class="did"><a class="at" href="resource/WHIS-JP-025.html">常盤湖</a>（山口県）　農地を開く政策を進め、堤を築いて広さ80haの湖を造った。<span class="meta">工事　1695〜1698年　<a href="https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-51.pdf">出典（www.maff.go.jp）</a></span></p></div><div class="who" id="WHIS-P-039" data-pref="香川県" data-text="西嶋八兵衛  藤堂藩士 満濃池 香川県 まんのう町"><h3>西嶋八兵衛</h3><p class="pos">藤堂藩士、1596〜1680年　<a href="https://www.wikidata.org/wiki/Q11628021">Wikidata</a></p><p class="did"><a class="at" href="resource/WHIS-JP-026.html">満濃池</a>（香川県）　約450年のあいだ決壊したままだった池を築き直した。<span class="meta">改修・拡張　江戸時代　<a href="https://www.pref.kagawa.lg.jp/tochikai/about_tameike/introduction/mannouike.html">出典（www.pref.kagawa.lg.jp）</a></span></p></div><div class="who" id="WHIS-P-040" data-pref="熊本県" data-text="高橋政重  相良藩（人吉藩）の藩士 幸野溝・百太郎溝水路群 熊本県 湯前町他"><h3>高橋政重</h3><p class="pos">相良藩（人吉藩）の藩士</p><p class="did"><a class="at" href="resource/WHIS-JP-027.html">幸野溝・百太郎溝水路群</a>（熊本県）　藩の命令で幸野溝の工事を受け持ち、洪水で堰が流されても続けて、10年目に完成させた。<span class="meta">工事　1696〜1705年　<a href="https://www.town.taragi.lg.jp/material/files/group/3/bunkazai.pdf">出典（www.town.taragi.lg.jp）</a></span></p></div><div class="who" id="WHIS-P-045" data-pref="山形県" data-text="北楯大学助利長 北楯利長 最上家の家臣 北楯大堰 山形県 庄内町"><h3>北楯大学助利長</h3><p class="pos">最上家の家臣　<a href="https://www.wikidata.org/wiki/Q11402270">Wikidata</a></p><p class="did"><a class="at" href="resource/WHIS-JP-032.html">北楯大堰</a>（山形県）　立谷沢川から水を引く堰を開いた。88の新しい村ができたといわれる。<span class="meta">工事　1612年　<a href="https://www.maff.go.jp/tohoku/nouson/seibi/rekisi/6story05.html">出典（www.maff.go.jp）</a></span></p></div><div class="who" id="WHIS-P-046" data-pref="長野県" data-text="市川五郎兵衛   五郎兵衛用水 長野県 佐久市"><h3>市川五郎兵衛</h3><p class="pos"><a href="https://www.wikidata.org/wiki/Q55540749">Wikidata</a></p><p class="did"><a class="at" href="resource/WHIS-JP-033.html">五郎兵衛用水</a>（長野県）　中心となって用水路を造り、荒れた土地を水田に変えた。<span class="meta">工事　<a href="https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-35.pdf">出典（www.maff.go.jp）</a></span></p></div><div class="who" id="WHIS-P-049" data-pref="熊本県" data-text="加藤忠広  熊本藩主 白川流域かんがい用水群 熊本県 熊本市他"><h3>加藤忠広</h3><p class="pos">熊本藩主　<a href="https://www.wikidata.org/wiki/Q8513830">Wikidata</a></p><p class="did"><a class="at" href="resource/WHIS-JP-035.html">白川流域かんがい用水群</a>（熊本県）　清正が改修を始めた下井手を完成させ、清正が構想した上井手の工事を始めた。<span class="meta">工事　1618年　<a href="https://www.city.kumamoto.jp/kiji00319258/5_19258_313287_up_3YT166OX.pdf">出典（www.city.kumamoto.jp）</a></span></p></div><div class="who" id="WHIS-P-050" data-pref="熊本県" data-text="細川忠利  熊本藩主 白川流域かんがい用水群 熊本県 熊本市他"><h3>細川忠利</h3><p class="pos">熊本藩主　<a href="https://www.wikidata.org/wiki/Q3140918">Wikidata</a></p><p class="did"><a class="at" href="resource/WHIS-JP-035.html">白川流域かんがい用水群</a>（熊本県）　中断していた上井手の工事を引き継いで再開した。<span class="meta">工事　1637年　<a href="https://www.city.kumamoto.jp/kiji00319258/5_19258_313287_up_3YT166OX.pdf">出典（www.city.kumamoto.jp）</a></span></p></div><div class="who" id="WHIS-P-051" data-pref="茨城県" data-text="沼田主計   十石堀 茨城県 北茨城市"><h3>沼田主計</h3><p class="pos"></p><p class="did"><a class="at" href="resource/WHIS-JP-036.html">十石堀</a>（茨城県）　中心となって農民みずから計画し、約13kmの用水路を半年で造った。<span class="meta">計画・提案、工事　1669年　<a href="https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-29.pdf">出典（www.maff.go.jp）</a></span></p></div><div class="who" id="WHIS-P-053" data-pref="岡山県" data-text="熊沢蕃山 熊山蕃山（農林水産省のページの表記） 津田永忠の師 倉安川・百間川かんがい排水施設群 岡山県 岡山市"><h3>熊沢蕃山</h3><p class="pos">津田永忠の師　<a href="https://www.wikidata.org/wiki/Q1037304">Wikidata</a></p><p class="did"><a class="at" href="resource/WHIS-JP-038.html">倉安川・百間川かんがい排水施設群</a>（岡山県）　旭川の洪水を防ぐため、新しい川（のちの百間川）を掘ることを考えた。<span class="meta">計画・提案　1654年　<a href="https://www.maff.go.jp/j/nousin/sekkei/museum/m_izin/okayama/index.html">出典（www.maff.go.jp）</a></span></p></div><div class="who" id="WHIS-P-054" data-pref="岡山県" data-text="池田光政  岡山藩主 倉安川・百間川かんがい排水施設群 岡山県 岡山市"><h3>池田光政</h3><p class="pos">岡山藩主　<a href="https://www.wikidata.org/wiki/Q3148401">Wikidata</a></p><p class="did"><a class="at" href="resource/WHIS-JP-038.html">倉安川・百間川かんがい排水施設群</a>（岡山県）　岡山藩主として、津田永忠に倉安川の開削を命じた。<span class="meta">命令・許可　1679年　<a href="https://www.city.okayama.jp/jigyosha/0000009053.html">出典（www.city.okayama.jp）</a></span></p></div><div class="who" id="WHIS-P-055" data-pref="岡山県" data-text="津田永忠  岡山藩士 倉安川・百間川かんがい排水施設群 岡山県 岡山市"><h3>津田永忠</h3><p class="pos">岡山藩士、1640〜1707年　<a href="https://www.wikidata.org/wiki/Q11556313">Wikidata</a></p><p class="did"><a class="at" href="resource/WHIS-JP-038.html">倉安川・百間川かんがい排水施設群</a>（岡山県）　百間川を掘って城下を洪水から守り、倉安川を1年で完成させた。<span class="meta">工事　倉安川は1679年。百間川は資料により1669年または1686年　<a href="https://www.maff.go.jp/j/nousin/sekkei/museum/m_izin/okayama/index.html">出典（www.maff.go.jp）</a></span></p></div><div class="who" id="WHIS-P-056" data-pref="群馬県" data-text="秋元長朝  領主 天狗岩用水 群馬県 前橋市他"><h3>秋元長朝</h3><p class="pos">領主　<a href="https://www.wikidata.org/wiki/Q11594876">Wikidata</a></p><p class="did"><a class="at" href="resource/WHIS-JP-040.html">天狗岩用水</a>（群馬県）　用水路を開き、新しい水田の開発を進めた。<span class="meta">工事　1604年完成　<a href="https://www.pref.gunma.jp/page/9649.html">出典（www.pref.gunma.jp）</a></span></p></div><div class="who" id="WHIS-P-058" data-pref="群馬県" data-text="江原源左衛門   天狗岩用水 群馬県 前橋市他"><h3>江原源左衛門</h3><p class="pos"></p><p class="did"><a class="at" href="resource/WHIS-JP-040.html">天狗岩用水</a>（群馬県）　上流の堰を大きくして玉村まで水を引くことを伊奈忠次に提案し、ともに用水を延ばした。<span class="meta">計画・提案、改修・拡張　<a href="https://www.pref.gunma.jp/site/nougyou/9892.html">出典（www.pref.gunma.jp）</a></span></p></div><div class="who" id="WHIS-P-060" data-pref="大阪府" data-text="中村与次兵衛   寺ケ池・寺ケ池水路 大阪府 河内長野市"><h3>中村与次兵衛</h3><p class="pos"></p><p class="did"><a class="at" href="resource/WHIS-JP-043.html">寺ケ池・寺ケ池水路</a>（大阪府）　石川の上流から水を引いて池を大きくする工事を始めた。<span class="meta">改修・拡張　1633年ごろ着工、1649年完成　<a href="https://www.city.kawachinagano.lg.jp/uploaded/attachment/37239.pdf">出典（www.city.kawachinagano.lg.jp）</a></span></p></div><div class="who" id="WHIS-P-063" data-pref="静岡県" data-text="植田内膳   香貫用水 静岡県 沼津市"><h3>植田内膳</h3><p class="pos"></p><p class="did"><a class="at" href="resource/WHIS-JP-045.html">香貫用水</a>（静岡県）　約5kmの用水路を造った。いまも毎年8月15日に供養祭が行われている。<span class="meta">工事　17世紀初期　<a href="https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-9.pdf">出典（www.maff.go.jp）</a></span></p></div><div class="who" id="WHIS-P-066" data-pref="山形県" data-text="鳥居忠政  山形藩主 山形五堰 山形県 山形市"><h3>鳥居忠政</h3><p class="pos">山形藩主　<a href="https://www.wikidata.org/wiki/Q846206">Wikidata</a></p><p class="did"><a class="at" href="resource/WHIS-JP-048.html">山形五堰</a>（山形県）　<span class="den" title="資料が「といわれる」「とされる」などと書いていること">言い伝え</span>馬見ヶ崎川から水を引くため、5か所に取水の堰を設けたのが始まりとされる。<span class="meta">工事　1624年　<a href="https://www.pref.yamagata.jp/documents/17670/norari16hp-p14-p15.pdf">出典（www.pref.yamagata.jp）</a></span></p></div><div class="who" id="WHIS-P-067" data-pref="静岡県" data-text="天野三郎兵衛康景 天野康景 興国寺城主 本宿用水 静岡県 長泉町"><h3>天野三郎兵衛康景</h3><p class="pos">興国寺城主　<a href="https://www.wikidata.org/wiki/Q4352847">Wikidata</a></p><p class="did"><a class="at" href="resource/WHIS-JP-049.html">本宿用水</a>（静岡県）　本宿村の人たちの願いを受けて、水路トンネルを掘ることを許した（掘ったのは本宿村）。<span class="meta">命令・許可　1601〜1603年　<a href="https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-10.pdf">出典（www.maff.go.jp）</a></span></p></div><div class="who" id="WHIS-P-069" data-pref="宮城県" data-text="遊佐平左衛門宣次 鳴子遊佐家7代平左衛門宣次 鳴子遊佐家の7代 南原穴堰 宮城県 大崎市"><h3>遊佐平左衛門宣次</h3><p class="pos">鳴子遊佐家の7代</p><p class="did"><a class="at" href="resource/WHIS-JP-052.html">南原穴堰</a>（宮城県）　指揮をとり、約1,330mのトンネルを含む水路を手掘りで完成させた。<span class="meta">工事　1640年代　<a href="https://www.pref.miyagi.jp/soshiki/nh-sgsin-ns/minamihara-mizumonogatari.html">出典（www.pref.miyagi.jp）</a></span></p></div><div class="who" id="WHIS-P-073" data-pref="静岡県" data-text="中条右近太夫  嶺田の農民 小笠地域かんがい用水群 静岡県 掛川市、菊川市"><h3>中条右近太夫</h3><p class="pos">嶺田の農民　<a href="https://www.wikidata.org/wiki/Q109290079">Wikidata</a></p><p class="did"><a class="at" href="resource/WHIS-JP-058.html">小笠地域かんがい用水群</a>（静岡県）　嶺田用水を計画し、聞き入れられないので幕府に直接訴えた。用水は造られることになったが、直訴の罪で処刑された。<span class="meta">計画・提案　江戸時代初期　<a href="https://www.pref.shizuoka.jp/kensei/introduction/soshiki/1002123/1041030/1074520/1074551/1074595/1074601.html">出典（www.pref.shizuoka.jp）</a></span></p></div></div></section><section class="cen"><h2><b>18</b>世紀</h2><div><div class="who" id="WHIS-P-013" data-pref="福岡県" data-text="古賀百工  下大庭村の庄屋 山田堰、堀川用水、水車群 福岡県 朝倉市"><h3>古賀百工</h3><p class="pos">下大庭村の庄屋、1718〜1798年</p><p class="did"><a class="at" href="resource/WHIS-JP-008.html">山田堰、堀川用水、水車群</a>（福岡県）　提灯やたらいを使って土地の高低を測り、堀川用水の拡張を藩に願い出て実現させた。70歳のときに山田堰の大改修を計画した。<span class="meta">計画・提案、改修・拡張　1790年に山田堰を大改修　<a href="https://www.maff.go.jp/j/nousin/sekkei/museum/m_izin/hukuoka/index.html">出典（www.maff.go.jp）</a></span></p></div><div class="who" id="WHIS-P-017" data-pref="新潟県" data-text="下鳥冨次郎  庄屋 上江用水路 新潟県 上越市他"><h3>下鳥冨次郎</h3><p class="pos">庄屋</p><p class="did"><a class="at" href="resource/WHIS-JP-010.html">上江用水路</a>（新潟県）　祖父、父に続く3代目として掘り継ぎを完成させた。現場で指揮をとり、自分の田畑を売って工事の費用にあてた。<span class="meta">工事　第3期　<a href="https://www.pref.niigata.lg.jp/sec/jouetsu_norin/jn-ns-simotorike-kouseki.html">出典（www.pref.niigata.lg.jp）</a></span></p></div><div class="who" id="WHIS-P-031" data-pref="長野県" data-text="坂本養川   滝之湯堰・大河原堰 長野県 茅野市"><h3>坂本養川</h3><p class="pos">1736〜1809年　<a href="https://www.wikidata.org/wiki/Q56348486">Wikidata</a></p><p class="did"><a class="at" href="resource/WHIS-JP-020.html">滝之湯堰・大河原堰</a>（長野県）　水の豊かな川から足りない地域へ順に水を送る「繰越堰」を考え、高島藩に何度も願い出て、11年かけて実現させた。<span class="meta">計画・提案、工事　1775年に請願、1785年に実現　<a href="https://www.maff.go.jp/j/nousin/sekkei/museum/m_izin/nagano/index.html">出典（www.maff.go.jp）</a></span></p></div><div class="who" id="WHIS-P-043" data-pref="和歌山県" data-text="徳川吉宗  紀州藩主（のちの将軍） 小田井用水路 和歌山県 橋本市他"><h3>徳川吉宗</h3><p class="pos">紀州藩主（のちの将軍）　<a href="https://www.wikidata.org/wiki/Q319664">Wikidata</a></p><p class="did"><a class="at" href="resource/WHIS-JP-031.html">小田井用水路</a>（和歌山県）　紀州藩主として、大畑才蔵に用水を開くよう命じた。<span class="meta">命令・許可　1707年　<a href="https://www.maff.go.jp/j/nousin/sekkei/museum/m_bunka/yuukei7/index.html">出典（www.maff.go.jp）</a></span></p></div><div class="who" id="WHIS-P-044" data-pref="和歌山県" data-text="大畑才蔵  農家に生まれ、紀州藩の役人 小田井用水路 和歌山県 橋本市他"><h3>大畑才蔵</h3><p class="pos">農家に生まれ、紀州藩の役人、1642〜1720年　<a href="https://www.wikidata.org/wiki/Q20039135">Wikidata</a></p><p class="did"><a class="at" href="resource/WHIS-JP-031.html">小田井用水路</a>（和歌山県）　正確な水準測量と、水路橋やサイフォンで川をこえる技術を使って水路を開いた。<span class="meta">設計、工事　1707年　<a href="https://www.maff.go.jp/j/nousin/sekkei/museum/m_bunka/yuukei7/index.html">出典（www.maff.go.jp）</a></span></p></div><div class="who" id="WHIS-P-047" data-pref="大阪府" data-text="中甚兵衛   大和川分水築留掛かり 大阪府 柏原市他"><h3>中甚兵衛</h3><p class="pos"><a href="https://www.wikidata.org/wiki/Q11366637">Wikidata</a></p><p class="did"><a class="at" href="resource/WHIS-JP-034.html">大和川分水築留掛かり</a>（大阪府）　洪水をくり返していた大和川の付け替えに取り組んだ。この付け替えに伴って2つの用水路が造られた（用水路そのものを造った人の名は、調べた資料にない）。<span class="meta">きっかけの工事　1704年に付け替え完成　<a href="https://www.pref.osaka.lg.jp/documents/3078/10quizyamatogawa.pdf">出典（www.pref.osaka.lg.jp）</a></span></p></div><div class="who" id="WHIS-P-052" data-pref="埼玉県" data-text="井澤弥惣兵衛為永 井澤弥惣兵衛 幕府の役人 見沼代用水 埼玉県 行田市他"><h3>井澤弥惣兵衛為永</h3><p class="pos">幕府の役人、1738年没　<a href="https://www.wikidata.org/wiki/Q6529909">Wikidata</a></p><p class="did"><a class="at" href="resource/WHIS-JP-037.html">見沼代用水</a>（埼玉県）　ため池を田に変える代わりに利根川から水を引くことにし、村人の協力で約60kmの用水を5か月で完成させた。<span class="meta">設計、工事　約290年前　<a href="https://www.maff.go.jp/j/nousin/sekkei/museum/m_izin/saitama/index.html">出典（www.maff.go.jp）</a></span></p></div></div></section><section class="cen"><h2><b>19</b>世紀</h2><div><div class="who" id="WHIS-P-001" data-pref="青森県" data-text="新渡戸傳  盛岡藩士 稲生川 青森県 十和田市他"><h3>新渡戸傳</h3><p class="pos">盛岡藩士、1793〜1871年　<a href="https://www.wikidata.org/wiki/Q11502743">Wikidata</a></p><p class="did"><a class="at" href="resource/WHIS-JP-001.html">稲生川</a>（青森県）　奥入瀬川から水を引いて三本木原台地に2,500haの水田を開く計画をたて、62歳で事業を始めた。自分の財産も資金にあて、4年をかけて水を通した。<span class="meta">計画・提案、工事　1860年に米を初収穫　<a href="https://www.maff.go.jp/j/nousin/sekkei/museum/m_izin/aomori/index.html">出典（www.maff.go.jp）</a></span></p></div><div class="who" id="WHIS-P-005" data-pref="石川県" data-text="枝権兵衛   七ヶ用水 石川県 白山市他"><h3>枝権兵衛</h3><p class="pos"></p><p class="did"><a class="at" href="resource/WHIS-JP-004.html">七ヶ用水</a>（石川県）　<span class="den" title="資料が「といわれる」「とされる」などと書いていること">言い伝え</span>7つの用水の一つ、富樫用水を改修し、300mのトンネルで一年中水のある淵から取水できるようにした。この改修が七ヶ用水誕生のきっかけといわれる。<span class="meta">改修・拡張　1869年完成　<a href="https://www.maff.go.jp/j/meiji150/toti/20.html">出典（www.maff.go.jp）</a></span></p></div><div class="who" id="WHIS-P-006" data-pref="石川県" data-text="小山良左衛門   七ヶ用水 石川県 白山市他"><h3>小山良左衛門</h3><p class="pos"></p><p class="did"><a class="at" href="resource/WHIS-JP-004.html">七ヶ用水</a>（石川県）　<span class="den" title="資料が「といわれる」「とされる」などと書いていること">言い伝え</span>枝権兵衛とともに富樫用水を改修した。<span class="meta">改修・拡張　1869年完成　<a href="https://www.maff.go.jp/j/meiji150/toti/20.html">出典（www.maff.go.jp）</a></span></p></div><div class="who" id="WHIS-P-007" data-pref="三重県" data-text="西村彦左衛門 西村彦左衛門為秋 丹生村の地士 立梅用水 三重県 多気町他"><h3>西村彦左衛門</h3><p class="pos">丹生村の地士</p><p class="did"><a class="at" href="resource/WHIS-JP-005.html">立梅用水</a>（三重県）　地元の人たちと用水を計画し、和歌山藩に願い出て工事を実現させた。<span class="meta">計画・提案　1820〜1823年　<a href="https://online.bunka.go.jp/db/heritages/detail/439856">出典（online.bunka.go.jp）</a></span></p></div><div class="who" id="WHIS-P-011" data-pref="兵庫県" data-text="魚住完治  野寺村の総代 淡山疏水 兵庫県 神戸市他"><h3>魚住完治</h3><p class="pos">野寺村の総代、1828〜1899年</p><p class="did"><a class="at" href="resource/WHIS-JP-007.html">淡山疏水</a>（兵庫県）　日照りに苦しむ農家のため、自分の財産を使って測量し、疏水を造る願いを県に出した。工事が始まると指導と監督にあたった。<span class="meta">計画・提案、工事　1878年に出願、1888年着工　<a href="https://www.maff.go.jp/j/nousin/sekkei/museum/m_izin/hyogo/index.html">出典（www.maff.go.jp）</a></span></p></div><div class="who" id="WHIS-P-012" data-pref="兵庫県" data-text="ヘンリー・スペンサー・パーマー ヘンリー・スペーサー・パーマー イギリス人の技術者 淡山疏水 兵庫県 神戸市他"><h3>ヘンリー・スペンサー・パーマー</h3><p class="pos">イギリス人の技術者、1838〜1893年　<a href="https://www.wikidata.org/wiki/Q3074979">Wikidata</a></p><p class="did"><a class="at" href="resource/WHIS-JP-007.html">淡山疏水</a>（兵庫県）　谷をこえて水を送る御坂サイフォンを設計した。<span class="meta">設計　<a href="https://www.maff.go.jp/j/nousin/sekkei/museum/m_izin/hyogo_02/index.html">出典（www.maff.go.jp）</a></span></p></div><div class="who" id="WHIS-P-014" data-pref="熊本県" data-text="布田保之助  矢部の惣庄屋 通潤用水 熊本県 山都町"><h3>布田保之助</h3><p class="pos">矢部の惣庄屋　<a href="https://www.wikidata.org/wiki/Q8050056">Wikidata</a></p><p class="did"><a class="at" href="resource/WHIS-JP-009.html">通潤用水</a>（熊本県）　約6kmの用水路と、谷をこえて水を通す通潤橋を架け、水の乏しい白糸台地に水を引いた。<span class="meta">工事　1854年（農林水産省の資料では1855年）　<a href="https://www.mlit.go.jp/tochimizushigen/mizsei/mizusato/shichoson/kyushu/yabe.htm">出典（www.mlit.go.jp）</a></span></p></div><div class="who" id="WHIS-P-026" data-pref="福島県" data-text="中條政恒  福島県の典事（課長職） 安積疏水 福島県 郡山市他"><h3>中條政恒</h3><p class="pos">福島県の典事（課長職）　<a href="https://www.wikidata.org/wiki/Q11366250">Wikidata</a></p><p class="did"><a class="at" href="resource/WHIS-JP-016.html">安積疏水</a>（福島県）　安積野の開拓と、猪苗代湖の水を引くことを、国に強く求めた。<span class="meta">計画・提案　1882年完成　<a href="https://www.maff.go.jp/tohoku/nouson/seibi/rekisi/6story06.html">出典（www.maff.go.jp）</a></span></p></div><div class="who" id="WHIS-P-027" data-pref="福島県" data-text="コルネリス・ヨハンネス・ファン・ドールン ファン・ドールン オランダ人の技術者 安積疏水 福島県 郡山市他"><h3>コルネリス・ヨハンネス・ファン・ドールン</h3><p class="pos">オランダ人の技術者、1837〜1906年　<a href="https://www.wikidata.org/wiki/Q2997492">Wikidata</a></p><p class="did"><a class="at" href="resource/WHIS-JP-016.html">安積疏水</a>（福島県）　猪苗代湖の水位と必要な水の量を測り、疏水の設計をまとめて国に提出した。<span class="meta">設計　1879年に設計を提出　<a href="https://www.maff.go.jp/j/nousin/sekkei/museum/m_izin/hukusima/index.html">出典（www.maff.go.jp）</a></span></p></div><div class="who" id="WHIS-P-028" data-pref="福島県" data-text="山田寅吉   安積疏水 福島県 郡山市他"><h3>山田寅吉</h3><p class="pos"></p><p class="did"><a class="at" href="resource/WHIS-JP-016.html">安積疏水</a>（福島県）　湖の水量を調節する十六橋水門の実施設計をした。<span class="meta">設計　1880年完成　<a href="https://www.maff.go.jp/j/nousin/sekkei/museum/m_izin/hukusima/index.html">出典（www.maff.go.jp）</a></span></p></div><div class="who" id="WHIS-P-029" data-pref="長野県" data-text="中島輪兵衛   拾ヶ堰 長野県 安曇野市他"><h3>中島輪兵衛</h3><p class="pos"></p><p class="did"><a class="at" href="resource/WHIS-JP-019.html">拾ヶ堰</a>（長野県）　簡単な水準器で土地の高さを測り、きわめてゆるやかな勾配の水路を開いた。<span class="meta">工事　<a href="https://www.pref.nagano.lg.jp/azumiken/jimusho/mamechishiki/rekishi.html">出典（www.pref.nagano.lg.jp）</a></span></p></div><div class="who" id="WHIS-P-030" data-pref="長野県" data-text="平倉六郎右衛門   拾ヶ堰 長野県 安曇野市他"><h3>平倉六郎右衛門</h3><p class="pos"></p><p class="did"><a class="at" href="resource/WHIS-JP-019.html">拾ヶ堰</a>（長野県）　簡単な水準器で土地の高さを測り、きわめてゆるやかな勾配の水路を開いた。<span class="meta">工事　<a href="https://www.pref.nagano.lg.jp/azumiken/jimusho/mamechishiki/rekishi.html">出典（www.pref.nagano.lg.jp）</a></span></p></div><div class="who" id="WHIS-P-033" data-pref="愛知県" data-text="都築弥厚  和泉村の地主・酒造家。代官 明治用水 愛知県 安城市他"><h3>都築弥厚</h3><p class="pos">和泉村の地主・酒造家。代官、1765〜1833年　<a href="https://www.wikidata.org/wiki/Q118482770">Wikidata</a></p><p class="did"><a class="at" href="resource/WHIS-JP-023.html">明治用水</a>（愛知県）　矢作川の水を台地に引く計画をたて、反対にあいながら5年かけて測量し、幕府に願い出た。実現を見ずに亡くなった。<span class="meta">計画・提案　1827年に出願　<a href="https://www.maff.go.jp/j/nousin/sekkei/museum/m_izin/aiti/index.html">出典（www.maff.go.jp）</a></span></p></div><div class="who" id="WHIS-P-034" data-pref="愛知県" data-text="岡本兵松   明治用水 愛知県 安城市他"><h3>岡本兵松</h3><p class="pos"></p><p class="did"><a class="at" href="resource/WHIS-JP-023.html">明治用水</a>（愛知県）　都築弥厚の志を継ぎ、反対する農民の説得や費用集めに苦労しながら、水路を実現させた。<span class="meta">工事　1880年完工　<a href="https://www.maff.go.jp/j/nousin/sekkei/museum/m_izin/aiti/index.html">出典（www.maff.go.jp）</a></span></p></div><div class="who" id="WHIS-P-035" data-pref="愛知県" data-text="伊豫田与八郎   明治用水 愛知県 安城市他"><h3>伊豫田与八郎</h3><p class="pos"></p><p class="did"><a class="at" href="resource/WHIS-JP-023.html">明治用水</a>（愛知県）　都築弥厚の志を継ぎ、反対する農民の説得や費用集めに苦労しながら、水路を実現させた。<span class="meta">工事　1880年完工　<a href="https://www.maff.go.jp/j/nousin/sekkei/museum/m_izin/aiti/index.html">出典（www.maff.go.jp）</a></span></p></div><div class="who" id="WHIS-P-041" data-pref="栃木県" data-text="印南丈作  村の有力者 那須疏水 栃木県 那須塩原市"><h3>印南丈作</h3><p class="pos">村の有力者、1831〜1888年　<a href="https://www.wikidata.org/wiki/Q11409079">Wikidata</a></p><p class="did"><a class="at" href="resource/WHIS-JP-029.html">那須疏水</a>（栃木県）　矢板武とともに、水のない那須野ヶ原に水を引く事業の実現に力をつくした。<span class="meta">計画・提案　1885年完成　<a href="https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-5.pdf">出典（www.maff.go.jp）</a></span></p></div><div class="who" id="WHIS-P-042" data-pref="栃木県" data-text="矢板武  村の有力者 那須疏水 栃木県 那須塩原市"><h3>矢板武</h3><p class="pos">村の有力者、1849〜1922年　<a href="https://www.wikidata.org/wiki/Q17220931">Wikidata</a></p><p class="did"><a class="at" href="resource/WHIS-JP-029.html">那須疏水</a>（栃木県）　印南丈作とともに、水のない那須野ヶ原に水を引く事業の実現に力をつくした。<span class="meta">計画・提案　1885年完成　<a href="https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-5.pdf">出典（www.maff.go.jp）</a></span></p></div><div class="who" id="WHIS-P-059" data-pref="富山県" data-text="ヨハネス・デ・レーケ  オランダ人の技術者。内務省の技術顧問 常西合口用水 富山県 富山市"><h3>ヨハネス・デ・レーケ</h3><p class="pos">オランダ人の技術者。内務省の技術顧問、1842〜1913年　<a href="https://www.wikidata.org/wiki/Q984318">Wikidata</a></p><p class="did"><a class="at" href="resource/WHIS-JP-042.html">常西合口用水</a>（富山県）　堤防の弱点になっていた12か所の取水口を上流の1か所にまとめる計画をたて、工事を指導した。<span class="meta">計画・提案　1891年　<a href="https://www.maff.go.jp/j/nousin/sekkei/museum/m_izin/toyama_02/index.html">出典（www.maff.go.jp）</a></span></p></div><div class="who" id="WHIS-P-061" data-pref="大分県" data-text="南一郎平  庄屋 宇佐のかんがい用水群 大分県 宇佐市"><h3>南一郎平</h3><p class="pos">庄屋　<a href="https://www.wikidata.org/wiki/Q18011706">Wikidata</a></p><p class="did"><a class="at" href="resource/WHIS-JP-044.html">宇佐のかんがい用水群</a>（大分県）　1751年から4度失敗していた広瀬井路を、5度目の挑戦で完成に導いた。<span class="meta">工事　1870年完成　<a href="https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-4.pdf">出典（www.maff.go.jp）</a></span></p></div><div class="who" id="WHIS-P-062" data-pref="大分県" data-text="広瀬久兵衛   宇佐のかんがい用水群 大分県 宇佐市"><h3>広瀬久兵衛</h3><p class="pos">1790〜1871年　<a href="https://www.wikidata.org/wiki/Q104529444">Wikidata</a></p><p class="did"><a class="at" href="resource/WHIS-JP-044.html">宇佐のかんがい用水群</a>（大分県）　代官の命令で、広瀬井路の3度目の工事に関わった。<span class="meta">工事　<a href="https://www.maff.go.jp/j/nousin/sekkei/museum/m_izin/oita/index.html">出典（www.maff.go.jp）</a></span></p></div><div class="who" id="WHIS-P-070" data-pref="熊本県" data-text="遠山弥二兵衛  手永の総責任者 湯の口ため池・井手 熊本県 山鹿市"><h3>遠山弥二兵衛</h3><p class="pos">手永の総責任者</p><p class="did"><a class="at" href="resource/WHIS-JP-055.html">湯の口ため池・井手</a>（熊本県）　地域の行政組織「手永」の総責任者として、ため池と水路の工事を主導した。亡くなったあと、村人が恩を忘れないよう遠山神社を建てた。<span class="meta">計画・提案、工事　約170年前　<a href="https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-61.pdf">出典（www.maff.go.jp）</a></span></p></div><div class="who" id="WHIS-P-074" data-pref="奈良県" data-text="柳本藩  大和の藩（12代藩主は織田信成） 崇神天皇陵堀 奈良県 天理市"><h3>柳本藩</h3><p class="pos">大和の藩（12代藩主は織田信成）</p><p class="did"><a class="at" href="resource/WHIS-JP-060.html">崇神天皇陵堀</a>（奈良県）　幕府と交渉し、自らの費用で古墳の周りの堀を広げる改修をして、農業用水に使えるようにした。<span class="meta">改修・拡張　1864〜1865年　<a href="https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-60.pdf">出典（www.maff.go.jp）</a></span></p></div></div></section><section class="cen"><h2><b>20</b>世紀</h2><div><div class="who" id="WHIS-P-071" data-pref="大分県" data-text="矢島義一 矢嶋義一 技師 竹田のかんがい用水群 大分県 竹田市"><h3>矢島義一</h3><p class="pos">技師</p><p class="did"><a class="at" href="resource/WHIS-JP-056.html">竹田のかんがい用水群</a>（大分県）　竹田の井路の一つ、明正井路の水路橋を設計した。<span class="meta">設計　1919年（第一幹線1号橋の竣工）　<a href="https://committees.jsce.or.jp/heritage/node/247">出典（committees.jsce.or.jp）</a></span></p></div></div></section>
+<h2 id="unknown">名前が見つからなかった11施設</h2>
+<p>名前が残っていないことも、調べた結果として記録しています。</p>
+<ul class="none"><li><a href="resource/WHIS-JP-017.html">長野堰用水</a>（群馬県）：約1,100年前に開かれたといわれる。1901年に建てられた石碑が、用水を開いた先人の労をねぎらっている（名前は書かれていない）。<a href="https://www.city.takasaki.gunma.jp/page/5515.html">出典（www.city.takasaki.gunma.jp）</a></li><li><a href="resource/WHIS-JP-018.html">村山六ヶ村堰疏水</a>（山梨県）：1,000年前に造られたとあるが、造った人の名前は書かれていない。<a href="https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/his-16.pdf">出典（www.maff.go.jp）</a></li><li><a href="resource/WHIS-JP-022.html">足羽川用水</a>（福井県）：江戸時代の1710年ごろに、ほぼ今の形に整えられたとあるが、造った人の名前は書かれていない。その後は住民が中心になって直してきた。<a href="https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-39.pdf">出典（www.maff.go.jp）</a></li><li><a href="resource/WHIS-JP-024.html">南家城川口井水</a>（三重県）：1190年に開かれたとあるが、造った人の名前は書かれていない。<a href="https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-45.pdf">出典（www.maff.go.jp）</a></li><li><a href="resource/WHIS-JP-028.html">土淵堰</a>（青森県）：津軽藩が「土淵堰奉行」を置いて管理したとあるが、造った人の名前は書かれていない。<a href="https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-25.pdf">出典（www.maff.go.jp）</a></li><li><a href="resource/WHIS-JP-030.html">松原用水・牟呂用水</a>（愛知県）：松原用水は、1567年に豊川に堰を造ったのが始まり。用水を開くときに8人が人柱になったとされ、義士として神社に祀られている（名前は書かれていない）。<a href="https://www.pref.aichi.jp/soshiki/nochi-keikaku/muromatubara-sekaikangaisisetuisan.html">出典（www.pref.aichi.jp）</a></li><li><a href="resource/WHIS-JP-047.html">井川用水</a>（大阪府）：貴族の九条家の荘園を開くときに重要な役割を果たしたと考えられているが、造った人の名前は書かれていない。<a href="https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-62.pdf">出典（www.maff.go.jp）</a></li><li><a href="resource/WHIS-JP-051.html">建部井堰</a>（岡山県）：「だれが築いたかは明らかになっていない」という趣旨の説明がある。<a href="https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-12.pdf">出典（www.maff.go.jp）</a></li><li><a href="resource/WHIS-JP-053.html">龍ケ池揚水機場</a>（滋賀県）：1909年の日照りをきっかけに池を手で掘り、1913年に完成したとあるが、造った人の名前は書かれていない。<a href="https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-16.pdf">出典（www.maff.go.jp）</a></li><li><a href="resource/WHIS-JP-054.html">西光寺野疏水路</a>（兵庫県）：1908年から3年かけて調べ、1912年に工事を始めて1915年に完成したとあるが、造った人の名前は書かれていない。<a href="https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-21.pdf">出典（www.maff.go.jp）</a></li><li><a href="resource/WHIS-JP-059.html">日根荘大木のかんがい用水群</a>（大阪府）：貴族の九条家が開いた荘園の水路やため池で、造った人の名前は書かれていない。<a href="https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-59.pdf">出典（www.maff.go.jp）</a></li></ul>
+<h2 id="school">学校の授業で使う</h2>
+<p>造った人の名前がわかる施設は、学習指導要領の次の項目につないでいます。つなぐ判断は、このデータの作成者によるものです。</p>
+<ul><li>小学校4年 社会：「地域の発展に尽くした先人は，様々な苦心や努力により当時の生活の向上に貢献したことを理解すること。」（<a href="https://w3id.org/jp-cos/8220243412000000">学習指導要領LOD</a>）</li></ul>
+<p>上の「都道府県」で地元を選ぶと、その都道府県の先人だけが残ります。このページのURLの最後に <code>?pref=熊本県</code> のように付けると、選んだ状態で開けます。</p>
+<h2 id="how">調べ方とデータ</h2>
+<p>農林水産省の施設概要と、国・県・市町村などの資料を読み、造ることに関わったと書かれている人だけを載せました。「したこと」は、資料の文を写さず、短くまとめ直した文です。読み取りと下書きには生成AI（Claude）を使い、人名・年・数字が資料の本文にあることをプログラムで照合しました。資料が「といわれる」などと書いていることには「言い伝え」と付けました（6件）。生没年は、資料に書かれているときだけ載せています。Wikidata とは、名前に加えて、立場や生没年、関わった施設が合う41人だけをつなぎました。</p>
+<p>データ：<a href="people.ttl">Turtle</a>、<a href="people.csv">people.csv</a>（人物）、<a href="builders.csv">builders.csv</a>（施設との関わり、81件）、<a href="builders_unknown.csv">builders_unknown.csv</a>（名前が見つからなかった施設）。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<script>
+(function () {
+  var pref = document.getElementById('pref'), q = document.getElementById('pq'), say = document.getElementById('psay');
+  var who = Array.prototype.slice.call(document.querySelectorAll('.who'));
+  function show() {
+    var p = pref.value, t = q.value.trim().toLowerCase(), n = 0;
+    who.forEach(function (w) {
+      var ok = (!p || w.dataset.pref.split(' ').indexOf(p) >= 0) && (!t || w.dataset.text.toLowerCase().indexOf(t) >= 0);
+      w.classList.toggle('hide', !ok); if (ok) n++;
+    });
+    document.querySelectorAll('.cen').forEach(function (c) { c.classList.toggle('hide', !c.querySelector('.who:not(.hide)')); });
+    say.textContent = (p || t) ? (n ? n + '件が見つかりました。' : '見つかりませんでした。ことばを短くするか、都道府県を「すべて」にしてください。') : '';
+  }
+  pref.addEventListener('change', show); q.addEventListener('input', show);
+  var want = new URLSearchParams(location.search).get('pref');
+  if (want && Array.prototype.some.call(pref.options, function (o) { return o.value === want; })) pref.value = want;
+  show();
+  // リンク（#WHIS-P-001）で開いた人が、しぼり込みで隠れないようにする
+  window.addEventListener('hashchange', function () {
+    var x = document.getElementById(location.hash.slice(1));
+    if (x && x.classList.contains('hide')) { pref.value = ''; q.value = ''; show(); x.scrollIntoView(); }
+  });
+})();
+</script>
+</body></html>

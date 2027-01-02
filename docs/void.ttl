@@ -2,6 +2,7 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix schema: <https://schema.org/> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
@@ -48,11 +49,28 @@
     void:subjectsTarget <https://w3id.org/whis-lod/void.ttl#dataset> ;
     void:triples 60 .
 
+<https://w3id.org/whis-lod/void.ttl#curriculumItem-jpcos> a void:Linkset ;
+    void:linkPredicate <https://w3id.org/whis-lod/ontology#curriculumItem> ;
+    void:objectsTarget <https://w3id.org/whis-lod/void.ttl#jpcos> ;
+    void:subjectsTarget <https://w3id.org/whis-lod/void.ttl#dataset> ;
+    void:triples 49 .
+
 <https://w3id.org/whis-lod/void.ttl#exactMatch-wikidata> a void:Linkset ;
     void:linkPredicate skos:exactMatch ;
     void:objectsTarget <https://w3id.org/whis-lod/void.ttl#wikidata> ;
     void:subjectsTarget <https://w3id.org/whis-lod/void.ttl#dataset> ;
     void:triples 3 .
+
+<https://w3id.org/whis-lod/void.ttl#farmland> a void:Dataset ;
+    dcterms:title "農地取引価格LOD" ;
+    void:uriSpace "https://lod.furrow.land/id/area/" ;
+    rdfs:seeAlso <https://lod.furrow.land/> .
+
+<https://w3id.org/whis-lod/void.ttl#farmlandArea-farmland> a void:Linkset ;
+    void:linkPredicate <https://w3id.org/whis-lod/ontology#farmlandArea> ;
+    void:objectsTarget <https://w3id.org/whis-lod/void.ttl#farmland> ;
+    void:subjectsTarget <https://w3id.org/whis-lod/void.ttl#dataset> ;
+    void:triples 59 .
 
 <https://w3id.org/whis-lod/void.ttl#geonames> a void:Dataset ;
     dcterms:title "GeoNames" ;
@@ -75,6 +93,11 @@
     dcterms:title "ウィキペディア日本語版" ;
     void:uriSpace "https://ja.wikipedia.org/" ;
     rdfs:seeAlso <https://ja.wikipedia.org/> .
+
+<https://w3id.org/whis-lod/void.ttl#jpcos> a void:Dataset ;
+    dcterms:title "学習指導要領LOD" ;
+    void:uriSpace "https://w3id.org/jp-cos/" ;
+    rdfs:seeAlso <https://w3id.org/jp-cos/> .
 
 <https://w3id.org/whis-lod/void.ttl#kunishitei> a void:Dataset ;
     dcterms:title "国指定文化財等データベース" ;
@@ -112,7 +135,7 @@
     void:linkPredicate owl:sameAs ;
     void:objectsTarget <https://w3id.org/whis-lod/void.ttl#wikidata> ;
     void:subjectsTarget <https://w3id.org/whis-lod/void.ttl#dataset> ;
-    void:triples 60 .
+    void:triples 101 .
 
 <https://w3id.org/whis-lod/void.ttl#seeAlso-geonames> a void:Linkset ;
     void:linkPredicate rdfs:seeAlso ;
@@ -172,13 +195,16 @@
         "世界かんがい施設遺産（日本）Linked Open Data"@ja ;
     void:dataDump <https://w3id.org/whis-lod/whis_japan.ttl> ;
     void:entities 60 ;
-    void:exampleResource <https://w3id.org/whis-lod/resource/WHIS-JP-026> ;
+    void:exampleResource <https://w3id.org/whis-lod/people#WHIS-P-001>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-026> ;
     void:subset <https://w3id.org/whis-lod/void.ttl#broadMatch-agrovoc>,
         <https://w3id.org/whis-lod/void.ttl#closeMatch-agrovoc>,
         <https://w3id.org/whis-lod/void.ttl#closeMatch-wikidata>,
         <https://w3id.org/whis-lod/void.ttl#containedInPlace-estat>,
         <https://w3id.org/whis-lod/void.ttl#containedInPlace-wikidata>,
+        <https://w3id.org/whis-lod/void.ttl#curriculumItem-jpcos>,
         <https://w3id.org/whis-lod/void.ttl#exactMatch-wikidata>,
+        <https://w3id.org/whis-lod/void.ttl#farmlandArea-farmland>,
         <https://w3id.org/whis-lod/void.ttl#hasPart-wikidata>,
         <https://w3id.org/whis-lod/void.ttl#image-commons>,
         <https://w3id.org/whis-lod/void.ttl#pointAddressArea-loa>,
@@ -190,7 +216,7 @@
         <https://w3id.org/whis-lod/void.ttl#seeAlso-ndl>,
         <https://w3id.org/whis-lod/void.ttl#seeAlso-osm>,
         <https://w3id.org/whis-lod/void.ttl#waterSource-wikidata> ;
-    void:triples 2815 ;
+    void:triples 4388 ;
     void:uriSpace "https://w3id.org/whis-lod/resource/" ;
     void:vocabulary dcterms:,
         geo:,
@@ -198,6 +224,7 @@
         <http://www.w3.org/2003/01/geo/wgs84_pos#>,
         skos:,
         dcat:,
+        prov:,
         schema:,
         <https://w3id.org/whis-lod/ontology#> ;
     rdfs:seeAlso <https://w3id.org/whis-lod/dataset> .

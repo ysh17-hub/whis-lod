@@ -1,6 +1,7 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix res: <https://w3id.org/whis-lod/resource/> .
 @prefix schema: <https://schema.org/> .
@@ -17,11 +18,13 @@ res:WHIS-JP-044 a whis:HeritageIrrigationStructure ;
     dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html>,
         <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-4.pdf>,
         <https://www.maff.go.jp/kyusyu/syohianzen/attach/pdf/Heya250609-2.pdf> ;
-    geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-044/geometry> ;
+    geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-044#geometry> ;
     rdfs:comment "かんがい面積は九州農政局の資料の「併せて約240haの水田開発」による"@ja ;
     owl:sameAs wd:Q142918253 ;
     wgs84:lat 33.512209 ;
     wgs84:long 131.336822 ;
+    prov:qualifiedAttribution <https://w3id.org/whis-lod/resource/WHIS-JP-044#who-1>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-044#who-2> ;
     schema:addressLocality "宇佐市"@ja ;
     schema:addressRegion "大分県"@ja ;
     schema:containedInPlace <http://data.e-stat.go.jp/lod/sac/C44000-19700401>,
@@ -30,8 +33,12 @@ res:WHIS-JP-044 a whis:HeritageIrrigationStructure ;
         "宇佐のかんがい用水群"@ja ;
     whis:builtYear "1156"^^xsd:gYear ;
     whis:builtYearBasis "平田井路の開削（広瀬井路は1751年に築造開始、1870年に完成）"@ja ;
+    whis:contributor <https://w3id.org/whis-lod/people#WHIS-P-061>,
+        <https://w3id.org/whis-lod/people#WHIS-P-062> ;
+    whis:curriculumItem <https://w3id.org/jp-cos/8220243412000000> ;
     whis:facilityCategory whis:type-irrigation-system ;
     whis:facilityType "用水群"@ja ;
+    whis:farmlandArea <https://lod.furrow.land/id/area/44211> ;
     whis:irrigatedArea 240.0 ;
     whis:pointAddress "大分県宇佐市大字中原"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/大分県宇佐市中原> ;
@@ -44,6 +51,44 @@ res:WHIS-JP-044 a whis:HeritageIrrigationStructure ;
     whis:waterSource wd:Q11668226 ;
     whis:waterSourceName "駅館川"@ja .
 
-<https://w3id.org/whis-lod/resource/WHIS-JP-044/geometry> a geo:Geometry ;
+<https://lod.furrow.land/id/area/44211> rdfs:label "宇佐市"@ja .
+
+<https://w3id.org/jp-cos/8220243412000000> rdfs:label "地域の発展に尽くした先人は，様々な苦心や努力により当時の生活の向上に貢献したことを理解すること。"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-044#geometry> a geo:Geometry ;
+    rdfs:label "宇佐のかんがい用水群の代表地点の座標"@ja ;
     geo:asWKT "POINT(131.336822 33.512209)"^^geo:wktLiteral .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-044#who-1> a prov:Attribution ;
+    rdfs:label "宇佐のかんがい用水群と広瀬久兵衛"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/sekkei/museum/m_izin/oita/index.html> ;
+    prov:agent <https://w3id.org/whis-lod/people#WHIS-P-062> ;
+    prov:hadRole whis:role-construction ;
+    whis:certainty "記載"@ja ;
+    whis:contribution "代官の命令で、広瀬井路の3度目の工事に関わった。"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-044#who-2> a prov:Attribution ;
+    rdfs:label "宇佐のかんがい用水群と南一郎平"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-4.pdf> ;
+    prov:agent <https://w3id.org/whis-lod/people#WHIS-P-061> ;
+    prov:hadRole whis:role-construction ;
+    whis:certainty "記載"@ja ;
+    whis:contribution "1751年から4度失敗していた広瀬井路を、5度目の挑戦で完成に導いた。"@ja ;
+    whis:contributionPeriod "1870年完成"@ja .
+
+<https://w3id.org/whis-lod/people#WHIS-P-061> a schema:Person ;
+    rdfs:label "南一郎平"@ja ;
+    dcterms:identifier "WHIS-P-061" ;
+    owl:sameAs wd:Q18011706 ;
+    schema:description "庄屋"@ja ;
+    schema:name "南一郎平"@ja .
+
+<https://w3id.org/whis-lod/people#WHIS-P-062> a schema:Person ;
+    rdfs:label "広瀬久兵衛"@ja ;
+    dcterms:identifier "WHIS-P-062" ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/sekkei/museum/m_izin/oita/index.html> ;
+    owl:sameAs wd:Q104529444 ;
+    schema:birthDate "1790"^^xsd:gYear ;
+    schema:deathDate "1871"^^xsd:gYear ;
+    schema:name "広瀬久兵衛"@ja .
 

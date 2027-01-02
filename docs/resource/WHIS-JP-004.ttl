@@ -1,6 +1,7 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix res: <https://w3id.org/whis-lod/resource/> .
 @prefix schema: <https://schema.org/> .
@@ -19,11 +20,13 @@ res:WHIS-JP-004 a whis:HeritageIrrigationStructure ;
         <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-38.pdf>,
         <https://www.maff.go.jp/j/nousin/kantai/giahs_7/attach/pdf/index-9.pdf>,
         <https://www.pref.ishikawa.lg.jp/kisya/r5kyoui/documents/zyubunnositei.pdf> ;
-    geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-004/geometry> ;
+    geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-004#geometry> ;
     rdfs:comment "構成する七用水は近世以来（石川県資料）。built_yearは合口完成年"@ja ;
     owl:sameAs wd:Q142328463 ;
     wgs84:lat 36.437184 ;
     wgs84:long 136.632419 ;
+    prov:qualifiedAttribution <https://w3id.org/whis-lod/resource/WHIS-JP-004#who-1>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-004#who-2> ;
     schema:addressLocality "白山市他"@ja ;
     schema:addressRegion "石川県"@ja ;
     schema:containedInPlace <http://data.e-stat.go.jp/lod/sac/C17000-19700401>,
@@ -32,8 +35,12 @@ res:WHIS-JP-004 a whis:HeritageIrrigationStructure ;
         "七ヶ用水"@ja ;
     whis:builtYear "1903"^^xsd:gYear ;
     whis:builtYearBasis "合口事業完成（七つの用水の取水口統合）"@ja ;
+    whis:contributor <https://w3id.org/whis-lod/people#WHIS-P-005>,
+        <https://w3id.org/whis-lod/people#WHIS-P-006> ;
+    whis:curriculumItem <https://w3id.org/jp-cos/8220243412000000> ;
     whis:facilityCategory whis:type-irrigation-system ;
     whis:facilityType "用水群"@ja ;
+    whis:farmlandArea <https://lod.furrow.land/id/area/17210> ;
     whis:managedBy "手取川七ヶ用水土地改良区"@ja ;
     whis:pointAddress "石川県白山市白山町"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/石川県白山市白山町> ;
@@ -46,6 +53,39 @@ res:WHIS-JP-004 a whis:HeritageIrrigationStructure ;
     whis:waterSource wd:Q11496932 ;
     whis:waterSourceName "手取川"@ja .
 
-<https://w3id.org/whis-lod/resource/WHIS-JP-004/geometry> a geo:Geometry ;
+<https://lod.furrow.land/id/area/17210> rdfs:label "白山市"@ja .
+
+<https://w3id.org/jp-cos/8220243412000000> rdfs:label "地域の発展に尽くした先人は，様々な苦心や努力により当時の生活の向上に貢献したことを理解すること。"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-004#geometry> a geo:Geometry ;
+    rdfs:label "七ヶ用水の代表地点の座標"@ja ;
     geo:asWKT "POINT(136.632419 36.437184)"^^geo:wktLiteral .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-004#who-1> a prov:Attribution ;
+    rdfs:label "七ヶ用水と枝権兵衛"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/meiji150/toti/20.html> ;
+    prov:agent <https://w3id.org/whis-lod/people#WHIS-P-005> ;
+    prov:hadRole whis:role-rebuild ;
+    whis:certainty "伝承"@ja ;
+    whis:contribution "7つの用水の一つ、富樫用水を改修し、300mのトンネルで一年中水のある淵から取水できるようにした。この改修が七ヶ用水誕生のきっかけといわれる。"@ja ;
+    whis:contributionPeriod "1869年完成"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-004#who-2> a prov:Attribution ;
+    rdfs:label "七ヶ用水と小山良左衛門"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/meiji150/toti/20.html> ;
+    prov:agent <https://w3id.org/whis-lod/people#WHIS-P-006> ;
+    prov:hadRole whis:role-rebuild ;
+    whis:certainty "伝承"@ja ;
+    whis:contribution "枝権兵衛とともに富樫用水を改修した。"@ja ;
+    whis:contributionPeriod "1869年完成"@ja .
+
+<https://w3id.org/whis-lod/people#WHIS-P-005> a schema:Person ;
+    rdfs:label "枝権兵衛"@ja ;
+    dcterms:identifier "WHIS-P-005" ;
+    schema:name "枝権兵衛"@ja .
+
+<https://w3id.org/whis-lod/people#WHIS-P-006> a schema:Person ;
+    rdfs:label "小山良左衛門"@ja ;
+    dcterms:identifier "WHIS-P-006" ;
+    schema:name "小山良左衛門"@ja .
 
