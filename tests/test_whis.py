@@ -82,6 +82,28 @@ class TestData(unittest.TestCase):
             with self.subTest(id=r["id"]):
                 self.assertTrue(all(32 <= ord(ch) < 127 for ch in r["name_en"]), r["name_en"])
 
+    def test_source_status_matches_data(self):
+        # リンク切れと記録した出典は、いまのデータにあるURLで、その施設に別の出典も残っている
+        with open(ROOT / "data" / "source_status.csv", encoding="utf-8-sig", newline="") as f:
+            dead = list(csv.DictReader(f))
+        gone = {d["url"] for d in dead}
+        rows = {r["id"]: {u.strip() for u in r["source_url"].split("|")} for r in self.rows}
+        for d in dead:
+            with self.subTest(url=d["url"]):
+                self.assertIn(d["url"], rows[d["id"]])
+                self.assertTrue(rows[d["id"]] - gone, "開ける出典が残っていません")
+                self.assertRegex(d["archive_url"] or "https://web.archive.org/", r"^https://web\.archive\.org/")
+
+    def test_every_basin_has_a_river_mouth(self):
+        # 水源の川が海へ注ぐ施設は、その川の河口の座標が data/river_mouth.csv にある（「水系でみる」の地図に必要）
+        import build_site
+        flow = conv.load_rows(str(ROOT / "data" / "river_flow.csv"))
+        mouths = {m["river_qid"]: m for m in conv.load_rows(str(ROOT / "data" / "river_mouth.csv"))}
+        basins = {c["basin"] for c in build_site.water_chains(self.rows, flow)[0] if c["basin"]}
+        self.assertEqual(basins - set(mouths), set())
+        for m in mouths.values():
+            self.assertTrue(30 <= float(m["lat"]) <= 46 and 128 <= float(m["lon"]) <= 146, m)
+
     def test_numbers_are_numbers(self):
         for r in self.rows:
             with self.subTest(id=r["id"]):
@@ -190,6 +212,22 @@ class TestSite(unittest.TestCase):
                         or Path(str(target) + ".html").exists()):
                     broken.append(f"{page.relative_to(DOCS)} → {link}")
         self.assertEqual(broken, [])
+
+    def test_front_page_numbers_match_data(self):
+        text = (DOCS / "index.html").read_text(encoding="utf-8")
+        nums = dict(re.findall(r'<span data-n="(\w+)">(\d+)</span>', text))
+        self.assertEqual(nums["facilities"], str(len(self.rows)))
+        self.assertEqual(nums["sources"], str(len({u.strip() for r in self.rows for u in r["source_url"].split("|") if u.strip()})))
+        self.assertIn("CC BY-SA 3.0", text)   # はじめの写真の撮影者とライセンスを必ず書く
+        self.assertIn("masamic", text)
+
+    def test_water_page_shows_every_facility(self):
+        text = (DOCS / "watersystems.html").read_text(encoding="utf-8")
+        data = json.loads(re.search(r'<script type="application/json" id="wdata">(.*?)</script>', text, re.S)[1])
+        self.assertEqual({f["id"] for f in data["facilities"]}, {r["id"] for r in self.rows if r["lat"]})
+        for f in data["facilities"]:
+            for w in f["ways"]:
+                self.assertTrue(w["basin"] is None or w["basin"] in data["basins"])
 
     def test_readme_has_no_unfilled_placeholders(self):
         self.assertNotIn("%%", (ROOT / "README.md").read_text(encoding="utf-8"))
