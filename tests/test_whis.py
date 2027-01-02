@@ -126,6 +126,60 @@ class TestData(unittest.TestCase):
 class TestBuilders(unittest.TestCase):
     """造った人（data/people.csv・builders.csv・builders_unknown.csv）と、ほかのLODとのつながり。"""
 
+    def test_facts_are_valid(self):
+        # 資料に書かれた数字の表に穴がなく、施設の表の面積・建設年と食い違っていないか
+        import facts_page
+        facts, rows = conv.load_rows(str(ROOT / "data" / "facts.csv")), load_rows()
+        self.assertEqual(facts_page.validate(rows, facts), [])
+        bad = [dict(facts[0], kind="深さ"), dict(facts[1], quote_ja="")] + facts[3:]
+        text = "\n".join(facts_page.validate(rows, bad))
+        for word in ("kind か unit", "引用・出典", "no は1から順に"):
+            self.assertIn(word, text)
+        # 昔の面積を「いま」の欄に入れたら見つかる（寺谷用水：造ったころ 2,000ha、いま 1,504ha）
+        wrong = [dict(r, irrigated_area_ha="2000") if r["id"] == "WHIS-JP-046" else r for r in rows]
+        self.assertTrue(any("WHIS-JP-046" in p for p in facts_page.validate(wrong, facts)))
+
+    def test_fact_numbers_appear_in_their_quotations(self):
+        # 表の数字が、抜き書きの中の数字と合っているか（単位を直したもの・漢数字・年号から決めたものは、下に理由つきで並べる）
+        facts = conv.load_rows(str(ROOT / "data" / "facts.csv"))
+        import unicodedata
+        for f in facts:
+            q = unicodedata.normalize("NFKC", f["quote_ja"]).replace(",", "").replace("、", "")
+            v = float(f["value"])
+            ok = {v}
+            if f["unit"] == "か月":
+                ok |= {v / 12, (v - 6) / 12}                    # 「4年」→48か月、「3年半」→42か月
+            if f["unit"] == "km":
+                ok |= {v * 1000}                                # 「1,280m」→1.28km
+            if f["unit"] in ("人", "m3"):
+                ok |= {v / 10000, v / 1000}                     # 「84万人」「15,187千m3」
+            nums = {float(x) for x in re.findall(r"\d+(?:\.\d+)?", q)}
+            if not ok & nums:
+                self.assertIn((f["id"], f["kind"], f["value"]), self.READ_FROM_CONTEXT, f["quote_ja"])
+
+    # 抜き書きの数字と、そのままでは一致しないもの：（施設, 種類, 値）: 理由
+    READ_FROM_CONTEXT = {
+        ("WHIS-JP-006", "働いた人", "83000"): "8万3千人",
+        ("WHIS-JP-007", "できた年", "1915"): "大正4年", ("WHIS-JP-016", "始めた年", "1879"): "明治12年",
+        ("WHIS-JP-016", "できた年", "1882"): "明治15年", ("WHIS-JP-029", "できた年", "1885"): "明治18年",
+        ("WHIS-JP-008", "できた年", "1664"): "寛文4年春（前の文に寛文2〜3年＝1662〜63年）",
+        ("WHIS-JP-034", "できた年", "1704"): "前の文に1704年の2月に始まったとある",
+        ("WHIS-JP-036", "工期", "6"): "半年間", ("WHIS-JP-040", "工期", "36"): "三年間", ("WHIS-JP-041", "工期", "12"): "一年間",
+        ("WHIS-JP-060", "工期", "8"): "1864年9月から1865年4月まで",
+    }
+
+    def test_months_are_written_naturally(self):
+        import facts_page as fp
+        self.assertEqual([fp.months(m) for m in (3, 12, 42, 1560, 14)], ["3か月", "1年", "3年半", "130年", "1年2か月"])
+        self.assertEqual(fp.span({"lo": 5, "hi": 6, "calc": False}), "5〜6か月")
+        self.assertEqual(fp.span({"lo": 1560, "hi": 2400, "calc": False}), "130〜200年")
+        self.assertEqual(fp.span({"lo": 12, "hi": 12, "calc": True}), "約1年")
+
+    def test_quotation_check_ignores_only_notation(self):
+        import check_facts
+        self.assertEqual(check_facts.normalize("延⻑ ８，５００ｍ の水路、"), check_facts.normalize("延長8,500mの水路"))
+        self.assertNotEqual(check_facts.normalize("8,500m"), check_facts.normalize("8,600m"))
+
     def test_origins_and_caretakers_are_valid(self):
         import origins_page
         people, (origins, caretakers) = load_builders()[0], load_origins()
@@ -239,6 +293,7 @@ class TestSite(unittest.TestCase):
         cls.base = site_base()
         cls.people, cls.builders, cls.unknown = load_builders()
         cls.origins, cls.caretakers = load_origins()
+        cls.facts = conv.load_rows(str(ROOT / "data" / "facts.csv"))
 
     def test_shacl_conforms(self):
         import pyshacl
@@ -306,7 +361,7 @@ class TestSite(unittest.TestCase):
         self.assertEqual(nums["facilities"], str(len(self.rows)))
         self.assertEqual(nums["sources"], str(len({u.strip() for r in self.rows for u in r["source_url"].split("|") if u.strip()}
                                               | {b["source_url"] for b in self.builders + self.unknown}
-                                              | {x["source_url"] for x in self.origins + self.caretakers})))
+                                              | {x["source_url"] for x in self.origins + self.caretakers + self.facts})))
         self.assertEqual(nums["named"], str(len({b["id"] for b in self.builders})))
         self.assertEqual(nums["persons"], str(sum(1 for p in self.people if p["kind"] == "人")))
         self.assertIn("CC BY-SA 3.0", text)   # はじめの写真の撮影者とライセンスを必ず書く
@@ -348,6 +403,35 @@ class TestSite(unittest.TestCase):
                          [str(len(x)) for x in (ruler, kept, known, local)])
         for o in self.origins:
             self.assertIn(o["basis_ja"], text)
+
+    def test_facts_page_matches_data(self):
+        # 図の行の数・はじめのページの数・施設ページの目印・RDF の数が、表から数え直した数と合っているか
+        from rdflib import Graph, URIRef
+        import facts_page as fp
+        text, works = (DOCS / "facts.html").read_text(encoding="utf-8"), fp.works(self.facts)
+        self.assertEqual(text.count('<a class="wk"'), len(works))
+        fast = [w for w in works if w["hi"] <= 12 and not w["calc"]]
+        slow = [w for w in works if w["lo"] >= 120]
+        self.assertIn(f"1年以内に終えたと資料に書かれているものが{len(fast)}、10年以上かかったものが{len(slow)}ありました", text)
+        nums = dict(re.findall(r'<span data-n="(\w+)">(\d+)</span>', (DOCS / "index.html").read_text(encoding="utf-8")))
+        self.assertEqual([nums[k] for k in ("facts", "works", "fast", "slow")], [str(len(x)) for x in (self.facts, works, fast, slow)])
+        for f in self.facts:
+            page = (DOCS / "resource" / f"{f['id']}.html").read_text(encoding="utf-8")
+            self.assertIn(f'id="fact-{f["no"]}"', page)
+        g = Graph().parse(DOCS / "whis_japan.ttl", format="turtle")
+        self.assertEqual(len(set(g.subject_objects(URIRef(self.base + "ontology#sourcedValue")))), len(self.facts))
+
+    def test_lead_facts_are_in_the_data(self):
+        # ページの最初の文（拾ヶ堰 15km・3か月、上江用水路 26km・130年、どちらも農家の団体が守る）が、表と合っているか
+        have = {(f["id"], f["kind"], f["value"]) for f in self.facts}
+        for x in [("WHIS-JP-019", "工期", "3"), ("WHIS-JP-019", "長さ", "15"), ("WHIS-JP-010", "工期", "1560"), ("WHIS-JP-010", "長さ", "26"),
+                  ("WHIS-JP-026", "工期", "2"), ("WHIS-JP-034", "工期", "8"), ("WHIS-JP-060", "工期", "8"),
+                  ("WHIS-JP-034", "かんがい面積", "4000"), ("WHIS-JP-034", "かんがい面積", "226"), ("WHIS-JP-017", "かんがい面積", "1700"),
+                  ("WHIS-JP-017", "かんがい面積", "340"), ("WHIS-JP-016", "かんがい面積", "3000"), ("WHIS-JP-016", "かんがい面積", "9570")]:
+            self.assertIn(x, have)
+        care = {c["id"]: c for c in self.caretakers}
+        for i in ("WHIS-JP-019", "WHIS-JP-010"):
+            self.assertEqual((care[i]["caretaker_type"], care[i]["evidence"]), ("農家の団体", "記載"))
 
     def test_origins_query_gives_same_numbers(self):
         # RDF に書いた分け方を SPARQL で数えても、表と同じになるか
