@@ -27,10 +27,27 @@
     "@value": "WHIS-P-063"
    }
   ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://city.numazu.shizuoka.jp/shisei/profile/bunkazai/shiseki/naizenbori.htm"
+   }
+  ],
   "http://www.w3.org/2000/01/rdf-schema#label": [
    {
     "@language": "ja",
     "@value": "植田内膳"
+   }
+  ],
+  "https://schema.org/deathDate": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#gYear",
+    "@value": "1636"
+   }
+  ],
+  "https://schema.org/description": [
+   {
+    "@language": "ja",
+    "@value": "上香貫村の住人"
    }
   ],
   "https://schema.org/name": [
@@ -148,6 +165,11 @@
     "@value": "17世紀初期に建設"
    }
   ],
+  "https://w3id.org/whis-lod/ontology#caretaking": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-045#care"
+   }
+  ],
   "https://w3id.org/whis-lod/ontology#contributor": [
    {
     "@id": "https://w3id.org/whis-lod/people#WHIS-P-063"
@@ -184,6 +206,11 @@
    {
     "@language": "ja",
     "@value": "沼津市・香貫用水委員会"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#origin": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-045#origin"
    }
   ],
   "https://w3id.org/whis-lod/ontology#pointAddress": [
@@ -243,6 +270,46 @@
   ]
  },
  {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-045#care",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-9.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#comment": [
+   {
+    "@language": "ja",
+    "@value": "市が中心になり、農家の委員会や住民と協力している。"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "香貫用水のいまの管理"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerEvidence": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerName": [
+   {
+    "@language": "ja",
+    "@value": "沼津市・香貫用水委員会・地元の住民"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#care-shared"
+   }
+  ]
+ },
+ {
   "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-045#geometry",
   "@type": [
    "http://www.opengis.net/ont/geosparql#Geometry"
@@ -261,13 +328,52 @@
   ]
  },
  {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-045#origin",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.city.numazu.shizuoka.jp/shisei/office/ichiran/sangyo/norin/kanukiyousui.htm"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "香貫用水の始まり"
+   }
+  ],
+  "http://www.w3.org/ns/prov#wasAssociatedWith": [
+   {
+    "@id": "https://w3id.org/whis-lod/people#WHIS-P-063"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#certainty": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originBasis": [
+   {
+    "@language": "ja",
+    "@value": "上香貫村に住む植田内膳が計画をたて、工事を始めた。"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#origin-local"
+   }
+  ]
+ },
+ {
   "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-045#who-1",
   "@type": [
    "http://www.w3.org/ns/prov#Attribution"
   ],
   "http://purl.org/dc/terms/source": [
    {
-    "@id": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-9.pdf"
+    "@id": "https://www.city.numazu.shizuoka.jp/shisei/office/ichiran/sangyo/norin/kanukiyousui.htm"
    }
   ],
   "http://www.w3.org/2000/01/rdf-schema#label": [
@@ -284,6 +390,9 @@
   "http://www.w3.org/ns/prov#hadRole": [
    {
     "@id": "https://w3id.org/whis-lod/ontology#role-construction"
+   },
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#role-plan"
    }
   ],
   "https://w3id.org/whis-lod/ontology#certainty": [
@@ -295,7 +404,7 @@
   "https://w3id.org/whis-lod/ontology#contribution": [
    {
     "@language": "ja",
-    "@value": "約5kmの用水路を造った。いまも毎年8月15日に供養祭が行われている。"
+    "@value": "香貫に水を引く計画をたて、家の財産をかたむけて約5kmの用水路を造った。いまも毎年8月15日に供養祭が行われている。"
    }
   ],
   "https://w3id.org/whis-lod/ontology#contributionPeriod": [

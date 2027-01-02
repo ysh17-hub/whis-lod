@@ -1,6 +1,7 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix res: <https://w3id.org/whis-lod/resource/> .
 @prefix schema: <https://schema.org/> .
@@ -30,9 +31,11 @@ res:WHIS-JP-051 a whis:HeritageIrrigationStructure ;
     schema:name "Takebe Weir"@en,
         "建部井堰"@ja ;
     whis:builtPeriod "1721年には既に存在"@ja ;
+    whis:caretaking <https://w3id.org/whis-lod/resource/WHIS-JP-051#care> ;
     whis:facilityCategory whis:type-weir ;
     whis:facilityType "堰"@ja ;
     whis:farmlandArea <https://lod.furrow.land/id/area/33101> ;
+    whis:origin <https://w3id.org/whis-lod/resource/WHIS-JP-051#origin> ;
     whis:pointAddress "岡山県岡山市北区建部町品田"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/岡山県岡山市北区建部町品田> ;
     whis:pointElevation 61.4 ;
@@ -46,7 +49,19 @@ res:WHIS-JP-051 a whis:HeritageIrrigationStructure ;
 
 <https://lod.furrow.land/id/area/33101> rdfs:label "岡山市北区"@ja .
 
+<https://w3id.org/whis-lod/resource/WHIS-JP-051#care> a prov:Activity ;
+    rdfs:label "建部井堰のいまの管理"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-12.pdf> ;
+    rdfs:comment "問い合わせ先は市。守っている団体は、調べた資料ではわからない。"@ja ;
+    whis:caretakerType whis:care-unknown .
+
 <https://w3id.org/whis-lod/resource/WHIS-JP-051#geometry> a geo:Geometry ;
     rdfs:label "建部井堰の代表地点の座標"@ja ;
     geo:asWKT "POINT(133.891593 34.883876)"^^geo:wktLiteral .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-051#origin> a prov:Activity ;
+    rdfs:label "建部井堰の始まり"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-12.pdf> ;
+    whis:originBasis "だれが築いたかは明らかになっていない。"@ja ;
+    whis:originType whis:origin-unknown .
 

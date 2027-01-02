@@ -38,6 +38,7 @@ res:WHIS-JP-023 a whis:HeritageIrrigationStructure ;
         "明治用水"@ja ;
     whis:builtYear "1880"^^xsd:gYear ;
     whis:builtYearBasis "完成"@ja ;
+    whis:caretaking <https://w3id.org/whis-lod/resource/WHIS-JP-023#care> ;
     whis:contributor <https://w3id.org/whis-lod/people#WHIS-P-033>,
         <https://w3id.org/whis-lod/people#WHIS-P-034>,
         <https://w3id.org/whis-lod/people#WHIS-P-035> ;
@@ -47,6 +48,7 @@ res:WHIS-JP-023 a whis:HeritageIrrigationStructure ;
     whis:farmlandArea <https://lod.furrow.land/id/area/23211> ;
     whis:irrigatedArea 4500.0 ;
     whis:managedBy "明治用水土地改良区"@ja ;
+    whis:origin <https://w3id.org/whis-lod/resource/WHIS-JP-023#origin> ;
     whis:pointAddress "愛知県豊田市水源町六丁目"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/愛知県豊田市水源町6丁目> ;
     whis:pointElevation 27.4 ;
@@ -62,9 +64,24 @@ res:WHIS-JP-023 a whis:HeritageIrrigationStructure ;
 
 <https://w3id.org/jp-cos/8220243412000000> rdfs:label "地域の発展に尽くした先人は，様々な苦心や努力により当時の生活の向上に貢献したことを理解すること。"@ja .
 
+<https://w3id.org/whis-lod/resource/WHIS-JP-023#care> a prov:Activity ;
+    rdfs:label "明治用水のいまの管理"@ja ;
+    dcterms:source <https://www.pref.aichi.jp/soshiki/nochi-keikaku/meijiyousui-sekaikanngaisisetuisan.html> ;
+    whis:caretakerEvidence "記載"@ja ;
+    whis:caretakerName "明治用水土地改良区"@ja ;
+    whis:caretakerType whis:care-farmers .
+
 <https://w3id.org/whis-lod/resource/WHIS-JP-023#geometry> a geo:Geometry ;
     rdfs:label "明治用水の代表地点の座標"@ja ;
     geo:asWKT "POINT(137.17821 35.045993)"^^geo:wktLiteral .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-023#origin> a prov:Activity ;
+    rdfs:label "明治用水の始まり"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-42.pdf> ;
+    prov:wasAssociatedWith <https://w3id.org/whis-lod/people#WHIS-P-033> ;
+    whis:certainty "記載"@ja ;
+    whis:originBasis "地元の民間人（酒造家の都築弥厚）が計画し、幕府に願い出た。"@ja ;
+    whis:originType whis:origin-local .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-023#who-1> a prov:Attribution ;
     rdfs:label "明治用水と都築弥厚"@ja ;
@@ -93,16 +110,6 @@ res:WHIS-JP-023 a whis:HeritageIrrigationStructure ;
     whis:contribution "都築弥厚の志を継ぎ、反対する農民の説得や費用集めに苦労しながら、水路を実現させた。"@ja ;
     whis:contributionPeriod "1880年完工"@ja .
 
-<https://w3id.org/whis-lod/people#WHIS-P-033> a schema:Person ;
-    rdfs:label "都築弥厚"@ja ;
-    dcterms:identifier "WHIS-P-033" ;
-    dcterms:source <https://www.maff.go.jp/j/nousin/sekkei/museum/m_izin/aiti/index.html> ;
-    owl:sameAs wd:Q118482770 ;
-    schema:birthDate "1765"^^xsd:gYear ;
-    schema:deathDate "1833"^^xsd:gYear ;
-    schema:description "和泉村の地主・酒造家。代官"@ja ;
-    schema:name "都築弥厚"@ja .
-
 <https://w3id.org/whis-lod/people#WHIS-P-034> a schema:Person ;
     rdfs:label "岡本兵松"@ja ;
     dcterms:identifier "WHIS-P-034" ;
@@ -112,4 +119,14 @@ res:WHIS-JP-023 a whis:HeritageIrrigationStructure ;
     rdfs:label "伊豫田与八郎"@ja ;
     dcterms:identifier "WHIS-P-035" ;
     schema:name "伊豫田与八郎"@ja .
+
+<https://w3id.org/whis-lod/people#WHIS-P-033> a schema:Person ;
+    rdfs:label "都築弥厚"@ja ;
+    dcterms:identifier "WHIS-P-033" ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/sekkei/museum/m_izin/aiti/index.html> ;
+    owl:sameAs wd:Q118482770 ;
+    schema:birthDate "1765"^^xsd:gYear ;
+    schema:deathDate "1833"^^xsd:gYear ;
+    schema:description "和泉村の地主・酒造家。代官"@ja ;
+    schema:name "都築弥厚"@ja .
 

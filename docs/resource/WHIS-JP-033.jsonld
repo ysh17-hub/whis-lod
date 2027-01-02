@@ -216,6 +216,11 @@
     "@value": "五郎兵衛用水"
    }
   ],
+  "https://w3id.org/whis-lod/ontology#caretaking": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-033#care"
+   }
+  ],
   "https://w3id.org/whis-lod/ontology#contributor": [
    {
     "@id": "https://w3id.org/whis-lod/people#WHIS-P-046"
@@ -240,6 +245,11 @@
   "https://w3id.org/whis-lod/ontology#farmlandArea": [
    {
     "@id": "https://lod.furrow.land/id/area/20217"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#origin": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-033#origin"
    }
   ],
   "https://w3id.org/whis-lod/ontology#pointAddress": [
@@ -288,6 +298,34 @@
   ]
  },
  {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-033#care",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-35.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#comment": [
+   {
+    "@language": "ja",
+    "@value": "問い合わせ先は市の記念館。守っている団体は、調べた資料ではわからない。"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "五郎兵衛用水のいまの管理"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#care-unknown"
+   }
+  ]
+ },
+ {
   "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-033#geometry",
   "@type": [
    "http://www.opengis.net/ont/geosparql#Geometry"
@@ -306,13 +344,52 @@
   ]
  },
  {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-033#origin",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.city.saku.nagano.jp/bunka/sakubun/gorobekinenkan/mamechisiki/mamechisiki27.files/WWWWWW.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "五郎兵衛用水の始まり"
+   }
+  ],
+  "http://www.w3.org/ns/prov#wasAssociatedWith": [
+   {
+    "@id": "https://w3id.org/whis-lod/people#WHIS-P-046"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#certainty": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originBasis": [
+   {
+    "@language": "ja",
+    "@value": "市川五郎兵衛が小諸藩の許可を得て、自分で用水を引いた。"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#origin-local"
+   }
+  ]
+ },
+ {
   "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-033#who-1",
   "@type": [
    "http://www.w3.org/ns/prov#Attribution"
   ],
   "http://purl.org/dc/terms/source": [
    {
-    "@id": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-35.pdf"
+    "@id": "https://www.city.saku.nagano.jp/bunka/sakubun/gorobekinenkan/mamechisiki/mamechisiki27.files/WWWWWW.pdf"
    }
   ],
   "http://www.w3.org/2000/01/rdf-schema#label": [
@@ -329,6 +406,9 @@
   "http://www.w3.org/ns/prov#hadRole": [
    {
     "@id": "https://w3id.org/whis-lod/ontology#role-construction"
+   },
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#role-plan"
    }
   ],
   "https://w3id.org/whis-lod/ontology#certainty": [
@@ -340,7 +420,13 @@
   "https://w3id.org/whis-lod/ontology#contribution": [
    {
     "@language": "ja",
-    "@value": "中心となって用水路を造り、荒れた土地を水田に変えた。"
+    "@value": "小諸藩の許可を得て、5年ほどかけて用水を引き、荒れた土地に新しい田と村を開いた。"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#contributionPeriod": [
+   {
+    "@language": "ja",
+    "@value": "1626年に許可"
    }
   ]
  }

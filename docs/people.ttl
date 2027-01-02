@@ -56,8 +56,10 @@ res:WHIS-JP-007 rdfs:label "Tanzansosui Irrigation System"@en,
 
 res:WHIS-JP-008 rdfs:label "Yamadazeki Barrage System"@en,
         "山田堰、堀川用水、水車群"@ja ;
-    prov:qualifiedAttribution <https://w3id.org/whis-lod/resource/WHIS-JP-008#who-1> ;
-    whis:contributor <https://w3id.org/whis-lod/people#WHIS-P-013> .
+    prov:qualifiedAttribution <https://w3id.org/whis-lod/resource/WHIS-JP-008#who-1>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-008#who-2> ;
+    whis:contributor <https://w3id.org/whis-lod/people#WHIS-P-013>,
+        <https://w3id.org/whis-lod/people#WHIS-P-077> .
 
 res:WHIS-JP-009 rdfs:label "Tsujunyousui Irrigation System"@en,
         "通潤用水"@ja ;
@@ -118,9 +120,11 @@ res:WHIS-JP-016 rdfs:label "Asakasosui Irrigation System"@en,
 res:WHIS-JP-019 rdfs:label "Jikkasegi Irrigation System"@en,
         "拾ヶ堰"@ja ;
     prov:qualifiedAttribution <https://w3id.org/whis-lod/resource/WHIS-JP-019#who-1>,
-        <https://w3id.org/whis-lod/resource/WHIS-JP-019#who-2> ;
+        <https://w3id.org/whis-lod/resource/WHIS-JP-019#who-2>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-019#who-3> ;
     whis:contributor <https://w3id.org/whis-lod/people#WHIS-P-029>,
-        <https://w3id.org/whis-lod/people#WHIS-P-030> .
+        <https://w3id.org/whis-lod/people#WHIS-P-030>,
+        <https://w3id.org/whis-lod/people#WHIS-P-075> .
 
 res:WHIS-JP-020 rdfs:label "Takinoyusegi and Ohkawarasegi Irrigation System"@en,
         "滝之湯堰・大河原堰"@ja ;
@@ -166,6 +170,11 @@ res:WHIS-JP-029 rdfs:label "Nasu-sosui"@en,
         <https://w3id.org/whis-lod/resource/WHIS-JP-029#who-2> ;
     whis:contributor <https://w3id.org/whis-lod/people#WHIS-P-041>,
         <https://w3id.org/whis-lod/people#WHIS-P-042> .
+
+res:WHIS-JP-030 rdfs:label "Matsubara-Muro Irrigation System"@en,
+        "松原用水・牟呂用水"@ja ;
+    prov:qualifiedAttribution <https://w3id.org/whis-lod/resource/WHIS-JP-030#who-1> ;
+    whis:contributor <https://w3id.org/whis-lod/people#WHIS-P-076> .
 
 res:WHIS-JP-031 rdfs:label "Odai Irrigation Canal"@en,
         "小田井用水路"@ja ;
@@ -445,6 +454,16 @@ whis:role-prerequisite a skos:Concept,
     whis:contribution "提灯やたらいを使って土地の高低を測り、堀川用水の拡張を藩に願い出て実現させた。70歳のときに山田堰の大改修を計画した。"@ja ;
     whis:contributionPeriod "1790年に山田堰を大改修"@ja .
 
+<https://w3id.org/whis-lod/resource/WHIS-JP-008#who-2> a prov:Attribution ;
+    rdfs:label "山田堰、堀川用水、水車群と福岡藩"@ja ;
+    dcterms:source <https://www.qsr.mlit.go.jp/chikugo/gaiyou/hashichisui/chhikugo/yamada.html> ;
+    prov:agent <https://w3id.org/whis-lod/people#WHIS-P-077> ;
+    prov:hadRole whis:role-construction,
+        whis:role-plan ;
+    whis:certainty "記載"@ja ;
+    whis:contribution "新しい田を開くため、筑後川から水を引く堀川用水を藩の仕事として企画した。"@ja ;
+    whis:contributionPeriod "1663年に着工"@ja .
+
 <https://w3id.org/whis-lod/resource/WHIS-JP-009#who-1> a prov:Attribution ;
     rdfs:label "通潤用水と布田保之助"@ja ;
     dcterms:source <https://www.mlit.go.jp/tochimizushigen/mizsei/mizusato/shichoson/kyushu/yabe.htm> ;
@@ -596,11 +615,13 @@ whis:role-prerequisite a skos:Concept,
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-019#who-1> a prov:Attribution ;
     rdfs:label "拾ヶ堰と中島輪兵衛"@ja ;
-    dcterms:source <https://www.pref.nagano.lg.jp/azumiken/jimusho/mamechishiki/rekishi.html> ;
+    dcterms:source <https://www.city.azumino.nagano.jp/site/yukari/2277.html> ;
     prov:agent <https://w3id.org/whis-lod/people#WHIS-P-029> ;
-    prov:hadRole whis:role-construction ;
+    prov:hadRole whis:role-construction,
+        whis:role-plan ;
     whis:certainty "記載"@ja ;
-    whis:contribution "簡単な水準器で土地の高さを測り、きわめてゆるやかな勾配の水路を開いた。"@ja .
+    whis:contribution "寛政年間から、奈良井川の水を引く考えをとなえ、藩に働きかけた。簡単な水準器で高さを測り、きわめてゆるやかな勾配の水路を開いた。"@ja ;
+    whis:contributionPeriod "1816年完成"@ja .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-019#who-2> a prov:Attribution ;
     rdfs:label "拾ヶ堰と平倉六郎右衛門"@ja ;
@@ -609,6 +630,16 @@ whis:role-prerequisite a skos:Concept,
     prov:hadRole whis:role-construction ;
     whis:certainty "記載"@ja ;
     whis:contribution "簡単な水準器で土地の高さを測り、きわめてゆるやかな勾配の水路を開いた。"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-019#who-3> a prov:Attribution ;
+    rdfs:label "拾ヶ堰と等々力孫一郎"@ja ;
+    dcterms:source <https://www.city.azumino.nagano.jp/site/yukari/2296.html> ;
+    prov:agent <https://w3id.org/whis-lod/people#WHIS-P-075> ;
+    prov:hadRole whis:role-construction,
+        whis:role-plan ;
+    whis:certainty "記載"@ja ;
+    whis:contribution "中島輪兵衛、平倉六郎右衛門と集まって藩への働きかけを話し合い、工事では総指揮をとった。"@ja ;
+    whis:contributionPeriod "1816年完成"@ja .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-020#who-1> a prov:Attribution ;
     rdfs:label "滝之湯堰・大河原堰と坂本養川"@ja ;
@@ -719,6 +750,15 @@ whis:role-prerequisite a skos:Concept,
     whis:contribution "印南丈作とともに、水のない那須野ヶ原に水を引く事業の実現に力をつくした。"@ja ;
     whis:contributionPeriod "1885年完成"@ja .
 
+<https://w3id.org/whis-lod/resource/WHIS-JP-030#who-1> a prov:Attribution ;
+    rdfs:label "松原用水・牟呂用水と酒井忠次"@ja ;
+    dcterms:source <https://www.pref.aichi.jp/site/toyogawabiyori/toyogawamidokoro2.html> ;
+    prov:agent <https://w3id.org/whis-lod/people#WHIS-P-076> ;
+    prov:hadRole whis:role-construction ;
+    whis:certainty "伝承"@ja ;
+    whis:contribution "大村の田を開くため、豊川に橋尾井堰を築いた。これが松原用水の始まりとされる。"@ja ;
+    whis:contributionPeriod "1567年"@ja .
+
 <https://w3id.org/whis-lod/resource/WHIS-JP-031#who-1> a prov:Attribution ;
     rdfs:label "小田井用水路と徳川吉宗"@ja ;
     dcterms:source <https://www.maff.go.jp/j/nousin/sekkei/museum/m_bunka/yuukei7/index.html> ;
@@ -749,11 +789,13 @@ whis:role-prerequisite a skos:Concept,
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-033#who-1> a prov:Attribution ;
     rdfs:label "五郎兵衛用水と市川五郎兵衛"@ja ;
-    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-35.pdf> ;
+    dcterms:source <https://www.city.saku.nagano.jp/bunka/sakubun/gorobekinenkan/mamechisiki/mamechisiki27.files/WWWWWW.pdf> ;
     prov:agent <https://w3id.org/whis-lod/people#WHIS-P-046> ;
-    prov:hadRole whis:role-construction ;
+    prov:hadRole whis:role-construction,
+        whis:role-plan ;
     whis:certainty "記載"@ja ;
-    whis:contribution "中心となって用水路を造り、荒れた土地を水田に変えた。"@ja .
+    whis:contribution "小諸藩の許可を得て、5年ほどかけて用水を引き、荒れた土地に新しい田と村を開いた。"@ja ;
+    whis:contributionPeriod "1626年に許可"@ja .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-034#who-1> a prov:Attribution ;
     rdfs:label "大和川分水築留掛かりと中甚兵衛"@ja ;
@@ -919,11 +961,12 @@ whis:role-prerequisite a skos:Concept,
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-045#who-1> a prov:Attribution ;
     rdfs:label "香貫用水と植田内膳"@ja ;
-    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-9.pdf> ;
+    dcterms:source <https://www.city.numazu.shizuoka.jp/shisei/office/ichiran/sangyo/norin/kanukiyousui.htm> ;
     prov:agent <https://w3id.org/whis-lod/people#WHIS-P-063> ;
-    prov:hadRole whis:role-construction ;
+    prov:hadRole whis:role-construction,
+        whis:role-plan ;
     whis:certainty "記載"@ja ;
-    whis:contribution "約5kmの用水路を造った。いまも毎年8月15日に供養祭が行われている。"@ja ;
+    whis:contribution "香貫に水を引く計画をたて、家の財産をかたむけて約5kmの用水路を造った。いまも毎年8月15日に供養祭が行われている。"@ja ;
     whis:contributionPeriod "17世紀初期"@ja .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-046#who-1> a prov:Attribution ;
@@ -999,11 +1042,12 @@ whis:role-prerequisite a skos:Concept,
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-052#who-1> a prov:Attribution ;
     rdfs:label "南原穴堰と遊佐平左衛門宣次"@ja ;
-    dcterms:source <https://www.pref.miyagi.jp/soshiki/nh-sgsin-ns/minamihara-mizumonogatari.html> ;
+    dcterms:source <https://www.pref.miyagi.jp/soshiki/nh-sgsin-ns/minamihara-history.html> ;
     prov:agent <https://w3id.org/whis-lod/people#WHIS-P-069> ;
-    prov:hadRole whis:role-construction ;
+    prov:hadRole whis:role-construction,
+        whis:role-plan ;
     whis:certainty "記載"@ja ;
-    whis:contribution "指揮をとり、約1,330mのトンネルを含む水路を手掘りで完成させた。"@ja ;
+    whis:contribution "新しい田を開くことを藩に願い出て、約1,330mのトンネルを含む水路の工事を進めた。"@ja ;
     whis:contributionPeriod "1640年代"@ja .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-055#who-1> a prov:Attribution ;
@@ -1258,11 +1302,16 @@ whis:role-prerequisite a skos:Concept,
 <https://w3id.org/whis-lod/people#WHIS-P-029> a schema:Person ;
     rdfs:label "中島輪兵衛"@ja ;
     dcterms:identifier "WHIS-P-029" ;
+    dcterms:source <https://www.city.azumino.nagano.jp/site/yukari/2277.html> ;
+    schema:birthDate "1752"^^xsd:gYear ;
+    schema:deathDate "1838"^^xsd:gYear ;
+    schema:description "柏原村の庄屋"@ja ;
     schema:name "中島輪兵衛"@ja .
 
 <https://w3id.org/whis-lod/people#WHIS-P-030> a schema:Person ;
     rdfs:label "平倉六郎右衛門"@ja ;
     dcterms:identifier "WHIS-P-030" ;
+    schema:description "下堀金村の庄屋"@ja ;
     schema:name "平倉六郎右衛門"@ja .
 
 <https://w3id.org/whis-lod/people#WHIS-P-031> a schema:Person ;
@@ -1272,6 +1321,7 @@ whis:role-prerequisite a skos:Concept,
     owl:sameAs wd:Q56348486 ;
     schema:birthDate "1736"^^xsd:gYear ;
     schema:deathDate "1809"^^xsd:gYear ;
+    schema:description "田沢村の名主"@ja ;
     schema:name "坂本養川"@ja .
 
 <https://w3id.org/whis-lod/people#WHIS-P-032> a schema:Person ;
@@ -1492,6 +1542,9 @@ whis:role-prerequisite a skos:Concept,
 <https://w3id.org/whis-lod/people#WHIS-P-063> a schema:Person ;
     rdfs:label "植田内膳"@ja ;
     dcterms:identifier "WHIS-P-063" ;
+    dcterms:source <https://city.numazu.shizuoka.jp/shisei/profile/bunkazai/shiseki/naizenbori.htm> ;
+    schema:deathDate "1636"^^xsd:gYear ;
+    schema:description "上香貫村の住人"@ja ;
     schema:name "植田内膳"@ja .
 
 <https://w3id.org/whis-lod/people#WHIS-P-065> a schema:Person ;
@@ -1526,7 +1579,7 @@ whis:role-prerequisite a skos:Concept,
     rdfs:label "遊佐平左衛門宣次"@ja ;
     dcterms:identifier "WHIS-P-069" ;
     schema:alternateName "鳴子遊佐家7代平左衛門宣次"@ja ;
-    schema:description "鳴子遊佐家の7代"@ja ;
+    schema:description "村役人をつとめた鳴子遊佐家の7代"@ja ;
     schema:name "遊佐平左衛門宣次"@ja .
 
 <https://w3id.org/whis-lod/people#WHIS-P-070> a schema:Person ;
@@ -1560,6 +1613,27 @@ whis:role-prerequisite a skos:Concept,
     dcterms:identifier "WHIS-P-074" ;
     schema:description "大和の藩（12代藩主は織田信成）"@ja ;
     schema:name "柳本藩"@ja .
+
+<https://w3id.org/whis-lod/people#WHIS-P-075> a schema:Person ;
+    rdfs:label "等々力孫一郎"@ja ;
+    dcterms:identifier "WHIS-P-075" ;
+    dcterms:source <https://www.city.azumino.nagano.jp/site/yukari/2296.html> ;
+    schema:birthDate "1761"^^xsd:gYear ;
+    schema:deathDate "1831"^^xsd:gYear ;
+    schema:description "保高組の大庄屋の代理"@ja ;
+    schema:name "等々力孫一郎"@ja .
+
+<https://w3id.org/whis-lod/people#WHIS-P-076> a schema:Person ;
+    rdfs:label "酒井忠次"@ja ;
+    dcterms:identifier "WHIS-P-076" ;
+    schema:description "徳川家康の家臣。吉田城主"@ja ;
+    schema:name "酒井忠次"@ja .
+
+<https://w3id.org/whis-lod/people#WHIS-P-077> a schema:Organization ;
+    rdfs:label "福岡藩"@ja ;
+    dcterms:identifier "WHIS-P-077" ;
+    schema:description "筑前の藩"@ja ;
+    schema:name "福岡藩"@ja .
 
 <https://w3id.org/whis-lod/people#WHIS-P-008> a schema:Person ;
     rdfs:label "行基"@ja ;

@@ -183,6 +183,11 @@
     "@value": "合口事業完成（七つの用水の取水口統合）"
    }
   ],
+  "https://w3id.org/whis-lod/ontology#caretaking": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-004#care"
+   }
+  ],
   "https://w3id.org/whis-lod/ontology#contributor": [
    {
     "@id": "https://w3id.org/whis-lod/people#WHIS-P-005"
@@ -216,6 +221,11 @@
    {
     "@language": "ja",
     "@value": "手取川七ヶ用水土地改良区"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#origin": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-004#origin"
    }
   ],
   "https://w3id.org/whis-lod/ontology#pointAddress": [
@@ -275,6 +285,46 @@
   ]
  },
  {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-004#care",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.pref.ishikawa.lg.jp/kisya/r5kyoui/documents/zyubunnositei.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#comment": [
+   {
+    "@language": "ja",
+    "@value": "重要文化財になっている取水口の施設の所有者。"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "七ヶ用水のいまの管理"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerEvidence": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerName": [
+   {
+    "@language": "ja",
+    "@value": "手取川七ヶ用水土地改良区・国"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#care-shared"
+   }
+  ]
+ },
+ {
   "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-004#geometry",
   "@type": [
    "http://www.opengis.net/ont/geosparql#Geometry"
@@ -289,6 +339,34 @@
    {
     "@language": "ja",
     "@value": "七ヶ用水の代表地点の座標"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-004#origin",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/j/meiji150/toti/20.html"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "七ヶ用水の始まり"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originBasis": [
+   {
+    "@language": "ja",
+    "@value": "7つの用水の始まりが、資料によってまちまちで、だれが始めたかまでは書かれていない。"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#origin-unknown"
    }
   ]
  },

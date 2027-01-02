@@ -340,6 +340,11 @@
     "@value": "倉安川完成（百間川は1686築造開始）"
    }
   ],
+  "https://w3id.org/whis-lod/ontology#caretaking": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-038#care"
+   }
+  ],
   "https://w3id.org/whis-lod/ontology#contributor": [
    {
     "@id": "https://w3id.org/whis-lod/people#WHIS-P-053"
@@ -370,6 +375,11 @@
   "https://w3id.org/whis-lod/ontology#farmlandArea": [
    {
     "@id": "https://lod.furrow.land/id/area/33103"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#origin": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-038#origin"
    }
   ],
   "https://w3id.org/whis-lod/ontology#pointAddress": [
@@ -429,6 +439,34 @@
   ]
  },
  {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-038#care",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-50.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#comment": [
+   {
+    "@language": "ja",
+    "@value": "問い合わせ先は研究所。守っている団体は、調べた資料ではわからない。"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "倉安川・百間川かんがい排水施設群のいまの管理"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#care-unknown"
+   }
+  ]
+ },
+ {
   "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-038#geometry",
   "@type": [
    "http://www.opengis.net/ont/geosparql#Geometry"
@@ -443,6 +481,48 @@
    {
     "@language": "ja",
     "@value": "倉安川・百間川かんがい排水施設群の代表地点の座標"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-038#origin",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.city.okayama.jp/jigyosha/0000009053.html"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "倉安川・百間川かんがい排水施設群の始まり"
+   }
+  ],
+  "http://www.w3.org/ns/prov#wasAssociatedWith": [
+   {
+    "@id": "https://w3id.org/whis-lod/people#WHIS-P-054"
+   },
+   {
+    "@id": "https://w3id.org/whis-lod/people#WHIS-P-055"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#certainty": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originBasis": [
+   {
+    "@language": "ja",
+    "@value": "岡山藩主の池田光政が、藩士の津田永忠に命じて倉安川を開かせた。"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#origin-ruler"
    }
   ]
  },

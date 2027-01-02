@@ -32,11 +32,13 @@ res:WHIS-JP-002 a whis:HeritageIrrigationStructure ;
     schema:name "Ogawazeki Irrigation Canal"@en,
         "雄川堰"@ja ;
     whis:builtPeriod "およそ400年前に建設"@ja ;
+    whis:caretaking <https://w3id.org/whis-lod/resource/WHIS-JP-002#care> ;
     whis:contributor <https://w3id.org/whis-lod/people#WHIS-P-002> ;
     whis:curriculumItem <https://w3id.org/jp-cos/8220243412000000> ;
     whis:facilityCategory whis:type-canal ;
     whis:facilityType "水路"@ja ;
     whis:farmlandArea <https://lod.furrow.land/id/area/10384> ;
+    whis:origin <https://w3id.org/whis-lod/resource/WHIS-JP-002#origin> ;
     whis:pointAddress "群馬県甘楽町大字小幡"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/群馬県甘楽郡甘楽町小幡> ;
     whis:pointElevation 182.2 ;
@@ -50,9 +52,25 @@ res:WHIS-JP-002 a whis:HeritageIrrigationStructure ;
 
 <https://w3id.org/jp-cos/8220243412000000> rdfs:label "地域の発展に尽くした先人は，様々な苦心や努力により当時の生活の向上に貢献したことを理解すること。"@ja .
 
+<https://w3id.org/whis-lod/resource/WHIS-JP-002#care> a prov:Activity ;
+    rdfs:label "雄川堰のいまの管理"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/sekkei/museum/m_siki/18_ogawa/index.html> ;
+    rdfs:comment "地区の住民が当番を決めて守っている。"@ja ;
+    whis:caretakerEvidence "記載"@ja ;
+    whis:caretakerName "地区の住民"@ja ;
+    whis:caretakerType whis:care-residents .
+
 <https://w3id.org/whis-lod/resource/WHIS-JP-002#geometry> a geo:Geometry ;
     rdfs:label "雄川堰の代表地点の座標"@ja ;
     geo:asWKT "POINT(138.919235 36.236364)"^^geo:wktLiteral .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-002#origin> a prov:Activity ;
+    rdfs:label "雄川堰の始まり"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/sekkei/museum/m_siki/18_ogawa/index.html> ;
+    prov:wasAssociatedWith <https://w3id.org/whis-lod/people#WHIS-P-002> ;
+    whis:certainty "伝承"@ja ;
+    whis:originBasis "小幡藩主の織田信雄が、陣屋を築いたときに整えたといわれる。"@ja ;
+    whis:originType whis:origin-ruler .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-002#who-1> a prov:Attribution ;
     rdfs:label "雄川堰と織田信雄"@ja ;

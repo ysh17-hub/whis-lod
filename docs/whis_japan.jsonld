@@ -2087,6 +2087,9 @@
     "@id": "https://www.city.hokuto.yamanashi.jp/fs/4/2/1/9/8/8/_/_2_______________.pdf"
    },
    {
+    "@id": "https://www.city.kawachinagano.lg.jp/uploaded/attachment/24172.pdf"
+   },
+   {
     "@id": "https://www.city.kobe.lg.jp/a83166/kanko/bunka/bunkazai/history/isan/ougososui.html"
    },
    {
@@ -2489,6 +2492,9 @@
     "@id": "https://www.pref.tochigi.lg.jp/g07/sekaikangaishisetuisan.html"
    },
    {
+    "@id": "https://www.pref.yamagata.jp/documents/22595/14-15v40.pdf"
+   },
+   {
     "@id": "https://www.pref.yamagata.jp/documents/3770/p10-p11sekaikanngaiisan.pdf"
    },
    {
@@ -2624,7 +2630,7 @@
     "@id": "https://github.com/ysh17-hub/whis-lod"
    },
    {
-    "@id": "https://github.com/ysh17-hub/whis-lod/commit/dce11088b6e40185d342710e6253120759ab913a"
+    "@id": "https://github.com/ysh17-hub/whis-lod/commit/bda4d4aa0d793c7080a7d72acf2e9481cd58821b"
    }
   ]
  },
@@ -2745,6 +2751,263 @@
   "http://www.w3.org/2000/01/rdf-schema#range": [
    {
     "@id": "http://www.w3.org/2001/XMLSchema#string"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/ontology#care-farmers",
+  "@type": [
+   "http://www.w3.org/2004/02/skos/core#Concept"
+  ],
+  "http://www.w3.org/2004/02/skos/core#definition": [
+   {
+    "@language": "ja",
+    "@value": "土地改良区や水利組合など、農家の団体が守っている。"
+   }
+  ],
+  "http://www.w3.org/2004/02/skos/core#inScheme": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#caretakerTypeScheme"
+   }
+  ],
+  "http://www.w3.org/2004/02/skos/core#prefLabel": [
+   {
+    "@language": "en",
+    "@value": "farmers' organization"
+   },
+   {
+    "@language": "ja",
+    "@value": "農家の団体"
+   }
+  ],
+  "http://www.w3.org/2004/02/skos/core#topConceptOf": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#caretakerTypeScheme"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/ontology#care-prefecture",
+  "@type": [
+   "http://www.w3.org/2004/02/skos/core#Concept"
+  ],
+  "http://www.w3.org/2004/02/skos/core#definition": [
+   {
+    "@language": "ja",
+    "@value": "県が管理している。"
+   }
+  ],
+  "http://www.w3.org/2004/02/skos/core#inScheme": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#caretakerTypeScheme"
+   }
+  ],
+  "http://www.w3.org/2004/02/skos/core#prefLabel": [
+   {
+    "@language": "en",
+    "@value": "prefectural government"
+   },
+   {
+    "@language": "ja",
+    "@value": "県"
+   }
+  ],
+  "http://www.w3.org/2004/02/skos/core#topConceptOf": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#caretakerTypeScheme"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/ontology#care-residents",
+  "@type": [
+   "http://www.w3.org/2004/02/skos/core#Concept"
+  ],
+  "http://www.w3.org/2004/02/skos/core#definition": [
+   {
+    "@language": "ja",
+    "@value": "地元の住民や、住民の団体が守っている。"
+   }
+  ],
+  "http://www.w3.org/2004/02/skos/core#inScheme": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#caretakerTypeScheme"
+   }
+  ],
+  "http://www.w3.org/2004/02/skos/core#prefLabel": [
+   {
+    "@language": "en",
+    "@value": "local residents"
+   },
+   {
+    "@language": "ja",
+    "@value": "地元の住民"
+   }
+  ],
+  "http://www.w3.org/2004/02/skos/core#topConceptOf": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#caretakerTypeScheme"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/ontology#care-shared",
+  "@type": [
+   "http://www.w3.org/2004/02/skos/core#Concept"
+  ],
+  "http://www.w3.org/2004/02/skos/core#definition": [
+   {
+    "@language": "ja",
+    "@value": "農家の団体が、国・市・水資源機構や、農家でない住民などといっしょに守っている。"
+   }
+  ],
+  "http://www.w3.org/2004/02/skos/core#inScheme": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#caretakerTypeScheme"
+   }
+  ],
+  "http://www.w3.org/2004/02/skos/core#prefLabel": [
+   {
+    "@language": "en",
+    "@value": "farmers together with public bodies or residents"
+   },
+   {
+    "@language": "ja",
+    "@value": "農家の団体と行政・住民"
+   }
+  ],
+  "http://www.w3.org/2004/02/skos/core#topConceptOf": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#caretakerTypeScheme"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/ontology#care-unknown",
+  "@type": [
+   "http://www.w3.org/2004/02/skos/core#Concept"
+  ],
+  "http://www.w3.org/2004/02/skos/core#definition": [
+   {
+    "@language": "ja",
+    "@value": "調べた資料では、いま守っている人や団体がわからない。"
+   }
+  ],
+  "http://www.w3.org/2004/02/skos/core#inScheme": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#caretakerTypeScheme"
+   }
+  ],
+  "http://www.w3.org/2004/02/skos/core#prefLabel": [
+   {
+    "@language": "en",
+    "@value": "not known"
+   },
+   {
+    "@language": "ja",
+    "@value": "不明"
+   }
+  ],
+  "http://www.w3.org/2004/02/skos/core#topConceptOf": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#caretakerTypeScheme"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/ontology#caretakerEvidence",
+  "@type": [
+   "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "en",
+    "@value": "kind of evidence: stated as the manager, or only listed as the contact"
+   },
+   {
+    "@language": "ja",
+    "@value": "根拠の種類（記載＝資料に管理していると書いてある、問い合わせ先＝資料の問い合わせ先になっている）"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/ontology#caretakerName",
+  "@type": [
+   "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "en",
+    "@value": "name of the person or body maintaining the structure"
+   },
+   {
+    "@language": "ja",
+    "@value": "いま守っている人や団体の名前（資料の表記をもとにした）"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/ontology#caretakerType",
+  "@type": [
+   "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "en",
+    "@value": "who maintains the structure today (SKOS concept)"
+   },
+   {
+    "@language": "ja",
+    "@value": "いま守っている側（SKOS の概念）"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/ontology#caretakerTypeScheme",
+  "@type": [
+   "http://www.w3.org/2004/02/skos/core#ConceptScheme"
+  ],
+  "http://www.w3.org/2004/02/skos/core#hasTopConcept": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#care-farmers"
+   },
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#care-prefecture"
+   },
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#care-residents"
+   },
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#care-shared"
+   },
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#care-unknown"
+   }
+  ],
+  "http://www.w3.org/2004/02/skos/core#prefLabel": [
+   {
+    "@language": "en",
+    "@value": "Who maintains the structures today"
+   },
+   {
+    "@language": "ja",
+    "@value": "いま守っている側"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/ontology#caretaking",
+  "@type": [
+   "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "en",
+    "@value": "present-day upkeep (who, type, evidence and source)"
+   },
+   {
+    "@language": "ja",
+    "@value": "いまの管理（だれが守っているか。名前・種類・根拠・出典は、つないだ先に書く）"
    }
   ]
  },
@@ -2971,6 +3234,212 @@
   "http://www.w3.org/2000/01/rdf-schema#range": [
    {
     "@id": "http://www.w3.org/2001/XMLSchema#string"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/ontology#origin",
+  "@type": [
+   "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "en",
+    "@value": "how the structure was initiated (type, basis and source)"
+   },
+   {
+    "@language": "ja",
+    "@value": "始まり（だれが始めたか。種類・根拠・出典は、つないだ先に書く）"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/ontology#origin-local",
+  "@type": [
+   "http://www.w3.org/2004/02/skos/core#Concept"
+  ],
+  "http://www.w3.org/2004/02/skos/core#definition": [
+   {
+    "@language": "ja",
+    "@value": "藩や幕府の役目としてではなく、農民、村の代表、商人、地主、浪人などが自分たちで計画した。"
+   }
+  ],
+  "http://www.w3.org/2004/02/skos/core#inScheme": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#originTypeScheme"
+   }
+  ],
+  "http://www.w3.org/2004/02/skos/core#prefLabel": [
+   {
+    "@language": "en",
+    "@value": "local people"
+   },
+   {
+    "@language": "ja",
+    "@value": "地元の人"
+   }
+  ],
+  "http://www.w3.org/2004/02/skos/core#topConceptOf": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#originTypeScheme"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/ontology#origin-monk",
+  "@type": [
+   "http://www.w3.org/2004/02/skos/core#Concept"
+  ],
+  "http://www.w3.org/2004/02/skos/core#definition": [
+   {
+    "@language": "ja",
+    "@value": "僧が地域の人たちと始めた。"
+   }
+  ],
+  "http://www.w3.org/2004/02/skos/core#inScheme": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#originTypeScheme"
+   }
+  ],
+  "http://www.w3.org/2004/02/skos/core#prefLabel": [
+   {
+    "@language": "en",
+    "@value": "Buddhist monk"
+   },
+   {
+    "@language": "ja",
+    "@value": "僧"
+   }
+  ],
+  "http://www.w3.org/2004/02/skos/core#topConceptOf": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#originTypeScheme"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/ontology#origin-ruler",
+  "@type": [
+   "http://www.w3.org/2004/02/skos/core#Concept"
+  ],
+  "http://www.w3.org/2004/02/skos/core#definition": [
+   {
+    "@language": "ja",
+    "@value": "天皇、国司、大名、領主とその家臣や役人、幕府、政府が始めた。"
+   }
+  ],
+  "http://www.w3.org/2004/02/skos/core#inScheme": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#originTypeScheme"
+   }
+  ],
+  "http://www.w3.org/2004/02/skos/core#prefLabel": [
+   {
+    "@language": "en",
+    "@value": "rulers or government"
+   },
+   {
+    "@language": "ja",
+    "@value": "治める側"
+   }
+  ],
+  "http://www.w3.org/2004/02/skos/core#topConceptOf": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#originTypeScheme"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/ontology#origin-unknown",
+  "@type": [
+   "http://www.w3.org/2004/02/skos/core#Concept"
+  ],
+  "http://www.w3.org/2004/02/skos/core#definition": [
+   {
+    "@language": "ja",
+    "@value": "調べた資料では、だれが始めたかわからない。"
+   }
+  ],
+  "http://www.w3.org/2004/02/skos/core#inScheme": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#originTypeScheme"
+   }
+  ],
+  "http://www.w3.org/2004/02/skos/core#prefLabel": [
+   {
+    "@language": "en",
+    "@value": "not known"
+   },
+   {
+    "@language": "ja",
+    "@value": "不明"
+   }
+  ],
+  "http://www.w3.org/2004/02/skos/core#topConceptOf": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#originTypeScheme"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/ontology#originBasis",
+  "@type": [
+   "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "en",
+    "@value": "basis for the classification, summarized from the source"
+   },
+   {
+    "@language": "ja",
+    "@value": "そう判断した根拠（資料をもとにまとめ直した文）"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/ontology#originType",
+  "@type": [
+   "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "en",
+    "@value": "who initiated the structure (SKOS concept)"
+   },
+   {
+    "@language": "ja",
+    "@value": "始めた側（SKOS の概念）"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/ontology#originTypeScheme",
+  "@type": [
+   "http://www.w3.org/2004/02/skos/core#ConceptScheme"
+  ],
+  "http://www.w3.org/2004/02/skos/core#hasTopConcept": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#origin-local"
+   },
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#origin-monk"
+   },
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#origin-ruler"
+   },
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#origin-unknown"
+   }
+  ],
+  "http://www.w3.org/2004/02/skos/core#prefLabel": [
+   {
+    "@language": "en",
+    "@value": "Who initiated the structures"
+   },
+   {
+    "@language": "ja",
+    "@value": "始めた側"
    }
   ]
  },
@@ -4563,10 +5032,33 @@
     "@value": "WHIS-P-029"
    }
   ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.city.azumino.nagano.jp/site/yukari/2277.html"
+   }
+  ],
   "http://www.w3.org/2000/01/rdf-schema#label": [
    {
     "@language": "ja",
     "@value": "中島輪兵衛"
+   }
+  ],
+  "https://schema.org/birthDate": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#gYear",
+    "@value": "1752"
+   }
+  ],
+  "https://schema.org/deathDate": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#gYear",
+    "@value": "1838"
+   }
+  ],
+  "https://schema.org/description": [
+   {
+    "@language": "ja",
+    "@value": "柏原村の庄屋"
    }
   ],
   "https://schema.org/name": [
@@ -4590,6 +5082,12 @@
    {
     "@language": "ja",
     "@value": "平倉六郎右衛門"
+   }
+  ],
+  "https://schema.org/description": [
+   {
+    "@language": "ja",
+    "@value": "下堀金村の庄屋"
    }
   ],
   "https://schema.org/name": [
@@ -4635,6 +5133,12 @@
    {
     "@type": "http://www.w3.org/2001/XMLSchema#gYear",
     "@value": "1809"
+   }
+  ],
+  "https://schema.org/description": [
+   {
+    "@language": "ja",
+    "@value": "田沢村の名主"
    }
   ],
   "https://schema.org/name": [
@@ -5797,10 +6301,27 @@
     "@value": "WHIS-P-063"
    }
   ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://city.numazu.shizuoka.jp/shisei/profile/bunkazai/shiseki/naizenbori.htm"
+   }
+  ],
   "http://www.w3.org/2000/01/rdf-schema#label": [
    {
     "@language": "ja",
     "@value": "植田内膳"
+   }
+  ],
+  "https://schema.org/deathDate": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#gYear",
+    "@value": "1636"
+   }
+  ],
+  "https://schema.org/description": [
+   {
+    "@language": "ja",
+    "@value": "上香貫村の住人"
    }
   ],
   "https://schema.org/name": [
@@ -6006,7 +6527,7 @@
   "https://schema.org/description": [
    {
     "@language": "ja",
-    "@value": "鳴子遊佐家の7代"
+    "@value": "村役人をつとめた鳴子遊佐家の7代"
    }
   ],
   "https://schema.org/name": [
@@ -6173,6 +6694,110 @@
   ]
  },
  {
+  "@id": "https://w3id.org/whis-lod/people#WHIS-P-075",
+  "@type": [
+   "https://schema.org/Person"
+  ],
+  "http://purl.org/dc/terms/identifier": [
+   {
+    "@value": "WHIS-P-075"
+   }
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.city.azumino.nagano.jp/site/yukari/2296.html"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "等々力孫一郎"
+   }
+  ],
+  "https://schema.org/birthDate": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#gYear",
+    "@value": "1761"
+   }
+  ],
+  "https://schema.org/deathDate": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#gYear",
+    "@value": "1831"
+   }
+  ],
+  "https://schema.org/description": [
+   {
+    "@language": "ja",
+    "@value": "保高組の大庄屋の代理"
+   }
+  ],
+  "https://schema.org/name": [
+   {
+    "@language": "ja",
+    "@value": "等々力孫一郎"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/people#WHIS-P-076",
+  "@type": [
+   "https://schema.org/Person"
+  ],
+  "http://purl.org/dc/terms/identifier": [
+   {
+    "@value": "WHIS-P-076"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "酒井忠次"
+   }
+  ],
+  "https://schema.org/description": [
+   {
+    "@language": "ja",
+    "@value": "徳川家康の家臣。吉田城主"
+   }
+  ],
+  "https://schema.org/name": [
+   {
+    "@language": "ja",
+    "@value": "酒井忠次"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/people#WHIS-P-077",
+  "@type": [
+   "https://schema.org/Organization"
+  ],
+  "http://purl.org/dc/terms/identifier": [
+   {
+    "@value": "WHIS-P-077"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "福岡藩"
+   }
+  ],
+  "https://schema.org/description": [
+   {
+    "@language": "ja",
+    "@value": "筑前の藩"
+   }
+  ],
+  "https://schema.org/name": [
+   {
+    "@language": "ja",
+    "@value": "福岡藩"
+   }
+  ]
+ },
+ {
   "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-001",
   "@type": [
    "https://w3id.org/whis-lod/ontology#HeritageIrrigationStructure"
@@ -6300,6 +6925,11 @@
     "@value": "着工"
    }
   ],
+  "https://w3id.org/whis-lod/ontology#caretaking": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-001#care"
+   }
+  ],
   "https://w3id.org/whis-lod/ontology#contributor": [
    {
     "@id": "https://w3id.org/whis-lod/people#WHIS-P-001"
@@ -6330,6 +6960,11 @@
    {
     "@language": "ja",
     "@value": "稲生川土地改良区"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#origin": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-001#origin"
    }
   ],
   "https://w3id.org/whis-lod/ontology#pointAddress": [
@@ -6392,6 +7027,46 @@
   ]
  },
  {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-001#care",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-24.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#comment": [
+   {
+    "@language": "ja",
+    "@value": "農家の組織の土地改良区に、農家でない人や企業も加わって管理している。"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "稲生川のいまの管理"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerEvidence": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerName": [
+   {
+    "@language": "ja",
+    "@value": "稲生川土地改良区・地域の人たち・企業"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#care-shared"
+   }
+  ]
+ },
+ {
   "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-001#geometry",
   "@type": [
    "http://www.opengis.net/ont/geosparql#Geometry"
@@ -6406,6 +7081,45 @@
    {
     "@language": "ja",
     "@value": "稲生川の代表地点の座標"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-001#origin",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/j/nousin/sekkei/museum/m_izin/aomori/index.html"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "稲生川の始まり"
+   }
+  ],
+  "http://www.w3.org/ns/prov#wasAssociatedWith": [
+   {
+    "@id": "https://w3id.org/whis-lod/people#WHIS-P-001"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#certainty": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originBasis": [
+   {
+    "@language": "ja",
+    "@value": "盛岡藩の藩士、新渡戸傳が開拓を計画し、藩士として事業を始めた。自分の財産も資金にあてた。"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#origin-ruler"
    }
   ]
  },
@@ -6565,6 +7279,11 @@
     "@value": "およそ400年前に建設"
    }
   ],
+  "https://w3id.org/whis-lod/ontology#caretaking": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-002#care"
+   }
+  ],
   "https://w3id.org/whis-lod/ontology#contributor": [
    {
     "@id": "https://w3id.org/whis-lod/people#WHIS-P-002"
@@ -6589,6 +7308,11 @@
   "https://w3id.org/whis-lod/ontology#farmlandArea": [
    {
     "@id": "https://lod.furrow.land/id/area/10384"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#origin": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-002#origin"
    }
   ],
   "https://w3id.org/whis-lod/ontology#pointAddress": [
@@ -6637,6 +7361,46 @@
   ]
  },
  {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-002#care",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/j/nousin/sekkei/museum/m_siki/18_ogawa/index.html"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#comment": [
+   {
+    "@language": "ja",
+    "@value": "地区の住民が当番を決めて守っている。"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "雄川堰のいまの管理"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerEvidence": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerName": [
+   {
+    "@language": "ja",
+    "@value": "地区の住民"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#care-residents"
+   }
+  ]
+ },
+ {
   "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-002#geometry",
   "@type": [
    "http://www.opengis.net/ont/geosparql#Geometry"
@@ -6651,6 +7415,45 @@
    {
     "@language": "ja",
     "@value": "雄川堰の代表地点の座標"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-002#origin",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/j/nousin/sekkei/museum/m_siki/18_ogawa/index.html"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "雄川堰の始まり"
+   }
+  ],
+  "http://www.w3.org/ns/prov#wasAssociatedWith": [
+   {
+    "@id": "https://w3id.org/whis-lod/people#WHIS-P-002"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#certainty": [
+   {
+    "@language": "ja",
+    "@value": "伝承"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originBasis": [
+   {
+    "@language": "ja",
+    "@value": "小幡藩主の織田信雄が、陣屋を築いたときに整えたといわれる。"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#origin-ruler"
    }
   ]
  },
@@ -6829,6 +7632,11 @@
     "@value": "建設（農林水産省の資料に記載）"
    }
   ],
+  "https://w3id.org/whis-lod/ontology#caretaking": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-003#care"
+   }
+  ],
   "https://w3id.org/whis-lod/ontology#contributor": [
    {
     "@id": "https://w3id.org/whis-lod/people#WHIS-P-003"
@@ -6862,6 +7670,11 @@
    {
     "@language": "ja",
     "@value": "静岡県芦湖水利組合"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#origin": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-003#origin"
    }
   ],
   "https://w3id.org/whis-lod/ontology#pointAddress": [
@@ -6921,6 +7734,40 @@
   ]
  },
  {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-003#care",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-36.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "深良用水のいまの管理"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerEvidence": [
+   {
+    "@language": "ja",
+    "@value": "問い合わせ先"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerName": [
+   {
+    "@language": "ja",
+    "@value": "静岡県芦湖水利組合"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#care-farmers"
+   }
+  ]
+ },
+ {
   "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-003#geometry",
   "@type": [
    "http://www.opengis.net/ont/geosparql#Geometry"
@@ -6935,6 +7782,48 @@
    {
     "@language": "ja",
     "@value": "深良用水の代表地点の座標"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-003#origin",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.pref.shizuoka.jp/kensei/introduction/soshiki/1002123/1041030/1074520/1074551/1074552/1074566.html"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "深良用水の始まり"
+   }
+  ],
+  "http://www.w3.org/ns/prov#wasAssociatedWith": [
+   {
+    "@id": "https://w3id.org/whis-lod/people#WHIS-P-003"
+   },
+   {
+    "@id": "https://w3id.org/whis-lod/people#WHIS-P-004"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#certainty": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originBasis": [
+   {
+    "@language": "ja",
+    "@value": "深良村の名主が水を引くことを考え、江戸の商人に工事を頼んだ。幕府の許可は、そのあとに得た。"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#origin-local"
    }
   ]
  },
@@ -7151,6 +8040,11 @@
     "@value": "合口事業完成（七つの用水の取水口統合）"
    }
   ],
+  "https://w3id.org/whis-lod/ontology#caretaking": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-004#care"
+   }
+  ],
   "https://w3id.org/whis-lod/ontology#contributor": [
    {
     "@id": "https://w3id.org/whis-lod/people#WHIS-P-005"
@@ -7184,6 +8078,11 @@
    {
     "@language": "ja",
     "@value": "手取川七ヶ用水土地改良区"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#origin": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-004#origin"
    }
   ],
   "https://w3id.org/whis-lod/ontology#pointAddress": [
@@ -7243,6 +8142,46 @@
   ]
  },
  {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-004#care",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.pref.ishikawa.lg.jp/kisya/r5kyoui/documents/zyubunnositei.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#comment": [
+   {
+    "@language": "ja",
+    "@value": "重要文化財になっている取水口の施設の所有者。"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "七ヶ用水のいまの管理"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerEvidence": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerName": [
+   {
+    "@language": "ja",
+    "@value": "手取川七ヶ用水土地改良区・国"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#care-shared"
+   }
+  ]
+ },
+ {
   "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-004#geometry",
   "@type": [
    "http://www.opengis.net/ont/geosparql#Geometry"
@@ -7257,6 +8196,34 @@
    {
     "@language": "ja",
     "@value": "七ヶ用水の代表地点の座標"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-004#origin",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/j/meiji150/toti/20.html"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "七ヶ用水の始まり"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originBasis": [
+   {
+    "@language": "ja",
+    "@value": "7つの用水の始まりが、資料によってまちまちで、だれが始めたかまでは書かれていない。"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#origin-unknown"
    }
   ]
  },
@@ -7467,6 +8434,11 @@
     "@value": "開削（文政6年）"
    }
   ],
+  "https://w3id.org/whis-lod/ontology#caretaking": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-005#care"
+   }
+  ],
   "https://w3id.org/whis-lod/ontology#contributor": [
    {
     "@id": "https://w3id.org/whis-lod/people#WHIS-P-007"
@@ -7503,6 +8475,11 @@
    {
     "@language": "ja",
     "@value": "立梅用水土地改良区"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#origin": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-005#origin"
    }
   ],
   "https://w3id.org/whis-lod/ontology#pointAddress": [
@@ -7562,6 +8539,40 @@
   ]
  },
  {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-005#care",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.mlit.go.jp/sogoseisaku/maintenance/03activity/pdf/07_04.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "立梅用水のいまの管理"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerEvidence": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerName": [
+   {
+    "@language": "ja",
+    "@value": "立梅用水土地改良区"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#care-farmers"
+   }
+  ]
+ },
+ {
   "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-005#geometry",
   "@type": [
    "http://www.opengis.net/ont/geosparql#Geometry"
@@ -7576,6 +8587,45 @@
    {
     "@language": "ja",
     "@value": "立梅用水の代表地点の座標"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-005#origin",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://online.bunka.go.jp/db/heritages/detail/439856"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "立梅用水の始まり"
+   }
+  ],
+  "http://www.w3.org/ns/prov#wasAssociatedWith": [
+   {
+    "@id": "https://w3id.org/whis-lod/people#WHIS-P-007"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#certainty": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originBasis": [
+   {
+    "@language": "ja",
+    "@value": "丹生村の地士が地元の人たちと計画し、和歌山藩に願い出て実現させた。"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#origin-local"
    }
   ]
  },
@@ -7754,6 +8804,11 @@
     "@value": "1,400年前に築造"
    }
   ],
+  "https://w3id.org/whis-lod/ontology#caretaking": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-006#care"
+   }
+  ],
   "https://w3id.org/whis-lod/ontology#contributor": [
    {
     "@id": "https://w3id.org/whis-lod/people#WHIS-P-008"
@@ -7784,6 +8839,11 @@
   "https://w3id.org/whis-lod/ontology#farmlandArea": [
    {
     "@id": "https://lod.furrow.land/id/area/27231"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#origin": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-006#origin"
    }
   ],
   "https://w3id.org/whis-lod/ontology#pointAddress": [
@@ -7832,6 +8892,34 @@
   ]
  },
  {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-006#care",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-14.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#comment": [
+   {
+    "@language": "ja",
+    "@value": "調べた資料では、いまの管理者を一つに決められない。"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "狭山池のいまの管理"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#care-unknown"
+   }
+  ]
+ },
+ {
   "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-006#geometry",
   "@type": [
    "http://www.opengis.net/ont/geosparql#Geometry"
@@ -7846,6 +8934,34 @@
    {
     "@language": "ja",
     "@value": "狭山池の代表地点の座標"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-006#origin",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.pref.osaka.lg.jp/shisetsu/o130110/shisetsu_000024.html"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "狭山池の始まり"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originBasis": [
+   {
+    "@language": "ja",
+    "@value": "飛鳥時代に造られたとあるが、最初にだれが造ったかは書かれていない（名前がわかる行基や重源は、あとから直した人）。"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#origin-unknown"
    }
   ]
  },
@@ -8117,6 +9233,11 @@
     "@value": "淡河川疏水完成"
    }
   ],
+  "https://w3id.org/whis-lod/ontology#caretaking": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-007#care"
+   }
+  ],
   "https://w3id.org/whis-lod/ontology#contributor": [
    {
     "@id": "https://w3id.org/whis-lod/people#WHIS-P-011"
@@ -8149,7 +9270,12 @@
   "https://w3id.org/whis-lod/ontology#managedBy": [
    {
     "@language": "ja",
-    "@value": "兵庫県淡河川山田川土地改良区"
+    "@value": "東播用水土地改良区"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#origin": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-007#origin"
    }
   ],
   "https://w3id.org/whis-lod/ontology#pointAddress": [
@@ -8209,6 +9335,46 @@
   ]
  },
  {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-007#care",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-48.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#comment": [
+   {
+    "@language": "ja",
+    "@value": "淡河川・山田川の土地改良区は、合併して解散した。"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "淡山疏水のいまの管理"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerEvidence": [
+   {
+    "@language": "ja",
+    "@value": "問い合わせ先"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerName": [
+   {
+    "@language": "ja",
+    "@value": "東播用水土地改良区"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#care-farmers"
+   }
+  ]
+ },
+ {
   "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-007#geometry",
   "@type": [
    "http://www.opengis.net/ont/geosparql#Geometry"
@@ -8223,6 +9389,45 @@
    {
     "@language": "ja",
     "@value": "淡山疏水の代表地点の座標"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-007#origin",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/j/nousin/sekkei/museum/m_izin/hyogo/index.html"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "淡山疏水の始まり"
+   }
+  ],
+  "http://www.w3.org/ns/prov#wasAssociatedWith": [
+   {
+    "@id": "https://w3id.org/whis-lod/people#WHIS-P-011"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#certainty": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originBasis": [
+   {
+    "@language": "ja",
+    "@value": "野寺村の総代が自分の財産で測量し、疏水を造る願いを県に出した。"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#origin-local"
    }
   ]
  },
@@ -8389,6 +9594,9 @@
   "http://www.w3.org/ns/prov#qualifiedAttribution": [
    {
     "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-008#who-1"
+   },
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-008#who-2"
    }
   ],
   "https://schema.org/addressLocality": [
@@ -8443,9 +9651,17 @@
     "@value": "堀川用水開削"
    }
   ],
+  "https://w3id.org/whis-lod/ontology#caretaking": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-008#care"
+   }
+  ],
   "https://w3id.org/whis-lod/ontology#contributor": [
    {
     "@id": "https://w3id.org/whis-lod/people#WHIS-P-013"
+   },
+   {
+    "@id": "https://w3id.org/whis-lod/people#WHIS-P-077"
    }
   ],
   "https://w3id.org/whis-lod/ontology#curriculumItem": [
@@ -8479,6 +9695,11 @@
    {
     "@language": "ja",
     "@value": "朝倉郡山田堰土地改良区（山田堰）"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#origin": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-008#origin"
    }
   ],
   "https://w3id.org/whis-lod/ontology#pointAddress": [
@@ -8538,6 +9759,46 @@
   ]
  },
  {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-008#care",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.qsr.mlit.go.jp/chikugo/gaiyou/hashichisui/chhikugo/yamada.html"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#comment": [
+   {
+    "@language": "ja",
+    "@value": "山田堰の管理者。"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "山田堰、堀川用水、水車群のいまの管理"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerEvidence": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerName": [
+   {
+    "@language": "ja",
+    "@value": "朝倉郡山田堰土地改良区"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#care-farmers"
+   }
+  ]
+ },
+ {
   "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-008#geometry",
   "@type": [
    "http://www.opengis.net/ont/geosparql#Geometry"
@@ -8552,6 +9813,45 @@
    {
     "@language": "ja",
     "@value": "山田堰、堀川用水、水車群の代表地点の座標"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-008#origin",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.qsr.mlit.go.jp/chikugo/gaiyou/hashichisui/chhikugo/yamada.html"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "山田堰、堀川用水、水車群の始まり"
+   }
+  ],
+  "http://www.w3.org/ns/prov#wasAssociatedWith": [
+   {
+    "@id": "https://w3id.org/whis-lod/people#WHIS-P-077"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#certainty": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originBasis": [
+   {
+    "@language": "ja",
+    "@value": "福岡藩が、新しい田を開くための用水として企画した。"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#origin-ruler"
    }
   ]
  },
@@ -8600,6 +9900,54 @@
    {
     "@language": "ja",
     "@value": "1790年に山田堰を大改修"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-008#who-2",
+  "@type": [
+   "http://www.w3.org/ns/prov#Attribution"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.qsr.mlit.go.jp/chikugo/gaiyou/hashichisui/chhikugo/yamada.html"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "山田堰、堀川用水、水車群と福岡藩"
+   }
+  ],
+  "http://www.w3.org/ns/prov#agent": [
+   {
+    "@id": "https://w3id.org/whis-lod/people#WHIS-P-077"
+   }
+  ],
+  "http://www.w3.org/ns/prov#hadRole": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#role-construction"
+   },
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#role-plan"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#certainty": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#contribution": [
+   {
+    "@language": "ja",
+    "@value": "新しい田を開くため、筑後川から水を引く堀川用水を藩の仕事として企画した。"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#contributionPeriod": [
+   {
+    "@language": "ja",
+    "@value": "1663年に着工"
    }
   ]
  },
@@ -8735,6 +10083,11 @@
     "@value": "建設（農林水産省の資料に記載）"
    }
   ],
+  "https://w3id.org/whis-lod/ontology#caretaking": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-009#care"
+   }
+  ],
   "https://w3id.org/whis-lod/ontology#contributor": [
    {
     "@id": "https://w3id.org/whis-lod/people#WHIS-P-014"
@@ -8759,6 +10112,11 @@
   "https://w3id.org/whis-lod/ontology#farmlandArea": [
    {
     "@id": "https://lod.furrow.land/id/area/43447"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#origin": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-009#origin"
    }
   ],
   "https://w3id.org/whis-lod/ontology#pointAddress": [
@@ -8807,6 +10165,34 @@
   ]
  },
  {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-009#care",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-54.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#comment": [
+   {
+    "@language": "ja",
+    "@value": "問い合わせ先は町。守っている団体は、調べた資料ではわからない。"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "通潤用水のいまの管理"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#care-unknown"
+   }
+  ]
+ },
+ {
   "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-009#geometry",
   "@type": [
    "http://www.opengis.net/ont/geosparql#Geometry"
@@ -8821,6 +10207,45 @@
    {
     "@language": "ja",
     "@value": "通潤用水の代表地点の座標"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-009#origin",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.mlit.go.jp/tochimizushigen/mizsei/mizusato/shichoson/kyushu/yabe.htm"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "通潤用水の始まり"
+   }
+  ],
+  "http://www.w3.org/ns/prov#wasAssociatedWith": [
+   {
+    "@id": "https://w3id.org/whis-lod/people#WHIS-P-014"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#certainty": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originBasis": [
+   {
+    "@language": "ja",
+    "@value": "矢部の惣庄屋（村々のまとめ役）が進めた。"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#origin-local"
    }
   ]
  },
@@ -9000,6 +10425,11 @@
     "@value": "供用開始（新潟県資料）"
    }
   ],
+  "https://w3id.org/whis-lod/ontology#caretaking": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-010#care"
+   }
+  ],
   "https://w3id.org/whis-lod/ontology#contributor": [
    {
     "@id": "https://w3id.org/whis-lod/people#WHIS-P-015"
@@ -9042,6 +10472,11 @@
    {
     "@language": "ja",
     "@value": "関川水系土地改良区"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#origin": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-010#origin"
    }
   ],
   "https://w3id.org/whis-lod/ontology#pointAddress": [
@@ -9101,6 +10536,40 @@
   ]
  },
  {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-010#care",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.pref.niigata.lg.jp/sec/nochikanri/1356831544817.html"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "上江用水路のいまの管理"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerEvidence": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerName": [
+   {
+    "@language": "ja",
+    "@value": "関川水系土地改良区"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#care-farmers"
+   }
+  ]
+ },
+ {
   "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-010#geometry",
   "@type": [
    "http://www.opengis.net/ont/geosparql#Geometry"
@@ -9115,6 +10584,45 @@
    {
     "@language": "ja",
     "@value": "上江用水路の代表地点の座標"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-010#origin",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.pref.niigata.lg.jp/sec/jouetsu_norin/1356862347206.html"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "上江用水路の始まり"
+   }
+  ],
+  "http://www.w3.org/ns/prov#wasAssociatedWith": [
+   {
+    "@id": "https://w3id.org/whis-lod/people#WHIS-P-015"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#certainty": [
+   {
+    "@language": "ja",
+    "@value": "伝承"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originBasis": [
+   {
+    "@language": "ja",
+    "@value": "吉木村などの農民が領主に願い出て、自分たちで小さな水路を掘ったのが始まりといわれる。"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#origin-local"
    }
   ]
  },
@@ -9387,6 +10895,11 @@
     "@value": "計画・着手（寛文3年）"
    }
   ],
+  "https://w3id.org/whis-lod/ontology#caretaking": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-011#care"
+   }
+  ],
   "https://w3id.org/whis-lod/ontology#contributor": [
    {
     "@id": "https://w3id.org/whis-lod/people#WHIS-P-018"
@@ -9417,6 +10930,11 @@
   "https://w3id.org/whis-lod/ontology#farmlandArea": [
    {
     "@id": "https://lod.furrow.land/id/area/21207"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#origin": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-011#origin"
    }
   ],
   "https://w3id.org/whis-lod/ontology#pointAddress": [
@@ -9476,6 +10994,40 @@
   ]
  },
  {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-011#care",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-40.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "曽代用水のいまの管理"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerEvidence": [
+   {
+    "@language": "ja",
+    "@value": "問い合わせ先"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerName": [
+   {
+    "@language": "ja",
+    "@value": "曽代用水土地改良区"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#care-farmers"
+   }
+  ]
+ },
+ {
   "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-011#geometry",
   "@type": [
    "http://www.opengis.net/ont/geosparql#Geometry"
@@ -9490,6 +11042,51 @@
    {
     "@language": "ja",
     "@value": "曽代用水の代表地点の座標"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-011#origin",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/j/nousin/sekkei/museum/m_izin/gihu/index.html"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "曽代用水の始まり"
+   }
+  ],
+  "http://www.w3.org/ns/prov#wasAssociatedWith": [
+   {
+    "@id": "https://w3id.org/whis-lod/people#WHIS-P-018"
+   },
+   {
+    "@id": "https://w3id.org/whis-lod/people#WHIS-P-019"
+   },
+   {
+    "@id": "https://w3id.org/whis-lod/people#WHIS-P-020"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#certainty": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originBasis": [
+   {
+    "@language": "ja",
+    "@value": "浪人の兄弟と地元の豪農が計画し、自分の財産を使って進めた。"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#origin-local"
    }
   ]
  },
@@ -9773,6 +11370,11 @@
     "@value": "完成"
    }
   ],
+  "https://w3id.org/whis-lod/ontology#caretaking": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-012#care"
+   }
+  ],
   "https://w3id.org/whis-lod/ontology#contributor": [
    {
     "@id": "https://w3id.org/whis-lod/people#WHIS-P-021"
@@ -9809,6 +11411,11 @@
    {
     "@language": "ja",
     "@value": "入鹿用水土地改良区"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#origin": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-012#origin"
    }
   ],
   "https://w3id.org/whis-lod/ontology#pointAddress": [
@@ -9868,6 +11475,40 @@
   ]
  },
  {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-012#care",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/j/nousin/sekkei/museum/m_kakuti/26_iruka/index.html"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "入鹿池のいまの管理"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerEvidence": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerName": [
+   {
+    "@language": "ja",
+    "@value": "入鹿用水土地改良区"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#care-farmers"
+   }
+  ]
+ },
+ {
   "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-012#geometry",
   "@type": [
    "http://www.opengis.net/ont/geosparql#Geometry"
@@ -9882,6 +11523,48 @@
    {
     "@language": "ja",
     "@value": "入鹿池の代表地点の座標"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-012#origin",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/j/nousin/sekkei/museum/m_kakuti/26_iruka/index.html"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "入鹿池の始まり"
+   }
+  ],
+  "http://www.w3.org/ns/prov#wasAssociatedWith": [
+   {
+    "@id": "https://w3id.org/whis-lod/people#WHIS-P-021"
+   },
+   {
+    "@id": "https://w3id.org/whis-lod/people#WHIS-P-022"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#certainty": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originBasis": [
+   {
+    "@language": "ja",
+    "@value": "入鹿六人衆と呼ばれる浪人たちが計画した。そのあと尾張藩の事業になった。"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#origin-local"
    }
   ]
  },
@@ -10147,6 +11830,11 @@
     "@value": "完成（725年着工・14年）"
    }
   ],
+  "https://w3id.org/whis-lod/ontology#caretaking": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-013#care"
+   }
+  ],
   "https://w3id.org/whis-lod/ontology#contributor": [
    {
     "@id": "https://w3id.org/whis-lod/people#WHIS-P-008"
@@ -10183,6 +11871,11 @@
    {
     "@language": "ja",
     "@value": "久米田池土地改良区"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#origin": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-013#origin"
    }
   ],
   "https://w3id.org/whis-lod/ontology#pointAddress": [
@@ -10243,6 +11936,40 @@
   ]
  },
  {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-013#care",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-46.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "久米田池のいまの管理"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerEvidence": [
+   {
+    "@language": "ja",
+    "@value": "問い合わせ先"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerName": [
+   {
+    "@language": "ja",
+    "@value": "久米田池土地改良区"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#care-farmers"
+   }
+  ]
+ },
+ {
   "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-013#geometry",
   "@type": [
    "http://www.opengis.net/ont/geosparql#Geometry"
@@ -10257,6 +11984,45 @@
    {
     "@language": "ja",
     "@value": "久米田池の代表地点の座標"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-013#origin",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-46.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "久米田池の始まり"
+   }
+  ],
+  "http://www.w3.org/ns/prov#wasAssociatedWith": [
+   {
+    "@id": "https://w3id.org/whis-lod/people#WHIS-P-008"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#certainty": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originBasis": [
+   {
+    "@language": "ja",
+    "@value": "僧の行基が、地域の人たちと天皇に願い出て造った。"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#origin-monk"
    }
   ]
  },
@@ -10427,6 +12193,11 @@
     "@value": "平安時代末期の1180年頃に開削"
    }
   ],
+  "https://w3id.org/whis-lod/ontology#caretaking": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-014#care"
+   }
+  ],
   "https://w3id.org/whis-lod/ontology#contributor": [
    {
     "@id": "https://w3id.org/whis-lod/people#WHIS-P-024"
@@ -10457,6 +12228,11 @@
    {
     "@language": "ja",
     "@value": "照井土地改良区"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#origin": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-014#origin"
    }
   ],
   "https://w3id.org/whis-lod/ontology#pointAddress": [
@@ -10516,6 +12292,40 @@
   ]
  },
  {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-014#care",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.mlit.go.jp/sogoseisaku/maintenance/03activity/pdf/09_22.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "照井堰用水のいまの管理"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerEvidence": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerName": [
+   {
+    "@language": "ja",
+    "@value": "照井土地改良区"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#care-farmers"
+   }
+  ]
+ },
+ {
   "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-014#geometry",
   "@type": [
    "http://www.opengis.net/ont/geosparql#Geometry"
@@ -10530,6 +12340,45 @@
    {
     "@language": "ja",
     "@value": "照井堰用水の代表地点の座標"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-014#origin",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-26.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "照井堰用水の始まり"
+   }
+  ],
+  "http://www.w3.org/ns/prov#wasAssociatedWith": [
+   {
+    "@id": "https://w3id.org/whis-lod/people#WHIS-P-024"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#certainty": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originBasis": [
+   {
+    "@language": "ja",
+    "@value": "藤原秀衡の家臣が水路を造った。"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#origin-ruler"
    }
   ]
  },
@@ -10700,6 +12549,11 @@
     "@value": "開削"
    }
   ],
+  "https://w3id.org/whis-lod/ontology#caretaking": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-015#care"
+   }
+  ],
   "https://w3id.org/whis-lod/ontology#contributor": [
    {
     "@id": "https://w3id.org/whis-lod/people#WHIS-P-025"
@@ -10736,6 +12590,11 @@
    {
     "@language": "ja",
     "@value": "大崎土地改良区"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#origin": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-015#origin"
    }
   ],
   "https://w3id.org/whis-lod/ontology#pointAddress": [
@@ -10784,6 +12643,46 @@
   ]
  },
  {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-015#care",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.pref.miyagi.jp/soshiki/nh-sgsin-ns/uchikawa-sosui.html"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#comment": [
+   {
+    "@language": "ja",
+    "@value": "清掃や草取りは、住民の団体も行っている。"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "内川のいまの管理"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerEvidence": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerName": [
+   {
+    "@language": "ja",
+    "@value": "大崎土地改良区"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#care-farmers"
+   }
+  ]
+ },
+ {
   "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-015#geometry",
   "@type": [
    "http://www.opengis.net/ont/geosparql#Geometry"
@@ -10798,6 +12697,45 @@
    {
     "@language": "ja",
     "@value": "内川の代表地点の座標"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-015#origin",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-27.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "内川の始まり"
+   }
+  ],
+  "http://www.w3.org/ns/prov#wasAssociatedWith": [
+   {
+    "@id": "https://w3id.org/whis-lod/people#WHIS-P-025"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#certainty": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originBasis": [
+   {
+    "@language": "ja",
+    "@value": "岩出山城主の伊達政宗が、城の外堀を兼ねて開いた。"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#origin-ruler"
    }
   ]
  },
@@ -10990,6 +12928,11 @@
     "@value": "着工（3年で完成）"
    }
   ],
+  "https://w3id.org/whis-lod/ontology#caretaking": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-016#care"
+   }
+  ],
   "https://w3id.org/whis-lod/ontology#contributor": [
    {
     "@id": "https://w3id.org/whis-lod/people#WHIS-P-026"
@@ -11032,6 +12975,11 @@
    {
     "@language": "ja",
     "@value": "安積疏水土地改良区"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#origin": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-016#origin"
    }
   ],
   "https://w3id.org/whis-lod/ontology#pointAddress": [
@@ -11091,6 +13039,40 @@
   ]
  },
  {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-016#care",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/tohoku/nouson/seibi/rekisi/6story06.html"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "安積疏水のいまの管理"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerEvidence": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerName": [
+   {
+    "@language": "ja",
+    "@value": "安積疏水土地改良区"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#care-farmers"
+   }
+  ]
+ },
+ {
   "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-016#geometry",
   "@type": [
    "http://www.opengis.net/ont/geosparql#Geometry"
@@ -11105,6 +13087,45 @@
    {
     "@language": "ja",
     "@value": "安積疏水の代表地点の座標"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-016#origin",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/tohoku/nouson/seibi/rekisi/6story06.html"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "安積疏水の始まり"
+   }
+  ],
+  "http://www.w3.org/ns/prov#wasAssociatedWith": [
+   {
+    "@id": "https://w3id.org/whis-lod/people#WHIS-P-026"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#certainty": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originBasis": [
+   {
+    "@language": "ja",
+    "@value": "福島県の役人が国に求め、国の事業として造られた。"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#origin-ruler"
    }
   ]
  },
@@ -11348,6 +13369,11 @@
     "@value": "長野堰用水"
    }
   ],
+  "https://w3id.org/whis-lod/ontology#caretaking": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-017#care"
+   }
+  ],
   "https://w3id.org/whis-lod/ontology#facilityCategory": [
    {
     "@id": "https://w3id.org/whis-lod/ontology#type-canal"
@@ -11368,6 +13394,11 @@
    {
     "@language": "ja",
     "@value": "長野堰土地改良区"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#origin": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-017#origin"
    }
   ],
   "https://w3id.org/whis-lod/ontology#pointAddress": [
@@ -11427,6 +13458,40 @@
   ]
  },
  {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-017#care",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-31.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "長野堰用水のいまの管理"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerEvidence": [
+   {
+    "@language": "ja",
+    "@value": "問い合わせ先"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerName": [
+   {
+    "@language": "ja",
+    "@value": "長野堰土地改良区"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#care-farmers"
+   }
+  ]
+ },
+ {
   "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-017#geometry",
   "@type": [
    "http://www.opengis.net/ont/geosparql#Geometry"
@@ -11441,6 +13506,34 @@
    {
     "@language": "ja",
     "@value": "長野堰用水の代表地点の座標"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-017#origin",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.city.takasaki.gunma.jp/page/5515.html"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "長野堰用水の始まり"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originBasis": [
+   {
+    "@language": "ja",
+    "@value": "約1,100年前に開かれたといわれるが、だれが始めたかは書かれていない。"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#origin-unknown"
    }
   ]
  },
@@ -11550,6 +13643,11 @@
     "@value": "村山六ヶ村堰疏水"
    }
   ],
+  "https://w3id.org/whis-lod/ontology#caretaking": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-018#care"
+   }
+  ],
   "https://w3id.org/whis-lod/ontology#facilityCategory": [
    {
     "@id": "https://w3id.org/whis-lod/ontology#type-canal"
@@ -11570,6 +13668,11 @@
    {
     "@language": "ja",
     "@value": "村山六ヶ村堰土地改良区"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#origin": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-018#origin"
    }
   ],
   "https://w3id.org/whis-lod/ontology#pointAddress": [
@@ -11618,6 +13721,40 @@
   ]
  },
  {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-018#care",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/his-16.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "村山六ヶ村堰疏水のいまの管理"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerEvidence": [
+   {
+    "@language": "ja",
+    "@value": "問い合わせ先"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerName": [
+   {
+    "@language": "ja",
+    "@value": "村山六ヶ村堰土地改良区"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#care-farmers"
+   }
+  ]
+ },
+ {
   "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-018#geometry",
   "@type": [
    "http://www.opengis.net/ont/geosparql#Geometry"
@@ -11632,6 +13769,34 @@
    {
     "@language": "ja",
     "@value": "村山六ヶ村堰疏水の代表地点の座標"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-018#origin",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/his-16.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "村山六ヶ村堰疏水の始まり"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originBasis": [
+   {
+    "@language": "ja",
+    "@value": "1,000年前に造られたとあるが、だれが始めたかは書かれていない。"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#origin-unknown"
    }
   ]
  },
@@ -11713,6 +13878,9 @@
    },
    {
     "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-019#who-2"
+   },
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-019#who-3"
    }
   ],
   "https://schema.org/addressLocality": [
@@ -11757,12 +13925,20 @@
     "@value": "開削"
    }
   ],
+  "https://w3id.org/whis-lod/ontology#caretaking": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-019#care"
+   }
+  ],
   "https://w3id.org/whis-lod/ontology#contributor": [
    {
     "@id": "https://w3id.org/whis-lod/people#WHIS-P-029"
    },
    {
     "@id": "https://w3id.org/whis-lod/people#WHIS-P-030"
+   },
+   {
+    "@id": "https://w3id.org/whis-lod/people#WHIS-P-075"
    }
   ],
   "https://w3id.org/whis-lod/ontology#curriculumItem": [
@@ -11796,6 +13972,11 @@
    {
     "@language": "ja",
     "@value": "長野県拾ケ堰土地改良区"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#origin": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-019#origin"
    }
   ],
   "https://w3id.org/whis-lod/ontology#pointAddress": [
@@ -11855,6 +14036,40 @@
   ]
  },
  {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-019#care",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.pref.nagano.lg.jp/nochi/documents/20161109press.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "拾ヶ堰のいまの管理"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerEvidence": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerName": [
+   {
+    "@language": "ja",
+    "@value": "長野県拾ケ堰土地改良区"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#care-farmers"
+   }
+  ]
+ },
+ {
   "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-019#geometry",
   "@type": [
    "http://www.opengis.net/ont/geosparql#Geometry"
@@ -11873,13 +14088,58 @@
   ]
  },
  {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-019#origin",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.pref.nagano.lg.jp/nochi/documents/20161109press.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "拾ヶ堰の始まり"
+   }
+  ],
+  "http://www.w3.org/ns/prov#wasAssociatedWith": [
+   {
+    "@id": "https://w3id.org/whis-lod/people#WHIS-P-029"
+   },
+   {
+    "@id": "https://w3id.org/whis-lod/people#WHIS-P-030"
+   },
+   {
+    "@id": "https://w3id.org/whis-lod/people#WHIS-P-075"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#certainty": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originBasis": [
+   {
+    "@language": "ja",
+    "@value": "水不足に苦しむ農民がみずから思い立ち、庄屋たちが藩に働きかけて造った。"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#origin-local"
+   }
+  ]
+ },
+ {
   "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-019#who-1",
   "@type": [
    "http://www.w3.org/ns/prov#Attribution"
   ],
   "http://purl.org/dc/terms/source": [
    {
-    "@id": "https://www.pref.nagano.lg.jp/azumiken/jimusho/mamechishiki/rekishi.html"
+    "@id": "https://www.city.azumino.nagano.jp/site/yukari/2277.html"
    }
   ],
   "http://www.w3.org/2000/01/rdf-schema#label": [
@@ -11896,6 +14156,9 @@
   "http://www.w3.org/ns/prov#hadRole": [
    {
     "@id": "https://w3id.org/whis-lod/ontology#role-construction"
+   },
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#role-plan"
    }
   ],
   "https://w3id.org/whis-lod/ontology#certainty": [
@@ -11907,7 +14170,13 @@
   "https://w3id.org/whis-lod/ontology#contribution": [
    {
     "@language": "ja",
-    "@value": "簡単な水準器で土地の高さを測り、きわめてゆるやかな勾配の水路を開いた。"
+    "@value": "寛政年間から、奈良井川の水を引く考えをとなえ、藩に働きかけた。簡単な水準器で高さを測り、きわめてゆるやかな勾配の水路を開いた。"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#contributionPeriod": [
+   {
+    "@language": "ja",
+    "@value": "1816年完成"
    }
   ]
  },
@@ -11947,6 +14216,54 @@
    {
     "@language": "ja",
     "@value": "簡単な水準器で土地の高さを測り、きわめてゆるやかな勾配の水路を開いた。"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-019#who-3",
+  "@type": [
+   "http://www.w3.org/ns/prov#Attribution"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.city.azumino.nagano.jp/site/yukari/2296.html"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "拾ヶ堰と等々力孫一郎"
+   }
+  ],
+  "http://www.w3.org/ns/prov#agent": [
+   {
+    "@id": "https://w3id.org/whis-lod/people#WHIS-P-075"
+   }
+  ],
+  "http://www.w3.org/ns/prov#hadRole": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#role-construction"
+   },
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#role-plan"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#certainty": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#contribution": [
+   {
+    "@language": "ja",
+    "@value": "中島輪兵衛、平倉六郎右衛門と集まって藩への働きかけを話し合い、工事では総指揮をとった。"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#contributionPeriod": [
+   {
+    "@language": "ja",
+    "@value": "1816年完成"
    }
   ]
  },
@@ -12064,6 +14381,11 @@
     "@value": "1700年代後期に開削"
    }
   ],
+  "https://w3id.org/whis-lod/ontology#caretaking": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-020#care"
+   }
+  ],
   "https://w3id.org/whis-lod/ontology#contributor": [
    {
     "@id": "https://w3id.org/whis-lod/people#WHIS-P-031"
@@ -12100,6 +14422,11 @@
    {
     "@language": "ja",
     "@value": "茅野市滝之湯堰土地改良区（滝之湯堰）・茅野市大河原堰土地改良区（大河原堰）"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#origin": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-020#origin"
    }
   ],
   "https://w3id.org/whis-lod/ontology#pointAddress": [
@@ -12148,6 +14475,40 @@
   ]
  },
  {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-020#care",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.pref.nagano.lg.jp/nochi/documents/20161109press.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "滝之湯堰・大河原堰のいまの管理"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerEvidence": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerName": [
+   {
+    "@language": "ja",
+    "@value": "茅野市滝之湯堰土地改良区・茅野市大河原堰土地改良区"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#care-farmers"
+   }
+  ]
+ },
+ {
   "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-020#geometry",
   "@type": [
    "http://www.opengis.net/ont/geosparql#Geometry"
@@ -12162,6 +14523,45 @@
    {
     "@language": "ja",
     "@value": "滝之湯堰・大河原堰の代表地点の座標"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-020#origin",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.pref.nagano.lg.jp/suwachi/suwachi-nochi/takinoyu.html"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "滝之湯堰・大河原堰の始まり"
+   }
+  ],
+  "http://www.w3.org/ns/prov#wasAssociatedWith": [
+   {
+    "@id": "https://w3id.org/whis-lod/people#WHIS-P-031"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#certainty": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originBasis": [
+   {
+    "@language": "ja",
+    "@value": "田沢村の名主が仕組みを考え、高島藩に何度も願い出て実現させた。"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#origin-local"
    }
   ]
  },
@@ -12318,6 +14718,11 @@
     "@value": "源兵衛川"
    }
   ],
+  "https://w3id.org/whis-lod/ontology#caretaking": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-021#care"
+   }
+  ],
   "https://w3id.org/whis-lod/ontology#contributor": [
    {
     "@id": "https://w3id.org/whis-lod/people#WHIS-P-032"
@@ -12348,6 +14753,11 @@
    {
     "@type": "http://www.w3.org/2001/XMLSchema#decimal",
     "@value": "142.0"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#origin": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-021#origin"
    }
   ],
   "https://w3id.org/whis-lod/ontology#pointAddress": [
@@ -12408,6 +14818,46 @@
   ]
  },
  {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-021#care",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.mlit.go.jp/sogoseisaku/maintenance/03activity/pdf/04_09.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#comment": [
+   {
+    "@language": "ja",
+    "@value": "農家と市民が協力して、川の手入れを続けている。"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "源兵衛川のいまの管理"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerEvidence": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerName": [
+   {
+    "@language": "ja",
+    "@value": "農家と市民"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#care-shared"
+   }
+  ]
+ },
+ {
   "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-021#geometry",
   "@type": [
    "http://www.opengis.net/ont/geosparql#Geometry"
@@ -12422,6 +14872,45 @@
    {
     "@language": "ja",
     "@value": "源兵衛川の代表地点の座標"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-021#origin",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/his-15.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "源兵衛川の始まり"
+   }
+  ],
+  "http://www.w3.org/ns/prov#wasAssociatedWith": [
+   {
+    "@id": "https://w3id.org/whis-lod/people#WHIS-P-032"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#certainty": [
+   {
+    "@language": "ja",
+    "@value": "伝承"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originBasis": [
+   {
+    "@language": "ja",
+    "@value": "地元の有力者、寺尾源兵衛が造ったといわれる。"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#origin-local"
    }
   ]
  },
@@ -12578,6 +15067,11 @@
     "@value": "江戸時代宝永年間（1710年頃）"
    }
   ],
+  "https://w3id.org/whis-lod/ontology#caretaking": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-022#care"
+   }
+  ],
   "https://w3id.org/whis-lod/ontology#facilityCategory": [
    {
     "@id": "https://w3id.org/whis-lod/ontology#type-irrigation-system"
@@ -12604,6 +15098,11 @@
    {
     "@language": "ja",
     "@value": "足羽川堰堤土地改良区連合"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#origin": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-022#origin"
    }
   ],
   "https://w3id.org/whis-lod/ontology#pointAddress": [
@@ -12663,6 +15162,40 @@
   ]
  },
  {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-022#care",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-39.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "足羽川用水のいまの管理"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerEvidence": [
+   {
+    "@language": "ja",
+    "@value": "問い合わせ先"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerName": [
+   {
+    "@language": "ja",
+    "@value": "足羽川堰堤土地改良区連合"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#care-farmers"
+   }
+  ]
+ },
+ {
   "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-022#geometry",
   "@type": [
    "http://www.opengis.net/ont/geosparql#Geometry"
@@ -12677,6 +15210,34 @@
    {
     "@language": "ja",
     "@value": "足羽川用水の代表地点の座標"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-022#origin",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-39.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "足羽川用水の始まり"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originBasis": [
+   {
+    "@language": "ja",
+    "@value": "江戸時代の1710年ごろに形が整ったとあるが、だれが始めたかは書かれていない。"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#origin-unknown"
    }
   ]
  },
@@ -12811,6 +15372,11 @@
     "@value": "完成"
    }
   ],
+  "https://w3id.org/whis-lod/ontology#caretaking": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-023#care"
+   }
+  ],
   "https://w3id.org/whis-lod/ontology#contributor": [
    {
     "@id": "https://w3id.org/whis-lod/people#WHIS-P-033"
@@ -12853,6 +15419,11 @@
    {
     "@language": "ja",
     "@value": "明治用水土地改良区"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#origin": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-023#origin"
    }
   ],
   "https://w3id.org/whis-lod/ontology#pointAddress": [
@@ -12912,6 +15483,40 @@
   ]
  },
  {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-023#care",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.pref.aichi.jp/soshiki/nochi-keikaku/meijiyousui-sekaikanngaisisetuisan.html"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "明治用水のいまの管理"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerEvidence": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerName": [
+   {
+    "@language": "ja",
+    "@value": "明治用水土地改良区"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#care-farmers"
+   }
+  ]
+ },
+ {
   "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-023#geometry",
   "@type": [
    "http://www.opengis.net/ont/geosparql#Geometry"
@@ -12926,6 +15531,45 @@
    {
     "@language": "ja",
     "@value": "明治用水の代表地点の座標"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-023#origin",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-42.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "明治用水の始まり"
+   }
+  ],
+  "http://www.w3.org/ns/prov#wasAssociatedWith": [
+   {
+    "@id": "https://w3id.org/whis-lod/people#WHIS-P-033"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#certainty": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originBasis": [
+   {
+    "@language": "ja",
+    "@value": "地元の民間人（酒造家の都築弥厚）が計画し、幕府に願い出た。"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#origin-local"
    }
   ]
  },
@@ -13176,6 +15820,11 @@
     "@value": "開設"
    }
   ],
+  "https://w3id.org/whis-lod/ontology#caretaking": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-024#care"
+   }
+  ],
   "https://w3id.org/whis-lod/ontology#facilityCategory": [
    {
     "@id": "https://w3id.org/whis-lod/ontology#type-canal"
@@ -13202,6 +15851,11 @@
    {
     "@language": "ja",
     "@value": "白山町土地改良区"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#origin": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-024#origin"
    }
   ],
   "https://w3id.org/whis-lod/ontology#pointAddress": [
@@ -13261,6 +15915,46 @@
   ]
  },
  {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-024#care",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.pref.mie.lg.jp/TOPICS/m0023900007.htm"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#comment": [
+   {
+    "@language": "ja",
+    "@value": "農家だけでなく、集落の住民もいっしょに管理している。"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "南家城川口井水のいまの管理"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerEvidence": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerName": [
+   {
+    "@language": "ja",
+    "@value": "農家と集落の住民"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#care-shared"
+   }
+  ]
+ },
+ {
   "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-024#geometry",
   "@type": [
    "http://www.opengis.net/ont/geosparql#Geometry"
@@ -13275,6 +15969,34 @@
    {
     "@language": "ja",
     "@value": "南家城川口井水の代表地点の座標"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-024#origin",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-45.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "南家城川口井水の始まり"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originBasis": [
+   {
+    "@language": "ja",
+    "@value": "1190年に開かれたとあるが、だれが始めたかは書かれていない。"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#origin-unknown"
    }
   ]
  },
@@ -13405,6 +16127,11 @@
     "@value": "完成。1695年に築堤着手"
    }
   ],
+  "https://w3id.org/whis-lod/ontology#caretaking": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-025#care"
+   }
+  ],
   "https://w3id.org/whis-lod/ontology#contributor": [
    {
     "@id": "https://w3id.org/whis-lod/people#WHIS-P-036"
@@ -13429,6 +16156,11 @@
   "https://w3id.org/whis-lod/ontology#farmlandArea": [
    {
     "@id": "https://lod.furrow.land/id/area/35202"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#origin": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-025#origin"
    }
   ],
   "https://w3id.org/whis-lod/ontology#pointAddress": [
@@ -13477,6 +16209,34 @@
   ]
  },
  {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-025#care",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-51.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#comment": [
+   {
+    "@language": "ja",
+    "@value": "問い合わせ先は市。守っている団体は、調べた資料ではわからない。"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "常盤湖のいまの管理"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#care-unknown"
+   }
+  ]
+ },
+ {
   "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-025#geometry",
   "@type": [
    "http://www.opengis.net/ont/geosparql#Geometry"
@@ -13491,6 +16251,45 @@
    {
     "@language": "ja",
     "@value": "常盤湖の代表地点の座標"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-025#origin",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-51.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "常盤湖の始まり"
+   }
+  ],
+  "http://www.w3.org/ns/prov#wasAssociatedWith": [
+   {
+    "@id": "https://w3id.org/whis-lod/people#WHIS-P-036"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#certainty": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originBasis": [
+   {
+    "@language": "ja",
+    "@value": "領主の福原広俊が、農地を開く政策として造った。"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#origin-ruler"
    }
   ]
  },
@@ -13680,6 +16479,11 @@
     "@value": "大宝年間（701〜704年）に築造"
    }
   ],
+  "https://w3id.org/whis-lod/ontology#caretaking": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-026#care"
+   }
+  ],
   "https://w3id.org/whis-lod/ontology#contributor": [
    {
     "@id": "https://w3id.org/whis-lod/people#WHIS-P-037"
@@ -13722,6 +16526,11 @@
    {
     "@language": "ja",
     "@value": "満濃池土地改良区"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#origin": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-026#origin"
    }
   ],
   "https://w3id.org/whis-lod/ontology#pointAddress": [
@@ -13781,6 +16590,40 @@
   ]
  },
  {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-026#care",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.mlit.go.jp/sogoseisaku/region/infratourism/assets/pdf/meiji/shikoku08.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "満濃池のいまの管理"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerEvidence": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerName": [
+   {
+    "@language": "ja",
+    "@value": "満濃池土地改良区"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#care-farmers"
+   }
+  ]
+ },
+ {
   "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-026#geometry",
   "@type": [
    "http://www.opengis.net/ont/geosparql#Geometry"
@@ -13795,6 +16638,45 @@
    {
     "@language": "ja",
     "@value": "満濃池の代表地点の座標"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-026#origin",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.pref.kagawa.lg.jp/tochikai/about_tameike/introduction/mannouike.html"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "満濃池の始まり"
+   }
+  ],
+  "http://www.w3.org/ns/prov#wasAssociatedWith": [
+   {
+    "@id": "https://w3id.org/whis-lod/people#WHIS-P-037"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#certainty": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originBasis": [
+   {
+    "@language": "ja",
+    "@value": "讃岐の国守が池を築いた。"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#origin-ruler"
    }
   ]
  },
@@ -14060,6 +16942,11 @@
     "@value": "幸野溝の完成（百太郎溝は1710年に完成）"
    }
   ],
+  "https://w3id.org/whis-lod/ontology#caretaking": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-027#care"
+   }
+  ],
   "https://w3id.org/whis-lod/ontology#contributor": [
    {
     "@id": "https://w3id.org/whis-lod/people#WHIS-P-040"
@@ -14090,6 +16977,11 @@
    {
     "@language": "ja",
     "@value": "幸野溝土地改良区（幸野溝）"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#origin": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-027#origin"
    }
   ],
   "https://w3id.org/whis-lod/ontology#pointAddress": [
@@ -14149,6 +17041,40 @@
   ]
  },
  {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-027#care",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-55.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "幸野溝・百太郎溝水路群のいまの管理"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerEvidence": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerName": [
+   {
+    "@language": "ja",
+    "@value": "幸野溝土地改良区"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#care-farmers"
+   }
+  ]
+ },
+ {
   "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-027#geometry",
   "@type": [
    "http://www.opengis.net/ont/geosparql#Geometry"
@@ -14163,6 +17089,45 @@
    {
     "@language": "ja",
     "@value": "幸野溝・百太郎溝水路群の代表地点の座標"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-027#origin",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.town.taragi.lg.jp/material/files/group/3/bunkazai.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "幸野溝・百太郎溝水路群の始まり"
+   }
+  ],
+  "http://www.w3.org/ns/prov#wasAssociatedWith": [
+   {
+    "@id": "https://w3id.org/whis-lod/people#WHIS-P-040"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#certainty": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originBasis": [
+   {
+    "@language": "ja",
+    "@value": "相良藩が藩士に工事を命じた。"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#origin-ruler"
    }
   ]
  },
@@ -14310,6 +17275,11 @@
     "@value": "土淵堰"
    }
   ],
+  "https://w3id.org/whis-lod/ontology#caretaking": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-028#care"
+   }
+  ],
   "https://w3id.org/whis-lod/ontology#facilityCategory": [
    {
     "@id": "https://w3id.org/whis-lod/ontology#type-canal"
@@ -14336,6 +17306,11 @@
    {
     "@language": "ja",
     "@value": "西津軽土地改良区"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#origin": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-028#origin"
    }
   ],
   "https://w3id.org/whis-lod/ontology#pointAddress": [
@@ -14395,6 +17370,46 @@
   ]
  },
  {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-028#care",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-25.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#comment": [
+   {
+    "@language": "ja",
+    "@value": "藩の奉行の役目が、農民や行政の組織をへて、土地改良区に引き継がれた。"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "土淵堰のいまの管理"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerEvidence": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerName": [
+   {
+    "@language": "ja",
+    "@value": "西津軽土地改良区"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#care-farmers"
+   }
+  ]
+ },
+ {
   "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-028#geometry",
   "@type": [
    "http://www.opengis.net/ont/geosparql#Geometry"
@@ -14409,6 +17424,34 @@
    {
     "@language": "ja",
     "@value": "土淵堰の代表地点の座標"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-028#origin",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-25.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "土淵堰の始まり"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originBasis": [
+   {
+    "@language": "ja",
+    "@value": "津軽藩が役職を置いて管理したとあるが、最初にだれが造ったかは書かれていない。"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#origin-unknown"
    }
   ]
  },
@@ -14543,6 +17586,11 @@
     "@value": "完成"
    }
   ],
+  "https://w3id.org/whis-lod/ontology#caretaking": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-029#care"
+   }
+  ],
   "https://w3id.org/whis-lod/ontology#contributor": [
    {
     "@id": "https://w3id.org/whis-lod/people#WHIS-P-041"
@@ -14582,6 +17630,11 @@
    {
     "@language": "ja",
     "@value": "那須野ヶ原土地改良区連合"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#origin": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-029#origin"
    }
   ],
   "https://w3id.org/whis-lod/ontology#pointAddress": [
@@ -14641,6 +17694,40 @@
   ]
  },
  {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-029#care",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/j/nousin/sekkei/museum/m_bunka/jyuuyou5/index.html"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "那須疏水のいまの管理"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerEvidence": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerName": [
+   {
+    "@language": "ja",
+    "@value": "那須野ヶ原土地改良区連合"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#care-farmers"
+   }
+  ]
+ },
+ {
   "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-029#geometry",
   "@type": [
    "http://www.opengis.net/ont/geosparql#Geometry"
@@ -14655,6 +17742,48 @@
    {
     "@language": "ja",
     "@value": "那須疏水の代表地点の座標"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-029#origin",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-5.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "那須疏水の始まり"
+   }
+  ],
+  "http://www.w3.org/ns/prov#wasAssociatedWith": [
+   {
+    "@id": "https://w3id.org/whis-lod/people#WHIS-P-041"
+   },
+   {
+    "@id": "https://w3id.org/whis-lod/people#WHIS-P-042"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#certainty": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originBasis": [
+   {
+    "@language": "ja",
+    "@value": "村の有力者2人が、水を引く事業の実現に力をつくした。"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#origin-local"
    }
   ]
  },
@@ -14815,6 +17944,11 @@
     "@value": "137.474429"
    }
   ],
+  "http://www.w3.org/ns/prov#qualifiedAttribution": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-030#who-1"
+   }
+  ],
   "https://schema.org/addressLocality": [
    {
     "@language": "ja",
@@ -14862,6 +17996,21 @@
     "@value": "橋尾井堰の築造（松原用水の始まり。牟呂用水は1888年）"
    }
   ],
+  "https://w3id.org/whis-lod/ontology#caretaking": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-030#care"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#contributor": [
+   {
+    "@id": "https://w3id.org/whis-lod/people#WHIS-P-076"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#curriculumItem": [
+   {
+    "@id": "https://w3id.org/jp-cos/8220243412000000"
+   }
+  ],
   "https://w3id.org/whis-lod/ontology#facilityCategory": [
    {
     "@id": "https://w3id.org/whis-lod/ontology#type-irrigation-system"
@@ -14882,6 +18031,11 @@
    {
     "@type": "http://www.w3.org/2001/XMLSchema#decimal",
     "@value": "1612.0"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#origin": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-030#origin"
    }
   ],
   "https://w3id.org/whis-lod/ontology#pointAddress": [
@@ -14941,6 +18095,40 @@
   ]
  },
  {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-030#care",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-43.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "松原用水・牟呂用水のいまの管理"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerEvidence": [
+   {
+    "@language": "ja",
+    "@value": "問い合わせ先"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerName": [
+   {
+    "@language": "ja",
+    "@value": "松原用水土地改良区・牟呂用水土地改良区"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#care-farmers"
+   }
+  ]
+ },
+ {
   "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-030#geometry",
   "@type": [
    "http://www.opengis.net/ont/geosparql#Geometry"
@@ -14955,6 +18143,90 @@
    {
     "@language": "ja",
     "@value": "松原用水・牟呂用水の代表地点の座標"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-030#origin",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.pref.aichi.jp/site/toyogawabiyori/toyogawamidokoro2.html"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "松原用水・牟呂用水の始まり"
+   }
+  ],
+  "http://www.w3.org/ns/prov#wasAssociatedWith": [
+   {
+    "@id": "https://w3id.org/whis-lod/people#WHIS-P-076"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#certainty": [
+   {
+    "@language": "ja",
+    "@value": "伝承"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originBasis": [
+   {
+    "@language": "ja",
+    "@value": "吉田城主の酒井忠次が、豊川に堰を築いたのが始まりとされる（松原用水）。"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#origin-ruler"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-030#who-1",
+  "@type": [
+   "http://www.w3.org/ns/prov#Attribution"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.pref.aichi.jp/site/toyogawabiyori/toyogawamidokoro2.html"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "松原用水・牟呂用水と酒井忠次"
+   }
+  ],
+  "http://www.w3.org/ns/prov#agent": [
+   {
+    "@id": "https://w3id.org/whis-lod/people#WHIS-P-076"
+   }
+  ],
+  "http://www.w3.org/ns/prov#hadRole": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#role-construction"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#certainty": [
+   {
+    "@language": "ja",
+    "@value": "伝承"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#contribution": [
+   {
+    "@language": "ja",
+    "@value": "大村の田を開くため、豊川に橋尾井堰を築いた。これが松原用水の始まりとされる。"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#contributionPeriod": [
+   {
+    "@language": "ja",
+    "@value": "1567年"
    }
   ]
  },
@@ -15078,6 +18350,11 @@
     "@value": "開削（宝永4年）"
    }
   ],
+  "https://w3id.org/whis-lod/ontology#caretaking": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-031#care"
+   }
+  ],
   "https://w3id.org/whis-lod/ontology#contributor": [
    {
     "@id": "https://w3id.org/whis-lod/people#WHIS-P-043"
@@ -15117,6 +18394,11 @@
    {
     "@language": "ja",
     "@value": "小田井土地改良区"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#origin": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-031#origin"
    }
   ],
   "https://w3id.org/whis-lod/ontology#pointAddress": [
@@ -15176,6 +18458,40 @@
   ]
  },
  {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-031#care",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/j/nousin/sekkei/museum/m_bunka/yuukei7/index.html"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "小田井用水路のいまの管理"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerEvidence": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerName": [
+   {
+    "@language": "ja",
+    "@value": "小田井土地改良区"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#care-farmers"
+   }
+  ]
+ },
+ {
   "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-031#geometry",
   "@type": [
    "http://www.opengis.net/ont/geosparql#Geometry"
@@ -15190,6 +18506,48 @@
    {
     "@language": "ja",
     "@value": "小田井用水路の代表地点の座標"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-031#origin",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/j/nousin/sekkei/museum/m_bunka/yuukei7/index.html"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "小田井用水路の始まり"
+   }
+  ],
+  "http://www.w3.org/ns/prov#wasAssociatedWith": [
+   {
+    "@id": "https://w3id.org/whis-lod/people#WHIS-P-043"
+   },
+   {
+    "@id": "https://w3id.org/whis-lod/people#WHIS-P-044"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#certainty": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originBasis": [
+   {
+    "@language": "ja",
+    "@value": "紀州藩主の徳川吉宗が、役人の大畑才蔵に命じて開かせた。"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#origin-ruler"
    }
   ]
  },
@@ -15413,6 +18771,11 @@
     "@value": "開削"
    }
   ],
+  "https://w3id.org/whis-lod/ontology#caretaking": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-032#care"
+   }
+  ],
   "https://w3id.org/whis-lod/ontology#contributor": [
    {
     "@id": "https://w3id.org/whis-lod/people#WHIS-P-045"
@@ -15443,6 +18806,11 @@
    {
     "@language": "ja",
     "@value": "山形県（管理者）・最上川土地改良区（使用者）"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#origin": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-032#origin"
    }
   ],
   "https://w3id.org/whis-lod/ontology#pointAddress": [
@@ -15502,6 +18870,46 @@
   ]
  },
  {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-032#care",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-28.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#comment": [
+   {
+    "@language": "ja",
+    "@value": "山形県の資料による（いまは公開が終わっている）。"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "北楯大堰のいまの管理"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerEvidence": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerName": [
+   {
+    "@language": "ja",
+    "@value": "山形県（使っているのは最上川土地改良区）"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#care-prefecture"
+   }
+  ]
+ },
+ {
   "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-032#geometry",
   "@type": [
    "http://www.opengis.net/ont/geosparql#Geometry"
@@ -15516,6 +18924,45 @@
    {
     "@language": "ja",
     "@value": "北楯大堰の代表地点の座標"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-032#origin",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/tohoku/nouson/seibi/rekisi/6story05.html"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "北楯大堰の始まり"
+   }
+  ],
+  "http://www.w3.org/ns/prov#wasAssociatedWith": [
+   {
+    "@id": "https://w3id.org/whis-lod/people#WHIS-P-045"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#certainty": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originBasis": [
+   {
+    "@language": "ja",
+    "@value": "最上家の家臣、北楯大学が開いた。"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#origin-ruler"
    }
   ]
  },
@@ -15673,6 +19120,11 @@
     "@value": "五郎兵衛用水"
    }
   ],
+  "https://w3id.org/whis-lod/ontology#caretaking": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-033#care"
+   }
+  ],
   "https://w3id.org/whis-lod/ontology#contributor": [
    {
     "@id": "https://w3id.org/whis-lod/people#WHIS-P-046"
@@ -15697,6 +19149,11 @@
   "https://w3id.org/whis-lod/ontology#farmlandArea": [
    {
     "@id": "https://lod.furrow.land/id/area/20217"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#origin": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-033#origin"
    }
   ],
   "https://w3id.org/whis-lod/ontology#pointAddress": [
@@ -15745,6 +19202,34 @@
   ]
  },
  {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-033#care",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-35.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#comment": [
+   {
+    "@language": "ja",
+    "@value": "問い合わせ先は市の記念館。守っている団体は、調べた資料ではわからない。"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "五郎兵衛用水のいまの管理"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#care-unknown"
+   }
+  ]
+ },
+ {
   "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-033#geometry",
   "@type": [
    "http://www.opengis.net/ont/geosparql#Geometry"
@@ -15763,13 +19248,52 @@
   ]
  },
  {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-033#origin",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.city.saku.nagano.jp/bunka/sakubun/gorobekinenkan/mamechisiki/mamechisiki27.files/WWWWWW.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "五郎兵衛用水の始まり"
+   }
+  ],
+  "http://www.w3.org/ns/prov#wasAssociatedWith": [
+   {
+    "@id": "https://w3id.org/whis-lod/people#WHIS-P-046"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#certainty": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originBasis": [
+   {
+    "@language": "ja",
+    "@value": "市川五郎兵衛が小諸藩の許可を得て、自分で用水を引いた。"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#origin-local"
+   }
+  ]
+ },
+ {
   "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-033#who-1",
   "@type": [
    "http://www.w3.org/ns/prov#Attribution"
   ],
   "http://purl.org/dc/terms/source": [
    {
-    "@id": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-35.pdf"
+    "@id": "https://www.city.saku.nagano.jp/bunka/sakubun/gorobekinenkan/mamechisiki/mamechisiki27.files/WWWWWW.pdf"
    }
   ],
   "http://www.w3.org/2000/01/rdf-schema#label": [
@@ -15786,6 +19310,9 @@
   "http://www.w3.org/ns/prov#hadRole": [
    {
     "@id": "https://w3id.org/whis-lod/ontology#role-construction"
+   },
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#role-plan"
    }
   ],
   "https://w3id.org/whis-lod/ontology#certainty": [
@@ -15797,7 +19324,13 @@
   "https://w3id.org/whis-lod/ontology#contribution": [
    {
     "@language": "ja",
-    "@value": "中心となって用水路を造り、荒れた土地を水田に変えた。"
+    "@value": "小諸藩の許可を得て、5年ほどかけて用水を引き、荒れた土地に新しい田と村を開いた。"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#contributionPeriod": [
+   {
+    "@language": "ja",
+    "@value": "1626年に許可"
    }
   ]
  },
@@ -15934,6 +19467,11 @@
     "@value": "供用開始（宝永2年）"
    }
   ],
+  "https://w3id.org/whis-lod/ontology#caretaking": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-034#care"
+   }
+  ],
   "https://w3id.org/whis-lod/ontology#contributor": [
    {
     "@id": "https://w3id.org/whis-lod/people#WHIS-P-047"
@@ -15964,6 +19502,11 @@
    {
     "@language": "ja",
     "@value": "築留土地改良区"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#origin": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-034#origin"
    }
   ],
   "https://w3id.org/whis-lod/ontology#pointAddress": [
@@ -16023,6 +19566,40 @@
   ]
  },
  {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-034#care",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.pref.osaka.lg.jp/chubunm/chubu_nm/tukidome.html"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "大和川分水築留掛かりのいまの管理"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerEvidence": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerName": [
+   {
+    "@language": "ja",
+    "@value": "築留土地改良区"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#care-farmers"
+   }
+  ]
+ },
+ {
   "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-034#geometry",
   "@type": [
    "http://www.opengis.net/ont/geosparql#Geometry"
@@ -16037,6 +19614,34 @@
    {
     "@language": "ja",
     "@value": "大和川分水築留掛かりの代表地点の座標"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-034#origin",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-47.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "大和川分水築留掛かりの始まり"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originBasis": [
+   {
+    "@language": "ja",
+    "@value": "大和川の付け替えに伴って造られたとあるが、用水路をだれが始めたかは書かれていない。"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#origin-unknown"
    }
   ]
  },
@@ -16210,6 +19815,11 @@
     "@value": "約400年前"
    }
   ],
+  "https://w3id.org/whis-lod/ontology#caretaking": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-035#care"
+   }
+  ],
   "https://w3id.org/whis-lod/ontology#contributor": [
    {
     "@id": "https://w3id.org/whis-lod/people#WHIS-P-048"
@@ -16247,6 +19857,11 @@
    {
     "@language": "ja",
     "@value": "おおきく土地改良区（上井手用水・下井手用水）・馬場楠堰土地改良区（馬場楠井手用水）・渡鹿堰土地改良区（渡鹿用水）"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#origin": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-035#origin"
    }
   ],
   "https://w3id.org/whis-lod/ontology#pointAddress": [
@@ -16306,6 +19921,40 @@
   ]
  },
  {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-035#care",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.city.kumamoto.jp/kiji00319258/index.html"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "白川流域かんがい用水群のいまの管理"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerEvidence": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerName": [
+   {
+    "@language": "ja",
+    "@value": "おおきく土地改良区・馬場楠堰土地改良区・渡鹿堰土地改良区"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#care-farmers"
+   }
+  ]
+ },
+ {
   "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-035#geometry",
   "@type": [
    "http://www.opengis.net/ont/geosparql#Geometry"
@@ -16320,6 +19969,45 @@
    {
     "@language": "ja",
     "@value": "白川流域かんがい用水群の代表地点の座標"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-035#origin",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.city.kumamoto.jp/kiji00319258/5_19258_313287_up_3YT166OX.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "白川流域かんがい用水群の始まり"
+   }
+  ],
+  "http://www.w3.org/ns/prov#wasAssociatedWith": [
+   {
+    "@id": "https://w3id.org/whis-lod/people#WHIS-P-048"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#certainty": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originBasis": [
+   {
+    "@language": "ja",
+    "@value": "熊本城主の加藤清正が、堰と水路を整えた。"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#origin-ruler"
    }
   ]
  },
@@ -16578,6 +20266,11 @@
     "@value": "建設（農林水産省の資料に記載）"
    }
   ],
+  "https://w3id.org/whis-lod/ontology#caretaking": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-036#care"
+   }
+  ],
   "https://w3id.org/whis-lod/ontology#contributor": [
    {
     "@id": "https://w3id.org/whis-lod/people#WHIS-P-051"
@@ -16614,6 +20307,11 @@
    {
     "@language": "ja",
     "@value": "十石堀維持管理協議会"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#origin": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-036#origin"
    }
   ],
   "https://w3id.org/whis-lod/ontology#pointAddress": [
@@ -16662,6 +20360,46 @@
   ]
  },
  {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-036#care",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.pref.ibaraki.jp/nourinsuisan/nokeikaku/kikaku/20190904zikkokubori.html"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#comment": [
+   {
+    "@language": "ja",
+    "@value": "水を使う3つの地域の住民でつくる団体。"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "十石堀のいまの管理"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerEvidence": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerName": [
+   {
+    "@language": "ja",
+    "@value": "十石堀維持管理協議会"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#care-residents"
+   }
+  ]
+ },
+ {
   "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-036#geometry",
   "@type": [
    "http://www.opengis.net/ont/geosparql#Geometry"
@@ -16676,6 +20414,45 @@
    {
     "@language": "ja",
     "@value": "十石堀の代表地点の座標"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-036#origin",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-29.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "十石堀の始まり"
+   }
+  ],
+  "http://www.w3.org/ns/prov#wasAssociatedWith": [
+   {
+    "@id": "https://w3id.org/whis-lod/people#WHIS-P-051"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#certainty": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originBasis": [
+   {
+    "@language": "ja",
+    "@value": "沼田主計を中心に、農民がみずから思い立って計画し、造った。"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#origin-local"
    }
   ]
  },
@@ -16854,6 +20631,11 @@
     "@value": "築造（農林水産省の資料に記載）"
    }
   ],
+  "https://w3id.org/whis-lod/ontology#caretaking": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-037#care"
+   }
+  ],
   "https://w3id.org/whis-lod/ontology#contributor": [
    {
     "@id": "https://w3id.org/whis-lod/people#WHIS-P-052"
@@ -16884,6 +20666,11 @@
    {
     "@language": "ja",
     "@value": "見沼代用水土地改良区"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#origin": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-037#origin"
    }
   ],
   "https://w3id.org/whis-lod/ontology#pointAddress": [
@@ -16943,6 +20730,40 @@
   ]
  },
  {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-037#care",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.pref.saitama.lg.jp/documents/265674/28001-5_minumadai.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "見沼代用水のいまの管理"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerEvidence": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerName": [
+   {
+    "@language": "ja",
+    "@value": "見沼代用水土地改良区・水資源機構"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#care-shared"
+   }
+  ]
+ },
+ {
   "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-037#geometry",
   "@type": [
    "http://www.opengis.net/ont/geosparql#Geometry"
@@ -16957,6 +20778,45 @@
    {
     "@language": "ja",
     "@value": "見沼代用水の代表地点の座標"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-037#origin",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/j/nousin/sekkei/museum/m_izin/saitama/index.html"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "見沼代用水の始まり"
+   }
+  ],
+  "http://www.w3.org/ns/prov#wasAssociatedWith": [
+   {
+    "@id": "https://w3id.org/whis-lod/people#WHIS-P-052"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#certainty": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originBasis": [
+   {
+    "@language": "ja",
+    "@value": "幕府の役人、井澤弥惣兵衛為永が造った。"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#origin-ruler"
    }
   ]
  },
@@ -17144,6 +21004,11 @@
     "@value": "倉安川完成（百間川は1686築造開始）"
    }
   ],
+  "https://w3id.org/whis-lod/ontology#caretaking": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-038#care"
+   }
+  ],
   "https://w3id.org/whis-lod/ontology#contributor": [
    {
     "@id": "https://w3id.org/whis-lod/people#WHIS-P-053"
@@ -17174,6 +21039,11 @@
   "https://w3id.org/whis-lod/ontology#farmlandArea": [
    {
     "@id": "https://lod.furrow.land/id/area/33103"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#origin": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-038#origin"
    }
   ],
   "https://w3id.org/whis-lod/ontology#pointAddress": [
@@ -17233,6 +21103,34 @@
   ]
  },
  {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-038#care",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-50.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#comment": [
+   {
+    "@language": "ja",
+    "@value": "問い合わせ先は研究所。守っている団体は、調べた資料ではわからない。"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "倉安川・百間川かんがい排水施設群のいまの管理"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#care-unknown"
+   }
+  ]
+ },
+ {
   "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-038#geometry",
   "@type": [
    "http://www.opengis.net/ont/geosparql#Geometry"
@@ -17247,6 +21145,48 @@
    {
     "@language": "ja",
     "@value": "倉安川・百間川かんがい排水施設群の代表地点の座標"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-038#origin",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.city.okayama.jp/jigyosha/0000009053.html"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "倉安川・百間川かんがい排水施設群の始まり"
+   }
+  ],
+  "http://www.w3.org/ns/prov#wasAssociatedWith": [
+   {
+    "@id": "https://w3id.org/whis-lod/people#WHIS-P-054"
+   },
+   {
+    "@id": "https://w3id.org/whis-lod/people#WHIS-P-055"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#certainty": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originBasis": [
+   {
+    "@language": "ja",
+    "@value": "岡山藩主の池田光政が、藩士の津田永忠に命じて倉安川を開かせた。"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#origin-ruler"
    }
   ]
  },
@@ -17493,6 +21433,11 @@
     "@value": "築地井手の建造開始"
    }
   ],
+  "https://w3id.org/whis-lod/ontology#caretaking": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-039#care"
+   }
+  ],
   "https://w3id.org/whis-lod/ontology#contributor": [
    {
     "@id": "https://w3id.org/whis-lod/people#WHIS-P-048"
@@ -17529,6 +21474,11 @@
    {
     "@language": "ja",
     "@value": "菊池市土地改良区"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#origin": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-039#origin"
    }
   ],
   "https://w3id.org/whis-lod/ontology#pointAddress": [
@@ -17588,6 +21538,40 @@
   ]
  },
  {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-039#care",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-13.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "菊池のかんがい用水群のいまの管理"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerEvidence": [
+   {
+    "@language": "ja",
+    "@value": "問い合わせ先"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerName": [
+   {
+    "@language": "ja",
+    "@value": "菊池市土地改良区"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#care-farmers"
+   }
+  ]
+ },
+ {
   "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-039#geometry",
   "@type": [
    "http://www.opengis.net/ont/geosparql#Geometry"
@@ -17602,6 +21586,45 @@
    {
     "@language": "ja",
     "@value": "菊池のかんがい用水群の代表地点の座標"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-039#origin",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.mlit.go.jp/tagengo-db/common/001653612.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "菊池のかんがい用水群の始まり"
+   }
+  ],
+  "http://www.w3.org/ns/prov#wasAssociatedWith": [
+   {
+    "@id": "https://w3id.org/whis-lod/people#WHIS-P-048"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#certainty": [
+   {
+    "@language": "ja",
+    "@value": "伝承"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originBasis": [
+   {
+    "@language": "ja",
+    "@value": "加藤清正が造らせたとされる。"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#origin-ruler"
    }
   ]
  },
@@ -17760,6 +21783,11 @@
     "@value": "天狗岩用水"
    }
   ],
+  "https://w3id.org/whis-lod/ontology#caretaking": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-040#care"
+   }
+  ],
   "https://w3id.org/whis-lod/ontology#contributor": [
    {
     "@id": "https://w3id.org/whis-lod/people#WHIS-P-056"
@@ -17796,6 +21824,11 @@
    {
     "@language": "ja",
     "@value": "天狗岩堰土地改良区"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#origin": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-040#origin"
    }
   ],
   "https://w3id.org/whis-lod/ontology#pointAddress": [
@@ -17855,6 +21888,40 @@
   ]
  },
  {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-040#care",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.pref.gunma.jp/site/nougyou/9892.html"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "天狗岩用水のいまの管理"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerEvidence": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerName": [
+   {
+    "@language": "ja",
+    "@value": "天狗岩堰土地改良区"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#care-farmers"
+   }
+  ]
+ },
+ {
   "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-040#geometry",
   "@type": [
    "http://www.opengis.net/ont/geosparql#Geometry"
@@ -17869,6 +21936,45 @@
    {
     "@language": "ja",
     "@value": "天狗岩用水の代表地点の座標"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-040#origin",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.pref.gunma.jp/page/9649.html"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "天狗岩用水の始まり"
+   }
+  ],
+  "http://www.w3.org/ns/prov#wasAssociatedWith": [
+   {
+    "@id": "https://w3id.org/whis-lod/people#WHIS-P-056"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#certainty": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originBasis": [
+   {
+    "@language": "ja",
+    "@value": "領主の秋元長朝が、新しい田を開くために造った。"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#origin-ruler"
    }
   ]
  },
@@ -18129,6 +22235,11 @@
     "@value": "開削（慶長9年）"
    }
   ],
+  "https://w3id.org/whis-lod/ontology#caretaking": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-041#care"
+   }
+  ],
   "https://w3id.org/whis-lod/ontology#contributor": [
    {
     "@id": "https://w3id.org/whis-lod/people#WHIS-P-057"
@@ -18165,6 +22276,11 @@
    {
     "@language": "ja",
     "@value": "備前渠用水路土地改良区"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#origin": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-041#origin"
    }
   ],
   "https://w3id.org/whis-lod/ontology#pointAddress": [
@@ -18224,6 +22340,40 @@
   ]
  },
  {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-041#care",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.pref.saitama.lg.jp/documents/265674/28001-6_bizenkyo.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "備前渠用水路のいまの管理"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerEvidence": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerName": [
+   {
+    "@language": "ja",
+    "@value": "備前渠用水路土地改良区"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#care-farmers"
+   }
+  ]
+ },
+ {
   "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-041#geometry",
   "@type": [
    "http://www.opengis.net/ont/geosparql#Geometry"
@@ -18238,6 +22388,45 @@
    {
     "@language": "ja",
     "@value": "備前渠用水路の代表地点の座標"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-041#origin",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.pref.saitama.lg.jp/documents/265674/28001-6_bizenkyo.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "備前渠用水路の始まり"
+   }
+  ],
+  "http://www.w3.org/ns/prov#wasAssociatedWith": [
+   {
+    "@id": "https://w3id.org/whis-lod/people#WHIS-P-057"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#certainty": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originBasis": [
+   {
+    "@language": "ja",
+    "@value": "徳川家康の家臣、伊奈忠次が開いた。"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#origin-ruler"
    }
   ]
  },
@@ -18408,6 +22597,11 @@
     "@value": "完成"
    }
   ],
+  "https://w3id.org/whis-lod/ontology#caretaking": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-042#care"
+   }
+  ],
   "https://w3id.org/whis-lod/ontology#contributor": [
    {
     "@id": "https://w3id.org/whis-lod/people#WHIS-P-059"
@@ -18444,6 +22638,11 @@
    {
     "@language": "ja",
     "@value": "常西合口用水土地改良区"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#origin": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-042#origin"
    }
   ],
   "https://w3id.org/whis-lod/ontology#pointAddress": [
@@ -18503,6 +22702,40 @@
   ]
  },
  {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-042#care",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.mlit.go.jp/sogoseisaku/region/infratourism/assets/pdf/meiji/hokuriku05.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "常西合口用水のいまの管理"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerEvidence": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerName": [
+   {
+    "@language": "ja",
+    "@value": "常西合口用水土地改良区"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#care-farmers"
+   }
+  ]
+ },
+ {
   "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-042#geometry",
   "@type": [
    "http://www.opengis.net/ont/geosparql#Geometry"
@@ -18517,6 +22750,45 @@
    {
     "@language": "ja",
     "@value": "常西合口用水の代表地点の座標"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-042#origin",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/j/nousin/sekkei/museum/m_izin/toyama_02/index.html"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "常西合口用水の始まり"
+   }
+  ],
+  "http://www.w3.org/ns/prov#wasAssociatedWith": [
+   {
+    "@id": "https://w3id.org/whis-lod/people#WHIS-P-059"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#certainty": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originBasis": [
+   {
+    "@language": "ja",
+    "@value": "内務省の技術顧問デ・レーケが、堤防を守るために12か所の取水口をまとめる計画をたてた。"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#origin-ruler"
    }
   ]
  },
@@ -18581,6 +22853,9 @@
    }
   ],
   "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.city.kawachinagano.lg.jp/uploaded/attachment/24172.pdf"
+   },
    {
     "@id": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html"
    },
@@ -18677,6 +22952,11 @@
     "@value": "完成（1633着工）"
    }
   ],
+  "https://w3id.org/whis-lod/ontology#caretaking": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-043#care"
+   }
+  ],
   "https://w3id.org/whis-lod/ontology#contributor": [
    {
     "@id": "https://w3id.org/whis-lod/people#WHIS-P-060"
@@ -18701,6 +22981,17 @@
   "https://w3id.org/whis-lod/ontology#farmlandArea": [
    {
     "@id": "https://lod.furrow.land/id/area/27216"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#managedBy": [
+   {
+    "@language": "ja",
+    "@value": "連合井堰（3つの水利組合）"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#origin": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-043#origin"
    }
   ],
   "https://w3id.org/whis-lod/ontology#pointAddress": [
@@ -18760,6 +23051,40 @@
   ]
  },
  {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-043#care",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.city.kawachinagano.lg.jp/uploaded/attachment/24172.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "寺ケ池・寺ケ池水路のいまの管理"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerEvidence": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerName": [
+   {
+    "@language": "ja",
+    "@value": "連合井堰（3つの水利組合）"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#care-farmers"
+   }
+  ]
+ },
+ {
   "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-043#geometry",
   "@type": [
    "http://www.opengis.net/ont/geosparql#Geometry"
@@ -18774,6 +23099,34 @@
    {
     "@language": "ja",
     "@value": "寺ケ池・寺ケ池水路の代表地点の座標"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-043#origin",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.city.kawachinagano.lg.jp/uploaded/attachment/37239.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "寺ケ池・寺ケ池水路の始まり"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originBasis": [
+   {
+    "@language": "ja",
+    "@value": "中村与次兵衛が工事を始めたとあるが、そのときの立場が資料では決められない（のちに代官になった）。"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#origin-unknown"
    }
   ]
  },
@@ -18936,6 +23289,11 @@
     "@value": "平田井路の開削（広瀬井路は1751年に築造開始、1870年に完成）"
    }
   ],
+  "https://w3id.org/whis-lod/ontology#caretaking": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-044#care"
+   }
+  ],
   "https://w3id.org/whis-lod/ontology#contributor": [
    {
     "@id": "https://w3id.org/whis-lod/people#WHIS-P-061"
@@ -18969,6 +23327,11 @@
    {
     "@type": "http://www.w3.org/2001/XMLSchema#decimal",
     "@value": "240.0"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#origin": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-044#origin"
    }
   ],
   "https://w3id.org/whis-lod/ontology#pointAddress": [
@@ -19028,6 +23391,34 @@
   ]
  },
  {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-044#care",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-4.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#comment": [
+   {
+    "@language": "ja",
+    "@value": "問い合わせ先は市。守っている団体は、調べた資料ではわからない。"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "宇佐のかんがい用水群のいまの管理"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#care-unknown"
+   }
+  ]
+ },
+ {
   "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-044#geometry",
   "@type": [
    "http://www.opengis.net/ont/geosparql#Geometry"
@@ -19042,6 +23433,34 @@
    {
     "@language": "ja",
     "@value": "宇佐のかんがい用水群の代表地点の座標"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-044#origin",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-4.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "宇佐のかんがい用水群の始まり"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originBasis": [
+   {
+    "@language": "ja",
+    "@value": "いくつもの水路からなり、平田井路（1156年）や広瀬井路（1751年に着工）をだれが始めたかは書かれていない。"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#origin-unknown"
    }
   ]
  },
@@ -19237,6 +23656,11 @@
     "@value": "17世紀初期に建設"
    }
   ],
+  "https://w3id.org/whis-lod/ontology#caretaking": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-045#care"
+   }
+  ],
   "https://w3id.org/whis-lod/ontology#contributor": [
    {
     "@id": "https://w3id.org/whis-lod/people#WHIS-P-063"
@@ -19273,6 +23697,11 @@
    {
     "@language": "ja",
     "@value": "沼津市・香貫用水委員会"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#origin": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-045#origin"
    }
   ],
   "https://w3id.org/whis-lod/ontology#pointAddress": [
@@ -19332,6 +23761,46 @@
   ]
  },
  {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-045#care",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-9.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#comment": [
+   {
+    "@language": "ja",
+    "@value": "市が中心になり、農家の委員会や住民と協力している。"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "香貫用水のいまの管理"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerEvidence": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerName": [
+   {
+    "@language": "ja",
+    "@value": "沼津市・香貫用水委員会・地元の住民"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#care-shared"
+   }
+  ]
+ },
+ {
   "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-045#geometry",
   "@type": [
    "http://www.opengis.net/ont/geosparql#Geometry"
@@ -19350,13 +23819,52 @@
   ]
  },
  {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-045#origin",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.city.numazu.shizuoka.jp/shisei/office/ichiran/sangyo/norin/kanukiyousui.htm"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "香貫用水の始まり"
+   }
+  ],
+  "http://www.w3.org/ns/prov#wasAssociatedWith": [
+   {
+    "@id": "https://w3id.org/whis-lod/people#WHIS-P-063"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#certainty": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originBasis": [
+   {
+    "@language": "ja",
+    "@value": "上香貫村に住む植田内膳が計画をたて、工事を始めた。"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#origin-local"
+   }
+  ]
+ },
+ {
   "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-045#who-1",
   "@type": [
    "http://www.w3.org/ns/prov#Attribution"
   ],
   "http://purl.org/dc/terms/source": [
    {
-    "@id": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-9.pdf"
+    "@id": "https://www.city.numazu.shizuoka.jp/shisei/office/ichiran/sangyo/norin/kanukiyousui.htm"
    }
   ],
   "http://www.w3.org/2000/01/rdf-schema#label": [
@@ -19373,6 +23881,9 @@
   "http://www.w3.org/ns/prov#hadRole": [
    {
     "@id": "https://w3id.org/whis-lod/ontology#role-construction"
+   },
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#role-plan"
    }
   ],
   "https://w3id.org/whis-lod/ontology#certainty": [
@@ -19384,7 +23895,7 @@
   "https://w3id.org/whis-lod/ontology#contribution": [
    {
     "@language": "ja",
-    "@value": "約5kmの用水路を造った。いまも毎年8月15日に供養祭が行われている。"
+    "@value": "香貫に水を引く計画をたて、家の財産をかたむけて約5kmの用水路を造った。いまも毎年8月15日に供養祭が行われている。"
    }
   ],
   "https://w3id.org/whis-lod/ontology#contributionPeriod": [
@@ -19502,6 +24013,11 @@
     "@value": "完成"
    }
   ],
+  "https://w3id.org/whis-lod/ontology#caretaking": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-046#care"
+   }
+  ],
   "https://w3id.org/whis-lod/ontology#contributor": [
    {
     "@id": "https://w3id.org/whis-lod/people#WHIS-P-057"
@@ -19544,6 +24060,11 @@
    {
     "@language": "ja",
     "@value": "寺谷用水土地改良区"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#origin": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-046#origin"
    }
   ],
   "https://w3id.org/whis-lod/ontology#pointAddress": [
@@ -19603,6 +24124,46 @@
   ]
  },
  {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-046#care",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-7.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#comment": [
+   {
+    "@language": "ja",
+    "@value": "江戸時代の農民の組合「井組」を引き継いでいる。"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "寺谷用水のいまの管理"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerEvidence": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerName": [
+   {
+    "@language": "ja",
+    "@value": "寺谷用水土地改良区と水利組合"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#care-farmers"
+   }
+  ]
+ },
+ {
   "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-046#geometry",
   "@type": [
    "http://www.opengis.net/ont/geosparql#Geometry"
@@ -19617,6 +24178,51 @@
    {
     "@language": "ja",
     "@value": "寺谷用水の代表地点の座標"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-046#origin",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-7.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "寺谷用水の始まり"
+   }
+  ],
+  "http://www.w3.org/ns/prov#wasAssociatedWith": [
+   {
+    "@id": "https://w3id.org/whis-lod/people#WHIS-P-057"
+   },
+   {
+    "@id": "https://w3id.org/whis-lod/people#WHIS-P-064"
+   },
+   {
+    "@id": "https://w3id.org/whis-lod/people#WHIS-P-065"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#certainty": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originBasis": [
+   {
+    "@language": "ja",
+    "@value": "徳川家康が命じ、代官の平野重定が工事を始めた。"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#origin-ruler"
    }
   ]
  },
@@ -19846,6 +24452,11 @@
     "@value": "井川用水"
    }
   ],
+  "https://w3id.org/whis-lod/ontology#caretaking": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-047#care"
+   }
+  ],
   "https://w3id.org/whis-lod/ontology#facilityCategory": [
    {
     "@id": "https://w3id.org/whis-lod/ontology#type-canal"
@@ -19860,6 +24471,11 @@
   "https://w3id.org/whis-lod/ontology#farmlandArea": [
    {
     "@id": "https://lod.furrow.land/id/area/27213"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#origin": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-047#origin"
    }
   ],
   "https://w3id.org/whis-lod/ontology#pointAddress": [
@@ -19920,6 +24536,34 @@
   ]
  },
  {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-047#care",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-62.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#comment": [
+   {
+    "@language": "ja",
+    "@value": "問い合わせ先は市。守っている団体は、調べた資料ではわからない。"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "井川用水のいまの管理"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#care-unknown"
+   }
+  ]
+ },
+ {
   "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-047#geometry",
   "@type": [
    "http://www.opengis.net/ont/geosparql#Geometry"
@@ -19934,6 +24578,34 @@
    {
     "@language": "ja",
     "@value": "井川用水の代表地点の座標"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-047#origin",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-62.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "井川用水の始まり"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originBasis": [
+   {
+    "@language": "ja",
+    "@value": "貴族の荘園を開くときに役割を果たしたと考えられているが、だれが始めたかは書かれていない。"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#origin-unknown"
    }
   ]
  },
@@ -19958,6 +24630,9 @@
    },
    {
     "@id": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-1.pdf"
+   },
+   {
+    "@id": "https://www.pref.yamagata.jp/documents/22595/14-15v40.pdf"
    },
    {
     "@id": "https://www.pref.yamagata.jp/documents/3770/p10-p11sekaikanngaiisan.pdf"
@@ -20041,6 +24716,11 @@
     "@value": "山形五堰"
    }
   ],
+  "https://w3id.org/whis-lod/ontology#caretaking": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-048#care"
+   }
+  ],
   "https://w3id.org/whis-lod/ontology#contributor": [
    {
     "@id": "https://w3id.org/whis-lod/people#WHIS-P-066"
@@ -20071,6 +24751,17 @@
    {
     "@type": "http://www.w3.org/2001/XMLSchema#decimal",
     "@value": "2400.0"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#managedBy": [
+   {
+    "@language": "ja",
+    "@value": "最上川中流土地改良区（馬見ヶ崎川合口頭首工）"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#origin": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-048#origin"
    }
   ],
   "https://w3id.org/whis-lod/ontology#pointAddress": [
@@ -20130,6 +24821,46 @@
   ]
  },
  {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-048#care",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.pref.yamagata.jp/documents/22595/14-15v40.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#comment": [
+   {
+    "@language": "ja",
+    "@value": "いまの取水口（馬見ヶ崎川合口頭首工）の管理者。"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "山形五堰のいまの管理"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerEvidence": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerName": [
+   {
+    "@language": "ja",
+    "@value": "最上川中流土地改良区"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#care-farmers"
+   }
+  ]
+ },
+ {
   "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-048#geometry",
   "@type": [
    "http://www.opengis.net/ont/geosparql#Geometry"
@@ -20144,6 +24875,45 @@
    {
     "@language": "ja",
     "@value": "山形五堰の代表地点の座標"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-048#origin",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.pref.yamagata.jp/documents/17670/norari16hp-p14-p15.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "山形五堰の始まり"
+   }
+  ],
+  "http://www.w3.org/ns/prov#wasAssociatedWith": [
+   {
+    "@id": "https://w3id.org/whis-lod/people#WHIS-P-066"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#certainty": [
+   {
+    "@language": "ja",
+    "@value": "伝承"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originBasis": [
+   {
+    "@language": "ja",
+    "@value": "山形藩主の鳥居忠政が、取水の堰を5つ設けたのが始まりとされる。"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#origin-ruler"
    }
   ]
  },
@@ -20294,6 +25064,11 @@
     "@value": "完成"
    }
   ],
+  "https://w3id.org/whis-lod/ontology#caretaking": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-049#care"
+   }
+  ],
   "https://w3id.org/whis-lod/ontology#contributor": [
    {
     "@id": "https://w3id.org/whis-lod/people#WHIS-P-067"
@@ -20324,6 +25099,11 @@
    {
     "@language": "ja",
     "@value": "本宿共有財産管理委員会・本宿部農会"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#origin": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-049#origin"
    }
   ],
   "https://w3id.org/whis-lod/ontology#pointAddress": [
@@ -20383,6 +25163,46 @@
   ]
  },
  {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-049#care",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-10.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#comment": [
+   {
+    "@language": "ja",
+    "@value": "区の住民と協力して守っている。"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "本宿用水のいまの管理"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerEvidence": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerName": [
+   {
+    "@language": "ja",
+    "@value": "本宿共有財産管理委員会・本宿部農会"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#care-residents"
+   }
+  ]
+ },
+ {
   "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-049#geometry",
   "@type": [
    "http://www.opengis.net/ont/geosparql#Geometry"
@@ -20397,6 +25217,40 @@
    {
     "@language": "ja",
     "@value": "本宿用水の代表地点の座標"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-049#origin",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-10.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "本宿用水の始まり"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#certainty": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originBasis": [
+   {
+    "@language": "ja",
+    "@value": "本宿村の人たちが願い出て、城主の許しを得て、村で掘った。"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#origin-local"
    }
   ]
  },
@@ -20564,6 +25418,11 @@
     "@value": "建設"
    }
   ],
+  "https://w3id.org/whis-lod/ontology#caretaking": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-050#care"
+   }
+  ],
   "https://w3id.org/whis-lod/ontology#contributor": [
    {
     "@id": "https://w3id.org/whis-lod/people#WHIS-P-057"
@@ -20606,6 +25465,11 @@
    {
     "@language": "ja",
     "@value": "富士宮市北山用水運営協力委員会"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#origin": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-050#origin"
    }
   ],
   "https://w3id.org/whis-lod/ontology#pointAddress": [
@@ -20665,6 +25529,46 @@
   ]
  },
  {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-050#care",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-20.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#comment": [
+   {
+    "@language": "ja",
+    "@value": "土砂の清掃や草刈りを定期的に続けている。"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "北山用水のいまの管理"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerEvidence": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerName": [
+   {
+    "@language": "ja",
+    "@value": "富士宮市北山用水運営協力委員会"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#care-residents"
+   }
+  ]
+ },
+ {
   "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-050#geometry",
   "@type": [
    "http://www.opengis.net/ont/geosparql#Geometry"
@@ -20679,6 +25583,48 @@
    {
     "@language": "ja",
     "@value": "北山用水の代表地点の座標"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-050#origin",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-20.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "北山用水の始まり"
+   }
+  ],
+  "http://www.w3.org/ns/prov#wasAssociatedWith": [
+   {
+    "@id": "https://w3id.org/whis-lod/people#WHIS-P-064"
+   },
+   {
+    "@id": "https://w3id.org/whis-lod/people#WHIS-P-068"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#certainty": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originBasis": [
+   {
+    "@language": "ja",
+    "@value": "徳川家康が命じ、代官の井出正次が造った。"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#origin-ruler"
    }
   ]
  },
@@ -20916,6 +25862,11 @@
     "@value": "1721年には既に存在"
    }
   ],
+  "https://w3id.org/whis-lod/ontology#caretaking": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-051#care"
+   }
+  ],
   "https://w3id.org/whis-lod/ontology#facilityCategory": [
    {
     "@id": "https://w3id.org/whis-lod/ontology#type-weir"
@@ -20930,6 +25881,11 @@
   "https://w3id.org/whis-lod/ontology#farmlandArea": [
    {
     "@id": "https://lod.furrow.land/id/area/33101"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#origin": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-051#origin"
    }
   ],
   "https://w3id.org/whis-lod/ontology#pointAddress": [
@@ -20989,6 +25945,34 @@
   ]
  },
  {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-051#care",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-12.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#comment": [
+   {
+    "@language": "ja",
+    "@value": "問い合わせ先は市。守っている団体は、調べた資料ではわからない。"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "建部井堰のいまの管理"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#care-unknown"
+   }
+  ]
+ },
+ {
   "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-051#geometry",
   "@type": [
    "http://www.opengis.net/ont/geosparql#Geometry"
@@ -21003,6 +25987,34 @@
    {
     "@language": "ja",
     "@value": "建部井堰の代表地点の座標"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-051#origin",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-12.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "建部井堰の始まり"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originBasis": [
+   {
+    "@language": "ja",
+    "@value": "だれが築いたかは明らかになっていない。"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#origin-unknown"
    }
   ]
  },
@@ -21117,6 +26129,11 @@
     "@value": "約380年前"
    }
   ],
+  "https://w3id.org/whis-lod/ontology#caretaking": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-052#care"
+   }
+  ],
   "https://w3id.org/whis-lod/ontology#contributor": [
    {
     "@id": "https://w3id.org/whis-lod/people#WHIS-P-069"
@@ -21147,6 +26164,11 @@
    {
     "@language": "ja",
     "@value": "南原穴堰水利組合"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#origin": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-052#origin"
    }
   ],
   "https://w3id.org/whis-lod/ontology#pointAddress": [
@@ -21195,6 +26217,46 @@
   ]
  },
  {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-052#care",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.pref.miyagi.jp/soshiki/nh-sgsin-ns/minamihara-mizumonogatari.html"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#comment": [
+   {
+    "@language": "ja",
+    "@value": "地元の住民が、土砂を流し出すなどの手入れをしている。"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "南原穴堰のいまの管理"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerEvidence": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerName": [
+   {
+    "@language": "ja",
+    "@value": "地元の住民"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#care-residents"
+   }
+  ]
+ },
+ {
   "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-052#geometry",
   "@type": [
    "http://www.opengis.net/ont/geosparql#Geometry"
@@ -21213,13 +26275,52 @@
   ]
  },
  {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-052#origin",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.pref.miyagi.jp/soshiki/nh-sgsin-ns/minamihara-history.html"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "南原穴堰の始まり"
+   }
+  ],
+  "http://www.w3.org/ns/prov#wasAssociatedWith": [
+   {
+    "@id": "https://w3id.org/whis-lod/people#WHIS-P-069"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#certainty": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originBasis": [
+   {
+    "@language": "ja",
+    "@value": "村役人をつとめる家の遊佐平左衛門宣次が、新しい田を開くことを藩に願い出て、工事を進めた。"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#origin-local"
+   }
+  ]
+ },
+ {
   "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-052#who-1",
   "@type": [
    "http://www.w3.org/ns/prov#Attribution"
   ],
   "http://purl.org/dc/terms/source": [
    {
-    "@id": "https://www.pref.miyagi.jp/soshiki/nh-sgsin-ns/minamihara-mizumonogatari.html"
+    "@id": "https://www.pref.miyagi.jp/soshiki/nh-sgsin-ns/minamihara-history.html"
    }
   ],
   "http://www.w3.org/2000/01/rdf-schema#label": [
@@ -21236,6 +26337,9 @@
   "http://www.w3.org/ns/prov#hadRole": [
    {
     "@id": "https://w3id.org/whis-lod/ontology#role-construction"
+   },
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#role-plan"
    }
   ],
   "https://w3id.org/whis-lod/ontology#certainty": [
@@ -21247,7 +26351,7 @@
   "https://w3id.org/whis-lod/ontology#contribution": [
    {
     "@language": "ja",
-    "@value": "指揮をとり、約1,330mのトンネルを含む水路を手掘りで完成させた。"
+    "@value": "新しい田を開くことを藩に願い出て、約1,330mのトンネルを含む水路の工事を進めた。"
    }
   ],
   "https://w3id.org/whis-lod/ontology#contributionPeriod": [
@@ -21354,6 +26458,11 @@
     "@value": "竣工"
    }
   ],
+  "https://w3id.org/whis-lod/ontology#caretaking": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-053#care"
+   }
+  ],
   "https://w3id.org/whis-lod/ontology#facilityCategory": [
    {
     "@id": "https://w3id.org/whis-lod/ontology#type-pumping-station"
@@ -21368,6 +26477,11 @@
   "https://w3id.org/whis-lod/ontology#farmlandArea": [
    {
     "@id": "https://lod.furrow.land/id/area/25441"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#origin": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-053#origin"
    }
   ],
   "https://w3id.org/whis-lod/ontology#pointAddress": [
@@ -21428,6 +26542,34 @@
   ]
  },
  {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-053#care",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-16.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#comment": [
+   {
+    "@language": "ja",
+    "@value": "問い合わせ先は町。守っている団体は、調べた資料ではわからない。"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "龍ケ池揚水機場のいまの管理"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#care-unknown"
+   }
+  ]
+ },
+ {
   "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-053#geometry",
   "@type": [
    "http://www.opengis.net/ont/geosparql#Geometry"
@@ -21442,6 +26584,34 @@
    {
     "@language": "ja",
     "@value": "龍ケ池揚水機場の代表地点の座標"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-053#origin",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-16.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "龍ケ池揚水機場の始まり"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originBasis": [
+   {
+    "@language": "ja",
+    "@value": "1909年の日照りをきっかけに池を掘ったとあるが、だれが始めたかは書かれていない。"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#origin-unknown"
    }
   ]
  },
@@ -21542,6 +26712,11 @@
     "@value": "完成（1912着工）"
    }
   ],
+  "https://w3id.org/whis-lod/ontology#caretaking": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-054#care"
+   }
+  ],
   "https://w3id.org/whis-lod/ontology#facilityCategory": [
    {
     "@id": "https://w3id.org/whis-lod/ontology#type-canal"
@@ -21562,6 +26737,11 @@
    {
     "@language": "ja",
     "@value": "西光寺野土地改良区"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#origin": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-054#origin"
    }
   ],
   "https://w3id.org/whis-lod/ontology#pointAddress": [
@@ -21622,6 +26802,40 @@
   ]
  },
  {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-054#care",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.town.fukusaki.hyogo.jp/0000005338.html"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "西光寺野疏水路のいまの管理"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerEvidence": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerName": [
+   {
+    "@language": "ja",
+    "@value": "西光寺野土地改良区"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#care-farmers"
+   }
+  ]
+ },
+ {
   "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-054#geometry",
   "@type": [
    "http://www.opengis.net/ont/geosparql#Geometry"
@@ -21636,6 +26850,34 @@
    {
     "@language": "ja",
     "@value": "西光寺野疏水路の代表地点の座標"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-054#origin",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-21.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "西光寺野疏水路の始まり"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originBasis": [
+   {
+    "@language": "ja",
+    "@value": "1908年から調べて1915年に完成したとあるが、だれが始めたかは書かれていない。"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#origin-unknown"
    }
   ]
  },
@@ -21741,6 +26983,11 @@
     "@value": "約170年前に建設"
    }
   ],
+  "https://w3id.org/whis-lod/ontology#caretaking": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-055#care"
+   }
+  ],
   "https://w3id.org/whis-lod/ontology#contributor": [
    {
     "@id": "https://w3id.org/whis-lod/people#WHIS-P-070"
@@ -21765,6 +27012,11 @@
   "https://w3id.org/whis-lod/ontology#farmlandArea": [
    {
     "@id": "https://lod.furrow.land/id/area/43208"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#origin": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-055#origin"
    }
   ],
   "https://w3id.org/whis-lod/ontology#pointAddress": [
@@ -21813,6 +27065,46 @@
   ]
  },
  {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-055#care",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-61.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#comment": [
+   {
+    "@language": "ja",
+    "@value": "農家も農家でない人も、住民みんなで手入れをしている。"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "湯の口ため池・井手のいまの管理"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerEvidence": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerName": [
+   {
+    "@language": "ja",
+    "@value": "地元の住民"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#care-residents"
+   }
+  ]
+ },
+ {
   "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-055#geometry",
   "@type": [
    "http://www.opengis.net/ont/geosparql#Geometry"
@@ -21827,6 +27119,45 @@
    {
     "@language": "ja",
     "@value": "湯の口ため池・井手の代表地点の座標"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-055#origin",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-61.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "湯の口ため池・井手の始まり"
+   }
+  ],
+  "http://www.w3.org/ns/prov#wasAssociatedWith": [
+   {
+    "@id": "https://w3id.org/whis-lod/people#WHIS-P-070"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#certainty": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originBasis": [
+   {
+    "@language": "ja",
+    "@value": "村々をまとめる組織「手永」が自分たちで計画し、費用も工事も受け持った。"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#origin-local"
    }
   ]
  },
@@ -21968,6 +27299,11 @@
     "@value": "竹田のかんがい用水群"
    }
   ],
+  "https://w3id.org/whis-lod/ontology#caretaking": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-056#care"
+   }
+  ],
   "https://w3id.org/whis-lod/ontology#contributor": [
    {
     "@id": "https://w3id.org/whis-lod/people#WHIS-P-071"
@@ -21992,6 +27328,11 @@
   "https://w3id.org/whis-lod/ontology#farmlandArea": [
    {
     "@id": "https://lod.furrow.land/id/area/44208"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#origin": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-056#origin"
    }
   ],
   "https://w3id.org/whis-lod/ontology#pointAddress": [
@@ -22040,6 +27381,34 @@
   ]
  },
  {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-056#care",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-23.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#comment": [
+   {
+    "@language": "ja",
+    "@value": "いくつもの水路があり、全体を守っている団体は、調べた資料ではわからない。"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "竹田のかんがい用水群のいまの管理"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#care-unknown"
+   }
+  ]
+ },
+ {
   "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-056#geometry",
   "@type": [
    "http://www.opengis.net/ont/geosparql#Geometry"
@@ -22054,6 +27423,34 @@
    {
     "@language": "ja",
     "@value": "竹田のかんがい用水群の代表地点の座標"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-056#origin",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-23.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "竹田のかんがい用水群の始まり"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originBasis": [
+   {
+    "@language": "ja",
+    "@value": "いくつもの水路からなり、全体をだれが始めたかは、調べた資料ではわからない。"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#origin-unknown"
    }
   ]
  },
@@ -22213,6 +27610,11 @@
     "@value": "供用開始（水路体系完成）"
    }
   ],
+  "https://w3id.org/whis-lod/ontology#caretaking": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-057#care"
+   }
+  ],
   "https://w3id.org/whis-lod/ontology#contributor": [
    {
     "@id": "https://w3id.org/whis-lod/people#WHIS-P-057"
@@ -22249,6 +27651,11 @@
    {
     "@language": "ja",
     "@value": "葛西用水路土地改良区"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#origin": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-057#origin"
    }
   ],
   "https://w3id.org/whis-lod/ontology#pointAddress": [
@@ -22308,6 +27715,40 @@
   ]
  },
  {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-057#care",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.pref.saitama.lg.jp/documents/265674/28001-3_kasai.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "葛西用水のいまの管理"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerEvidence": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerName": [
+   {
+    "@language": "ja",
+    "@value": "葛西用水路土地改良区・水資源機構"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#care-shared"
+   }
+  ]
+ },
+ {
   "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-057#geometry",
   "@type": [
    "http://www.opengis.net/ont/geosparql#Geometry"
@@ -22322,6 +27763,45 @@
    {
     "@language": "ja",
     "@value": "葛西用水の代表地点の座標"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-057#origin",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/j/press/nousin/sekkei/attach/pdf/260821-8.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "葛西用水の始まり"
+   }
+  ],
+  "http://www.w3.org/ns/prov#wasAssociatedWith": [
+   {
+    "@id": "https://w3id.org/whis-lod/people#WHIS-P-057"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#certainty": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originBasis": [
+   {
+    "@language": "ja",
+    "@value": "徳川家康から任じられた伊奈忠次が、始まりとなるため井を築いた。"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#origin-ruler"
    }
   ]
  },
@@ -22487,6 +27967,11 @@
     "@value": "加茂用水が作られた年（十内圦は1646年、嶺田用水は1678年）"
    }
   ],
+  "https://w3id.org/whis-lod/ontology#caretaking": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-058#care"
+   }
+  ],
   "https://w3id.org/whis-lod/ontology#contributor": [
    {
     "@id": "https://w3id.org/whis-lod/people#WHIS-P-072"
@@ -22526,6 +28011,11 @@
    {
     "@language": "ja",
     "@value": "大井川右岸土地改良区（申請者）"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#origin": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-058#origin"
    }
   ],
   "https://w3id.org/whis-lod/ontology#pointAddress": [
@@ -22574,6 +28064,40 @@
   ]
  },
  {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-058#care",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-58.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "小笠地域かんがい用水群のいまの管理"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerEvidence": [
+   {
+    "@language": "ja",
+    "@value": "問い合わせ先"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerName": [
+   {
+    "@language": "ja",
+    "@value": "大井川右岸土地改良区"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#care-farmers"
+   }
+  ]
+ },
+ {
   "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-058#geometry",
   "@type": [
    "http://www.opengis.net/ont/geosparql#Geometry"
@@ -22588,6 +28112,48 @@
    {
     "@language": "ja",
     "@value": "小笠地域かんがい用水群の代表地点の座標"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-058#origin",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.pref.shizuoka.jp/kensei/introduction/soshiki/1002123/1041030/1074520/1074551/1074595/1074599.html"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "小笠地域かんがい用水群の始まり"
+   }
+  ],
+  "http://www.w3.org/ns/prov#wasAssociatedWith": [
+   {
+    "@id": "https://w3id.org/whis-lod/people#WHIS-P-072"
+   },
+   {
+    "@id": "https://w3id.org/whis-lod/people#WHIS-P-073"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#certainty": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originBasis": [
+   {
+    "@language": "ja",
+    "@value": "武将の家を離れた三浦刑部や、農民の中条右近太夫が計画した。"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#origin-local"
    }
   ]
  },
@@ -22781,6 +28347,11 @@
     "@value": "日根荘大木のかんがい用水群"
    }
   ],
+  "https://w3id.org/whis-lod/ontology#caretaking": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-059#care"
+   }
+  ],
   "https://w3id.org/whis-lod/ontology#facilityCategory": [
    {
     "@id": "https://w3id.org/whis-lod/ontology#type-irrigation-system"
@@ -22795,6 +28366,11 @@
   "https://w3id.org/whis-lod/ontology#farmlandArea": [
    {
     "@id": "https://lod.furrow.land/id/area/27213"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#origin": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-059#origin"
    }
   ],
   "https://w3id.org/whis-lod/ontology#pointAddress": [
@@ -22843,6 +28419,46 @@
   ]
  },
  {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-059#care",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.city.izumisano.lg.jp/material/files/group/52/202608212.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#comment": [
+   {
+    "@language": "ja",
+    "@value": "土地改良区を中心に、町会や水の当番の単位で運営している。"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "日根荘大木のかんがい用水群のいまの管理"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerEvidence": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerName": [
+   {
+    "@language": "ja",
+    "@value": "土地改良区・町会"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#care-shared"
+   }
+  ]
+ },
+ {
   "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-059#geometry",
   "@type": [
    "http://www.opengis.net/ont/geosparql#Geometry"
@@ -22857,6 +28473,34 @@
    {
     "@language": "ja",
     "@value": "日根荘大木のかんがい用水群の代表地点の座標"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-059#origin",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-59.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "日根荘大木のかんがい用水群の始まり"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originBasis": [
+   {
+    "@language": "ja",
+    "@value": "貴族の荘園の水路やため池で、だれが始めたかは書かれていない。"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#origin-unknown"
    }
   ]
  },
@@ -22965,6 +28609,11 @@
     "@value": "4世紀前半に築造"
    }
   ],
+  "https://w3id.org/whis-lod/ontology#caretaking": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-060#care"
+   }
+  ],
   "https://w3id.org/whis-lod/ontology#contributor": [
    {
     "@id": "https://w3id.org/whis-lod/people#WHIS-P-074"
@@ -22989,6 +28638,11 @@
   "https://w3id.org/whis-lod/ontology#farmlandArea": [
    {
     "@id": "https://lod.furrow.land/id/area/29204"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#origin": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-060#origin"
    }
   ],
   "https://w3id.org/whis-lod/ontology#pointAddress": [
@@ -23037,6 +28691,34 @@
   ]
  },
  {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-060#care",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-60.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#comment": [
+   {
+    "@language": "ja",
+    "@value": "問い合わせ先は市。守っている団体は、調べた資料ではわからない。"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "崇神天皇陵堀のいまの管理"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#care-unknown"
+   }
+  ]
+ },
+ {
   "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-060#geometry",
   "@type": [
    "http://www.opengis.net/ont/geosparql#Geometry"
@@ -23051,6 +28733,34 @@
    {
     "@language": "ja",
     "@value": "崇神天皇陵堀の代表地点の座標"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-060#origin",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-60.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "崇神天皇陵堀の始まり"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originBasis": [
+   {
+    "@language": "ja",
+    "@value": "もとは古墳の堀で、だれが農業用水に使い始めたかは書かれていない（いまの形に改修したのは柳本藩）。"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#origin-unknown"
    }
   ]
  },

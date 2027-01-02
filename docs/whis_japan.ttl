@@ -30,6 +30,22 @@ whis:builtYearBasis a rdf:Property ;
         "建設年の根拠（着工・完成・供用開始など）"@ja ;
     rdfs:range xsd:string .
 
+whis:caretakerEvidence a rdf:Property ;
+    rdfs:label "kind of evidence: stated as the manager, or only listed as the contact"@en,
+        "根拠の種類（記載＝資料に管理していると書いてある、問い合わせ先＝資料の問い合わせ先になっている）"@ja .
+
+whis:caretakerName a rdf:Property ;
+    rdfs:label "name of the person or body maintaining the structure"@en,
+        "いま守っている人や団体の名前（資料の表記をもとにした）"@ja .
+
+whis:caretakerType a rdf:Property ;
+    rdfs:label "who maintains the structure today (SKOS concept)"@en,
+        "いま守っている側（SKOS の概念）"@ja .
+
+whis:caretaking a rdf:Property ;
+    rdfs:label "present-day upkeep (who, type, evidence and source)"@en,
+        "いまの管理（だれが守っているか。名前・種類・根拠・出典は、つないだ先に書く）"@ja .
+
 whis:certainty a rdf:Property ;
     rdfs:label "certainty: stated as fact in the source, or reported as tradition"@en,
         "確かさ（記載＝資料が事実として書いている、伝承＝資料が「といわれる」などと書いている）"@ja .
@@ -75,6 +91,18 @@ whis:managedBy a rdf:Property ;
     rdfs:label "managing organization"@en,
         "管理者"@ja ;
     rdfs:range xsd:string .
+
+whis:origin a rdf:Property ;
+    rdfs:label "how the structure was initiated (type, basis and source)"@en,
+        "始まり（だれが始めたか。種類・根拠・出典は、つないだ先に書く）"@ja .
+
+whis:originBasis a rdf:Property ;
+    rdfs:label "basis for the classification, summarized from the source"@en,
+        "そう判断した根拠（資料をもとにまとめ直した文）"@ja .
+
+whis:originType a rdf:Property ;
+    rdfs:label "who initiated the structure (SKOS concept)"@en,
+        "始めた側（SKOS の概念）"@ja .
 
 whis:pointAddress a rdf:Property ;
     rdfs:label "address of the representative point (reverse-geocoded by GSI)"@en,
@@ -149,12 +177,14 @@ res:WHIS-JP-001 a whis:HeritageIrrigationStructure ;
         "稲生川"@ja ;
     whis:builtYear "1855"^^xsd:gYear ;
     whis:builtYearBasis "着工"@ja ;
+    whis:caretaking <https://w3id.org/whis-lod/resource/WHIS-JP-001#care> ;
     whis:contributor <https://w3id.org/whis-lod/people#WHIS-P-001> ;
     whis:curriculumItem <https://w3id.org/jp-cos/8220243412000000> ;
     whis:facilityCategory whis:type-canal ;
     whis:facilityType "水路"@ja ;
     whis:farmlandArea <https://lod.furrow.land/id/area/02206> ;
     whis:managedBy "稲生川土地改良区"@ja ;
+    whis:origin <https://w3id.org/whis-lod/resource/WHIS-JP-001#origin> ;
     whis:pointAddress "青森県十和田市大字法量"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/青森県十和田市法量> ;
     whis:pointElevation 94.8 ;
@@ -189,11 +219,13 @@ res:WHIS-JP-002 a whis:HeritageIrrigationStructure ;
     schema:name "Ogawazeki Irrigation Canal"@en,
         "雄川堰"@ja ;
     whis:builtPeriod "およそ400年前に建設"@ja ;
+    whis:caretaking <https://w3id.org/whis-lod/resource/WHIS-JP-002#care> ;
     whis:contributor <https://w3id.org/whis-lod/people#WHIS-P-002> ;
     whis:curriculumItem <https://w3id.org/jp-cos/8220243412000000> ;
     whis:facilityCategory whis:type-canal ;
     whis:facilityType "水路"@ja ;
     whis:farmlandArea <https://lod.furrow.land/id/area/10384> ;
+    whis:origin <https://w3id.org/whis-lod/resource/WHIS-JP-002#origin> ;
     whis:pointAddress "群馬県甘楽町大字小幡"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/群馬県甘楽郡甘楽町小幡> ;
     whis:pointElevation 182.2 ;
@@ -230,6 +262,7 @@ res:WHIS-JP-003 a whis:HeritageIrrigationStructure ;
         "深良用水"@ja ;
     whis:builtYear "1666"^^xsd:gYear ;
     whis:builtYearBasis "建設（農林水産省の資料に記載）"@ja ;
+    whis:caretaking <https://w3id.org/whis-lod/resource/WHIS-JP-003#care> ;
     whis:contributor <https://w3id.org/whis-lod/people#WHIS-P-003>,
         <https://w3id.org/whis-lod/people#WHIS-P-004> ;
     whis:curriculumItem <https://w3id.org/jp-cos/8220243412000000> ;
@@ -237,6 +270,7 @@ res:WHIS-JP-003 a whis:HeritageIrrigationStructure ;
     whis:facilityType "水路"@ja ;
     whis:farmlandArea <https://lod.furrow.land/id/area/14382> ;
     whis:managedBy "静岡県芦湖水利組合"@ja ;
+    whis:origin <https://w3id.org/whis-lod/resource/WHIS-JP-003#origin> ;
     whis:pointAddress "神奈川県箱根町元箱根"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/神奈川県足柄下郡箱根町元箱根> ;
     whis:pointElevation 724.5 ;
@@ -273,6 +307,7 @@ res:WHIS-JP-004 a whis:HeritageIrrigationStructure ;
         "七ヶ用水"@ja ;
     whis:builtYear "1903"^^xsd:gYear ;
     whis:builtYearBasis "合口事業完成（七つの用水の取水口統合）"@ja ;
+    whis:caretaking <https://w3id.org/whis-lod/resource/WHIS-JP-004#care> ;
     whis:contributor <https://w3id.org/whis-lod/people#WHIS-P-005>,
         <https://w3id.org/whis-lod/people#WHIS-P-006> ;
     whis:curriculumItem <https://w3id.org/jp-cos/8220243412000000> ;
@@ -280,6 +315,7 @@ res:WHIS-JP-004 a whis:HeritageIrrigationStructure ;
     whis:facilityType "用水群"@ja ;
     whis:farmlandArea <https://lod.furrow.land/id/area/17210> ;
     whis:managedBy "手取川七ヶ用水土地改良区"@ja ;
+    whis:origin <https://w3id.org/whis-lod/resource/WHIS-JP-004#origin> ;
     whis:pointAddress "石川県白山市白山町"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/石川県白山市白山町> ;
     whis:pointElevation 95.8 ;
@@ -315,6 +351,7 @@ res:WHIS-JP-005 a whis:HeritageIrrigationStructure ;
         "立梅用水"@ja ;
     whis:builtYear "1823"^^xsd:gYear ;
     whis:builtYearBasis "開削（文政6年）"@ja ;
+    whis:caretaking <https://w3id.org/whis-lod/resource/WHIS-JP-005#care> ;
     whis:contributor <https://w3id.org/whis-lod/people#WHIS-P-007> ;
     whis:curriculumItem <https://w3id.org/jp-cos/8220243412000000> ;
     whis:facilityCategory whis:type-canal ;
@@ -322,6 +359,7 @@ res:WHIS-JP-005 a whis:HeritageIrrigationStructure ;
     whis:farmlandArea <https://lod.furrow.land/id/area/24204> ;
     whis:irrigatedArea 420.0 ;
     whis:managedBy "立梅用水土地改良区"@ja ;
+    whis:origin <https://w3id.org/whis-lod/resource/WHIS-JP-005#origin> ;
     whis:pointAddress "三重県松阪市飯南町粥見"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/三重県松阪市飯南町粥見> ;
     whis:pointElevation 92.6 ;
@@ -361,6 +399,7 @@ res:WHIS-JP-006 a whis:HeritageIrrigationStructure ;
     schema:name "Sayamaike Reservoir"@en,
         "狭山池"@ja ;
     whis:builtPeriod "1,400年前に築造"@ja ;
+    whis:caretaking <https://w3id.org/whis-lod/resource/WHIS-JP-006#care> ;
     whis:contributor <https://w3id.org/whis-lod/people#WHIS-P-008>,
         <https://w3id.org/whis-lod/people#WHIS-P-009>,
         <https://w3id.org/whis-lod/people#WHIS-P-010> ;
@@ -368,6 +407,7 @@ res:WHIS-JP-006 a whis:HeritageIrrigationStructure ;
     whis:facilityCategory whis:type-tameike ;
     whis:facilityType "ため池"@ja ;
     whis:farmlandArea <https://lod.furrow.land/id/area/27231> ;
+    whis:origin <https://w3id.org/whis-lod/resource/WHIS-JP-006#origin> ;
     whis:pointAddress "大阪府大阪狭山市大字岩室"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/大阪府大阪狭山市岩室> ;
     whis:pointElevation 84.4 ;
@@ -405,13 +445,15 @@ res:WHIS-JP-007 a whis:HeritageIrrigationStructure ;
         "淡山疏水"@ja ;
     whis:builtYear "1891"^^xsd:gYear ;
     whis:builtYearBasis "淡河川疏水完成"@ja ;
+    whis:caretaking <https://w3id.org/whis-lod/resource/WHIS-JP-007#care> ;
     whis:contributor <https://w3id.org/whis-lod/people#WHIS-P-011>,
         <https://w3id.org/whis-lod/people#WHIS-P-012> ;
     whis:curriculumItem <https://w3id.org/jp-cos/8220243412000000> ;
     whis:facilityCategory whis:type-canal ;
     whis:facilityType "水路"@ja ;
     whis:farmlandArea <https://lod.furrow.land/id/area/28215> ;
-    whis:managedBy "兵庫県淡河川山田川土地改良区"@ja ;
+    whis:managedBy "東播用水土地改良区"@ja ;
+    whis:origin <https://w3id.org/whis-lod/resource/WHIS-JP-007#origin> ;
     whis:pointAddress "兵庫県三木市志染町御坂"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/兵庫県三木市志染町御坂> ;
     whis:pointElevation 66.4 ;
@@ -439,7 +481,8 @@ res:WHIS-JP-008 a whis:HeritageIrrigationStructure ;
     owl:sameAs wd:Q142328466 ;
     wgs84:lat 33.365371 ;
     wgs84:long 130.759267 ;
-    prov:qualifiedAttribution <https://w3id.org/whis-lod/resource/WHIS-JP-008#who-1> ;
+    prov:qualifiedAttribution <https://w3id.org/whis-lod/resource/WHIS-JP-008#who-1>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-008#who-2> ;
     schema:addressLocality "朝倉市"@ja ;
     schema:addressRegion "福岡県"@ja ;
     schema:containedInPlace <http://data.e-stat.go.jp/lod/sac/C40000-19700401>,
@@ -450,13 +493,16 @@ res:WHIS-JP-008 a whis:HeritageIrrigationStructure ;
         "山田堰、堀川用水、水車群"@ja ;
     whis:builtYear "1663"^^xsd:gYear ;
     whis:builtYearBasis "堀川用水開削"@ja ;
-    whis:contributor <https://w3id.org/whis-lod/people#WHIS-P-013> ;
+    whis:caretaking <https://w3id.org/whis-lod/resource/WHIS-JP-008#care> ;
+    whis:contributor <https://w3id.org/whis-lod/people#WHIS-P-013>,
+        <https://w3id.org/whis-lod/people#WHIS-P-077> ;
     whis:curriculumItem <https://w3id.org/jp-cos/8220243412000000> ;
     whis:facilityCategory whis:type-irrigation-system ;
     whis:facilityType "用水群"@ja ;
     whis:farmlandArea <https://lod.furrow.land/id/area/40228> ;
     whis:irrigatedArea 652.0 ;
     whis:managedBy "朝倉郡山田堰土地改良区（山田堰）"@ja ;
+    whis:origin <https://w3id.org/whis-lod/resource/WHIS-JP-008#origin> ;
     whis:pointAddress "福岡県朝倉市山田"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/福岡県朝倉市山田> ;
     whis:pointElevation 30.1 ;
@@ -495,11 +541,13 @@ res:WHIS-JP-009 a whis:HeritageIrrigationStructure ;
         "通潤用水"@ja ;
     whis:builtYear "1855"^^xsd:gYear ;
     whis:builtYearBasis "建設（農林水産省の資料に記載）"@ja ;
+    whis:caretaking <https://w3id.org/whis-lod/resource/WHIS-JP-009#care> ;
     whis:contributor <https://w3id.org/whis-lod/people#WHIS-P-014> ;
     whis:curriculumItem <https://w3id.org/jp-cos/8220243412000000> ;
     whis:facilityCategory whis:type-canal ;
     whis:facilityType "水路"@ja ;
     whis:farmlandArea <https://lod.furrow.land/id/area/43447> ;
+    whis:origin <https://w3id.org/whis-lod/resource/WHIS-JP-009#origin> ;
     whis:pointAddress "熊本県山都町城原"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/熊本県上益城郡山都町城原> ;
     whis:pointElevation 438.0 ;
@@ -537,6 +585,7 @@ res:WHIS-JP-010 a whis:HeritageIrrigationStructure ;
         "上江用水路"@ja ;
     whis:builtYear "1648"^^xsd:gYear ;
     whis:builtYearBasis "供用開始（新潟県資料）"@ja ;
+    whis:caretaking <https://w3id.org/whis-lod/resource/WHIS-JP-010#care> ;
     whis:contributor <https://w3id.org/whis-lod/people#WHIS-P-015>,
         <https://w3id.org/whis-lod/people#WHIS-P-016>,
         <https://w3id.org/whis-lod/people#WHIS-P-017> ;
@@ -546,6 +595,7 @@ res:WHIS-JP-010 a whis:HeritageIrrigationStructure ;
     whis:farmlandArea <https://lod.furrow.land/id/area/15217> ;
     whis:irrigatedArea 2600.0 ;
     whis:managedBy "関川水系土地改良区"@ja ;
+    whis:origin <https://w3id.org/whis-lod/resource/WHIS-JP-010#origin> ;
     whis:pointAddress "新潟県妙高市大字川上"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/新潟県妙高市川上> ;
     whis:pointElevation 176.7 ;
@@ -585,6 +635,7 @@ res:WHIS-JP-011 a whis:HeritageIrrigationStructure ;
         "曽代用水"@ja ;
     whis:builtYear "1663"^^xsd:gYear ;
     whis:builtYearBasis "計画・着手（寛文3年）"@ja ;
+    whis:caretaking <https://w3id.org/whis-lod/resource/WHIS-JP-011#care> ;
     whis:contributor <https://w3id.org/whis-lod/people#WHIS-P-018>,
         <https://w3id.org/whis-lod/people#WHIS-P-019>,
         <https://w3id.org/whis-lod/people#WHIS-P-020> ;
@@ -592,6 +643,7 @@ res:WHIS-JP-011 a whis:HeritageIrrigationStructure ;
     whis:facilityCategory whis:type-canal ;
     whis:facilityType "水路"@ja ;
     whis:farmlandArea <https://lod.furrow.land/id/area/21207> ;
+    whis:origin <https://w3id.org/whis-lod/resource/WHIS-JP-011#origin> ;
     whis:pointAddress "岐阜県美濃市保木脇"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/岐阜県美濃市保木脇> ;
     whis:pointElevation 81.0 ;
@@ -632,6 +684,7 @@ res:WHIS-JP-012 a whis:HeritageIrrigationStructure ;
         "入鹿池"@ja ;
     whis:builtYear "1633"^^xsd:gYear ;
     whis:builtYearBasis "完成"@ja ;
+    whis:caretaking <https://w3id.org/whis-lod/resource/WHIS-JP-012#care> ;
     whis:contributor <https://w3id.org/whis-lod/people#WHIS-P-021>,
         <https://w3id.org/whis-lod/people#WHIS-P-022>,
         <https://w3id.org/whis-lod/people#WHIS-P-023> ;
@@ -640,6 +693,7 @@ res:WHIS-JP-012 a whis:HeritageIrrigationStructure ;
     whis:facilityType "ため池"@ja ;
     whis:farmlandArea <https://lod.furrow.land/id/area/23215> ;
     whis:managedBy "入鹿用水土地改良区"@ja ;
+    whis:origin <https://w3id.org/whis-lod/resource/WHIS-JP-012#origin> ;
     whis:pointAddress "愛知県犬山市字池底"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/愛知県犬山市池底> ;
     whis:pointElevation 85.0 ;
@@ -677,6 +731,7 @@ res:WHIS-JP-013 a whis:HeritageIrrigationStructure ;
         "久米田池"@ja ;
     whis:builtYear "0738"^^xsd:gYear ;
     whis:builtYearBasis "完成（725年着工・14年）"@ja ;
+    whis:caretaking <https://w3id.org/whis-lod/resource/WHIS-JP-013#care> ;
     whis:contributor <https://w3id.org/whis-lod/people#WHIS-P-008> ;
     whis:curriculumItem <https://w3id.org/jp-cos/8220243412000000> ;
     whis:facilityCategory whis:type-tameike ;
@@ -684,6 +739,7 @@ res:WHIS-JP-013 a whis:HeritageIrrigationStructure ;
     whis:farmlandArea <https://lod.furrow.land/id/area/27202> ;
     whis:irrigatedArea 80.0 ;
     whis:managedBy "久米田池土地改良区"@ja ;
+    whis:origin <https://w3id.org/whis-lod/resource/WHIS-JP-013#origin> ;
     whis:pointAddress "大阪府岸和田市岡山町"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/大阪府岸和田市岡山町> ;
     whis:pointElevation 29.1 ;
@@ -720,12 +776,14 @@ res:WHIS-JP-014 a whis:HeritageIrrigationStructure ;
     schema:name "Teruizeki Irrigation Canal"@en,
         "照井堰用水"@ja ;
     whis:builtPeriod "平安時代末期の1180年頃に開削"@ja ;
+    whis:caretaking <https://w3id.org/whis-lod/resource/WHIS-JP-014#care> ;
     whis:contributor <https://w3id.org/whis-lod/people#WHIS-P-024> ;
     whis:curriculumItem <https://w3id.org/jp-cos/8220243412000000> ;
     whis:facilityCategory whis:type-canal ;
     whis:facilityType "水路"@ja ;
     whis:farmlandArea <https://lod.furrow.land/id/area/03209> ;
     whis:managedBy "照井土地改良区"@ja ;
+    whis:origin <https://w3id.org/whis-lod/resource/WHIS-JP-014#origin> ;
     whis:pointAddress "岩手県一関市厳美町"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/岩手県一関市厳美町> ;
     whis:pointElevation 90.0 ;
@@ -762,6 +820,7 @@ res:WHIS-JP-015 a whis:HeritageIrrigationStructure ;
         "内川"@ja ;
     whis:builtYear "1591"^^xsd:gYear ;
     whis:builtYearBasis "開削"@ja ;
+    whis:caretaking <https://w3id.org/whis-lod/resource/WHIS-JP-015#care> ;
     whis:contributor <https://w3id.org/whis-lod/people#WHIS-P-025> ;
     whis:curriculumItem <https://w3id.org/jp-cos/8220243412000000> ;
     whis:facilityCategory whis:type-canal ;
@@ -769,6 +828,7 @@ res:WHIS-JP-015 a whis:HeritageIrrigationStructure ;
     whis:farmlandArea <https://lod.furrow.land/id/area/04215> ;
     whis:irrigatedArea 3300.0 ;
     whis:managedBy "大崎土地改良区"@ja ;
+    whis:origin <https://w3id.org/whis-lod/resource/WHIS-JP-015#origin> ;
     whis:pointAddress "宮城県大崎市岩出山下一栗"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/宮城県大崎市岩出山下一栗> ;
     whis:pointElevation 65.2 ;
@@ -809,6 +869,7 @@ res:WHIS-JP-016 a whis:HeritageIrrigationStructure ;
         "安積疏水"@ja ;
     whis:builtYear "1879"^^xsd:gYear ;
     whis:builtYearBasis "着工（3年で完成）"@ja ;
+    whis:caretaking <https://w3id.org/whis-lod/resource/WHIS-JP-016#care> ;
     whis:contributor <https://w3id.org/whis-lod/people#WHIS-P-026>,
         <https://w3id.org/whis-lod/people#WHIS-P-027>,
         <https://w3id.org/whis-lod/people#WHIS-P-028> ;
@@ -818,6 +879,7 @@ res:WHIS-JP-016 a whis:HeritageIrrigationStructure ;
     whis:farmlandArea <https://lod.furrow.land/id/area/07408> ;
     whis:irrigatedArea 9570.0 ;
     whis:managedBy "安積疏水土地改良区"@ja ;
+    whis:origin <https://w3id.org/whis-lod/resource/WHIS-JP-016#origin> ;
     whis:pointAddress "福島県猪苗代町大字翁沢"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/福島県耶麻郡猪苗代町翁沢> ;
     whis:pointElevation 512.2 ;
@@ -851,10 +913,12 @@ res:WHIS-JP-017 a whis:HeritageIrrigationStructure ;
         wd:Q129499 ;
     schema:name "Naganoseki Irrigation Canal"@en,
         "長野堰用水"@ja ;
+    whis:caretaking <https://w3id.org/whis-lod/resource/WHIS-JP-017#care> ;
     whis:facilityCategory whis:type-canal ;
     whis:facilityType "水路"@ja ;
     whis:farmlandArea <https://lod.furrow.land/id/area/10202> ;
     whis:managedBy "長野堰土地改良区"@ja ;
+    whis:origin <https://w3id.org/whis-lod/resource/WHIS-JP-017#origin> ;
     whis:pointAddress "群馬県高崎市岩押町"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/群馬県高崎市岩押町> ;
     whis:pointElevation 93.0 ;
@@ -889,10 +953,12 @@ res:WHIS-JP-018 a whis:HeritageIrrigationStructure ;
         wd:Q132720 ;
     schema:name "Murayama Rokkamura-segi Irrigation Canal"@en,
         "村山六ヶ村堰疏水"@ja ;
+    whis:caretaking <https://w3id.org/whis-lod/resource/WHIS-JP-018#care> ;
     whis:facilityCategory whis:type-canal ;
     whis:facilityType "水路"@ja ;
     whis:farmlandArea <https://lod.furrow.land/id/area/19209> ;
     whis:managedBy "村山六ヶ村堰土地改良区"@ja ;
+    whis:origin <https://w3id.org/whis-lod/resource/WHIS-JP-018#origin> ;
     whis:pointAddress "山梨県北杜市大泉町西井出"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/山梨県北杜市大泉町西井出> ;
     whis:pointElevation 1165.3 ;
@@ -918,7 +984,8 @@ res:WHIS-JP-019 a whis:HeritageIrrigationStructure ;
     wgs84:lat 36.253986 ;
     wgs84:long 137.950056 ;
     prov:qualifiedAttribution <https://w3id.org/whis-lod/resource/WHIS-JP-019#who-1>,
-        <https://w3id.org/whis-lod/resource/WHIS-JP-019#who-2> ;
+        <https://w3id.org/whis-lod/resource/WHIS-JP-019#who-2>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-019#who-3> ;
     schema:addressLocality "安曇野市他"@ja ;
     schema:addressRegion "長野県"@ja ;
     schema:containedInPlace <http://data.e-stat.go.jp/lod/sac/C20000-19700401>,
@@ -927,14 +994,17 @@ res:WHIS-JP-019 a whis:HeritageIrrigationStructure ;
         "拾ヶ堰"@ja ;
     whis:builtYear "1816"^^xsd:gYear ;
     whis:builtYearBasis "開削"@ja ;
+    whis:caretaking <https://w3id.org/whis-lod/resource/WHIS-JP-019#care> ;
     whis:contributor <https://w3id.org/whis-lod/people#WHIS-P-029>,
-        <https://w3id.org/whis-lod/people#WHIS-P-030> ;
+        <https://w3id.org/whis-lod/people#WHIS-P-030>,
+        <https://w3id.org/whis-lod/people#WHIS-P-075> ;
     whis:curriculumItem <https://w3id.org/jp-cos/8220243412000000> ;
     whis:facilityCategory whis:type-canal ;
     whis:facilityType "水路"@ja ;
     whis:farmlandArea <https://lod.furrow.land/id/area/20202> ;
     whis:irrigatedArea 958.0 ;
     whis:managedBy "長野県拾ケ堰土地改良区"@ja ;
+    whis:origin <https://w3id.org/whis-lod/resource/WHIS-JP-019#origin> ;
     whis:pointAddress "長野県松本市大字島内"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/長野県松本市島内> ;
     whis:pointElevation 571.8 ;
@@ -970,6 +1040,7 @@ res:WHIS-JP-020 a whis:HeritageIrrigationStructure ;
     schema:name "Takinoyusegi and Ohkawarasegi Irrigation System"@en,
         "滝之湯堰・大河原堰"@ja ;
     whis:builtPeriod "1700年代後期に開削"@ja ;
+    whis:caretaking <https://w3id.org/whis-lod/resource/WHIS-JP-020#care> ;
     whis:contributor <https://w3id.org/whis-lod/people#WHIS-P-031> ;
     whis:curriculumItem <https://w3id.org/jp-cos/8220243412000000> ;
     whis:facilityCategory whis:type-canal ;
@@ -977,6 +1048,7 @@ res:WHIS-JP-020 a whis:HeritageIrrigationStructure ;
     whis:farmlandArea <https://lod.furrow.land/id/area/20214> ;
     whis:irrigatedArea 771.0 ;
     whis:managedBy "茅野市滝之湯堰土地改良区（滝之湯堰）・茅野市大河原堰土地改良区（大河原堰）"@ja ;
+    whis:origin <https://w3id.org/whis-lod/resource/WHIS-JP-020#origin> ;
     whis:pointAddress "長野県茅野市北山"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/長野県茅野市北山> ;
     whis:pointElevation 1217.9 ;
@@ -1008,12 +1080,14 @@ res:WHIS-JP-021 a whis:HeritageIrrigationStructure ;
         wd:Q131320 ;
     schema:name "Genbegawa Irrigation Canal"@en,
         "源兵衛川"@ja ;
+    whis:caretaking <https://w3id.org/whis-lod/resource/WHIS-JP-021#care> ;
     whis:contributor <https://w3id.org/whis-lod/people#WHIS-P-032> ;
     whis:curriculumItem <https://w3id.org/jp-cos/8220243412000000> ;
     whis:facilityCategory whis:type-canal ;
     whis:facilityType "水路"@ja ;
     whis:farmlandArea <https://lod.furrow.land/id/area/22206> ;
     whis:irrigatedArea 142.0 ;
+    whis:origin <https://w3id.org/whis-lod/resource/WHIS-JP-021#origin> ;
     whis:pointAddress "静岡県三島市一番町"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/静岡県三島市一番町> ;
     whis:pointElevation 24.6 ;
@@ -1047,11 +1121,13 @@ res:WHIS-JP-022 a whis:HeritageIrrigationStructure ;
     schema:name "Asuwagawa Irrigation Canal"@en,
         "足羽川用水"@ja ;
     whis:builtPeriod "江戸時代宝永年間（1710年頃）"@ja ;
+    whis:caretaking <https://w3id.org/whis-lod/resource/WHIS-JP-022#care> ;
     whis:facilityCategory whis:type-irrigation-system ;
     whis:facilityType "用水群"@ja ;
     whis:farmlandArea <https://lod.furrow.land/id/area/18201> ;
     whis:irrigatedArea 1997.0 ;
     whis:managedBy "足羽川堰堤土地改良区連合"@ja ;
+    whis:origin <https://w3id.org/whis-lod/resource/WHIS-JP-022#origin> ;
     whis:pointAddress "福井県福井市前波町"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/福井県福井市前波町> ;
     whis:pointElevation 21.8 ;
@@ -1091,6 +1167,7 @@ res:WHIS-JP-023 a whis:HeritageIrrigationStructure ;
         "明治用水"@ja ;
     whis:builtYear "1880"^^xsd:gYear ;
     whis:builtYearBasis "完成"@ja ;
+    whis:caretaking <https://w3id.org/whis-lod/resource/WHIS-JP-023#care> ;
     whis:contributor <https://w3id.org/whis-lod/people#WHIS-P-033>,
         <https://w3id.org/whis-lod/people#WHIS-P-034>,
         <https://w3id.org/whis-lod/people#WHIS-P-035> ;
@@ -1100,6 +1177,7 @@ res:WHIS-JP-023 a whis:HeritageIrrigationStructure ;
     whis:farmlandArea <https://lod.furrow.land/id/area/23211> ;
     whis:irrigatedArea 4500.0 ;
     whis:managedBy "明治用水土地改良区"@ja ;
+    whis:origin <https://w3id.org/whis-lod/resource/WHIS-JP-023#origin> ;
     whis:pointAddress "愛知県豊田市水源町六丁目"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/愛知県豊田市水源町6丁目> ;
     whis:pointElevation 27.4 ;
@@ -1134,11 +1212,13 @@ res:WHIS-JP-024 a whis:HeritageIrrigationStructure ;
         "南家城川口井水"@ja ;
     whis:builtYear "1190"^^xsd:gYear ;
     whis:builtYearBasis "開設"@ja ;
+    whis:caretaking <https://w3id.org/whis-lod/resource/WHIS-JP-024#care> ;
     whis:facilityCategory whis:type-canal ;
     whis:facilityType "水路"@ja ;
     whis:farmlandArea <https://lod.furrow.land/id/area/24201> ;
     whis:irrigatedArea 360.0 ;
     whis:managedBy "白山町土地改良区"@ja ;
+    whis:origin <https://w3id.org/whis-lod/resource/WHIS-JP-024#origin> ;
     whis:pointAddress "三重県津市白山町真見"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/三重県津市白山町真見> ;
     whis:pointElevation 70.1 ;
@@ -1176,11 +1256,13 @@ res:WHIS-JP-025 a whis:HeritageIrrigationStructure ;
         "常盤湖"@ja ;
     whis:builtYear "1698"^^xsd:gYear ;
     whis:builtYearBasis "完成。1695年に築堤着手"@ja ;
+    whis:caretaking <https://w3id.org/whis-lod/resource/WHIS-JP-025#care> ;
     whis:contributor <https://w3id.org/whis-lod/people#WHIS-P-036> ;
     whis:curriculumItem <https://w3id.org/jp-cos/8220243412000000> ;
     whis:facilityCategory whis:type-tameike ;
     whis:facilityType "ため池"@ja ;
     whis:farmlandArea <https://lod.furrow.land/id/area/35202> ;
+    whis:origin <https://w3id.org/whis-lod/resource/WHIS-JP-025#origin> ;
     whis:pointAddress "山口県宇部市大字沖宇部"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/山口県宇部市沖宇部> ;
     whis:pointElevation 25.1 ;
@@ -1221,6 +1303,7 @@ res:WHIS-JP-026 a whis:HeritageIrrigationStructure ;
     schema:name "Mannou-ike Reservoir"@en,
         "満濃池"@ja ;
     whis:builtPeriod "大宝年間（701〜704年）に築造"@ja ;
+    whis:caretaking <https://w3id.org/whis-lod/resource/WHIS-JP-026#care> ;
     whis:contributor <https://w3id.org/whis-lod/people#WHIS-P-037>,
         <https://w3id.org/whis-lod/people#WHIS-P-038>,
         <https://w3id.org/whis-lod/people#WHIS-P-039> ;
@@ -1230,6 +1313,7 @@ res:WHIS-JP-026 a whis:HeritageIrrigationStructure ;
     whis:farmlandArea <https://lod.furrow.land/id/area/37406> ;
     whis:irrigatedArea 3239.0 ;
     whis:managedBy "満濃池土地改良区"@ja ;
+    whis:origin <https://w3id.org/whis-lod/resource/WHIS-JP-026#origin> ;
     whis:pointAddress "香川県まんのう町神野"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/香川県仲多度郡まんのう町神野> ;
     whis:pointElevation 145.0 ;
@@ -1267,12 +1351,14 @@ res:WHIS-JP-027 a whis:HeritageIrrigationStructure ;
         "幸野溝・百太郎溝水路群"@ja ;
     whis:builtYear "1705"^^xsd:gYear ;
     whis:builtYearBasis "幸野溝の完成（百太郎溝は1710年に完成）"@ja ;
+    whis:caretaking <https://w3id.org/whis-lod/resource/WHIS-JP-027#care> ;
     whis:contributor <https://w3id.org/whis-lod/people#WHIS-P-040> ;
     whis:curriculumItem <https://w3id.org/jp-cos/8220243412000000> ;
     whis:facilityCategory whis:type-canal ;
     whis:facilityType "水路"@ja ;
     whis:farmlandArea <https://lod.furrow.land/id/area/43507> ;
     whis:managedBy "幸野溝土地改良区（幸野溝）"@ja ;
+    whis:origin <https://w3id.org/whis-lod/resource/WHIS-JP-027#origin> ;
     whis:pointAddress "熊本県水上村大字岩野"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/熊本県球磨郡水上村岩野> ;
     whis:pointElevation 205.2 ;
@@ -1304,11 +1390,13 @@ res:WHIS-JP-028 a whis:HeritageIrrigationStructure ;
         wd:Q71699 ;
     schema:name "Doen Irrigation System"@en,
         "土淵堰"@ja ;
+    whis:caretaking <https://w3id.org/whis-lod/resource/WHIS-JP-028#care> ;
     whis:facilityCategory whis:type-canal ;
     whis:facilityType "水路"@ja ;
     whis:farmlandArea <https://lod.furrow.land/id/area/02202> ;
     whis:irrigatedArea 8300.0 ;
     whis:managedBy "西津軽土地改良区"@ja ;
+    whis:origin <https://w3id.org/whis-lod/resource/WHIS-JP-028#origin> ;
     whis:pointAddress "青森県弘前市大字中崎"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/青森県弘前市中崎> ;
     whis:pointElevation 15.6 ;
@@ -1348,6 +1436,7 @@ res:WHIS-JP-029 a whis:HeritageIrrigationStructure ;
         "那須疏水"@ja ;
     whis:builtYear "1885"^^xsd:gYear ;
     whis:builtYearBasis "完成"@ja ;
+    whis:caretaking <https://w3id.org/whis-lod/resource/WHIS-JP-029#care> ;
     whis:contributor <https://w3id.org/whis-lod/people#WHIS-P-041>,
         <https://w3id.org/whis-lod/people#WHIS-P-042> ;
     whis:curriculumItem <https://w3id.org/jp-cos/8220243412000000> ;
@@ -1356,6 +1445,7 @@ res:WHIS-JP-029 a whis:HeritageIrrigationStructure ;
     whis:farmlandArea <https://lod.furrow.land/id/area/09407> ;
     whis:irrigatedArea 2600.0 ;
     whis:managedBy "那須野ヶ原土地改良区連合"@ja ;
+    whis:origin <https://w3id.org/whis-lod/resource/WHIS-JP-029#origin> ;
     whis:pointAddress "栃木県那須町大字高久乙"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/栃木県那須郡那須町高久乙> ;
     whis:pointElevation 416.9 ;
@@ -1381,6 +1471,7 @@ res:WHIS-JP-030 a whis:HeritageIrrigationStructure ;
     owl:sameAs wd:Q142541608 ;
     wgs84:lat 34.875146 ;
     wgs84:long 137.474429 ;
+    prov:qualifiedAttribution <https://w3id.org/whis-lod/resource/WHIS-JP-030#who-1> ;
     schema:addressLocality "豊橋市他"@ja ;
     schema:addressRegion "愛知県"@ja ;
     schema:containedInPlace <http://data.e-stat.go.jp/lod/sac/C23000-19700401>,
@@ -1390,10 +1481,14 @@ res:WHIS-JP-030 a whis:HeritageIrrigationStructure ;
         "松原用水・牟呂用水"@ja ;
     whis:builtYear "1567"^^xsd:gYear ;
     whis:builtYearBasis "橋尾井堰の築造（松原用水の始まり。牟呂用水は1888年）"@ja ;
+    whis:caretaking <https://w3id.org/whis-lod/resource/WHIS-JP-030#care> ;
+    whis:contributor <https://w3id.org/whis-lod/people#WHIS-P-076> ;
+    whis:curriculumItem <https://w3id.org/jp-cos/8220243412000000> ;
     whis:facilityCategory whis:type-irrigation-system ;
     whis:facilityType "用水群"@ja ;
     whis:farmlandArea <https://lod.furrow.land/id/area/23221> ;
     whis:irrigatedArea 1612.0 ;
+    whis:origin <https://w3id.org/whis-lod/resource/WHIS-JP-030#origin> ;
     whis:pointAddress "愛知県新城市豊島"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/愛知県新城市豊島> ;
     whis:pointElevation 18.8 ;
@@ -1430,6 +1525,7 @@ res:WHIS-JP-031 a whis:HeritageIrrigationStructure ;
         "小田井用水路"@ja ;
     whis:builtYear "1707"^^xsd:gYear ;
     whis:builtYearBasis "開削（宝永4年）"@ja ;
+    whis:caretaking <https://w3id.org/whis-lod/resource/WHIS-JP-031#care> ;
     whis:contributor <https://w3id.org/whis-lod/people#WHIS-P-043>,
         <https://w3id.org/whis-lod/people#WHIS-P-044> ;
     whis:curriculumItem <https://w3id.org/jp-cos/8220243412000000> ;
@@ -1438,6 +1534,7 @@ res:WHIS-JP-031 a whis:HeritageIrrigationStructure ;
     whis:farmlandArea <https://lod.furrow.land/id/area/30341> ;
     whis:irrigatedArea 610.0 ;
     whis:managedBy "小田井土地改良区"@ja ;
+    whis:origin <https://w3id.org/whis-lod/resource/WHIS-JP-031#origin> ;
     whis:pointAddress "和歌山県かつらぎ町大字高田"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/和歌山県伊都郡かつらぎ町高田> ;
     whis:pointElevation 51.2 ;
@@ -1475,12 +1572,14 @@ res:WHIS-JP-032 a whis:HeritageIrrigationStructure ;
         "北楯大堰"@ja ;
     whis:builtYear "1612"^^xsd:gYear ;
     whis:builtYearBasis "開削"@ja ;
+    whis:caretaking <https://w3id.org/whis-lod/resource/WHIS-JP-032#care> ;
     whis:contributor <https://w3id.org/whis-lod/people#WHIS-P-045> ;
     whis:curriculumItem <https://w3id.org/jp-cos/8220243412000000> ;
     whis:facilityCategory whis:type-canal ;
     whis:facilityType "水路"@ja ;
     whis:farmlandArea <https://lod.furrow.land/id/area/06428> ;
     whis:managedBy "山形県（管理者）・最上川土地改良区（使用者）"@ja ;
+    whis:origin <https://w3id.org/whis-lod/resource/WHIS-JP-032#origin> ;
     whis:pointAddress "山形県庄内町清川"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/山形県東田川郡庄内町> ;
     whis:pointElevation 29.5 ;
@@ -1515,11 +1614,13 @@ res:WHIS-JP-033 a whis:HeritageIrrigationStructure ;
         <https://commons.wikimedia.org/wiki/File:Gorob%C4%93_Y%C5%8Dsui_01.jpg> ;
     schema:name "Gorobe Irrigation Canal"@en,
         "五郎兵衛用水"@ja ;
+    whis:caretaking <https://w3id.org/whis-lod/resource/WHIS-JP-033#care> ;
     whis:contributor <https://w3id.org/whis-lod/people#WHIS-P-046> ;
     whis:curriculumItem <https://w3id.org/jp-cos/8220243412000000> ;
     whis:facilityCategory whis:type-canal ;
     whis:facilityType "水路"@ja ;
     whis:farmlandArea <https://lod.furrow.land/id/area/20217> ;
+    whis:origin <https://w3id.org/whis-lod/resource/WHIS-JP-033#origin> ;
     whis:pointAddress "長野県佐久市春日"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/長野県佐久市春日> ;
     whis:pointElevation 739.4 ;
@@ -1557,12 +1658,14 @@ res:WHIS-JP-034 a whis:HeritageIrrigationStructure ;
         "大和川分水築留掛かり"@ja ;
     whis:builtYear "1705"^^xsd:gYear ;
     whis:builtYearBasis "供用開始（宝永2年）"@ja ;
+    whis:caretaking <https://w3id.org/whis-lod/resource/WHIS-JP-034#care> ;
     whis:contributor <https://w3id.org/whis-lod/people#WHIS-P-047> ;
     whis:curriculumItem <https://w3id.org/jp-cos/8220243412000000> ;
     whis:facilityCategory whis:type-canal ;
     whis:facilityType "水路"@ja ;
     whis:farmlandArea <https://lod.furrow.land/id/area/27221> ;
     whis:managedBy "築留土地改良区"@ja ;
+    whis:origin <https://w3id.org/whis-lod/resource/WHIS-JP-034#origin> ;
     whis:pointAddress "大阪府柏原市上市三丁目"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/大阪府柏原市上市3丁目> ;
     whis:pointElevation 19.0 ;
@@ -1601,6 +1704,7 @@ res:WHIS-JP-035 a whis:HeritageIrrigationStructure ;
     schema:name "Shirakawa basin Irrigation System"@en,
         "白川流域かんがい用水群"@ja ;
     whis:builtPeriod "約400年前"@ja ;
+    whis:caretaking <https://w3id.org/whis-lod/resource/WHIS-JP-035#care> ;
     whis:contributor <https://w3id.org/whis-lod/people#WHIS-P-048>,
         <https://w3id.org/whis-lod/people#WHIS-P-049>,
         <https://w3id.org/whis-lod/people#WHIS-P-050> ;
@@ -1609,6 +1713,7 @@ res:WHIS-JP-035 a whis:HeritageIrrigationStructure ;
     whis:facilityType "用水群"@ja ;
     whis:irrigatedArea 1230.0 ;
     whis:managedBy "おおきく土地改良区（上井手用水・下井手用水）・馬場楠堰土地改良区（馬場楠井手用水）・渡鹿堰土地改良区（渡鹿用水）"@ja ;
+    whis:origin <https://w3id.org/whis-lod/resource/WHIS-JP-035#origin> ;
     whis:pointAddress "熊本県熊本市中央区黒髪六丁目"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/熊本県熊本市中央区黒髪6丁目> ;
     whis:pointElevation 18.6 ;
@@ -1644,6 +1749,7 @@ res:WHIS-JP-036 a whis:HeritageIrrigationStructure ;
         "十石堀"@ja ;
     whis:builtYear "1669"^^xsd:gYear ;
     whis:builtYearBasis "建設（農林水産省の資料に記載）"@ja ;
+    whis:caretaking <https://w3id.org/whis-lod/resource/WHIS-JP-036#care> ;
     whis:contributor <https://w3id.org/whis-lod/people#WHIS-P-051> ;
     whis:curriculumItem <https://w3id.org/jp-cos/8220243412000000> ;
     whis:facilityCategory whis:type-canal ;
@@ -1651,6 +1757,7 @@ res:WHIS-JP-036 a whis:HeritageIrrigationStructure ;
     whis:farmlandArea <https://lod.furrow.land/id/area/08215> ;
     whis:irrigatedArea 78.0 ;
     whis:managedBy "十石堀維持管理協議会"@ja ;
+    whis:origin <https://w3id.org/whis-lod/resource/WHIS-JP-036#origin> ;
     whis:pointAddress "茨城県北茨城市中郷町松井"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/茨城県北茨城市中郷町松井> ;
     whis:pointElevation 86.1 ;
@@ -1686,12 +1793,14 @@ res:WHIS-JP-037 a whis:HeritageIrrigationStructure ;
         "見沼代用水"@ja ;
     whis:builtYear "1728"^^xsd:gYear ;
     whis:builtYearBasis "築造（農林水産省の資料に記載）"@ja ;
+    whis:caretaking <https://w3id.org/whis-lod/resource/WHIS-JP-037#care> ;
     whis:contributor <https://w3id.org/whis-lod/people#WHIS-P-052> ;
     whis:curriculumItem <https://w3id.org/jp-cos/8220243412000000> ;
     whis:facilityCategory whis:type-canal ;
     whis:facilityType "水路"@ja ;
     whis:farmlandArea <https://lod.furrow.land/id/area/11206> ;
     whis:managedBy "見沼代用水土地改良区"@ja ;
+    whis:origin <https://w3id.org/whis-lod/resource/WHIS-JP-037#origin> ;
     whis:pointAddress "埼玉県行田市大字須加"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/埼玉県行田市須加> ;
     whis:pointElevation 20.6 ;
@@ -1732,6 +1841,7 @@ res:WHIS-JP-038 a whis:HeritageIrrigationStructure ;
         "倉安川・百間川かんがい排水施設群"@ja ;
     whis:builtYear "1679"^^xsd:gYear ;
     whis:builtYearBasis "倉安川完成（百間川は1686築造開始）"@ja ;
+    whis:caretaking <https://w3id.org/whis-lod/resource/WHIS-JP-038#care> ;
     whis:contributor <https://w3id.org/whis-lod/people#WHIS-P-053>,
         <https://w3id.org/whis-lod/people#WHIS-P-054>,
         <https://w3id.org/whis-lod/people#WHIS-P-055> ;
@@ -1739,6 +1849,7 @@ res:WHIS-JP-038 a whis:HeritageIrrigationStructure ;
     whis:facilityCategory whis:type-irrigation-system ;
     whis:facilityType "用水群"@ja ;
     whis:farmlandArea <https://lod.furrow.land/id/area/33103> ;
+    whis:origin <https://w3id.org/whis-lod/resource/WHIS-JP-038#origin> ;
     whis:pointAddress "岡山県岡山市東区吉井"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/岡山県岡山市東区吉井> ;
     whis:pointElevation 7.3 ;
@@ -1772,6 +1883,7 @@ res:WHIS-JP-039 a whis:HeritageIrrigationStructure ;
         "菊池のかんがい用水群"@ja ;
     whis:builtYear "1615"^^xsd:gYear ;
     whis:builtYearBasis "築地井手の建造開始"@ja ;
+    whis:caretaking <https://w3id.org/whis-lod/resource/WHIS-JP-039#care> ;
     whis:contributor <https://w3id.org/whis-lod/people#WHIS-P-048> ;
     whis:curriculumItem <https://w3id.org/jp-cos/8220243412000000> ;
     whis:facilityCategory whis:type-irrigation-system ;
@@ -1779,6 +1891,7 @@ res:WHIS-JP-039 a whis:HeritageIrrigationStructure ;
     whis:farmlandArea <https://lod.furrow.land/id/area/43210> ;
     whis:irrigatedArea 615.0 ;
     whis:managedBy "菊池市土地改良区"@ja ;
+    whis:origin <https://w3id.org/whis-lod/resource/WHIS-JP-039#origin> ;
     whis:pointAddress "熊本県菊池市亘"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/熊本県菊池市亘> ;
     whis:pointElevation 69.8 ;
@@ -1815,6 +1928,7 @@ res:WHIS-JP-040 a whis:HeritageIrrigationStructure ;
         wd:Q129499 ;
     schema:name "Tenguiwa Irrigation System"@en,
         "天狗岩用水"@ja ;
+    whis:caretaking <https://w3id.org/whis-lod/resource/WHIS-JP-040#care> ;
     whis:contributor <https://w3id.org/whis-lod/people#WHIS-P-056>,
         <https://w3id.org/whis-lod/people#WHIS-P-057>,
         <https://w3id.org/whis-lod/people#WHIS-P-058> ;
@@ -1823,6 +1937,7 @@ res:WHIS-JP-040 a whis:HeritageIrrigationStructure ;
     whis:facilityType "水路"@ja ;
     whis:farmlandArea <https://lod.furrow.land/id/area/10208> ;
     whis:managedBy "天狗岩堰土地改良区"@ja ;
+    whis:origin <https://w3id.org/whis-lod/resource/WHIS-JP-040#origin> ;
     whis:pointAddress "群馬県渋川市半田"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/群馬県渋川市半田> ;
     whis:pointElevation 142.9 ;
@@ -1862,6 +1977,7 @@ res:WHIS-JP-041 a whis:HeritageIrrigationStructure ;
         "備前渠用水路"@ja ;
     whis:builtYear "1604"^^xsd:gYear ;
     whis:builtYearBasis "開削（慶長9年）"@ja ;
+    whis:caretaking <https://w3id.org/whis-lod/resource/WHIS-JP-041#care> ;
     whis:contributor <https://w3id.org/whis-lod/people#WHIS-P-057> ;
     whis:curriculumItem <https://w3id.org/jp-cos/8220243412000000> ;
     whis:facilityCategory whis:type-canal ;
@@ -1869,6 +1985,7 @@ res:WHIS-JP-041 a whis:HeritageIrrigationStructure ;
     whis:farmlandArea <https://lod.furrow.land/id/area/11211> ;
     whis:irrigatedArea 1400.0 ;
     whis:managedBy "備前渠用水路土地改良区"@ja ;
+    whis:origin <https://w3id.org/whis-lod/resource/WHIS-JP-041#origin> ;
     whis:pointAddress "埼玉県本庄市山王堂"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/埼玉県本庄市山王堂> ;
     whis:pointElevation 44.0 ;
@@ -1905,6 +2022,7 @@ res:WHIS-JP-042 a whis:HeritageIrrigationStructure ;
         "常西合口用水"@ja ;
     whis:builtYear "1893"^^xsd:gYear ;
     whis:builtYearBasis "完成"@ja ;
+    whis:caretaking <https://w3id.org/whis-lod/resource/WHIS-JP-042#care> ;
     whis:contributor <https://w3id.org/whis-lod/people#WHIS-P-059> ;
     whis:curriculumItem <https://w3id.org/jp-cos/8220243412000000> ;
     whis:facilityCategory whis:type-canal ;
@@ -1912,6 +2030,7 @@ res:WHIS-JP-042 a whis:HeritageIrrigationStructure ;
     whis:farmlandArea <https://lod.furrow.land/id/area/16201> ;
     whis:irrigatedArea 3300.0 ;
     whis:managedBy "常西合口用水土地改良区"@ja ;
+    whis:origin <https://w3id.org/whis-lod/resource/WHIS-JP-042#origin> ;
     whis:pointAddress "富山県富山市荒川五丁目"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/富山県富山市荒川5丁目> ;
     whis:pointElevation 19.6 ;
@@ -1928,7 +2047,8 @@ res:WHIS-JP-043 a whis:HeritageIrrigationStructure ;
         "寺ケ池・寺ケ池水路"@ja ;
     dcterms:identifier "WHIS-JP-043" ;
     dcterms:isPartOf <https://w3id.org/whis-lod/dataset> ;
-    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html>,
+    dcterms:source <https://www.city.kawachinagano.lg.jp/uploaded/attachment/24172.pdf>,
+        <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html>,
         <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-2.pdf> ;
     geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-043#geometry> ;
     owl:sameAs wd:Q142918239 ;
@@ -1945,11 +2065,14 @@ res:WHIS-JP-043 a whis:HeritageIrrigationStructure ;
         "寺ケ池・寺ケ池水路"@ja ;
     whis:builtYear "1649"^^xsd:gYear ;
     whis:builtYearBasis "完成（1633着工）"@ja ;
+    whis:caretaking <https://w3id.org/whis-lod/resource/WHIS-JP-043#care> ;
     whis:contributor <https://w3id.org/whis-lod/people#WHIS-P-060> ;
     whis:curriculumItem <https://w3id.org/jp-cos/8220243412000000> ;
     whis:facilityCategory whis:type-tameike ;
     whis:facilityType "ため池"@ja ;
     whis:farmlandArea <https://lod.furrow.land/id/area/27216> ;
+    whis:managedBy "連合井堰（3つの水利組合）"@ja ;
+    whis:origin <https://w3id.org/whis-lod/resource/WHIS-JP-043#origin> ;
     whis:pointAddress "大阪府河内長野市木戸町"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/大阪府河内長野市木戸町> ;
     whis:pointElevation 136.2 ;
@@ -1984,6 +2107,7 @@ res:WHIS-JP-044 a whis:HeritageIrrigationStructure ;
         "宇佐のかんがい用水群"@ja ;
     whis:builtYear "1156"^^xsd:gYear ;
     whis:builtYearBasis "平田井路の開削（広瀬井路は1751年に築造開始、1870年に完成）"@ja ;
+    whis:caretaking <https://w3id.org/whis-lod/resource/WHIS-JP-044#care> ;
     whis:contributor <https://w3id.org/whis-lod/people#WHIS-P-061>,
         <https://w3id.org/whis-lod/people#WHIS-P-062> ;
     whis:curriculumItem <https://w3id.org/jp-cos/8220243412000000> ;
@@ -1991,6 +2115,7 @@ res:WHIS-JP-044 a whis:HeritageIrrigationStructure ;
     whis:facilityType "用水群"@ja ;
     whis:farmlandArea <https://lod.furrow.land/id/area/44211> ;
     whis:irrigatedArea 240.0 ;
+    whis:origin <https://w3id.org/whis-lod/resource/WHIS-JP-044#origin> ;
     whis:pointAddress "大分県宇佐市大字中原"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/大分県宇佐市中原> ;
     whis:pointElevation 15.6 ;
@@ -2024,6 +2149,7 @@ res:WHIS-JP-045 a whis:HeritageIrrigationStructure ;
     schema:name "Kanuki Irrigation Canal"@en,
         "香貫用水"@ja ;
     whis:builtPeriod "17世紀初期に建設"@ja ;
+    whis:caretaking <https://w3id.org/whis-lod/resource/WHIS-JP-045#care> ;
     whis:contributor <https://w3id.org/whis-lod/people#WHIS-P-063> ;
     whis:curriculumItem <https://w3id.org/jp-cos/8220243412000000> ;
     whis:facilityCategory whis:type-canal ;
@@ -2031,6 +2157,7 @@ res:WHIS-JP-045 a whis:HeritageIrrigationStructure ;
     whis:farmlandArea <https://lod.furrow.land/id/area/22203> ;
     whis:irrigatedArea 7.0 ;
     whis:managedBy "沼津市・香貫用水委員会"@ja ;
+    whis:origin <https://w3id.org/whis-lod/resource/WHIS-JP-045#origin> ;
     whis:pointAddress "静岡県沼津市中瀬町"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/静岡県沼津市中瀬町> ;
     whis:pointElevation 9.1 ;
@@ -2064,6 +2191,7 @@ res:WHIS-JP-046 a whis:HeritageIrrigationStructure ;
         "寺谷用水"@ja ;
     whis:builtYear "1590"^^xsd:gYear ;
     whis:builtYearBasis "完成"@ja ;
+    whis:caretaking <https://w3id.org/whis-lod/resource/WHIS-JP-046#care> ;
     whis:contributor <https://w3id.org/whis-lod/people#WHIS-P-057>,
         <https://w3id.org/whis-lod/people#WHIS-P-064>,
         <https://w3id.org/whis-lod/people#WHIS-P-065> ;
@@ -2073,6 +2201,7 @@ res:WHIS-JP-046 a whis:HeritageIrrigationStructure ;
     whis:farmlandArea <https://lod.furrow.land/id/area/22211> ;
     whis:irrigatedArea 2000.0 ;
     whis:managedBy "寺谷用水土地改良区"@ja ;
+    whis:origin <https://w3id.org/whis-lod/resource/WHIS-JP-046#origin> ;
     whis:pointAddress "静岡県磐田市寺谷"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/静岡県磐田市寺谷> ;
     whis:pointElevation 20.4 ;
@@ -2102,9 +2231,11 @@ res:WHIS-JP-047 a whis:HeritageIrrigationStructure ;
         wd:Q122723 ;
     schema:name "Yukawa Irrigation Canal"@en,
         "井川用水"@ja ;
+    whis:caretaking <https://w3id.org/whis-lod/resource/WHIS-JP-047#care> ;
     whis:facilityCategory whis:type-canal ;
     whis:facilityType "水路"@ja ;
     whis:farmlandArea <https://lod.furrow.land/id/area/27213> ;
+    whis:origin <https://w3id.org/whis-lod/resource/WHIS-JP-047#origin> ;
     whis:pointAddress "大阪府泉佐野市日根野"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/大阪府泉佐野市日根野> ;
     whis:pointElevation 54.3 ;
@@ -2123,6 +2254,7 @@ res:WHIS-JP-048 a whis:HeritageIrrigationStructure ;
     dcterms:isPartOf <https://w3id.org/whis-lod/dataset> ;
     dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html>,
         <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-1.pdf>,
+        <https://www.pref.yamagata.jp/documents/22595/14-15v40.pdf>,
         <https://www.pref.yamagata.jp/documents/3770/p10-p11sekaikanngaiisan.pdf> ;
     geo:hasGeometry <https://w3id.org/whis-lod/resource/WHIS-JP-048#geometry> ;
     rdfs:comment "かんがい面積は農林水産省の施設概要の「約2,400haの水田を潤してきた」による（山形県の資料には「100ha以上の農地に水を供給」とある）"@ja ;
@@ -2137,12 +2269,15 @@ res:WHIS-JP-048 a whis:HeritageIrrigationStructure ;
         wd:Q125863 ;
     schema:name "Yamagata-goseki Irrigation System"@en,
         "山形五堰"@ja ;
+    whis:caretaking <https://w3id.org/whis-lod/resource/WHIS-JP-048#care> ;
     whis:contributor <https://w3id.org/whis-lod/people#WHIS-P-066> ;
     whis:curriculumItem <https://w3id.org/jp-cos/8220243412000000> ;
     whis:facilityCategory whis:type-irrigation-system ;
     whis:facilityType "用水群"@ja ;
     whis:farmlandArea <https://lod.furrow.land/id/area/06201> ;
     whis:irrigatedArea 2400.0 ;
+    whis:managedBy "最上川中流土地改良区（馬見ヶ崎川合口頭首工）"@ja ;
+    whis:origin <https://w3id.org/whis-lod/resource/WHIS-JP-048#origin> ;
     whis:pointAddress "山形県山形市大字釈迦堂"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/山形県山形市釈迦堂> ;
     whis:pointElevation 223.7 ;
@@ -2174,12 +2309,14 @@ res:WHIS-JP-049 a whis:HeritageIrrigationStructure ;
         "本宿用水"@ja ;
     whis:builtYear "1603"^^xsd:gYear ;
     whis:builtYearBasis "完成"@ja ;
+    whis:caretaking <https://w3id.org/whis-lod/resource/WHIS-JP-049#care> ;
     whis:contributor <https://w3id.org/whis-lod/people#WHIS-P-067> ;
     whis:curriculumItem <https://w3id.org/jp-cos/8220243412000000> ;
     whis:facilityCategory whis:type-canal ;
     whis:facilityType "水路"@ja ;
     whis:farmlandArea <https://lod.furrow.land/id/area/22342> ;
     whis:managedBy "本宿共有財産管理委員会・本宿部農会"@ja ;
+    whis:origin <https://w3id.org/whis-lod/resource/WHIS-JP-049#origin> ;
     whis:pointAddress "静岡県長泉町下土狩"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/静岡県駿東郡長泉町下土狩> ;
     whis:pointElevation 36.6 ;
@@ -2215,6 +2352,7 @@ res:WHIS-JP-050 a whis:HeritageIrrigationStructure ;
         "北山用水"@ja ;
     whis:builtYear "1582"^^xsd:gYear ;
     whis:builtYearBasis "建設"@ja ;
+    whis:caretaking <https://w3id.org/whis-lod/resource/WHIS-JP-050#care> ;
     whis:contributor <https://w3id.org/whis-lod/people#WHIS-P-057>,
         <https://w3id.org/whis-lod/people#WHIS-P-064>,
         <https://w3id.org/whis-lod/people#WHIS-P-068> ;
@@ -2224,6 +2362,7 @@ res:WHIS-JP-050 a whis:HeritageIrrigationStructure ;
     whis:farmlandArea <https://lod.furrow.land/id/area/22207> ;
     whis:irrigatedArea 110.0 ;
     whis:managedBy "富士宮市北山用水運営協力委員会"@ja ;
+    whis:origin <https://w3id.org/whis-lod/resource/WHIS-JP-050#origin> ;
     whis:pointAddress "静岡県富士宮市北山"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/静岡県富士宮市北山> ;
     whis:pointElevation 374.4 ;
@@ -2256,9 +2395,11 @@ res:WHIS-JP-051 a whis:HeritageIrrigationStructure ;
     schema:name "Takebe Weir"@en,
         "建部井堰"@ja ;
     whis:builtPeriod "1721年には既に存在"@ja ;
+    whis:caretaking <https://w3id.org/whis-lod/resource/WHIS-JP-051#care> ;
     whis:facilityCategory whis:type-weir ;
     whis:facilityType "堰"@ja ;
     whis:farmlandArea <https://lod.furrow.land/id/area/33101> ;
+    whis:origin <https://w3id.org/whis-lod/resource/WHIS-JP-051#origin> ;
     whis:pointAddress "岡山県岡山市北区建部町品田"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/岡山県岡山市北区建部町品田> ;
     whis:pointElevation 61.4 ;
@@ -2293,12 +2434,14 @@ res:WHIS-JP-052 a whis:HeritageIrrigationStructure ;
     schema:name "Minamihara-Anazeki Irrigation Canal"@en,
         "南原穴堰"@ja ;
     whis:builtPeriod "約380年前"@ja ;
+    whis:caretaking <https://w3id.org/whis-lod/resource/WHIS-JP-052#care> ;
     whis:contributor <https://w3id.org/whis-lod/people#WHIS-P-069> ;
     whis:curriculumItem <https://w3id.org/jp-cos/8220243412000000> ;
     whis:facilityCategory whis:type-canal ;
     whis:facilityType "水路"@ja ;
     whis:farmlandArea <https://lod.furrow.land/id/area/04215> ;
     whis:managedBy "南原穴堰水利組合"@ja ;
+    whis:origin <https://w3id.org/whis-lod/resource/WHIS-JP-052#origin> ;
     whis:pointAddress "宮城県大崎市鳴子温泉"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/宮城県大崎市鳴子温泉> ;
     whis:pointElevation 289.5 ;
@@ -2327,9 +2470,11 @@ res:WHIS-JP-053 a whis:HeritageIrrigationStructure ;
         "龍ケ池揚水機場"@ja ;
     whis:builtYear "1913"^^xsd:gYear ;
     whis:builtYearBasis "竣工"@ja ;
+    whis:caretaking <https://w3id.org/whis-lod/resource/WHIS-JP-053#care> ;
     whis:facilityCategory whis:type-pumping-station ;
     whis:facilityType "揚水機場"@ja ;
     whis:farmlandArea <https://lod.furrow.land/id/area/25441> ;
+    whis:origin <https://w3id.org/whis-lod/resource/WHIS-JP-053#origin> ;
     whis:pointAddress "滋賀県豊郷町大字石畑"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/滋賀県犬上郡豊郷町石畑> ;
     whis:pointElevation 105.5 ;
@@ -2360,10 +2505,12 @@ res:WHIS-JP-054 a whis:HeritageIrrigationStructure ;
         "西光寺野疏水路"@ja ;
     whis:builtYear "1915"^^xsd:gYear ;
     whis:builtYearBasis "完成（1912着工）"@ja ;
+    whis:caretaking <https://w3id.org/whis-lod/resource/WHIS-JP-054#care> ;
     whis:facilityCategory whis:type-canal ;
     whis:facilityType "水路"@ja ;
     whis:farmlandArea <https://lod.furrow.land/id/area/28442> ;
     whis:managedBy "西光寺野土地改良区"@ja ;
+    whis:origin <https://w3id.org/whis-lod/resource/WHIS-JP-054#origin> ;
     whis:pointAddress "兵庫県市川町下瀬加"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/兵庫県神崎郡市川町下瀬加> ;
     whis:pointElevation 89.8 ;
@@ -2395,11 +2542,13 @@ res:WHIS-JP-055 a whis:HeritageIrrigationStructure ;
     schema:name "Yunokuchi Tameike Irrigation System"@en,
         "湯の口ため池・井手"@ja ;
     whis:builtPeriod "約170年前に建設"@ja ;
+    whis:caretaking <https://w3id.org/whis-lod/resource/WHIS-JP-055#care> ;
     whis:contributor <https://w3id.org/whis-lod/people#WHIS-P-070> ;
     whis:curriculumItem <https://w3id.org/jp-cos/8220243412000000> ;
     whis:facilityCategory whis:type-tameike ;
     whis:facilityType "ため池"@ja ;
     whis:farmlandArea <https://lod.furrow.land/id/area/43208> ;
+    whis:origin <https://w3id.org/whis-lod/resource/WHIS-JP-055#origin> ;
     whis:pointAddress "熊本県山鹿市蒲生"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/熊本県山鹿市蒲生> ;
     whis:pointElevation 65.1 ;
@@ -2427,11 +2576,13 @@ res:WHIS-JP-056 a whis:HeritageIrrigationStructure ;
         wd:Q133924 ;
     schema:name "Taketa Irrigation System"@en,
         "竹田のかんがい用水群"@ja ;
+    whis:caretaking <https://w3id.org/whis-lod/resource/WHIS-JP-056#care> ;
     whis:contributor <https://w3id.org/whis-lod/people#WHIS-P-071> ;
     whis:curriculumItem <https://w3id.org/jp-cos/8220243412000000> ;
     whis:facilityCategory whis:type-irrigation-system ;
     whis:facilityType "用水群"@ja ;
     whis:farmlandArea <https://lod.furrow.land/id/area/44208> ;
+    whis:origin <https://w3id.org/whis-lod/resource/WHIS-JP-056#origin> ;
     whis:pointAddress "大分県竹田市大字福原"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/大分県竹田市福原> ;
     whis:pointElevation 412.0 ;
@@ -2463,6 +2614,7 @@ res:WHIS-JP-057 a whis:HeritageIrrigationStructure ;
     schema:name "葛西用水"@ja ;
     whis:builtYear "1660"^^xsd:gYear ;
     whis:builtYearBasis "供用開始（水路体系完成）"@ja ;
+    whis:caretaking <https://w3id.org/whis-lod/resource/WHIS-JP-057#care> ;
     whis:contributor <https://w3id.org/whis-lod/people#WHIS-P-057> ;
     whis:curriculumItem <https://w3id.org/jp-cos/8220243412000000> ;
     whis:facilityCategory whis:type-irrigation-system ;
@@ -2470,6 +2622,7 @@ res:WHIS-JP-057 a whis:HeritageIrrigationStructure ;
     whis:farmlandArea <https://lod.furrow.land/id/area/11222> ;
     whis:irrigatedArea 6800.0 ;
     whis:managedBy "葛西用水路土地改良区"@ja ;
+    whis:origin <https://w3id.org/whis-lod/resource/WHIS-JP-057#origin> ;
     whis:pointAddress "埼玉県越谷市大字大吉"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/埼玉県越谷市大吉> ;
     whis:pointElevation 5.8 ;
@@ -2505,6 +2658,7 @@ res:WHIS-JP-058 a whis:HeritageIrrigationStructure ;
         "小笠地域かんがい用水群"@ja ;
     whis:builtYear "1594"^^xsd:gYear ;
     whis:builtYearBasis "加茂用水が作られた年（十内圦は1646年、嶺田用水は1678年）"@ja ;
+    whis:caretaking <https://w3id.org/whis-lod/resource/WHIS-JP-058#care> ;
     whis:contributor <https://w3id.org/whis-lod/people#WHIS-P-072>,
         <https://w3id.org/whis-lod/people#WHIS-P-073> ;
     whis:curriculumItem <https://w3id.org/jp-cos/8220243412000000> ;
@@ -2513,6 +2667,7 @@ res:WHIS-JP-058 a whis:HeritageIrrigationStructure ;
     whis:farmlandArea <https://lod.furrow.land/id/area/22213> ;
     whis:irrigatedArea 979.0 ;
     whis:managedBy "大井川右岸土地改良区（申請者）"@ja ;
+    whis:origin <https://w3id.org/whis-lod/resource/WHIS-JP-058#origin> ;
     whis:pointAddress "静岡県掛川市西大渕"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/静岡県掛川市西大渕> ;
     whis:pointElevation 5.9 ;
@@ -2542,9 +2697,11 @@ res:WHIS-JP-059 a whis:HeritageIrrigationStructure ;
         wd:Q122723 ;
     schema:name "Irrigation Canal System of Hineno-sho Ogi"@en,
         "日根荘大木のかんがい用水群"@ja ;
+    whis:caretaking <https://w3id.org/whis-lod/resource/WHIS-JP-059#care> ;
     whis:facilityCategory whis:type-irrigation-system ;
     whis:facilityType "用水群"@ja ;
     whis:farmlandArea <https://lod.furrow.land/id/area/27213> ;
+    whis:origin <https://w3id.org/whis-lod/resource/WHIS-JP-059#origin> ;
     whis:pointAddress "大阪府泉佐野市大木"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/大阪府泉佐野市大木> ;
     whis:pointElevation 153.0 ;
@@ -2575,11 +2732,13 @@ res:WHIS-JP-060 a whis:HeritageIrrigationStructure ;
     schema:name "Emperor Sujin Mausoleum Moat (Reservoir)"@en,
         "崇神天皇陵堀"@ja ;
     whis:builtPeriod "4世紀前半に築造"@ja ;
+    whis:caretaking <https://w3id.org/whis-lod/resource/WHIS-JP-060#care> ;
     whis:contributor <https://w3id.org/whis-lod/people#WHIS-P-074> ;
     whis:curriculumItem <https://w3id.org/jp-cos/8220243412000000> ;
     whis:facilityCategory whis:type-tameike ;
     whis:facilityType "ため池"@ja ;
     whis:farmlandArea <https://lod.furrow.land/id/area/29204> ;
+    whis:origin <https://w3id.org/whis-lod/resource/WHIS-JP-060#origin> ;
     whis:pointAddress "奈良県天理市柳本町"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/奈良県天理市柳本町> ;
     whis:pointElevation 97.0 ;
@@ -3015,11 +3174,27 @@ wd:Q999162 rdfs:label "大阪湾"@ja .
     rdfs:label "CSV から RDF・サイトを作り、SHACL でチェックする処理（lod.py build）"@ja ;
     prov:endedAtTime "2027-01-02"^^xsd:date ;
     prov:used <https://github.com/ysh17-hub/whis-lod>,
-        <https://github.com/ysh17-hub/whis-lod/commit/dce11088b6e40185d342710e6253120759ab913a> .
+        <https://github.com/ysh17-hub/whis-lod/commit/bda4d4aa0d793c7080a7d72acf2e9481cd58821b> .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-001#care> a prov:Activity ;
+    rdfs:label "稲生川のいまの管理"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-24.pdf> ;
+    rdfs:comment "農家の組織の土地改良区に、農家でない人や企業も加わって管理している。"@ja ;
+    whis:caretakerEvidence "記載"@ja ;
+    whis:caretakerName "稲生川土地改良区・地域の人たち・企業"@ja ;
+    whis:caretakerType whis:care-shared .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-001#geometry> a geo:Geometry ;
     rdfs:label "稲生川の代表地点の座標"@ja ;
     geo:asWKT "POINT(141.097605 40.592154)"^^geo:wktLiteral .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-001#origin> a prov:Activity ;
+    rdfs:label "稲生川の始まり"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/sekkei/museum/m_izin/aomori/index.html> ;
+    prov:wasAssociatedWith <https://w3id.org/whis-lod/people#WHIS-P-001> ;
+    whis:certainty "記載"@ja ;
+    whis:originBasis "盛岡藩の藩士、新渡戸傳が開拓を計画し、藩士として事業を始めた。自分の財産も資金にあてた。"@ja ;
+    whis:originType whis:origin-ruler .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-001#who-1> a prov:Attribution ;
     rdfs:label "稲生川と新渡戸傳"@ja ;
@@ -3031,9 +3206,25 @@ wd:Q999162 rdfs:label "大阪湾"@ja .
     whis:contribution "奥入瀬川から水を引いて三本木原台地に2,500haの水田を開く計画をたて、62歳で事業を始めた。自分の財産も資金にあて、4年をかけて水を通した。"@ja ;
     whis:contributionPeriod "1860年に米を初収穫"@ja .
 
+<https://w3id.org/whis-lod/resource/WHIS-JP-002#care> a prov:Activity ;
+    rdfs:label "雄川堰のいまの管理"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/sekkei/museum/m_siki/18_ogawa/index.html> ;
+    rdfs:comment "地区の住民が当番を決めて守っている。"@ja ;
+    whis:caretakerEvidence "記載"@ja ;
+    whis:caretakerName "地区の住民"@ja ;
+    whis:caretakerType whis:care-residents .
+
 <https://w3id.org/whis-lod/resource/WHIS-JP-002#geometry> a geo:Geometry ;
     rdfs:label "雄川堰の代表地点の座標"@ja ;
     geo:asWKT "POINT(138.919235 36.236364)"^^geo:wktLiteral .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-002#origin> a prov:Activity ;
+    rdfs:label "雄川堰の始まり"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/sekkei/museum/m_siki/18_ogawa/index.html> ;
+    prov:wasAssociatedWith <https://w3id.org/whis-lod/people#WHIS-P-002> ;
+    whis:certainty "伝承"@ja ;
+    whis:originBasis "小幡藩主の織田信雄が、陣屋を築いたときに整えたといわれる。"@ja ;
+    whis:originType whis:origin-ruler .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-002#who-1> a prov:Attribution ;
     rdfs:label "雄川堰と織田信雄"@ja ;
@@ -3044,9 +3235,25 @@ wd:Q999162 rdfs:label "大阪湾"@ja .
     whis:contribution "小幡に陣屋を築いたとき、水田に水を送る大堰と、生活用水の小堰を整えたといわれる。"@ja ;
     whis:contributionPeriod "1615年"@ja .
 
+<https://w3id.org/whis-lod/resource/WHIS-JP-003#care> a prov:Activity ;
+    rdfs:label "深良用水のいまの管理"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-36.pdf> ;
+    whis:caretakerEvidence "問い合わせ先"@ja ;
+    whis:caretakerName "静岡県芦湖水利組合"@ja ;
+    whis:caretakerType whis:care-farmers .
+
 <https://w3id.org/whis-lod/resource/WHIS-JP-003#geometry> a geo:Geometry ;
     rdfs:label "深良用水の代表地点の座標"@ja ;
     geo:asWKT "POINT(138.984754 35.230123)"^^geo:wktLiteral .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-003#origin> a prov:Activity ;
+    rdfs:label "深良用水の始まり"@ja ;
+    dcterms:source <https://www.pref.shizuoka.jp/kensei/introduction/soshiki/1002123/1041030/1074520/1074551/1074552/1074566.html> ;
+    prov:wasAssociatedWith <https://w3id.org/whis-lod/people#WHIS-P-003>,
+        <https://w3id.org/whis-lod/people#WHIS-P-004> ;
+    whis:certainty "記載"@ja ;
+    whis:originBasis "深良村の名主が水を引くことを考え、江戸の商人に工事を頼んだ。幕府の許可は、そのあとに得た。"@ja ;
+    whis:originType whis:origin-local .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-003#who-1> a prov:Attribution ;
     rdfs:label "深良用水と大庭源之丞"@ja ;
@@ -3067,9 +3274,23 @@ wd:Q999162 rdfs:label "大阪湾"@ja .
     whis:contribution "湖尻峠にトンネルを掘る計画をたて、資金を集めて幕府の許可を得て、約3年半でトンネルを完成させた。"@ja ;
     whis:contributionPeriod "1666〜1670年"@ja .
 
+<https://w3id.org/whis-lod/resource/WHIS-JP-004#care> a prov:Activity ;
+    rdfs:label "七ヶ用水のいまの管理"@ja ;
+    dcterms:source <https://www.pref.ishikawa.lg.jp/kisya/r5kyoui/documents/zyubunnositei.pdf> ;
+    rdfs:comment "重要文化財になっている取水口の施設の所有者。"@ja ;
+    whis:caretakerEvidence "記載"@ja ;
+    whis:caretakerName "手取川七ヶ用水土地改良区・国"@ja ;
+    whis:caretakerType whis:care-shared .
+
 <https://w3id.org/whis-lod/resource/WHIS-JP-004#geometry> a geo:Geometry ;
     rdfs:label "七ヶ用水の代表地点の座標"@ja ;
     geo:asWKT "POINT(136.632419 36.437184)"^^geo:wktLiteral .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-004#origin> a prov:Activity ;
+    rdfs:label "七ヶ用水の始まり"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/meiji150/toti/20.html> ;
+    whis:originBasis "7つの用水の始まりが、資料によってまちまちで、だれが始めたかまでは書かれていない。"@ja ;
+    whis:originType whis:origin-unknown .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-004#who-1> a prov:Attribution ;
     rdfs:label "七ヶ用水と枝権兵衛"@ja ;
@@ -3089,9 +3310,24 @@ wd:Q999162 rdfs:label "大阪湾"@ja .
     whis:contribution "枝権兵衛とともに富樫用水を改修した。"@ja ;
     whis:contributionPeriod "1869年完成"@ja .
 
+<https://w3id.org/whis-lod/resource/WHIS-JP-005#care> a prov:Activity ;
+    rdfs:label "立梅用水のいまの管理"@ja ;
+    dcterms:source <https://www.mlit.go.jp/sogoseisaku/maintenance/03activity/pdf/07_04.pdf> ;
+    whis:caretakerEvidence "記載"@ja ;
+    whis:caretakerName "立梅用水土地改良区"@ja ;
+    whis:caretakerType whis:care-farmers .
+
 <https://w3id.org/whis-lod/resource/WHIS-JP-005#geometry> a geo:Geometry ;
     rdfs:label "立梅用水の代表地点の座標"@ja ;
     geo:asWKT "POINT(136.398788 34.459446)"^^geo:wktLiteral .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-005#origin> a prov:Activity ;
+    rdfs:label "立梅用水の始まり"@ja ;
+    dcterms:source <https://online.bunka.go.jp/db/heritages/detail/439856> ;
+    prov:wasAssociatedWith <https://w3id.org/whis-lod/people#WHIS-P-007> ;
+    whis:certainty "記載"@ja ;
+    whis:originBasis "丹生村の地士が地元の人たちと計画し、和歌山藩に願い出て実現させた。"@ja ;
+    whis:originType whis:origin-local .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-005#who-1> a prov:Attribution ;
     rdfs:label "立梅用水と西村彦左衛門"@ja ;
@@ -3102,9 +3338,21 @@ wd:Q999162 rdfs:label "大阪湾"@ja .
     whis:contribution "地元の人たちと用水を計画し、和歌山藩に願い出て工事を実現させた。"@ja ;
     whis:contributionPeriod "1820〜1823年"@ja .
 
+<https://w3id.org/whis-lod/resource/WHIS-JP-006#care> a prov:Activity ;
+    rdfs:label "狭山池のいまの管理"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-14.pdf> ;
+    rdfs:comment "調べた資料では、いまの管理者を一つに決められない。"@ja ;
+    whis:caretakerType whis:care-unknown .
+
 <https://w3id.org/whis-lod/resource/WHIS-JP-006#geometry> a geo:Geometry ;
     rdfs:label "狭山池の代表地点の座標"@ja ;
     geo:asWKT "POINT(135.549722 34.503333)"^^geo:wktLiteral .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-006#origin> a prov:Activity ;
+    rdfs:label "狭山池の始まり"@ja ;
+    dcterms:source <https://www.pref.osaka.lg.jp/shisetsu/o130110/shisetsu_000024.html> ;
+    whis:originBasis "飛鳥時代に造られたとあるが、最初にだれが造ったかは書かれていない（名前がわかる行基や重源は、あとから直した人）。"@ja ;
+    whis:originType whis:origin-unknown .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-006#who-1> a prov:Attribution ;
     rdfs:label "狭山池と行基"@ja ;
@@ -3133,9 +3381,25 @@ wd:Q999162 rdfs:label "大阪湾"@ja .
     whis:contribution "豊臣秀頼による大改修で奉行をつとめた。"@ja ;
     whis:contributionPeriod "1608年"@ja .
 
+<https://w3id.org/whis-lod/resource/WHIS-JP-007#care> a prov:Activity ;
+    rdfs:label "淡山疏水のいまの管理"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-48.pdf> ;
+    rdfs:comment "淡河川・山田川の土地改良区は、合併して解散した。"@ja ;
+    whis:caretakerEvidence "問い合わせ先"@ja ;
+    whis:caretakerName "東播用水土地改良区"@ja ;
+    whis:caretakerType whis:care-farmers .
+
 <https://w3id.org/whis-lod/resource/WHIS-JP-007#geometry> a geo:Geometry ;
     rdfs:label "淡山疏水の代表地点の座標"@ja ;
     geo:asWKT "POINT(135.055806 34.790278)"^^geo:wktLiteral .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-007#origin> a prov:Activity ;
+    rdfs:label "淡山疏水の始まり"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/sekkei/museum/m_izin/hyogo/index.html> ;
+    prov:wasAssociatedWith <https://w3id.org/whis-lod/people#WHIS-P-011> ;
+    whis:certainty "記載"@ja ;
+    whis:originBasis "野寺村の総代が自分の財産で測量し、疏水を造る願いを県に出した。"@ja ;
+    whis:originType whis:origin-local .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-007#who-1> a prov:Attribution ;
     rdfs:label "淡山疏水と魚住完治"@ja ;
@@ -3155,9 +3419,25 @@ wd:Q999162 rdfs:label "大阪湾"@ja .
     whis:certainty "記載"@ja ;
     whis:contribution "谷をこえて水を送る御坂サイフォンを設計した。"@ja .
 
+<https://w3id.org/whis-lod/resource/WHIS-JP-008#care> a prov:Activity ;
+    rdfs:label "山田堰、堀川用水、水車群のいまの管理"@ja ;
+    dcterms:source <https://www.qsr.mlit.go.jp/chikugo/gaiyou/hashichisui/chhikugo/yamada.html> ;
+    rdfs:comment "山田堰の管理者。"@ja ;
+    whis:caretakerEvidence "記載"@ja ;
+    whis:caretakerName "朝倉郡山田堰土地改良区"@ja ;
+    whis:caretakerType whis:care-farmers .
+
 <https://w3id.org/whis-lod/resource/WHIS-JP-008#geometry> a geo:Geometry ;
     rdfs:label "山田堰、堀川用水、水車群の代表地点の座標"@ja ;
     geo:asWKT "POINT(130.759267 33.365371)"^^geo:wktLiteral .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-008#origin> a prov:Activity ;
+    rdfs:label "山田堰、堀川用水、水車群の始まり"@ja ;
+    dcterms:source <https://www.qsr.mlit.go.jp/chikugo/gaiyou/hashichisui/chhikugo/yamada.html> ;
+    prov:wasAssociatedWith <https://w3id.org/whis-lod/people#WHIS-P-077> ;
+    whis:certainty "記載"@ja ;
+    whis:originBasis "福岡藩が、新しい田を開くための用水として企画した。"@ja ;
+    whis:originType whis:origin-ruler .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-008#who-1> a prov:Attribution ;
     rdfs:label "山田堰、堀川用水、水車群と古賀百工"@ja ;
@@ -3169,9 +3449,33 @@ wd:Q999162 rdfs:label "大阪湾"@ja .
     whis:contribution "提灯やたらいを使って土地の高低を測り、堀川用水の拡張を藩に願い出て実現させた。70歳のときに山田堰の大改修を計画した。"@ja ;
     whis:contributionPeriod "1790年に山田堰を大改修"@ja .
 
+<https://w3id.org/whis-lod/resource/WHIS-JP-008#who-2> a prov:Attribution ;
+    rdfs:label "山田堰、堀川用水、水車群と福岡藩"@ja ;
+    dcterms:source <https://www.qsr.mlit.go.jp/chikugo/gaiyou/hashichisui/chhikugo/yamada.html> ;
+    prov:agent <https://w3id.org/whis-lod/people#WHIS-P-077> ;
+    prov:hadRole whis:role-construction,
+        whis:role-plan ;
+    whis:certainty "記載"@ja ;
+    whis:contribution "新しい田を開くため、筑後川から水を引く堀川用水を藩の仕事として企画した。"@ja ;
+    whis:contributionPeriod "1663年に着工"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-009#care> a prov:Activity ;
+    rdfs:label "通潤用水のいまの管理"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-54.pdf> ;
+    rdfs:comment "問い合わせ先は町。守っている団体は、調べた資料ではわからない。"@ja ;
+    whis:caretakerType whis:care-unknown .
+
 <https://w3id.org/whis-lod/resource/WHIS-JP-009#geometry> a geo:Geometry ;
     rdfs:label "通潤用水の代表地点の座標"@ja ;
     geo:asWKT "POINT(130.993611 32.681667)"^^geo:wktLiteral .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-009#origin> a prov:Activity ;
+    rdfs:label "通潤用水の始まり"@ja ;
+    dcterms:source <https://www.mlit.go.jp/tochimizushigen/mizsei/mizusato/shichoson/kyushu/yabe.htm> ;
+    prov:wasAssociatedWith <https://w3id.org/whis-lod/people#WHIS-P-014> ;
+    whis:certainty "記載"@ja ;
+    whis:originBasis "矢部の惣庄屋（村々のまとめ役）が進めた。"@ja ;
+    whis:originType whis:origin-local .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-009#who-1> a prov:Attribution ;
     rdfs:label "通潤用水と布田保之助"@ja ;
@@ -3182,9 +3486,24 @@ wd:Q999162 rdfs:label "大阪湾"@ja .
     whis:contribution "約6kmの用水路と、谷をこえて水を通す通潤橋を架け、水の乏しい白糸台地に水を引いた。"@ja ;
     whis:contributionPeriod "1854年（農林水産省の資料では1855年）"@ja .
 
+<https://w3id.org/whis-lod/resource/WHIS-JP-010#care> a prov:Activity ;
+    rdfs:label "上江用水路のいまの管理"@ja ;
+    dcterms:source <https://www.pref.niigata.lg.jp/sec/nochikanri/1356831544817.html> ;
+    whis:caretakerEvidence "記載"@ja ;
+    whis:caretakerName "関川水系土地改良区"@ja ;
+    whis:caretakerType whis:care-farmers .
+
 <https://w3id.org/whis-lod/resource/WHIS-JP-010#geometry> a geo:Geometry ;
     rdfs:label "上江用水路の代表地点の座標"@ja ;
     geo:asWKT "POINT(138.274596 37.00569)"^^geo:wktLiteral .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-010#origin> a prov:Activity ;
+    rdfs:label "上江用水路の始まり"@ja ;
+    dcterms:source <https://www.pref.niigata.lg.jp/sec/jouetsu_norin/1356862347206.html> ;
+    prov:wasAssociatedWith <https://w3id.org/whis-lod/people#WHIS-P-015> ;
+    whis:certainty "伝承"@ja ;
+    whis:originBasis "吉木村などの農民が領主に願い出て、自分たちで小さな水路を掘ったのが始まりといわれる。"@ja ;
+    whis:originType whis:origin-local .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-010#who-1> a prov:Attribution ;
     rdfs:label "上江用水路と富里久八郎"@ja ;
@@ -3214,9 +3533,26 @@ wd:Q999162 rdfs:label "大阪湾"@ja .
     whis:contribution "祖父、父に続く3代目として掘り継ぎを完成させた。現場で指揮をとり、自分の田畑を売って工事の費用にあてた。"@ja ;
     whis:contributionPeriod "第3期"@ja .
 
+<https://w3id.org/whis-lod/resource/WHIS-JP-011#care> a prov:Activity ;
+    rdfs:label "曽代用水のいまの管理"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-40.pdf> ;
+    whis:caretakerEvidence "問い合わせ先"@ja ;
+    whis:caretakerName "曽代用水土地改良区"@ja ;
+    whis:caretakerType whis:care-farmers .
+
 <https://w3id.org/whis-lod/resource/WHIS-JP-011#geometry> a geo:Geometry ;
     rdfs:label "曽代用水の代表地点の座標"@ja ;
     geo:asWKT "POINT(136.9305 35.5712)"^^geo:wktLiteral .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-011#origin> a prov:Activity ;
+    rdfs:label "曽代用水の始まり"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/sekkei/museum/m_izin/gihu/index.html> ;
+    prov:wasAssociatedWith <https://w3id.org/whis-lod/people#WHIS-P-018>,
+        <https://w3id.org/whis-lod/people#WHIS-P-019>,
+        <https://w3id.org/whis-lod/people#WHIS-P-020> ;
+    whis:certainty "記載"@ja ;
+    whis:originBasis "浪人の兄弟と地元の豪農が計画し、自分の財産を使って進めた。"@ja ;
+    whis:originType whis:origin-local .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-011#who-1> a prov:Attribution ;
     rdfs:label "曽代用水と喜田吉右衛門"@ja ;
@@ -3248,9 +3584,25 @@ wd:Q999162 rdfs:label "大阪湾"@ja .
     whis:contribution "ほかの2人が離れたあとも工事を続け、着工から10年で約17kmの用水を完成させた。"@ja ;
     whis:contributionPeriod "着工から10年で完成"@ja .
 
+<https://w3id.org/whis-lod/resource/WHIS-JP-012#care> a prov:Activity ;
+    rdfs:label "入鹿池のいまの管理"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/sekkei/museum/m_kakuti/26_iruka/index.html> ;
+    whis:caretakerEvidence "記載"@ja ;
+    whis:caretakerName "入鹿用水土地改良区"@ja ;
+    whis:caretakerType whis:care-farmers .
+
 <https://w3id.org/whis-lod/resource/WHIS-JP-012#geometry> a geo:Geometry ;
     rdfs:label "入鹿池の代表地点の座標"@ja ;
     geo:asWKT "POINT(136.99904 35.342505)"^^geo:wktLiteral .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-012#origin> a prov:Activity ;
+    rdfs:label "入鹿池の始まり"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/sekkei/museum/m_kakuti/26_iruka/index.html> ;
+    prov:wasAssociatedWith <https://w3id.org/whis-lod/people#WHIS-P-021>,
+        <https://w3id.org/whis-lod/people#WHIS-P-022> ;
+    whis:certainty "記載"@ja ;
+    whis:originBasis "入鹿六人衆と呼ばれる浪人たちが計画した。そのあと尾張藩の事業になった。"@ja ;
+    whis:originType whis:origin-local .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-012#who-1> a prov:Attribution ;
     rdfs:label "入鹿池と鈴木作右衛門"@ja ;
@@ -3279,9 +3631,24 @@ wd:Q999162 rdfs:label "大阪湾"@ja .
     whis:contribution "入鹿六人衆の計画を、藩の事業として実施した。"@ja ;
     whis:contributionPeriod "1633年完成"@ja .
 
+<https://w3id.org/whis-lod/resource/WHIS-JP-013#care> a prov:Activity ;
+    rdfs:label "久米田池のいまの管理"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-46.pdf> ;
+    whis:caretakerEvidence "問い合わせ先"@ja ;
+    whis:caretakerName "久米田池土地改良区"@ja ;
+    whis:caretakerType whis:care-farmers .
+
 <https://w3id.org/whis-lod/resource/WHIS-JP-013#geometry> a geo:Geometry ;
     rdfs:label "久米田池の代表地点の座標"@ja ;
     geo:asWKT "POINT(135.415956 34.455614)"^^geo:wktLiteral .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-013#origin> a prov:Activity ;
+    rdfs:label "久米田池の始まり"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-46.pdf> ;
+    prov:wasAssociatedWith <https://w3id.org/whis-lod/people#WHIS-P-008> ;
+    whis:certainty "記載"@ja ;
+    whis:originBasis "僧の行基が、地域の人たちと天皇に願い出て造った。"@ja ;
+    whis:originType whis:origin-monk .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-013#who-1> a prov:Attribution ;
     rdfs:label "久米田池と行基"@ja ;
@@ -3293,9 +3660,24 @@ wd:Q999162 rdfs:label "大阪湾"@ja .
     whis:contribution "地域の人たちと天皇に願い出て、14年をかけて池を完成させた。"@ja ;
     whis:contributionPeriod "725年から14年"@ja .
 
+<https://w3id.org/whis-lod/resource/WHIS-JP-014#care> a prov:Activity ;
+    rdfs:label "照井堰用水のいまの管理"@ja ;
+    dcterms:source <https://www.mlit.go.jp/sogoseisaku/maintenance/03activity/pdf/09_22.pdf> ;
+    whis:caretakerEvidence "記載"@ja ;
+    whis:caretakerName "照井土地改良区"@ja ;
+    whis:caretakerType whis:care-farmers .
+
 <https://w3id.org/whis-lod/resource/WHIS-JP-014#geometry> a geo:Geometry ;
     rdfs:label "照井堰用水の代表地点の座標"@ja ;
     geo:asWKT "POINT(141.020709 38.951358)"^^geo:wktLiteral .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-014#origin> a prov:Activity ;
+    rdfs:label "照井堰用水の始まり"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-26.pdf> ;
+    prov:wasAssociatedWith <https://w3id.org/whis-lod/people#WHIS-P-024> ;
+    whis:certainty "記載"@ja ;
+    whis:originBasis "藤原秀衡の家臣が水路を造った。"@ja ;
+    whis:originType whis:origin-ruler .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-014#who-1> a prov:Attribution ;
     rdfs:label "照井堰用水と照井太郎高春"@ja ;
@@ -3306,9 +3688,25 @@ wd:Q999162 rdfs:label "大阪湾"@ja .
     whis:contribution "この地に用水路を完成させ、下流を豊かな水田にした。その名が「照井堰」の名の由来になった。"@ja ;
     whis:contributionPeriod "平安時代（約850年前）"@ja .
 
+<https://w3id.org/whis-lod/resource/WHIS-JP-015#care> a prov:Activity ;
+    rdfs:label "内川のいまの管理"@ja ;
+    dcterms:source <https://www.pref.miyagi.jp/soshiki/nh-sgsin-ns/uchikawa-sosui.html> ;
+    rdfs:comment "清掃や草取りは、住民の団体も行っている。"@ja ;
+    whis:caretakerEvidence "記載"@ja ;
+    whis:caretakerName "大崎土地改良区"@ja ;
+    whis:caretakerType whis:care-farmers .
+
 <https://w3id.org/whis-lod/resource/WHIS-JP-015#geometry> a geo:Geometry ;
     rdfs:label "内川の代表地点の座標"@ja ;
     geo:asWKT "POINT(140.847135 38.684053)"^^geo:wktLiteral .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-015#origin> a prov:Activity ;
+    rdfs:label "内川の始まり"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-27.pdf> ;
+    prov:wasAssociatedWith <https://w3id.org/whis-lod/people#WHIS-P-025> ;
+    whis:certainty "記載"@ja ;
+    whis:originBasis "岩出山城主の伊達政宗が、城の外堀を兼ねて開いた。"@ja ;
+    whis:originType whis:origin-ruler .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-015#who-1> a prov:Attribution ;
     rdfs:label "内川と伊達政宗"@ja ;
@@ -3319,9 +3717,24 @@ wd:Q999162 rdfs:label "大阪湾"@ja .
     whis:contribution "岩出山城の外堀を兼ねた農業用水路として開いた。"@ja ;
     whis:contributionPeriod "約400年前"@ja .
 
+<https://w3id.org/whis-lod/resource/WHIS-JP-016#care> a prov:Activity ;
+    rdfs:label "安積疏水のいまの管理"@ja ;
+    dcterms:source <https://www.maff.go.jp/tohoku/nouson/seibi/rekisi/6story06.html> ;
+    whis:caretakerEvidence "記載"@ja ;
+    whis:caretakerName "安積疏水土地改良区"@ja ;
+    whis:caretakerType whis:care-farmers .
+
 <https://w3id.org/whis-lod/resource/WHIS-JP-016#geometry> a geo:Geometry ;
     rdfs:label "安積疏水の代表地点の座標"@ja ;
     geo:asWKT "POINT(140.024396 37.521342)"^^geo:wktLiteral .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-016#origin> a prov:Activity ;
+    rdfs:label "安積疏水の始まり"@ja ;
+    dcterms:source <https://www.maff.go.jp/tohoku/nouson/seibi/rekisi/6story06.html> ;
+    prov:wasAssociatedWith <https://w3id.org/whis-lod/people#WHIS-P-026> ;
+    whis:certainty "記載"@ja ;
+    whis:originBasis "福島県の役人が国に求め、国の事業として造られた。"@ja ;
+    whis:originType whis:origin-ruler .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-016#who-1> a prov:Attribution ;
     rdfs:label "安積疏水と中條政恒"@ja ;
@@ -3350,25 +3763,70 @@ wd:Q999162 rdfs:label "大阪湾"@ja .
     whis:contribution "湖の水量を調節する十六橋水門の実施設計をした。"@ja ;
     whis:contributionPeriod "1880年完成"@ja .
 
+<https://w3id.org/whis-lod/resource/WHIS-JP-017#care> a prov:Activity ;
+    rdfs:label "長野堰用水のいまの管理"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-31.pdf> ;
+    whis:caretakerEvidence "問い合わせ先"@ja ;
+    whis:caretakerName "長野堰土地改良区"@ja ;
+    whis:caretakerType whis:care-farmers .
+
 <https://w3id.org/whis-lod/resource/WHIS-JP-017#geometry> a geo:Geometry ;
     rdfs:label "長野堰用水の代表地点の座標"@ja ;
     geo:asWKT "POINT(139.02098 36.324989)"^^geo:wktLiteral .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-017#origin> a prov:Activity ;
+    rdfs:label "長野堰用水の始まり"@ja ;
+    dcterms:source <https://www.city.takasaki.gunma.jp/page/5515.html> ;
+    whis:originBasis "約1,100年前に開かれたといわれるが、だれが始めたかは書かれていない。"@ja ;
+    whis:originType whis:origin-unknown .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-018#care> a prov:Activity ;
+    rdfs:label "村山六ヶ村堰疏水のいまの管理"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/his-16.pdf> ;
+    whis:caretakerEvidence "問い合わせ先"@ja ;
+    whis:caretakerName "村山六ヶ村堰土地改良区"@ja ;
+    whis:caretakerType whis:care-farmers .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-018#geometry> a geo:Geometry ;
     rdfs:label "村山六ヶ村堰疏水の代表地点の座標"@ja ;
     geo:asWKT "POINT(138.419575 35.911329)"^^geo:wktLiteral .
 
+<https://w3id.org/whis-lod/resource/WHIS-JP-018#origin> a prov:Activity ;
+    rdfs:label "村山六ヶ村堰疏水の始まり"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/his-16.pdf> ;
+    whis:originBasis "1,000年前に造られたとあるが、だれが始めたかは書かれていない。"@ja ;
+    whis:originType whis:origin-unknown .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-019#care> a prov:Activity ;
+    rdfs:label "拾ヶ堰のいまの管理"@ja ;
+    dcterms:source <https://www.pref.nagano.lg.jp/nochi/documents/20161109press.pdf> ;
+    whis:caretakerEvidence "記載"@ja ;
+    whis:caretakerName "長野県拾ケ堰土地改良区"@ja ;
+    whis:caretakerType whis:care-farmers .
+
 <https://w3id.org/whis-lod/resource/WHIS-JP-019#geometry> a geo:Geometry ;
     rdfs:label "拾ヶ堰の代表地点の座標"@ja ;
     geo:asWKT "POINT(137.950056 36.253986)"^^geo:wktLiteral .
 
+<https://w3id.org/whis-lod/resource/WHIS-JP-019#origin> a prov:Activity ;
+    rdfs:label "拾ヶ堰の始まり"@ja ;
+    dcterms:source <https://www.pref.nagano.lg.jp/nochi/documents/20161109press.pdf> ;
+    prov:wasAssociatedWith <https://w3id.org/whis-lod/people#WHIS-P-029>,
+        <https://w3id.org/whis-lod/people#WHIS-P-030>,
+        <https://w3id.org/whis-lod/people#WHIS-P-075> ;
+    whis:certainty "記載"@ja ;
+    whis:originBasis "水不足に苦しむ農民がみずから思い立ち、庄屋たちが藩に働きかけて造った。"@ja ;
+    whis:originType whis:origin-local .
+
 <https://w3id.org/whis-lod/resource/WHIS-JP-019#who-1> a prov:Attribution ;
     rdfs:label "拾ヶ堰と中島輪兵衛"@ja ;
-    dcterms:source <https://www.pref.nagano.lg.jp/azumiken/jimusho/mamechishiki/rekishi.html> ;
+    dcterms:source <https://www.city.azumino.nagano.jp/site/yukari/2277.html> ;
     prov:agent <https://w3id.org/whis-lod/people#WHIS-P-029> ;
-    prov:hadRole whis:role-construction ;
+    prov:hadRole whis:role-construction,
+        whis:role-plan ;
     whis:certainty "記載"@ja ;
-    whis:contribution "簡単な水準器で土地の高さを測り、きわめてゆるやかな勾配の水路を開いた。"@ja .
+    whis:contribution "寛政年間から、奈良井川の水を引く考えをとなえ、藩に働きかけた。簡単な水準器で高さを測り、きわめてゆるやかな勾配の水路を開いた。"@ja ;
+    whis:contributionPeriod "1816年完成"@ja .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-019#who-2> a prov:Attribution ;
     rdfs:label "拾ヶ堰と平倉六郎右衛門"@ja ;
@@ -3378,9 +3836,34 @@ wd:Q999162 rdfs:label "大阪湾"@ja .
     whis:certainty "記載"@ja ;
     whis:contribution "簡単な水準器で土地の高さを測り、きわめてゆるやかな勾配の水路を開いた。"@ja .
 
+<https://w3id.org/whis-lod/resource/WHIS-JP-019#who-3> a prov:Attribution ;
+    rdfs:label "拾ヶ堰と等々力孫一郎"@ja ;
+    dcterms:source <https://www.city.azumino.nagano.jp/site/yukari/2296.html> ;
+    prov:agent <https://w3id.org/whis-lod/people#WHIS-P-075> ;
+    prov:hadRole whis:role-construction,
+        whis:role-plan ;
+    whis:certainty "記載"@ja ;
+    whis:contribution "中島輪兵衛、平倉六郎右衛門と集まって藩への働きかけを話し合い、工事では総指揮をとった。"@ja ;
+    whis:contributionPeriod "1816年完成"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-020#care> a prov:Activity ;
+    rdfs:label "滝之湯堰・大河原堰のいまの管理"@ja ;
+    dcterms:source <https://www.pref.nagano.lg.jp/nochi/documents/20161109press.pdf> ;
+    whis:caretakerEvidence "記載"@ja ;
+    whis:caretakerName "茅野市滝之湯堰土地改良区・茅野市大河原堰土地改良区"@ja ;
+    whis:caretakerType whis:care-farmers .
+
 <https://w3id.org/whis-lod/resource/WHIS-JP-020#geometry> a geo:Geometry ;
     rdfs:label "滝之湯堰・大河原堰の代表地点の座標"@ja ;
     geo:asWKT "POINT(138.271034 36.036036)"^^geo:wktLiteral .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-020#origin> a prov:Activity ;
+    rdfs:label "滝之湯堰・大河原堰の始まり"@ja ;
+    dcterms:source <https://www.pref.nagano.lg.jp/suwachi/suwachi-nochi/takinoyu.html> ;
+    prov:wasAssociatedWith <https://w3id.org/whis-lod/people#WHIS-P-031> ;
+    whis:certainty "記載"@ja ;
+    whis:originBasis "田沢村の名主が仕組みを考え、高島藩に何度も願い出て実現させた。"@ja ;
+    whis:originType whis:origin-local .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-020#who-1> a prov:Attribution ;
     rdfs:label "滝之湯堰・大河原堰と坂本養川"@ja ;
@@ -3392,9 +3875,25 @@ wd:Q999162 rdfs:label "大阪湾"@ja .
     whis:contribution "水の豊かな川から足りない地域へ順に水を送る「繰越堰」を考え、高島藩に何度も願い出て、11年かけて実現させた。"@ja ;
     whis:contributionPeriod "1775年に請願、1785年に実現"@ja .
 
+<https://w3id.org/whis-lod/resource/WHIS-JP-021#care> a prov:Activity ;
+    rdfs:label "源兵衛川のいまの管理"@ja ;
+    dcterms:source <https://www.mlit.go.jp/sogoseisaku/maintenance/03activity/pdf/04_09.pdf> ;
+    rdfs:comment "農家と市民が協力して、川の手入れを続けている。"@ja ;
+    whis:caretakerEvidence "記載"@ja ;
+    whis:caretakerName "農家と市民"@ja ;
+    whis:caretakerType whis:care-shared .
+
 <https://w3id.org/whis-lod/resource/WHIS-JP-021#geometry> a geo:Geometry ;
     rdfs:label "源兵衛川の代表地点の座標"@ja ;
     geo:asWKT "POINT(138.912103 35.122702)"^^geo:wktLiteral .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-021#origin> a prov:Activity ;
+    rdfs:label "源兵衛川の始まり"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/his-15.pdf> ;
+    prov:wasAssociatedWith <https://w3id.org/whis-lod/people#WHIS-P-032> ;
+    whis:certainty "伝承"@ja ;
+    whis:originBasis "地元の有力者、寺尾源兵衛が造ったといわれる。"@ja ;
+    whis:originType whis:origin-local .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-021#who-1> a prov:Attribution ;
     rdfs:label "源兵衛川と寺尾源兵衛"@ja ;
@@ -3405,13 +3904,41 @@ wd:Q999162 rdfs:label "大阪湾"@ja .
     whis:contribution "湧き水を引く水路を造り、中郷地域を豊かな水田に変えた。"@ja ;
     whis:contributionPeriod "16世紀"@ja .
 
+<https://w3id.org/whis-lod/resource/WHIS-JP-022#care> a prov:Activity ;
+    rdfs:label "足羽川用水のいまの管理"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-39.pdf> ;
+    whis:caretakerEvidence "問い合わせ先"@ja ;
+    whis:caretakerName "足羽川堰堤土地改良区連合"@ja ;
+    whis:caretakerType whis:care-farmers .
+
 <https://w3id.org/whis-lod/resource/WHIS-JP-022#geometry> a geo:Geometry ;
     rdfs:label "足羽川用水の代表地点の座標"@ja ;
     geo:asWKT "POINT(136.296509 36.020263)"^^geo:wktLiteral .
 
+<https://w3id.org/whis-lod/resource/WHIS-JP-022#origin> a prov:Activity ;
+    rdfs:label "足羽川用水の始まり"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-39.pdf> ;
+    whis:originBasis "江戸時代の1710年ごろに形が整ったとあるが、だれが始めたかは書かれていない。"@ja ;
+    whis:originType whis:origin-unknown .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-023#care> a prov:Activity ;
+    rdfs:label "明治用水のいまの管理"@ja ;
+    dcterms:source <https://www.pref.aichi.jp/soshiki/nochi-keikaku/meijiyousui-sekaikanngaisisetuisan.html> ;
+    whis:caretakerEvidence "記載"@ja ;
+    whis:caretakerName "明治用水土地改良区"@ja ;
+    whis:caretakerType whis:care-farmers .
+
 <https://w3id.org/whis-lod/resource/WHIS-JP-023#geometry> a geo:Geometry ;
     rdfs:label "明治用水の代表地点の座標"@ja ;
     geo:asWKT "POINT(137.17821 35.045993)"^^geo:wktLiteral .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-023#origin> a prov:Activity ;
+    rdfs:label "明治用水の始まり"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-42.pdf> ;
+    prov:wasAssociatedWith <https://w3id.org/whis-lod/people#WHIS-P-033> ;
+    whis:certainty "記載"@ja ;
+    whis:originBasis "地元の民間人（酒造家の都築弥厚）が計画し、幕府に願い出た。"@ja ;
+    whis:originType whis:origin-local .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-023#who-1> a prov:Attribution ;
     rdfs:label "明治用水と都築弥厚"@ja ;
@@ -3440,13 +3967,41 @@ wd:Q999162 rdfs:label "大阪湾"@ja .
     whis:contribution "都築弥厚の志を継ぎ、反対する農民の説得や費用集めに苦労しながら、水路を実現させた。"@ja ;
     whis:contributionPeriod "1880年完工"@ja .
 
+<https://w3id.org/whis-lod/resource/WHIS-JP-024#care> a prov:Activity ;
+    rdfs:label "南家城川口井水のいまの管理"@ja ;
+    dcterms:source <https://www.pref.mie.lg.jp/TOPICS/m0023900007.htm> ;
+    rdfs:comment "農家だけでなく、集落の住民もいっしょに管理している。"@ja ;
+    whis:caretakerEvidence "記載"@ja ;
+    whis:caretakerName "農家と集落の住民"@ja ;
+    whis:caretakerType whis:care-shared .
+
 <https://w3id.org/whis-lod/resource/WHIS-JP-024#geometry> a geo:Geometry ;
     rdfs:label "南家城川口井水の代表地点の座標"@ja ;
     geo:asWKT "POINT(136.318668 34.614791)"^^geo:wktLiteral .
 
+<https://w3id.org/whis-lod/resource/WHIS-JP-024#origin> a prov:Activity ;
+    rdfs:label "南家城川口井水の始まり"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-45.pdf> ;
+    whis:originBasis "1190年に開かれたとあるが、だれが始めたかは書かれていない。"@ja ;
+    whis:originType whis:origin-unknown .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-025#care> a prov:Activity ;
+    rdfs:label "常盤湖のいまの管理"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-51.pdf> ;
+    rdfs:comment "問い合わせ先は市。守っている団体は、調べた資料ではわからない。"@ja ;
+    whis:caretakerType whis:care-unknown .
+
 <https://w3id.org/whis-lod/resource/WHIS-JP-025#geometry> a geo:Geometry ;
     rdfs:label "常盤湖の代表地点の座標"@ja ;
     geo:asWKT "POINT(131.283333 33.95)"^^geo:wktLiteral .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-025#origin> a prov:Activity ;
+    rdfs:label "常盤湖の始まり"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-51.pdf> ;
+    prov:wasAssociatedWith <https://w3id.org/whis-lod/people#WHIS-P-036> ;
+    whis:certainty "記載"@ja ;
+    whis:originBasis "領主の福原広俊が、農地を開く政策として造った。"@ja ;
+    whis:originType whis:origin-ruler .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-025#who-1> a prov:Attribution ;
     rdfs:label "常盤湖と福原広俊"@ja ;
@@ -3457,9 +4012,24 @@ wd:Q999162 rdfs:label "大阪湾"@ja .
     whis:contribution "農地を開く政策を進め、堤を築いて広さ80haの湖を造った。"@ja ;
     whis:contributionPeriod "1695〜1698年"@ja .
 
+<https://w3id.org/whis-lod/resource/WHIS-JP-026#care> a prov:Activity ;
+    rdfs:label "満濃池のいまの管理"@ja ;
+    dcterms:source <https://www.mlit.go.jp/sogoseisaku/region/infratourism/assets/pdf/meiji/shikoku08.pdf> ;
+    whis:caretakerEvidence "記載"@ja ;
+    whis:caretakerName "満濃池土地改良区"@ja ;
+    whis:caretakerType whis:care-farmers .
+
 <https://w3id.org/whis-lod/resource/WHIS-JP-026#geometry> a geo:Geometry ;
     rdfs:label "満濃池の代表地点の座標"@ja ;
     geo:asWKT "POINT(133.871392 34.162667)"^^geo:wktLiteral .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-026#origin> a prov:Activity ;
+    rdfs:label "満濃池の始まり"@ja ;
+    dcterms:source <https://www.pref.kagawa.lg.jp/tochikai/about_tameike/introduction/mannouike.html> ;
+    prov:wasAssociatedWith <https://w3id.org/whis-lod/people#WHIS-P-037> ;
+    whis:certainty "記載"@ja ;
+    whis:originBasis "讃岐の国守が池を築いた。"@ja ;
+    whis:originType whis:origin-ruler .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-026#who-1> a prov:Attribution ;
     rdfs:label "満濃池と道守朝臣"@ja ;
@@ -3488,9 +4058,24 @@ wd:Q999162 rdfs:label "大阪湾"@ja .
     whis:contribution "約450年のあいだ決壊したままだった池を築き直した。"@ja ;
     whis:contributionPeriod "江戸時代"@ja .
 
+<https://w3id.org/whis-lod/resource/WHIS-JP-027#care> a prov:Activity ;
+    rdfs:label "幸野溝・百太郎溝水路群のいまの管理"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-55.pdf> ;
+    whis:caretakerEvidence "記載"@ja ;
+    whis:caretakerName "幸野溝土地改良区"@ja ;
+    whis:caretakerType whis:care-farmers .
+
 <https://w3id.org/whis-lod/resource/WHIS-JP-027#geometry> a geo:Geometry ;
     rdfs:label "幸野溝・百太郎溝水路群の代表地点の座標"@ja ;
     geo:asWKT "POINT(131.002562 32.306545)"^^geo:wktLiteral .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-027#origin> a prov:Activity ;
+    rdfs:label "幸野溝・百太郎溝水路群の始まり"@ja ;
+    dcterms:source <https://www.town.taragi.lg.jp/material/files/group/3/bunkazai.pdf> ;
+    prov:wasAssociatedWith <https://w3id.org/whis-lod/people#WHIS-P-040> ;
+    whis:certainty "記載"@ja ;
+    whis:originBasis "相良藩が藩士に工事を命じた。"@ja ;
+    whis:originType whis:origin-ruler .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-027#who-1> a prov:Attribution ;
     rdfs:label "幸野溝・百太郎溝水路群と高橋政重"@ja ;
@@ -3501,13 +4086,43 @@ wd:Q999162 rdfs:label "大阪湾"@ja .
     whis:contribution "藩の命令で幸野溝の工事を受け持ち、洪水で堰が流されても続けて、10年目に完成させた。"@ja ;
     whis:contributionPeriod "1696〜1705年"@ja .
 
+<https://w3id.org/whis-lod/resource/WHIS-JP-028#care> a prov:Activity ;
+    rdfs:label "土淵堰のいまの管理"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-25.pdf> ;
+    rdfs:comment "藩の奉行の役目が、農民や行政の組織をへて、土地改良区に引き継がれた。"@ja ;
+    whis:caretakerEvidence "記載"@ja ;
+    whis:caretakerName "西津軽土地改良区"@ja ;
+    whis:caretakerType whis:care-farmers .
+
 <https://w3id.org/whis-lod/resource/WHIS-JP-028#geometry> a geo:Geometry ;
     rdfs:label "土淵堰の代表地点の座標"@ja ;
     geo:asWKT "POINT(140.46079 40.652053)"^^geo:wktLiteral .
 
+<https://w3id.org/whis-lod/resource/WHIS-JP-028#origin> a prov:Activity ;
+    rdfs:label "土淵堰の始まり"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-25.pdf> ;
+    whis:originBasis "津軽藩が役職を置いて管理したとあるが、最初にだれが造ったかは書かれていない。"@ja ;
+    whis:originType whis:origin-unknown .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-029#care> a prov:Activity ;
+    rdfs:label "那須疏水のいまの管理"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/sekkei/museum/m_bunka/jyuuyou5/index.html> ;
+    whis:caretakerEvidence "記載"@ja ;
+    whis:caretakerName "那須野ヶ原土地改良区連合"@ja ;
+    whis:caretakerType whis:care-farmers .
+
 <https://w3id.org/whis-lod/resource/WHIS-JP-029#geometry> a geo:Geometry ;
     rdfs:label "那須疏水の代表地点の座標"@ja ;
     geo:asWKT "POINT(139.986289 37.038616)"^^geo:wktLiteral .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-029#origin> a prov:Activity ;
+    rdfs:label "那須疏水の始まり"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-5.pdf> ;
+    prov:wasAssociatedWith <https://w3id.org/whis-lod/people#WHIS-P-041>,
+        <https://w3id.org/whis-lod/people#WHIS-P-042> ;
+    whis:certainty "記載"@ja ;
+    whis:originBasis "村の有力者2人が、水を引く事業の実現に力をつくした。"@ja ;
+    whis:originType whis:origin-local .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-029#who-1> a prov:Attribution ;
     rdfs:label "那須疏水と印南丈作"@ja ;
@@ -3527,13 +4142,53 @@ wd:Q999162 rdfs:label "大阪湾"@ja .
     whis:contribution "印南丈作とともに、水のない那須野ヶ原に水を引く事業の実現に力をつくした。"@ja ;
     whis:contributionPeriod "1885年完成"@ja .
 
+<https://w3id.org/whis-lod/resource/WHIS-JP-030#care> a prov:Activity ;
+    rdfs:label "松原用水・牟呂用水のいまの管理"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-43.pdf> ;
+    whis:caretakerEvidence "問い合わせ先"@ja ;
+    whis:caretakerName "松原用水土地改良区・牟呂用水土地改良区"@ja ;
+    whis:caretakerType whis:care-farmers .
+
 <https://w3id.org/whis-lod/resource/WHIS-JP-030#geometry> a geo:Geometry ;
     rdfs:label "松原用水・牟呂用水の代表地点の座標"@ja ;
     geo:asWKT "POINT(137.474429 34.875146)"^^geo:wktLiteral .
 
+<https://w3id.org/whis-lod/resource/WHIS-JP-030#origin> a prov:Activity ;
+    rdfs:label "松原用水・牟呂用水の始まり"@ja ;
+    dcterms:source <https://www.pref.aichi.jp/site/toyogawabiyori/toyogawamidokoro2.html> ;
+    prov:wasAssociatedWith <https://w3id.org/whis-lod/people#WHIS-P-076> ;
+    whis:certainty "伝承"@ja ;
+    whis:originBasis "吉田城主の酒井忠次が、豊川に堰を築いたのが始まりとされる（松原用水）。"@ja ;
+    whis:originType whis:origin-ruler .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-030#who-1> a prov:Attribution ;
+    rdfs:label "松原用水・牟呂用水と酒井忠次"@ja ;
+    dcterms:source <https://www.pref.aichi.jp/site/toyogawabiyori/toyogawamidokoro2.html> ;
+    prov:agent <https://w3id.org/whis-lod/people#WHIS-P-076> ;
+    prov:hadRole whis:role-construction ;
+    whis:certainty "伝承"@ja ;
+    whis:contribution "大村の田を開くため、豊川に橋尾井堰を築いた。これが松原用水の始まりとされる。"@ja ;
+    whis:contributionPeriod "1567年"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-031#care> a prov:Activity ;
+    rdfs:label "小田井用水路のいまの管理"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/sekkei/museum/m_bunka/yuukei7/index.html> ;
+    whis:caretakerEvidence "記載"@ja ;
+    whis:caretakerName "小田井土地改良区"@ja ;
+    whis:caretakerType whis:care-farmers .
+
 <https://w3id.org/whis-lod/resource/WHIS-JP-031#geometry> a geo:Geometry ;
     rdfs:label "小田井用水路の代表地点の座標"@ja ;
     geo:asWKT "POINT(135.448278 34.283105)"^^geo:wktLiteral .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-031#origin> a prov:Activity ;
+    rdfs:label "小田井用水路の始まり"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/sekkei/museum/m_bunka/yuukei7/index.html> ;
+    prov:wasAssociatedWith <https://w3id.org/whis-lod/people#WHIS-P-043>,
+        <https://w3id.org/whis-lod/people#WHIS-P-044> ;
+    whis:certainty "記載"@ja ;
+    whis:originBasis "紀州藩主の徳川吉宗が、役人の大畑才蔵に命じて開かせた。"@ja ;
+    whis:originType whis:origin-ruler .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-031#who-1> a prov:Attribution ;
     rdfs:label "小田井用水路と徳川吉宗"@ja ;
@@ -3554,9 +4209,25 @@ wd:Q999162 rdfs:label "大阪湾"@ja .
     whis:contribution "正確な水準測量と、水路橋やサイフォンで川をこえる技術を使って水路を開いた。"@ja ;
     whis:contributionPeriod "1707年"@ja .
 
+<https://w3id.org/whis-lod/resource/WHIS-JP-032#care> a prov:Activity ;
+    rdfs:label "北楯大堰のいまの管理"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-28.pdf> ;
+    rdfs:comment "山形県の資料による（いまは公開が終わっている）。"@ja ;
+    whis:caretakerEvidence "記載"@ja ;
+    whis:caretakerName "山形県（使っているのは最上川土地改良区）"@ja ;
+    whis:caretakerType whis:care-prefecture .
+
 <https://w3id.org/whis-lod/resource/WHIS-JP-032#geometry> a geo:Geometry ;
     rdfs:label "北楯大堰の代表地点の座標"@ja ;
     geo:asWKT "POINT(140.020452 38.778738)"^^geo:wktLiteral .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-032#origin> a prov:Activity ;
+    rdfs:label "北楯大堰の始まり"@ja ;
+    dcterms:source <https://www.maff.go.jp/tohoku/nouson/seibi/rekisi/6story05.html> ;
+    prov:wasAssociatedWith <https://w3id.org/whis-lod/people#WHIS-P-045> ;
+    whis:certainty "記載"@ja ;
+    whis:originBasis "最上家の家臣、北楯大学が開いた。"@ja ;
+    whis:originType whis:origin-ruler .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-032#who-1> a prov:Attribution ;
     rdfs:label "北楯大堰と北楯大学助利長"@ja ;
@@ -3567,21 +4238,50 @@ wd:Q999162 rdfs:label "大阪湾"@ja .
     whis:contribution "立谷沢川から水を引く堰を開いた。88の新しい村ができたといわれる。"@ja ;
     whis:contributionPeriod "1612年"@ja .
 
+<https://w3id.org/whis-lod/resource/WHIS-JP-033#care> a prov:Activity ;
+    rdfs:label "五郎兵衛用水のいまの管理"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-35.pdf> ;
+    rdfs:comment "問い合わせ先は市の記念館。守っている団体は、調べた資料ではわからない。"@ja ;
+    whis:caretakerType whis:care-unknown .
+
 <https://w3id.org/whis-lod/resource/WHIS-JP-033#geometry> a geo:Geometry ;
     rdfs:label "五郎兵衛用水の代表地点の座標"@ja ;
     geo:asWKT "POINT(138.358437 36.228835)"^^geo:wktLiteral .
 
+<https://w3id.org/whis-lod/resource/WHIS-JP-033#origin> a prov:Activity ;
+    rdfs:label "五郎兵衛用水の始まり"@ja ;
+    dcterms:source <https://www.city.saku.nagano.jp/bunka/sakubun/gorobekinenkan/mamechisiki/mamechisiki27.files/WWWWWW.pdf> ;
+    prov:wasAssociatedWith <https://w3id.org/whis-lod/people#WHIS-P-046> ;
+    whis:certainty "記載"@ja ;
+    whis:originBasis "市川五郎兵衛が小諸藩の許可を得て、自分で用水を引いた。"@ja ;
+    whis:originType whis:origin-local .
+
 <https://w3id.org/whis-lod/resource/WHIS-JP-033#who-1> a prov:Attribution ;
     rdfs:label "五郎兵衛用水と市川五郎兵衛"@ja ;
-    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-35.pdf> ;
+    dcterms:source <https://www.city.saku.nagano.jp/bunka/sakubun/gorobekinenkan/mamechisiki/mamechisiki27.files/WWWWWW.pdf> ;
     prov:agent <https://w3id.org/whis-lod/people#WHIS-P-046> ;
-    prov:hadRole whis:role-construction ;
+    prov:hadRole whis:role-construction,
+        whis:role-plan ;
     whis:certainty "記載"@ja ;
-    whis:contribution "中心となって用水路を造り、荒れた土地を水田に変えた。"@ja .
+    whis:contribution "小諸藩の許可を得て、5年ほどかけて用水を引き、荒れた土地に新しい田と村を開いた。"@ja ;
+    whis:contributionPeriod "1626年に許可"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-034#care> a prov:Activity ;
+    rdfs:label "大和川分水築留掛かりのいまの管理"@ja ;
+    dcterms:source <https://www.pref.osaka.lg.jp/chubunm/chubu_nm/tukidome.html> ;
+    whis:caretakerEvidence "記載"@ja ;
+    whis:caretakerName "築留土地改良区"@ja ;
+    whis:caretakerType whis:care-farmers .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-034#geometry> a geo:Geometry ;
     rdfs:label "大和川分水築留掛かりの代表地点の座標"@ja ;
     geo:asWKT "POINT(135.6276 34.580387)"^^geo:wktLiteral .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-034#origin> a prov:Activity ;
+    rdfs:label "大和川分水築留掛かりの始まり"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-47.pdf> ;
+    whis:originBasis "大和川の付け替えに伴って造られたとあるが、用水路をだれが始めたかは書かれていない。"@ja ;
+    whis:originType whis:origin-unknown .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-034#who-1> a prov:Attribution ;
     rdfs:label "大和川分水築留掛かりと中甚兵衛"@ja ;
@@ -3592,9 +4292,24 @@ wd:Q999162 rdfs:label "大阪湾"@ja .
     whis:contribution "洪水をくり返していた大和川の付け替えに取り組んだ。この付け替えに伴って2つの用水路が造られた（用水路そのものを造った人の名は、調べた資料にない）。"@ja ;
     whis:contributionPeriod "1704年に付け替え完成"@ja .
 
+<https://w3id.org/whis-lod/resource/WHIS-JP-035#care> a prov:Activity ;
+    rdfs:label "白川流域かんがい用水群のいまの管理"@ja ;
+    dcterms:source <https://www.city.kumamoto.jp/kiji00319258/index.html> ;
+    whis:caretakerEvidence "記載"@ja ;
+    whis:caretakerName "おおきく土地改良区・馬場楠堰土地改良区・渡鹿堰土地改良区"@ja ;
+    whis:caretakerType whis:care-farmers .
+
 <https://w3id.org/whis-lod/resource/WHIS-JP-035#geometry> a geo:Geometry ;
     rdfs:label "白川流域かんがい用水群の代表地点の座標"@ja ;
     geo:asWKT "POINT(130.736887 32.812628)"^^geo:wktLiteral .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-035#origin> a prov:Activity ;
+    rdfs:label "白川流域かんがい用水群の始まり"@ja ;
+    dcterms:source <https://www.city.kumamoto.jp/kiji00319258/5_19258_313287_up_3YT166OX.pdf> ;
+    prov:wasAssociatedWith <https://w3id.org/whis-lod/people#WHIS-P-048> ;
+    whis:certainty "記載"@ja ;
+    whis:originBasis "熊本城主の加藤清正が、堰と水路を整えた。"@ja ;
+    whis:originType whis:origin-ruler .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-035#who-1> a prov:Attribution ;
     rdfs:label "白川流域かんがい用水群と加藤清正"@ja ;
@@ -3624,9 +4339,25 @@ wd:Q999162 rdfs:label "大阪湾"@ja .
     whis:contribution "中断していた上井手の工事を引き継いで再開した。"@ja ;
     whis:contributionPeriod "1637年"@ja .
 
+<https://w3id.org/whis-lod/resource/WHIS-JP-036#care> a prov:Activity ;
+    rdfs:label "十石堀のいまの管理"@ja ;
+    dcterms:source <https://www.pref.ibaraki.jp/nourinsuisan/nokeikaku/kikaku/20190904zikkokubori.html> ;
+    rdfs:comment "水を使う3つの地域の住民でつくる団体。"@ja ;
+    whis:caretakerEvidence "記載"@ja ;
+    whis:caretakerName "十石堀維持管理協議会"@ja ;
+    whis:caretakerType whis:care-residents .
+
 <https://w3id.org/whis-lod/resource/WHIS-JP-036#geometry> a geo:Geometry ;
     rdfs:label "十石堀の代表地点の座標"@ja ;
     geo:asWKT "POINT(140.688412 36.773771)"^^geo:wktLiteral .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-036#origin> a prov:Activity ;
+    rdfs:label "十石堀の始まり"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-29.pdf> ;
+    prov:wasAssociatedWith <https://w3id.org/whis-lod/people#WHIS-P-051> ;
+    whis:certainty "記載"@ja ;
+    whis:originBasis "沼田主計を中心に、農民がみずから思い立って計画し、造った。"@ja ;
+    whis:originType whis:origin-local .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-036#who-1> a prov:Attribution ;
     rdfs:label "十石堀と沼田主計"@ja ;
@@ -3638,9 +4369,24 @@ wd:Q999162 rdfs:label "大阪湾"@ja .
     whis:contribution "中心となって農民みずから計画し、約13kmの用水路を半年で造った。"@ja ;
     whis:contributionPeriod "1669年"@ja .
 
+<https://w3id.org/whis-lod/resource/WHIS-JP-037#care> a prov:Activity ;
+    rdfs:label "見沼代用水のいまの管理"@ja ;
+    dcterms:source <https://www.pref.saitama.lg.jp/documents/265674/28001-5_minumadai.pdf> ;
+    whis:caretakerEvidence "記載"@ja ;
+    whis:caretakerName "見沼代用水土地改良区・水資源機構"@ja ;
+    whis:caretakerType whis:care-shared .
+
 <https://w3id.org/whis-lod/resource/WHIS-JP-037#geometry> a geo:Geometry ;
     rdfs:label "見沼代用水の代表地点の座標"@ja ;
     geo:asWKT "POINT(139.472632 36.187309)"^^geo:wktLiteral .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-037#origin> a prov:Activity ;
+    rdfs:label "見沼代用水の始まり"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/sekkei/museum/m_izin/saitama/index.html> ;
+    prov:wasAssociatedWith <https://w3id.org/whis-lod/people#WHIS-P-052> ;
+    whis:certainty "記載"@ja ;
+    whis:originBasis "幕府の役人、井澤弥惣兵衛為永が造った。"@ja ;
+    whis:originType whis:origin-ruler .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-037#who-1> a prov:Attribution ;
     rdfs:label "見沼代用水と井澤弥惣兵衛為永"@ja ;
@@ -3652,9 +4398,24 @@ wd:Q999162 rdfs:label "大阪湾"@ja .
     whis:contribution "ため池を田に変える代わりに利根川から水を引くことにし、村人の協力で約60kmの用水を5か月で完成させた。"@ja ;
     whis:contributionPeriod "約290年前"@ja .
 
+<https://w3id.org/whis-lod/resource/WHIS-JP-038#care> a prov:Activity ;
+    rdfs:label "倉安川・百間川かんがい排水施設群のいまの管理"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-50.pdf> ;
+    rdfs:comment "問い合わせ先は研究所。守っている団体は、調べた資料ではわからない。"@ja ;
+    whis:caretakerType whis:care-unknown .
+
 <https://w3id.org/whis-lod/resource/WHIS-JP-038#geometry> a geo:Geometry ;
     rdfs:label "倉安川・百間川かんがい排水施設群の代表地点の座標"@ja ;
     geo:asWKT "POINT(134.095709 34.718043)"^^geo:wktLiteral .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-038#origin> a prov:Activity ;
+    rdfs:label "倉安川・百間川かんがい排水施設群の始まり"@ja ;
+    dcterms:source <https://www.city.okayama.jp/jigyosha/0000009053.html> ;
+    prov:wasAssociatedWith <https://w3id.org/whis-lod/people#WHIS-P-054>,
+        <https://w3id.org/whis-lod/people#WHIS-P-055> ;
+    whis:certainty "記載"@ja ;
+    whis:originBasis "岡山藩主の池田光政が、藩士の津田永忠に命じて倉安川を開かせた。"@ja ;
+    whis:originType whis:origin-ruler .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-038#who-1> a prov:Attribution ;
     rdfs:label "倉安川・百間川かんがい排水施設群と熊沢蕃山"@ja ;
@@ -3683,9 +4444,24 @@ wd:Q999162 rdfs:label "大阪湾"@ja .
     whis:contribution "百間川を掘って城下を洪水から守り、倉安川を1年で完成させた。"@ja ;
     whis:contributionPeriod "倉安川は1679年。百間川は資料により1669年または1686年"@ja .
 
+<https://w3id.org/whis-lod/resource/WHIS-JP-039#care> a prov:Activity ;
+    rdfs:label "菊池のかんがい用水群のいまの管理"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-13.pdf> ;
+    whis:caretakerEvidence "問い合わせ先"@ja ;
+    whis:caretakerName "菊池市土地改良区"@ja ;
+    whis:caretakerType whis:care-farmers .
+
 <https://w3id.org/whis-lod/resource/WHIS-JP-039#geometry> a geo:Geometry ;
     rdfs:label "菊池のかんがい用水群の代表地点の座標"@ja ;
     geo:asWKT "POINT(130.828323 32.988269)"^^geo:wktLiteral .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-039#origin> a prov:Activity ;
+    rdfs:label "菊池のかんがい用水群の始まり"@ja ;
+    dcterms:source <https://www.mlit.go.jp/tagengo-db/common/001653612.pdf> ;
+    prov:wasAssociatedWith <https://w3id.org/whis-lod/people#WHIS-P-048> ;
+    whis:certainty "伝承"@ja ;
+    whis:originBasis "加藤清正が造らせたとされる。"@ja ;
+    whis:originType whis:origin-ruler .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-039#who-1> a prov:Attribution ;
     rdfs:label "菊池のかんがい用水群と加藤清正"@ja ;
@@ -3695,9 +4471,24 @@ wd:Q999162 rdfs:label "大阪湾"@ja .
     whis:certainty "伝承"@ja ;
     whis:contribution "菊池の井手を造らせたとされる。"@ja .
 
+<https://w3id.org/whis-lod/resource/WHIS-JP-040#care> a prov:Activity ;
+    rdfs:label "天狗岩用水のいまの管理"@ja ;
+    dcterms:source <https://www.pref.gunma.jp/site/nougyou/9892.html> ;
+    whis:caretakerEvidence "記載"@ja ;
+    whis:caretakerName "天狗岩堰土地改良区"@ja ;
+    whis:caretakerType whis:care-farmers .
+
 <https://w3id.org/whis-lod/resource/WHIS-JP-040#geometry> a geo:Geometry ;
     rdfs:label "天狗岩用水の代表地点の座標"@ja ;
     geo:asWKT "POINT(139.036337 36.464045)"^^geo:wktLiteral .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-040#origin> a prov:Activity ;
+    rdfs:label "天狗岩用水の始まり"@ja ;
+    dcterms:source <https://www.pref.gunma.jp/page/9649.html> ;
+    prov:wasAssociatedWith <https://w3id.org/whis-lod/people#WHIS-P-056> ;
+    whis:certainty "記載"@ja ;
+    whis:originBasis "領主の秋元長朝が、新しい田を開くために造った。"@ja ;
+    whis:originType whis:origin-ruler .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-040#who-1> a prov:Attribution ;
     rdfs:label "天狗岩用水と秋元長朝"@ja ;
@@ -3725,9 +4516,24 @@ wd:Q999162 rdfs:label "大阪湾"@ja .
     whis:certainty "記載"@ja ;
     whis:contribution "上流の堰を大きくして玉村まで水を引くことを伊奈忠次に提案し、ともに用水を延ばした。"@ja .
 
+<https://w3id.org/whis-lod/resource/WHIS-JP-041#care> a prov:Activity ;
+    rdfs:label "備前渠用水路のいまの管理"@ja ;
+    dcterms:source <https://www.pref.saitama.lg.jp/documents/265674/28001-6_bizenkyo.pdf> ;
+    whis:caretakerEvidence "記載"@ja ;
+    whis:caretakerName "備前渠用水路土地改良区"@ja ;
+    whis:caretakerType whis:care-farmers .
+
 <https://w3id.org/whis-lod/resource/WHIS-JP-041#geometry> a geo:Geometry ;
     rdfs:label "備前渠用水路の代表地点の座標"@ja ;
     geo:asWKT "POINT(139.181583 36.265623)"^^geo:wktLiteral .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-041#origin> a prov:Activity ;
+    rdfs:label "備前渠用水路の始まり"@ja ;
+    dcterms:source <https://www.pref.saitama.lg.jp/documents/265674/28001-6_bizenkyo.pdf> ;
+    prov:wasAssociatedWith <https://w3id.org/whis-lod/people#WHIS-P-057> ;
+    whis:certainty "記載"@ja ;
+    whis:originBasis "徳川家康の家臣、伊奈忠次が開いた。"@ja ;
+    whis:originType whis:origin-ruler .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-041#who-1> a prov:Attribution ;
     rdfs:label "備前渠用水路と伊奈忠次"@ja ;
@@ -3738,9 +4544,24 @@ wd:Q999162 rdfs:label "大阪湾"@ja .
     whis:contribution "用水路を開いた。当時の面影を残す、埼玉県で最も古い大規模な用水とされる。"@ja ;
     whis:contributionPeriod "1604年"@ja .
 
+<https://w3id.org/whis-lod/resource/WHIS-JP-042#care> a prov:Activity ;
+    rdfs:label "常西合口用水のいまの管理"@ja ;
+    dcterms:source <https://www.mlit.go.jp/sogoseisaku/region/infratourism/assets/pdf/meiji/hokuriku05.pdf> ;
+    whis:caretakerEvidence "記載"@ja ;
+    whis:caretakerName "常西合口用水土地改良区"@ja ;
+    whis:caretakerType whis:care-farmers .
+
 <https://w3id.org/whis-lod/resource/WHIS-JP-042#geometry> a geo:Geometry ;
     rdfs:label "常西合口用水の代表地点の座標"@ja ;
     geo:asWKT "POINT(137.255608 36.693632)"^^geo:wktLiteral .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-042#origin> a prov:Activity ;
+    rdfs:label "常西合口用水の始まり"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/sekkei/museum/m_izin/toyama_02/index.html> ;
+    prov:wasAssociatedWith <https://w3id.org/whis-lod/people#WHIS-P-059> ;
+    whis:certainty "記載"@ja ;
+    whis:originBasis "内務省の技術顧問デ・レーケが、堤防を守るために12か所の取水口をまとめる計画をたてた。"@ja ;
+    whis:originType whis:origin-ruler .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-042#who-1> a prov:Attribution ;
     rdfs:label "常西合口用水とヨハネス・デ・レーケ"@ja ;
@@ -3751,9 +4572,22 @@ wd:Q999162 rdfs:label "大阪湾"@ja .
     whis:contribution "堤防の弱点になっていた12か所の取水口を上流の1か所にまとめる計画をたて、工事を指導した。"@ja ;
     whis:contributionPeriod "1891年"@ja .
 
+<https://w3id.org/whis-lod/resource/WHIS-JP-043#care> a prov:Activity ;
+    rdfs:label "寺ケ池・寺ケ池水路のいまの管理"@ja ;
+    dcterms:source <https://www.city.kawachinagano.lg.jp/uploaded/attachment/24172.pdf> ;
+    whis:caretakerEvidence "記載"@ja ;
+    whis:caretakerName "連合井堰（3つの水利組合）"@ja ;
+    whis:caretakerType whis:care-farmers .
+
 <https://w3id.org/whis-lod/resource/WHIS-JP-043#geometry> a geo:Geometry ;
     rdfs:label "寺ケ池・寺ケ池水路の代表地点の座標"@ja ;
     geo:asWKT "POINT(135.558333 34.462867)"^^geo:wktLiteral .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-043#origin> a prov:Activity ;
+    rdfs:label "寺ケ池・寺ケ池水路の始まり"@ja ;
+    dcterms:source <https://www.city.kawachinagano.lg.jp/uploaded/attachment/37239.pdf> ;
+    whis:originBasis "中村与次兵衛が工事を始めたとあるが、そのときの立場が資料では決められない（のちに代官になった）。"@ja ;
+    whis:originType whis:origin-unknown .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-043#who-1> a prov:Attribution ;
     rdfs:label "寺ケ池・寺ケ池水路と中村与次兵衛"@ja ;
@@ -3764,9 +4598,21 @@ wd:Q999162 rdfs:label "大阪湾"@ja .
     whis:contribution "石川の上流から水を引いて池を大きくする工事を始めた。"@ja ;
     whis:contributionPeriod "1633年ごろ着工、1649年完成"@ja .
 
+<https://w3id.org/whis-lod/resource/WHIS-JP-044#care> a prov:Activity ;
+    rdfs:label "宇佐のかんがい用水群のいまの管理"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-4.pdf> ;
+    rdfs:comment "問い合わせ先は市。守っている団体は、調べた資料ではわからない。"@ja ;
+    whis:caretakerType whis:care-unknown .
+
 <https://w3id.org/whis-lod/resource/WHIS-JP-044#geometry> a geo:Geometry ;
     rdfs:label "宇佐のかんがい用水群の代表地点の座標"@ja ;
     geo:asWKT "POINT(131.336822 33.512209)"^^geo:wktLiteral .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-044#origin> a prov:Activity ;
+    rdfs:label "宇佐のかんがい用水群の始まり"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-4.pdf> ;
+    whis:originBasis "いくつもの水路からなり、平田井路（1156年）や広瀬井路（1751年に着工）をだれが始めたかは書かれていない。"@ja ;
+    whis:originType whis:origin-unknown .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-044#who-1> a prov:Attribution ;
     rdfs:label "宇佐のかんがい用水群と広瀬久兵衛"@ja ;
@@ -3785,22 +4631,57 @@ wd:Q999162 rdfs:label "大阪湾"@ja .
     whis:contribution "1751年から4度失敗していた広瀬井路を、5度目の挑戦で完成に導いた。"@ja ;
     whis:contributionPeriod "1870年完成"@ja .
 
+<https://w3id.org/whis-lod/resource/WHIS-JP-045#care> a prov:Activity ;
+    rdfs:label "香貫用水のいまの管理"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-9.pdf> ;
+    rdfs:comment "市が中心になり、農家の委員会や住民と協力している。"@ja ;
+    whis:caretakerEvidence "記載"@ja ;
+    whis:caretakerName "沼津市・香貫用水委員会・地元の住民"@ja ;
+    whis:caretakerType whis:care-shared .
+
 <https://w3id.org/whis-lod/resource/WHIS-JP-045#geometry> a geo:Geometry ;
     rdfs:label "香貫用水の代表地点の座標"@ja ;
     geo:asWKT "POINT(138.883284 35.100044)"^^geo:wktLiteral .
 
+<https://w3id.org/whis-lod/resource/WHIS-JP-045#origin> a prov:Activity ;
+    rdfs:label "香貫用水の始まり"@ja ;
+    dcterms:source <https://www.city.numazu.shizuoka.jp/shisei/office/ichiran/sangyo/norin/kanukiyousui.htm> ;
+    prov:wasAssociatedWith <https://w3id.org/whis-lod/people#WHIS-P-063> ;
+    whis:certainty "記載"@ja ;
+    whis:originBasis "上香貫村に住む植田内膳が計画をたて、工事を始めた。"@ja ;
+    whis:originType whis:origin-local .
+
 <https://w3id.org/whis-lod/resource/WHIS-JP-045#who-1> a prov:Attribution ;
     rdfs:label "香貫用水と植田内膳"@ja ;
-    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-9.pdf> ;
+    dcterms:source <https://www.city.numazu.shizuoka.jp/shisei/office/ichiran/sangyo/norin/kanukiyousui.htm> ;
     prov:agent <https://w3id.org/whis-lod/people#WHIS-P-063> ;
-    prov:hadRole whis:role-construction ;
+    prov:hadRole whis:role-construction,
+        whis:role-plan ;
     whis:certainty "記載"@ja ;
-    whis:contribution "約5kmの用水路を造った。いまも毎年8月15日に供養祭が行われている。"@ja ;
+    whis:contribution "香貫に水を引く計画をたて、家の財産をかたむけて約5kmの用水路を造った。いまも毎年8月15日に供養祭が行われている。"@ja ;
     whis:contributionPeriod "17世紀初期"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-046#care> a prov:Activity ;
+    rdfs:label "寺谷用水のいまの管理"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-7.pdf> ;
+    rdfs:comment "江戸時代の農民の組合「井組」を引き継いでいる。"@ja ;
+    whis:caretakerEvidence "記載"@ja ;
+    whis:caretakerName "寺谷用水土地改良区と水利組合"@ja ;
+    whis:caretakerType whis:care-farmers .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-046#geometry> a geo:Geometry ;
     rdfs:label "寺谷用水の代表地点の座標"@ja ;
     geo:asWKT "POINT(137.835546 34.777834)"^^geo:wktLiteral .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-046#origin> a prov:Activity ;
+    rdfs:label "寺谷用水の始まり"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-7.pdf> ;
+    prov:wasAssociatedWith <https://w3id.org/whis-lod/people#WHIS-P-057>,
+        <https://w3id.org/whis-lod/people#WHIS-P-064>,
+        <https://w3id.org/whis-lod/people#WHIS-P-065> ;
+    whis:certainty "記載"@ja ;
+    whis:originBasis "徳川家康が命じ、代官の平野重定が工事を始めた。"@ja ;
+    whis:originType whis:origin-ruler .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-046#who-1> a prov:Attribution ;
     rdfs:label "寺谷用水と徳川家康"@ja ;
@@ -3829,13 +4710,41 @@ wd:Q999162 rdfs:label "大阪湾"@ja .
     whis:contribution "代官として工事を始め、完成後は73か村で水を分け合い水路を守る組合「井組」をつくった。"@ja ;
     whis:contributionPeriod "1590年完成"@ja .
 
+<https://w3id.org/whis-lod/resource/WHIS-JP-047#care> a prov:Activity ;
+    rdfs:label "井川用水のいまの管理"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-62.pdf> ;
+    rdfs:comment "問い合わせ先は市。守っている団体は、調べた資料ではわからない。"@ja ;
+    whis:caretakerType whis:care-unknown .
+
 <https://w3id.org/whis-lod/resource/WHIS-JP-047#geometry> a geo:Geometry ;
     rdfs:label "井川用水の代表地点の座標"@ja ;
     geo:asWKT "POINT(135.343587 34.374271)"^^geo:wktLiteral .
 
+<https://w3id.org/whis-lod/resource/WHIS-JP-047#origin> a prov:Activity ;
+    rdfs:label "井川用水の始まり"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-62.pdf> ;
+    whis:originBasis "貴族の荘園を開くときに役割を果たしたと考えられているが、だれが始めたかは書かれていない。"@ja ;
+    whis:originType whis:origin-unknown .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-048#care> a prov:Activity ;
+    rdfs:label "山形五堰のいまの管理"@ja ;
+    dcterms:source <https://www.pref.yamagata.jp/documents/22595/14-15v40.pdf> ;
+    rdfs:comment "いまの取水口（馬見ヶ崎川合口頭首工）の管理者。"@ja ;
+    whis:caretakerEvidence "記載"@ja ;
+    whis:caretakerName "最上川中流土地改良区"@ja ;
+    whis:caretakerType whis:care-farmers .
+
 <https://w3id.org/whis-lod/resource/WHIS-JP-048#geometry> a geo:Geometry ;
     rdfs:label "山形五堰の代表地点の座標"@ja ;
     geo:asWKT "POINT(140.3795 38.242763)"^^geo:wktLiteral .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-048#origin> a prov:Activity ;
+    rdfs:label "山形五堰の始まり"@ja ;
+    dcterms:source <https://www.pref.yamagata.jp/documents/17670/norari16hp-p14-p15.pdf> ;
+    prov:wasAssociatedWith <https://w3id.org/whis-lod/people#WHIS-P-066> ;
+    whis:certainty "伝承"@ja ;
+    whis:originBasis "山形藩主の鳥居忠政が、取水の堰を5つ設けたのが始まりとされる。"@ja ;
+    whis:originType whis:origin-ruler .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-048#who-1> a prov:Attribution ;
     rdfs:label "山形五堰と鳥居忠政"@ja ;
@@ -3846,9 +4755,24 @@ wd:Q999162 rdfs:label "大阪湾"@ja .
     whis:contribution "馬見ヶ崎川から水を引くため、5か所に取水の堰を設けたのが始まりとされる。"@ja ;
     whis:contributionPeriod "1624年"@ja .
 
+<https://w3id.org/whis-lod/resource/WHIS-JP-049#care> a prov:Activity ;
+    rdfs:label "本宿用水のいまの管理"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-10.pdf> ;
+    rdfs:comment "区の住民と協力して守っている。"@ja ;
+    whis:caretakerEvidence "記載"@ja ;
+    whis:caretakerName "本宿共有財産管理委員会・本宿部農会"@ja ;
+    whis:caretakerType whis:care-residents .
+
 <https://w3id.org/whis-lod/resource/WHIS-JP-049#geometry> a geo:Geometry ;
     rdfs:label "本宿用水の代表地点の座標"@ja ;
     geo:asWKT "POINT(138.892117 35.131599)"^^geo:wktLiteral .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-049#origin> a prov:Activity ;
+    rdfs:label "本宿用水の始まり"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-10.pdf> ;
+    whis:certainty "記載"@ja ;
+    whis:originBasis "本宿村の人たちが願い出て、城主の許しを得て、村で掘った。"@ja ;
+    whis:originType whis:origin-local .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-049#who-1> a prov:Attribution ;
     rdfs:label "本宿用水と天野三郎兵衛康景"@ja ;
@@ -3859,9 +4783,26 @@ wd:Q999162 rdfs:label "大阪湾"@ja .
     whis:contribution "本宿村の人たちの願いを受けて、水路トンネルを掘ることを許した（掘ったのは本宿村）。"@ja ;
     whis:contributionPeriod "1601〜1603年"@ja .
 
+<https://w3id.org/whis-lod/resource/WHIS-JP-050#care> a prov:Activity ;
+    rdfs:label "北山用水のいまの管理"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-20.pdf> ;
+    rdfs:comment "土砂の清掃や草刈りを定期的に続けている。"@ja ;
+    whis:caretakerEvidence "記載"@ja ;
+    whis:caretakerName "富士宮市北山用水運営協力委員会"@ja ;
+    whis:caretakerType whis:care-residents .
+
 <https://w3id.org/whis-lod/resource/WHIS-JP-050#geometry> a geo:Geometry ;
     rdfs:label "北山用水の代表地点の座標"@ja ;
     geo:asWKT "POINT(138.605576 35.29095)"^^geo:wktLiteral .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-050#origin> a prov:Activity ;
+    rdfs:label "北山用水の始まり"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-20.pdf> ;
+    prov:wasAssociatedWith <https://w3id.org/whis-lod/people#WHIS-P-064>,
+        <https://w3id.org/whis-lod/people#WHIS-P-068> ;
+    whis:certainty "記載"@ja ;
+    whis:originBasis "徳川家康が命じ、代官の井出正次が造った。"@ja ;
+    whis:originType whis:origin-ruler .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-050#who-1> a prov:Attribution ;
     rdfs:label "北山用水と徳川家康"@ja ;
@@ -3889,34 +4830,104 @@ wd:Q999162 rdfs:label "大阪湾"@ja .
     whis:certainty "記載"@ja ;
     whis:contribution "井出正次が造った水路を延ばした。"@ja .
 
+<https://w3id.org/whis-lod/resource/WHIS-JP-051#care> a prov:Activity ;
+    rdfs:label "建部井堰のいまの管理"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-12.pdf> ;
+    rdfs:comment "問い合わせ先は市。守っている団体は、調べた資料ではわからない。"@ja ;
+    whis:caretakerType whis:care-unknown .
+
 <https://w3id.org/whis-lod/resource/WHIS-JP-051#geometry> a geo:Geometry ;
     rdfs:label "建部井堰の代表地点の座標"@ja ;
     geo:asWKT "POINT(133.891593 34.883876)"^^geo:wktLiteral .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-051#origin> a prov:Activity ;
+    rdfs:label "建部井堰の始まり"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-12.pdf> ;
+    whis:originBasis "だれが築いたかは明らかになっていない。"@ja ;
+    whis:originType whis:origin-unknown .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-052#care> a prov:Activity ;
+    rdfs:label "南原穴堰のいまの管理"@ja ;
+    dcterms:source <https://www.pref.miyagi.jp/soshiki/nh-sgsin-ns/minamihara-mizumonogatari.html> ;
+    rdfs:comment "地元の住民が、土砂を流し出すなどの手入れをしている。"@ja ;
+    whis:caretakerEvidence "記載"@ja ;
+    whis:caretakerName "地元の住民"@ja ;
+    whis:caretakerType whis:care-residents .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-052#geometry> a geo:Geometry ;
     rdfs:label "南原穴堰の代表地点の座標"@ja ;
     geo:asWKT "POINT(140.637317 38.725537)"^^geo:wktLiteral .
 
+<https://w3id.org/whis-lod/resource/WHIS-JP-052#origin> a prov:Activity ;
+    rdfs:label "南原穴堰の始まり"@ja ;
+    dcterms:source <https://www.pref.miyagi.jp/soshiki/nh-sgsin-ns/minamihara-history.html> ;
+    prov:wasAssociatedWith <https://w3id.org/whis-lod/people#WHIS-P-069> ;
+    whis:certainty "記載"@ja ;
+    whis:originBasis "村役人をつとめる家の遊佐平左衛門宣次が、新しい田を開くことを藩に願い出て、工事を進めた。"@ja ;
+    whis:originType whis:origin-local .
+
 <https://w3id.org/whis-lod/resource/WHIS-JP-052#who-1> a prov:Attribution ;
     rdfs:label "南原穴堰と遊佐平左衛門宣次"@ja ;
-    dcterms:source <https://www.pref.miyagi.jp/soshiki/nh-sgsin-ns/minamihara-mizumonogatari.html> ;
+    dcterms:source <https://www.pref.miyagi.jp/soshiki/nh-sgsin-ns/minamihara-history.html> ;
     prov:agent <https://w3id.org/whis-lod/people#WHIS-P-069> ;
-    prov:hadRole whis:role-construction ;
+    prov:hadRole whis:role-construction,
+        whis:role-plan ;
     whis:certainty "記載"@ja ;
-    whis:contribution "指揮をとり、約1,330mのトンネルを含む水路を手掘りで完成させた。"@ja ;
+    whis:contribution "新しい田を開くことを藩に願い出て、約1,330mのトンネルを含む水路の工事を進めた。"@ja ;
     whis:contributionPeriod "1640年代"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-053#care> a prov:Activity ;
+    rdfs:label "龍ケ池揚水機場のいまの管理"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-16.pdf> ;
+    rdfs:comment "問い合わせ先は町。守っている団体は、調べた資料ではわからない。"@ja ;
+    whis:caretakerType whis:care-unknown .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-053#geometry> a geo:Geometry ;
     rdfs:label "龍ケ池揚水機場の代表地点の座標"@ja ;
     geo:asWKT "POINT(136.237933 35.201256)"^^geo:wktLiteral .
 
+<https://w3id.org/whis-lod/resource/WHIS-JP-053#origin> a prov:Activity ;
+    rdfs:label "龍ケ池揚水機場の始まり"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-16.pdf> ;
+    whis:originBasis "1909年の日照りをきっかけに池を掘ったとあるが、だれが始めたかは書かれていない。"@ja ;
+    whis:originType whis:origin-unknown .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-054#care> a prov:Activity ;
+    rdfs:label "西光寺野疏水路のいまの管理"@ja ;
+    dcterms:source <https://www.town.fukusaki.hyogo.jp/0000005338.html> ;
+    whis:caretakerEvidence "記載"@ja ;
+    whis:caretakerName "西光寺野土地改良区"@ja ;
+    whis:caretakerType whis:care-farmers .
+
 <https://w3id.org/whis-lod/resource/WHIS-JP-054#geometry> a geo:Geometry ;
     rdfs:label "西光寺野疏水路の代表地点の座標"@ja ;
     geo:asWKT "POINT(134.794702 34.985529)"^^geo:wktLiteral .
 
+<https://w3id.org/whis-lod/resource/WHIS-JP-054#origin> a prov:Activity ;
+    rdfs:label "西光寺野疏水路の始まり"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-21.pdf> ;
+    whis:originBasis "1908年から調べて1915年に完成したとあるが、だれが始めたかは書かれていない。"@ja ;
+    whis:originType whis:origin-unknown .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-055#care> a prov:Activity ;
+    rdfs:label "湯の口ため池・井手のいまの管理"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-61.pdf> ;
+    rdfs:comment "農家も農家でない人も、住民みんなで手入れをしている。"@ja ;
+    whis:caretakerEvidence "記載"@ja ;
+    whis:caretakerName "地元の住民"@ja ;
+    whis:caretakerType whis:care-residents .
+
 <https://w3id.org/whis-lod/resource/WHIS-JP-055#geometry> a geo:Geometry ;
     rdfs:label "湯の口ため池・井手の代表地点の座標"@ja ;
     geo:asWKT "POINT(130.746136 33.018922)"^^geo:wktLiteral .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-055#origin> a prov:Activity ;
+    rdfs:label "湯の口ため池・井手の始まり"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-61.pdf> ;
+    prov:wasAssociatedWith <https://w3id.org/whis-lod/people#WHIS-P-070> ;
+    whis:certainty "記載"@ja ;
+    whis:originBasis "村々をまとめる組織「手永」が自分たちで計画し、費用も工事も受け持った。"@ja ;
+    whis:originType whis:origin-local .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-055#who-1> a prov:Attribution ;
     rdfs:label "湯の口ため池・井手と遠山弥二兵衛"@ja ;
@@ -3928,9 +4939,21 @@ wd:Q999162 rdfs:label "大阪湾"@ja .
     whis:contribution "地域の行政組織「手永」の総責任者として、ため池と水路の工事を主導した。亡くなったあと、村人が恩を忘れないよう遠山神社を建てた。"@ja ;
     whis:contributionPeriod "約170年前"@ja .
 
+<https://w3id.org/whis-lod/resource/WHIS-JP-056#care> a prov:Activity ;
+    rdfs:label "竹田のかんがい用水群のいまの管理"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-23.pdf> ;
+    rdfs:comment "いくつもの水路があり、全体を守っている団体は、調べた資料ではわからない。"@ja ;
+    whis:caretakerType whis:care-unknown .
+
 <https://w3id.org/whis-lod/resource/WHIS-JP-056#geometry> a geo:Geometry ;
     rdfs:label "竹田のかんがい用水群の代表地点の座標"@ja ;
     geo:asWKT "POINT(131.31897 33.00096)"^^geo:wktLiteral .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-056#origin> a prov:Activity ;
+    rdfs:label "竹田のかんがい用水群の始まり"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-23.pdf> ;
+    whis:originBasis "いくつもの水路からなり、全体をだれが始めたかは、調べた資料ではわからない。"@ja ;
+    whis:originType whis:origin-unknown .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-056#who-1> a prov:Attribution ;
     rdfs:label "竹田のかんがい用水群と矢島義一"@ja ;
@@ -3941,9 +4964,24 @@ wd:Q999162 rdfs:label "大阪湾"@ja .
     whis:contribution "竹田の井路の一つ、明正井路の水路橋を設計した。"@ja ;
     whis:contributionPeriod "1919年（第一幹線1号橋の竣工）"@ja .
 
+<https://w3id.org/whis-lod/resource/WHIS-JP-057#care> a prov:Activity ;
+    rdfs:label "葛西用水のいまの管理"@ja ;
+    dcterms:source <https://www.pref.saitama.lg.jp/documents/265674/28001-3_kasai.pdf> ;
+    whis:caretakerEvidence "記載"@ja ;
+    whis:caretakerName "葛西用水路土地改良区・水資源機構"@ja ;
+    whis:caretakerType whis:care-shared .
+
 <https://w3id.org/whis-lod/resource/WHIS-JP-057#geometry> a geo:Geometry ;
     rdfs:label "葛西用水の代表地点の座標"@ja ;
     geo:asWKT "POINT(139.804845 35.918702)"^^geo:wktLiteral .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-057#origin> a prov:Activity ;
+    rdfs:label "葛西用水の始まり"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/press/nousin/sekkei/attach/pdf/260821-8.pdf> ;
+    prov:wasAssociatedWith <https://w3id.org/whis-lod/people#WHIS-P-057> ;
+    whis:certainty "記載"@ja ;
+    whis:originBasis "徳川家康から任じられた伊奈忠次が、始まりとなるため井を築いた。"@ja ;
+    whis:originType whis:origin-ruler .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-057#who-1> a prov:Attribution ;
     rdfs:label "葛西用水と伊奈忠次"@ja ;
@@ -3954,9 +4992,25 @@ wd:Q999162 rdfs:label "大阪湾"@ja .
     whis:contribution "徳川家康から総責任者に任じられ、用水の始まりとなる亀有溜井を築いた。"@ja ;
     whis:contributionPeriod "1592〜1595年"@ja .
 
+<https://w3id.org/whis-lod/resource/WHIS-JP-058#care> a prov:Activity ;
+    rdfs:label "小笠地域かんがい用水群のいまの管理"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-58.pdf> ;
+    whis:caretakerEvidence "問い合わせ先"@ja ;
+    whis:caretakerName "大井川右岸土地改良区"@ja ;
+    whis:caretakerType whis:care-farmers .
+
 <https://w3id.org/whis-lod/resource/WHIS-JP-058#geometry> a geo:Geometry ;
     rdfs:label "小笠地域かんがい用水群の代表地点の座標"@ja ;
     geo:asWKT "POINT(137.983018 34.674363)"^^geo:wktLiteral .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-058#origin> a prov:Activity ;
+    rdfs:label "小笠地域かんがい用水群の始まり"@ja ;
+    dcterms:source <https://www.pref.shizuoka.jp/kensei/introduction/soshiki/1002123/1041030/1074520/1074551/1074595/1074599.html> ;
+    prov:wasAssociatedWith <https://w3id.org/whis-lod/people#WHIS-P-072>,
+        <https://w3id.org/whis-lod/people#WHIS-P-073> ;
+    whis:certainty "記載"@ja ;
+    whis:originBasis "武将の家を離れた三浦刑部や、農民の中条右近太夫が計画した。"@ja ;
+    whis:originType whis:origin-local .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-058#who-1> a prov:Attribution ;
     rdfs:label "小笠地域かんがい用水群と三浦刑部"@ja ;
@@ -3977,13 +5031,39 @@ wd:Q999162 rdfs:label "大阪湾"@ja .
     whis:contribution "嶺田用水を計画し、聞き入れられないので幕府に直接訴えた。用水は造られることになったが、直訴の罪で処刑された。"@ja ;
     whis:contributionPeriod "江戸時代初期"@ja .
 
+<https://w3id.org/whis-lod/resource/WHIS-JP-059#care> a prov:Activity ;
+    rdfs:label "日根荘大木のかんがい用水群のいまの管理"@ja ;
+    dcterms:source <https://www.city.izumisano.lg.jp/material/files/group/52/202608212.pdf> ;
+    rdfs:comment "土地改良区を中心に、町会や水の当番の単位で運営している。"@ja ;
+    whis:caretakerEvidence "記載"@ja ;
+    whis:caretakerName "土地改良区・町会"@ja ;
+    whis:caretakerType whis:care-shared .
+
 <https://w3id.org/whis-lod/resource/WHIS-JP-059#geometry> a geo:Geometry ;
     rdfs:label "日根荘大木のかんがい用水群の代表地点の座標"@ja ;
     geo:asWKT "POINT(135.37791 34.352746)"^^geo:wktLiteral .
 
+<https://w3id.org/whis-lod/resource/WHIS-JP-059#origin> a prov:Activity ;
+    rdfs:label "日根荘大木のかんがい用水群の始まり"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-59.pdf> ;
+    whis:originBasis "貴族の荘園の水路やため池で、だれが始めたかは書かれていない。"@ja ;
+    whis:originType whis:origin-unknown .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-060#care> a prov:Activity ;
+    rdfs:label "崇神天皇陵堀のいまの管理"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-60.pdf> ;
+    rdfs:comment "問い合わせ先は市。守っている団体は、調べた資料ではわからない。"@ja ;
+    whis:caretakerType whis:care-unknown .
+
 <https://w3id.org/whis-lod/resource/WHIS-JP-060#geometry> a geo:Geometry ;
     rdfs:label "崇神天皇陵堀の代表地点の座標"@ja ;
     geo:asWKT "POINT(135.847645 34.557805)"^^geo:wktLiteral .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-060#origin> a prov:Activity ;
+    rdfs:label "崇神天皇陵堀の始まり"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-60.pdf> ;
+    whis:originBasis "もとは古墳の堀で、だれが農業用水に使い始めたかは書かれていない（いまの形に改修したのは柳本藩）。"@ja ;
+    whis:originType whis:origin-unknown .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-060#who-1> a prov:Attribution ;
     rdfs:label "崇神天皇陵堀と柳本藩"@ja ;
@@ -4039,6 +5119,20 @@ wd:Q98 rdfs:label "太平洋"@ja .
 
 <https://lod.furrow.land/id/area/27213> rdfs:label "泉佐野市"@ja .
 
+whis:care-prefecture a skos:Concept ;
+    skos:definition "県が管理している。"@ja ;
+    skos:inScheme whis:caretakerTypeScheme ;
+    skos:prefLabel "prefectural government"@en,
+        "県"@ja ;
+    skos:topConceptOf whis:caretakerTypeScheme .
+
+whis:origin-monk a skos:Concept ;
+    skos:definition "僧が地域の人たちと始めた。"@ja ;
+    skos:inScheme whis:originTypeScheme ;
+    skos:prefLabel "Buddhist monk"@en,
+        "僧"@ja ;
+    skos:topConceptOf whis:originTypeScheme .
+
 whis:role-prerequisite a skos:Concept,
         prov:Role ;
     skos:definition "施設が造られるきっかけになった、別の工事に取り組んだ。"@ja ;
@@ -4064,6 +5158,187 @@ whis:type-weir a skos:Concept ;
     skos:prefLabel "weir"@en,
         "堰"@ja ;
     skos:topConceptOf whis:facilityTypeScheme .
+
+<https://w3id.org/whis-lod/people#WHIS-P-005> a schema:Person ;
+    rdfs:label "枝権兵衛"@ja ;
+    dcterms:identifier "WHIS-P-005" ;
+    schema:name "枝権兵衛"@ja .
+
+<https://w3id.org/whis-lod/people#WHIS-P-006> a schema:Person ;
+    rdfs:label "小山良左衛門"@ja ;
+    dcterms:identifier "WHIS-P-006" ;
+    schema:name "小山良左衛門"@ja .
+
+<https://w3id.org/whis-lod/people#WHIS-P-009> a schema:Person ;
+    rdfs:label "重源"@ja ;
+    dcterms:identifier "WHIS-P-009" ;
+    owl:sameAs wd:Q679462 ;
+    schema:description "僧"@ja ;
+    schema:name "重源"@ja .
+
+<https://w3id.org/whis-lod/people#WHIS-P-010> a schema:Person ;
+    rdfs:label "片桐且元"@ja ;
+    dcterms:identifier "WHIS-P-010" ;
+    owl:sameAs wd:Q1882775 ;
+    schema:description "豊臣秀頼の奉行"@ja ;
+    schema:name "片桐且元"@ja .
+
+<https://w3id.org/whis-lod/people#WHIS-P-012> a schema:Person ;
+    rdfs:label "ヘンリー・スペンサー・パーマー"@ja ;
+    dcterms:identifier "WHIS-P-012" ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/sekkei/museum/m_izin/hyogo_02/index.html> ;
+    owl:sameAs wd:Q3074979 ;
+    schema:alternateName "ヘンリー・スペーサー・パーマー"@ja ;
+    schema:birthDate "1838"^^xsd:gYear ;
+    schema:deathDate "1893"^^xsd:gYear ;
+    schema:description "イギリス人の技術者"@ja ;
+    schema:name "ヘンリー・スペンサー・パーマー"@ja .
+
+<https://w3id.org/whis-lod/people#WHIS-P-013> a schema:Person ;
+    rdfs:label "古賀百工"@ja ;
+    dcterms:identifier "WHIS-P-013" ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/sekkei/museum/m_izin/hukuoka/index.html> ;
+    schema:birthDate "1718"^^xsd:gYear ;
+    schema:deathDate "1798"^^xsd:gYear ;
+    schema:description "下大庭村の庄屋"@ja ;
+    schema:name "古賀百工"@ja .
+
+<https://w3id.org/whis-lod/people#WHIS-P-016> a schema:Person ;
+    rdfs:label "清水又左衛門"@ja ;
+    dcterms:identifier "WHIS-P-016" ;
+    schema:description "高野の庄屋"@ja ;
+    schema:name "清水又左衛門"@ja .
+
+<https://w3id.org/whis-lod/people#WHIS-P-017> a schema:Person ;
+    rdfs:label "下鳥冨次郎"@ja ;
+    dcterms:identifier "WHIS-P-017" ;
+    schema:description "庄屋"@ja ;
+    schema:name "下鳥冨次郎"@ja .
+
+<https://w3id.org/whis-lod/people#WHIS-P-023> a schema:Person ;
+    rdfs:label "徳川義直"@ja ;
+    dcterms:identifier "WHIS-P-023" ;
+    owl:sameAs wd:Q1136186 ;
+    schema:description "尾張藩主"@ja ;
+    schema:name "徳川義直"@ja .
+
+<https://w3id.org/whis-lod/people#WHIS-P-027> a schema:Person ;
+    rdfs:label "コルネリス・ヨハンネス・ファン・ドールン"@ja ;
+    dcterms:identifier "WHIS-P-027" ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/sekkei/museum/m_izin/hukusima/index.html> ;
+    owl:sameAs wd:Q2997492 ;
+    schema:alternateName "ファン・ドールン"@ja ;
+    schema:birthDate "1837"^^xsd:gYear ;
+    schema:deathDate "1906"^^xsd:gYear ;
+    schema:description "オランダ人の技術者"@ja ;
+    schema:name "コルネリス・ヨハンネス・ファン・ドールン"@ja .
+
+<https://w3id.org/whis-lod/people#WHIS-P-028> a schema:Person ;
+    rdfs:label "山田寅吉"@ja ;
+    dcterms:identifier "WHIS-P-028" ;
+    schema:name "山田寅吉"@ja .
+
+<https://w3id.org/whis-lod/people#WHIS-P-034> a schema:Person ;
+    rdfs:label "岡本兵松"@ja ;
+    dcterms:identifier "WHIS-P-034" ;
+    schema:name "岡本兵松"@ja .
+
+<https://w3id.org/whis-lod/people#WHIS-P-035> a schema:Person ;
+    rdfs:label "伊豫田与八郎"@ja ;
+    dcterms:identifier "WHIS-P-035" ;
+    schema:name "伊豫田与八郎"@ja .
+
+<https://w3id.org/whis-lod/people#WHIS-P-038> a schema:Person ;
+    rdfs:label "空海"@ja ;
+    dcterms:identifier "WHIS-P-038" ;
+    owl:sameAs wd:Q222227 ;
+    schema:description "僧"@ja ;
+    schema:name "空海"@ja .
+
+<https://w3id.org/whis-lod/people#WHIS-P-039> a schema:Person ;
+    rdfs:label "西嶋八兵衛"@ja ;
+    dcterms:identifier "WHIS-P-039" ;
+    dcterms:source <https://www.pref.kagawa.lg.jp/tochikai/about_tameike/repair/nishijima.html> ;
+    owl:sameAs wd:Q11628021 ;
+    schema:birthDate "1596"^^xsd:gYear ;
+    schema:deathDate "1680"^^xsd:gYear ;
+    schema:description "藤堂藩士"@ja ;
+    schema:name "西嶋八兵衛"@ja .
+
+<https://w3id.org/whis-lod/people#WHIS-P-047> a schema:Person ;
+    rdfs:label "中甚兵衛"@ja ;
+    dcterms:identifier "WHIS-P-047" ;
+    owl:sameAs wd:Q11366637 ;
+    schema:name "中甚兵衛"@ja .
+
+<https://w3id.org/whis-lod/people#WHIS-P-049> a schema:Person ;
+    rdfs:label "加藤忠広"@ja ;
+    dcterms:identifier "WHIS-P-049" ;
+    owl:sameAs wd:Q8513830 ;
+    schema:description "熊本藩主"@ja ;
+    schema:name "加藤忠広"@ja .
+
+<https://w3id.org/whis-lod/people#WHIS-P-050> a schema:Person ;
+    rdfs:label "細川忠利"@ja ;
+    dcterms:identifier "WHIS-P-050" ;
+    owl:sameAs wd:Q3140918 ;
+    schema:description "熊本藩主"@ja ;
+    schema:name "細川忠利"@ja .
+
+<https://w3id.org/whis-lod/people#WHIS-P-053> a schema:Person ;
+    rdfs:label "熊沢蕃山"@ja ;
+    dcterms:identifier "WHIS-P-053" ;
+    owl:sameAs wd:Q1037304 ;
+    schema:alternateName "熊山蕃山（農林水産省のページの表記）"@ja ;
+    schema:description "津田永忠の師"@ja ;
+    schema:name "熊沢蕃山"@ja .
+
+<https://w3id.org/whis-lod/people#WHIS-P-058> a schema:Person ;
+    rdfs:label "江原源左衛門"@ja ;
+    dcterms:identifier "WHIS-P-058" ;
+    schema:name "江原源左衛門"@ja .
+
+<https://w3id.org/whis-lod/people#WHIS-P-060> a schema:Person ;
+    rdfs:label "中村与次兵衛"@ja ;
+    dcterms:identifier "WHIS-P-060" ;
+    schema:name "中村与次兵衛"@ja .
+
+<https://w3id.org/whis-lod/people#WHIS-P-061> a schema:Person ;
+    rdfs:label "南一郎平"@ja ;
+    dcterms:identifier "WHIS-P-061" ;
+    owl:sameAs wd:Q18011706 ;
+    schema:description "庄屋"@ja ;
+    schema:name "南一郎平"@ja .
+
+<https://w3id.org/whis-lod/people#WHIS-P-062> a schema:Person ;
+    rdfs:label "広瀬久兵衛"@ja ;
+    dcterms:identifier "WHIS-P-062" ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/sekkei/museum/m_izin/oita/index.html> ;
+    owl:sameAs wd:Q104529444 ;
+    schema:birthDate "1790"^^xsd:gYear ;
+    schema:deathDate "1871"^^xsd:gYear ;
+    schema:name "広瀬久兵衛"@ja .
+
+<https://w3id.org/whis-lod/people#WHIS-P-067> a schema:Person ;
+    rdfs:label "天野三郎兵衛康景"@ja ;
+    dcterms:identifier "WHIS-P-067" ;
+    owl:sameAs wd:Q4352847 ;
+    schema:alternateName "天野康景"@ja ;
+    schema:description "興国寺城主"@ja ;
+    schema:name "天野三郎兵衛康景"@ja .
+
+<https://w3id.org/whis-lod/people#WHIS-P-071> a schema:Person ;
+    rdfs:label "矢島義一"@ja ;
+    dcterms:identifier "WHIS-P-071" ;
+    schema:alternateName "矢嶋義一"@ja ;
+    schema:description "技師"@ja ;
+    schema:name "矢島義一"@ja .
+
+<https://w3id.org/whis-lod/people#WHIS-P-074> a schema:Organization ;
+    rdfs:label "柳本藩"@ja ;
+    dcterms:identifier "WHIS-P-074" ;
+    schema:description "大和の藩（12代藩主は織田信成）"@ja ;
+    schema:name "柳本藩"@ja .
 
 <https://w3id.org/whis-lod/people#WHIS-P-001> a schema:Person ;
     rdfs:label "新渡戸傳"@ja ;
@@ -4095,36 +5370,12 @@ whis:type-weir a skos:Concept ;
     schema:description "江戸浅草の商人"@ja ;
     schema:name "友野与右衛門"@ja .
 
-<https://w3id.org/whis-lod/people#WHIS-P-005> a schema:Person ;
-    rdfs:label "枝権兵衛"@ja ;
-    dcterms:identifier "WHIS-P-005" ;
-    schema:name "枝権兵衛"@ja .
-
-<https://w3id.org/whis-lod/people#WHIS-P-006> a schema:Person ;
-    rdfs:label "小山良左衛門"@ja ;
-    dcterms:identifier "WHIS-P-006" ;
-    schema:name "小山良左衛門"@ja .
-
 <https://w3id.org/whis-lod/people#WHIS-P-007> a schema:Person ;
     rdfs:label "西村彦左衛門"@ja ;
     dcterms:identifier "WHIS-P-007" ;
     schema:alternateName "西村彦左衛門為秋"@ja ;
     schema:description "丹生村の地士"@ja ;
     schema:name "西村彦左衛門"@ja .
-
-<https://w3id.org/whis-lod/people#WHIS-P-009> a schema:Person ;
-    rdfs:label "重源"@ja ;
-    dcterms:identifier "WHIS-P-009" ;
-    owl:sameAs wd:Q679462 ;
-    schema:description "僧"@ja ;
-    schema:name "重源"@ja .
-
-<https://w3id.org/whis-lod/people#WHIS-P-010> a schema:Person ;
-    rdfs:label "片桐且元"@ja ;
-    dcterms:identifier "WHIS-P-010" ;
-    owl:sameAs wd:Q1882775 ;
-    schema:description "豊臣秀頼の奉行"@ja ;
-    schema:name "片桐且元"@ja .
 
 <https://w3id.org/whis-lod/people#WHIS-P-011> a schema:Person ;
     rdfs:label "魚住完治"@ja ;
@@ -4134,26 +5385,6 @@ whis:type-weir a skos:Concept ;
     schema:deathDate "1899"^^xsd:gYear ;
     schema:description "野寺村の総代"@ja ;
     schema:name "魚住完治"@ja .
-
-<https://w3id.org/whis-lod/people#WHIS-P-012> a schema:Person ;
-    rdfs:label "ヘンリー・スペンサー・パーマー"@ja ;
-    dcterms:identifier "WHIS-P-012" ;
-    dcterms:source <https://www.maff.go.jp/j/nousin/sekkei/museum/m_izin/hyogo_02/index.html> ;
-    owl:sameAs wd:Q3074979 ;
-    schema:alternateName "ヘンリー・スペーサー・パーマー"@ja ;
-    schema:birthDate "1838"^^xsd:gYear ;
-    schema:deathDate "1893"^^xsd:gYear ;
-    schema:description "イギリス人の技術者"@ja ;
-    schema:name "ヘンリー・スペンサー・パーマー"@ja .
-
-<https://w3id.org/whis-lod/people#WHIS-P-013> a schema:Person ;
-    rdfs:label "古賀百工"@ja ;
-    dcterms:identifier "WHIS-P-013" ;
-    dcterms:source <https://www.maff.go.jp/j/nousin/sekkei/museum/m_izin/hukuoka/index.html> ;
-    schema:birthDate "1718"^^xsd:gYear ;
-    schema:deathDate "1798"^^xsd:gYear ;
-    schema:description "下大庭村の庄屋"@ja ;
-    schema:name "古賀百工"@ja .
 
 <https://w3id.org/whis-lod/people#WHIS-P-014> a schema:Person ;
     rdfs:label "布田保之助"@ja ;
@@ -4168,18 +5399,6 @@ whis:type-weir a skos:Concept ;
     schema:alternateName "吉木村久八郎"@ja ;
     schema:description "吉木村の農民"@ja ;
     schema:name "富里久八郎"@ja .
-
-<https://w3id.org/whis-lod/people#WHIS-P-016> a schema:Person ;
-    rdfs:label "清水又左衛門"@ja ;
-    dcterms:identifier "WHIS-P-016" ;
-    schema:description "高野の庄屋"@ja ;
-    schema:name "清水又左衛門"@ja .
-
-<https://w3id.org/whis-lod/people#WHIS-P-017> a schema:Person ;
-    rdfs:label "下鳥冨次郎"@ja ;
-    dcterms:identifier "WHIS-P-017" ;
-    schema:description "庄屋"@ja ;
-    schema:name "下鳥冨次郎"@ja .
 
 <https://w3id.org/whis-lod/people#WHIS-P-018> a schema:Person ;
     rdfs:label "喜田吉右衛門"@ja ;
@@ -4215,13 +5434,6 @@ whis:type-weir a skos:Concept ;
     schema:description "浪人。入鹿六人衆のひとり"@ja ;
     schema:name "江崎善左衛門"@ja .
 
-<https://w3id.org/whis-lod/people#WHIS-P-023> a schema:Person ;
-    rdfs:label "徳川義直"@ja ;
-    dcterms:identifier "WHIS-P-023" ;
-    owl:sameAs wd:Q1136186 ;
-    schema:description "尾張藩主"@ja ;
-    schema:name "徳川義直"@ja .
-
 <https://w3id.org/whis-lod/people#WHIS-P-024> a schema:Person ;
     rdfs:label "照井太郎高春"@ja ;
     dcterms:identifier "WHIS-P-024" ;
@@ -4242,30 +5454,19 @@ whis:type-weir a skos:Concept ;
     schema:description "福島県の典事（課長職）"@ja ;
     schema:name "中條政恒"@ja .
 
-<https://w3id.org/whis-lod/people#WHIS-P-027> a schema:Person ;
-    rdfs:label "コルネリス・ヨハンネス・ファン・ドールン"@ja ;
-    dcterms:identifier "WHIS-P-027" ;
-    dcterms:source <https://www.maff.go.jp/j/nousin/sekkei/museum/m_izin/hukusima/index.html> ;
-    owl:sameAs wd:Q2997492 ;
-    schema:alternateName "ファン・ドールン"@ja ;
-    schema:birthDate "1837"^^xsd:gYear ;
-    schema:deathDate "1906"^^xsd:gYear ;
-    schema:description "オランダ人の技術者"@ja ;
-    schema:name "コルネリス・ヨハンネス・ファン・ドールン"@ja .
-
-<https://w3id.org/whis-lod/people#WHIS-P-028> a schema:Person ;
-    rdfs:label "山田寅吉"@ja ;
-    dcterms:identifier "WHIS-P-028" ;
-    schema:name "山田寅吉"@ja .
-
 <https://w3id.org/whis-lod/people#WHIS-P-029> a schema:Person ;
     rdfs:label "中島輪兵衛"@ja ;
     dcterms:identifier "WHIS-P-029" ;
+    dcterms:source <https://www.city.azumino.nagano.jp/site/yukari/2277.html> ;
+    schema:birthDate "1752"^^xsd:gYear ;
+    schema:deathDate "1838"^^xsd:gYear ;
+    schema:description "柏原村の庄屋"@ja ;
     schema:name "中島輪兵衛"@ja .
 
 <https://w3id.org/whis-lod/people#WHIS-P-030> a schema:Person ;
     rdfs:label "平倉六郎右衛門"@ja ;
     dcterms:identifier "WHIS-P-030" ;
+    schema:description "下堀金村の庄屋"@ja ;
     schema:name "平倉六郎右衛門"@ja .
 
 <https://w3id.org/whis-lod/people#WHIS-P-031> a schema:Person ;
@@ -4275,6 +5476,7 @@ whis:type-weir a skos:Concept ;
     owl:sameAs wd:Q56348486 ;
     schema:birthDate "1736"^^xsd:gYear ;
     schema:deathDate "1809"^^xsd:gYear ;
+    schema:description "田沢村の名主"@ja ;
     schema:name "坂本養川"@ja .
 
 <https://w3id.org/whis-lod/people#WHIS-P-032> a schema:Person ;
@@ -4293,16 +5495,6 @@ whis:type-weir a skos:Concept ;
     schema:description "和泉村の地主・酒造家。代官"@ja ;
     schema:name "都築弥厚"@ja .
 
-<https://w3id.org/whis-lod/people#WHIS-P-034> a schema:Person ;
-    rdfs:label "岡本兵松"@ja ;
-    dcterms:identifier "WHIS-P-034" ;
-    schema:name "岡本兵松"@ja .
-
-<https://w3id.org/whis-lod/people#WHIS-P-035> a schema:Person ;
-    rdfs:label "伊豫田与八郎"@ja ;
-    dcterms:identifier "WHIS-P-035" ;
-    schema:name "伊豫田与八郎"@ja .
-
 <https://w3id.org/whis-lod/people#WHIS-P-036> a schema:Person ;
     rdfs:label "福原広俊"@ja ;
     dcterms:identifier "WHIS-P-036" ;
@@ -4314,23 +5506,6 @@ whis:type-weir a skos:Concept ;
     dcterms:identifier "WHIS-P-037" ;
     schema:description "讃岐の国守"@ja ;
     schema:name "道守朝臣"@ja .
-
-<https://w3id.org/whis-lod/people#WHIS-P-038> a schema:Person ;
-    rdfs:label "空海"@ja ;
-    dcterms:identifier "WHIS-P-038" ;
-    owl:sameAs wd:Q222227 ;
-    schema:description "僧"@ja ;
-    schema:name "空海"@ja .
-
-<https://w3id.org/whis-lod/people#WHIS-P-039> a schema:Person ;
-    rdfs:label "西嶋八兵衛"@ja ;
-    dcterms:identifier "WHIS-P-039" ;
-    dcterms:source <https://www.pref.kagawa.lg.jp/tochikai/about_tameike/repair/nishijima.html> ;
-    owl:sameAs wd:Q11628021 ;
-    schema:birthDate "1596"^^xsd:gYear ;
-    schema:deathDate "1680"^^xsd:gYear ;
-    schema:description "藤堂藩士"@ja ;
-    schema:name "西嶋八兵衛"@ja .
 
 <https://w3id.org/whis-lod/people#WHIS-P-040> a schema:Person ;
     rdfs:label "高橋政重"@ja ;
@@ -4389,26 +5564,6 @@ whis:type-weir a skos:Concept ;
     owl:sameAs wd:Q55540749 ;
     schema:name "市川五郎兵衛"@ja .
 
-<https://w3id.org/whis-lod/people#WHIS-P-047> a schema:Person ;
-    rdfs:label "中甚兵衛"@ja ;
-    dcterms:identifier "WHIS-P-047" ;
-    owl:sameAs wd:Q11366637 ;
-    schema:name "中甚兵衛"@ja .
-
-<https://w3id.org/whis-lod/people#WHIS-P-049> a schema:Person ;
-    rdfs:label "加藤忠広"@ja ;
-    dcterms:identifier "WHIS-P-049" ;
-    owl:sameAs wd:Q8513830 ;
-    schema:description "熊本藩主"@ja ;
-    schema:name "加藤忠広"@ja .
-
-<https://w3id.org/whis-lod/people#WHIS-P-050> a schema:Person ;
-    rdfs:label "細川忠利"@ja ;
-    dcterms:identifier "WHIS-P-050" ;
-    owl:sameAs wd:Q3140918 ;
-    schema:description "熊本藩主"@ja ;
-    schema:name "細川忠利"@ja .
-
 <https://w3id.org/whis-lod/people#WHIS-P-051> a schema:Person ;
     rdfs:label "沼田主計"@ja ;
     dcterms:identifier "WHIS-P-051" ;
@@ -4423,14 +5578,6 @@ whis:type-weir a skos:Concept ;
     schema:deathDate "1738"^^xsd:gYear ;
     schema:description "幕府の役人"@ja ;
     schema:name "井澤弥惣兵衛為永"@ja .
-
-<https://w3id.org/whis-lod/people#WHIS-P-053> a schema:Person ;
-    rdfs:label "熊沢蕃山"@ja ;
-    dcterms:identifier "WHIS-P-053" ;
-    owl:sameAs wd:Q1037304 ;
-    schema:alternateName "熊山蕃山（農林水産省のページの表記）"@ja ;
-    schema:description "津田永忠の師"@ja ;
-    schema:name "熊沢蕃山"@ja .
 
 <https://w3id.org/whis-lod/people#WHIS-P-054> a schema:Person ;
     rdfs:label "池田光政"@ja ;
@@ -4456,11 +5603,6 @@ whis:type-weir a skos:Concept ;
     schema:description "領主"@ja ;
     schema:name "秋元長朝"@ja .
 
-<https://w3id.org/whis-lod/people#WHIS-P-058> a schema:Person ;
-    rdfs:label "江原源左衛門"@ja ;
-    dcterms:identifier "WHIS-P-058" ;
-    schema:name "江原源左衛門"@ja .
-
 <https://w3id.org/whis-lod/people#WHIS-P-059> a schema:Person ;
     rdfs:label "ヨハネス・デ・レーケ"@ja ;
     dcterms:identifier "WHIS-P-059" ;
@@ -4471,30 +5613,12 @@ whis:type-weir a skos:Concept ;
     schema:description "オランダ人の技術者。内務省の技術顧問"@ja ;
     schema:name "ヨハネス・デ・レーケ"@ja .
 
-<https://w3id.org/whis-lod/people#WHIS-P-060> a schema:Person ;
-    rdfs:label "中村与次兵衛"@ja ;
-    dcterms:identifier "WHIS-P-060" ;
-    schema:name "中村与次兵衛"@ja .
-
-<https://w3id.org/whis-lod/people#WHIS-P-061> a schema:Person ;
-    rdfs:label "南一郎平"@ja ;
-    dcterms:identifier "WHIS-P-061" ;
-    owl:sameAs wd:Q18011706 ;
-    schema:description "庄屋"@ja ;
-    schema:name "南一郎平"@ja .
-
-<https://w3id.org/whis-lod/people#WHIS-P-062> a schema:Person ;
-    rdfs:label "広瀬久兵衛"@ja ;
-    dcterms:identifier "WHIS-P-062" ;
-    dcterms:source <https://www.maff.go.jp/j/nousin/sekkei/museum/m_izin/oita/index.html> ;
-    owl:sameAs wd:Q104529444 ;
-    schema:birthDate "1790"^^xsd:gYear ;
-    schema:deathDate "1871"^^xsd:gYear ;
-    schema:name "広瀬久兵衛"@ja .
-
 <https://w3id.org/whis-lod/people#WHIS-P-063> a schema:Person ;
     rdfs:label "植田内膳"@ja ;
     dcterms:identifier "WHIS-P-063" ;
+    dcterms:source <https://city.numazu.shizuoka.jp/shisei/profile/bunkazai/shiseki/naizenbori.htm> ;
+    schema:deathDate "1636"^^xsd:gYear ;
+    schema:description "上香貫村の住人"@ja ;
     schema:name "植田内膳"@ja .
 
 <https://w3id.org/whis-lod/people#WHIS-P-065> a schema:Person ;
@@ -4510,14 +5634,6 @@ whis:type-weir a skos:Concept ;
     schema:description "山形藩主"@ja ;
     schema:name "鳥居忠政"@ja .
 
-<https://w3id.org/whis-lod/people#WHIS-P-067> a schema:Person ;
-    rdfs:label "天野三郎兵衛康景"@ja ;
-    dcterms:identifier "WHIS-P-067" ;
-    owl:sameAs wd:Q4352847 ;
-    schema:alternateName "天野康景"@ja ;
-    schema:description "興国寺城主"@ja ;
-    schema:name "天野三郎兵衛康景"@ja .
-
 <https://w3id.org/whis-lod/people#WHIS-P-068> a schema:Person ;
     rdfs:label "井出正次"@ja ;
     dcterms:identifier "WHIS-P-068" ;
@@ -4529,7 +5645,7 @@ whis:type-weir a skos:Concept ;
     rdfs:label "遊佐平左衛門宣次"@ja ;
     dcterms:identifier "WHIS-P-069" ;
     schema:alternateName "鳴子遊佐家7代平左衛門宣次"@ja ;
-    schema:description "鳴子遊佐家の7代"@ja ;
+    schema:description "村役人をつとめた鳴子遊佐家の7代"@ja ;
     schema:name "遊佐平左衛門宣次"@ja .
 
 <https://w3id.org/whis-lod/people#WHIS-P-070> a schema:Person ;
@@ -4537,13 +5653,6 @@ whis:type-weir a skos:Concept ;
     dcterms:identifier "WHIS-P-070" ;
     schema:description "手永の総責任者"@ja ;
     schema:name "遠山弥二兵衛"@ja .
-
-<https://w3id.org/whis-lod/people#WHIS-P-071> a schema:Person ;
-    rdfs:label "矢島義一"@ja ;
-    dcterms:identifier "WHIS-P-071" ;
-    schema:alternateName "矢嶋義一"@ja ;
-    schema:description "技師"@ja ;
-    schema:name "矢島義一"@ja .
 
 <https://w3id.org/whis-lod/people#WHIS-P-072> a schema:Person ;
     rdfs:label "三浦刑部"@ja ;
@@ -4558,13 +5667,31 @@ whis:type-weir a skos:Concept ;
     schema:description "嶺田の農民"@ja ;
     schema:name "中条右近太夫"@ja .
 
-<https://w3id.org/whis-lod/people#WHIS-P-074> a schema:Organization ;
-    rdfs:label "柳本藩"@ja ;
-    dcterms:identifier "WHIS-P-074" ;
-    schema:description "大和の藩（12代藩主は織田信成）"@ja ;
-    schema:name "柳本藩"@ja .
+<https://w3id.org/whis-lod/people#WHIS-P-075> a schema:Person ;
+    rdfs:label "等々力孫一郎"@ja ;
+    dcterms:identifier "WHIS-P-075" ;
+    dcterms:source <https://www.city.azumino.nagano.jp/site/yukari/2296.html> ;
+    schema:birthDate "1761"^^xsd:gYear ;
+    schema:deathDate "1831"^^xsd:gYear ;
+    schema:description "保高組の大庄屋の代理"@ja ;
+    schema:name "等々力孫一郎"@ja .
+
+<https://w3id.org/whis-lod/people#WHIS-P-076> a schema:Person ;
+    rdfs:label "酒井忠次"@ja ;
+    dcterms:identifier "WHIS-P-076" ;
+    schema:description "徳川家康の家臣。吉田城主"@ja ;
+    schema:name "酒井忠次"@ja .
+
+<https://w3id.org/whis-lod/people#WHIS-P-077> a schema:Organization ;
+    rdfs:label "福岡藩"@ja ;
+    dcterms:identifier "WHIS-P-077" ;
+    schema:description "筑前の藩"@ja ;
+    schema:name "福岡藩"@ja .
 
 wd:Q1368308 rdfs:label "伊勢湾"@ja .
+
+wd:Q177452 rdfs:label "利根川"@ja ;
+    wdt:P403 wd:Q11677147 .
 
 <https://w3id.org/whis-lod/people#WHIS-P-008> a schema:Person ;
     rdfs:label "行基"@ja ;
@@ -4572,6 +5699,8 @@ wd:Q1368308 rdfs:label "伊勢湾"@ja .
     owl:sameAs wd:Q1136664 ;
     schema:description "僧"@ja ;
     schema:name "行基"@ja .
+
+wd:Q27092 rdfs:label "日本海"@ja .
 
 <https://w3id.org/whis-lod/people#WHIS-P-048> a schema:Person ;
     rdfs:label "加藤清正"@ja ;
@@ -4590,10 +5719,12 @@ wd:Q1368308 rdfs:label "伊勢湾"@ja .
     schema:description "江戸幕府の初代将軍"@ja ;
     schema:name "徳川家康"@ja .
 
-wd:Q177452 rdfs:label "利根川"@ja ;
-    wdt:P403 wd:Q11677147 .
-
-wd:Q27092 rdfs:label "日本海"@ja .
+whis:care-residents a skos:Concept ;
+    skos:definition "地元の住民や、住民の団体が守っている。"@ja ;
+    skos:inScheme whis:caretakerTypeScheme ;
+    skos:prefLabel "local residents"@en,
+        "地元の住民"@ja ;
+    skos:topConceptOf whis:caretakerTypeScheme .
 
 whis:role-design a skos:Concept,
         prov:Role ;
@@ -4611,6 +5742,21 @@ whis:role-order a skos:Concept,
         "命令・許可"@ja ;
     skos:topConceptOf whis:builderRoleScheme .
 
+whis:originTypeScheme a skos:ConceptScheme ;
+    skos:hasTopConcept whis:origin-local,
+        whis:origin-monk,
+        whis:origin-ruler,
+        whis:origin-unknown ;
+    skos:prefLabel "Who initiated the structures"@en,
+        "始めた側"@ja .
+
+whis:care-shared a skos:Concept ;
+    skos:definition "農家の団体が、国・市・水資源機構や、農家でない住民などといっしょに守っている。"@ja ;
+    skos:inScheme whis:caretakerTypeScheme ;
+    skos:prefLabel "farmers together with public bodies or residents"@en,
+        "農家の団体と行政・住民"@ja ;
+    skos:topConceptOf whis:caretakerTypeScheme .
+
 whis:type-tameike a skos:Concept ;
     skos:broadMatch agrovoc:c_8324 ;
     skos:definition "主に農業用水のために水をためる人工の池。"@ja ;
@@ -4619,6 +5765,15 @@ whis:type-tameike a skos:Concept ;
     skos:prefLabel "irrigation reservoir (tameike)"@en,
         "ため池"@ja ;
     skos:topConceptOf whis:facilityTypeScheme .
+
+whis:caretakerTypeScheme a skos:ConceptScheme ;
+    skos:hasTopConcept whis:care-farmers,
+        whis:care-prefecture,
+        whis:care-residents,
+        whis:care-shared,
+        whis:care-unknown ;
+    skos:prefLabel "Who maintains the structures today"@en,
+        "いま守っている側"@ja .
 
 whis:facilityTypeScheme a skos:ConceptScheme ;
     dcterms:source <https://www.maff.go.jp/j/press/nousin/kaigai/attach/pdf/251201-1.pdf> ;
@@ -4630,13 +5785,6 @@ whis:facilityTypeScheme a skos:ConceptScheme ;
     skos:prefLabel "Facility types of World Heritage Irrigation Structures"@en,
         "世界かんがい施設遺産の施設の種類"@ja .
 
-<https://w3id.org/whis-lod/people#WHIS-P-057> a schema:Person ;
-    rdfs:label "伊奈忠次"@ja ;
-    dcterms:identifier "WHIS-P-057" ;
-    owl:sameAs wd:Q3387913 ;
-    schema:description "徳川家康の家臣。関東郡代"@ja ;
-    schema:name "伊奈忠次"@ja .
-
 whis:builderRoleScheme a skos:ConceptScheme ;
     skos:hasTopConcept whis:role-construction,
         whis:role-design,
@@ -4646,6 +5794,20 @@ whis:builderRoleScheme a skos:ConceptScheme ;
         whis:role-rebuild ;
     skos:prefLabel "Roles in creating the structures"@en,
         "造った人の役割"@ja .
+
+whis:care-unknown a skos:Concept ;
+    skos:definition "調べた資料では、いま守っている人や団体がわからない。"@ja ;
+    skos:inScheme whis:caretakerTypeScheme ;
+    skos:prefLabel "not known"@en,
+        "不明"@ja ;
+    skos:topConceptOf whis:caretakerTypeScheme .
+
+<https://w3id.org/whis-lod/people#WHIS-P-057> a schema:Person ;
+    rdfs:label "伊奈忠次"@ja ;
+    dcterms:identifier "WHIS-P-057" ;
+    owl:sameAs wd:Q3387913 ;
+    schema:description "徳川家康の家臣。関東郡代"@ja ;
+    schema:name "伊奈忠次"@ja .
 
 whis:role-rebuild a skos:Concept,
         prov:Role ;
@@ -4664,6 +5826,27 @@ whis:type-irrigation-system a skos:Concept ;
         "用水群"@ja ;
     skos:topConceptOf whis:facilityTypeScheme .
 
+whis:origin-unknown a skos:Concept ;
+    skos:definition "調べた資料では、だれが始めたかわからない。"@ja ;
+    skos:inScheme whis:originTypeScheme ;
+    skos:prefLabel "not known"@en,
+        "不明"@ja ;
+    skos:topConceptOf whis:originTypeScheme .
+
+whis:origin-local a skos:Concept ;
+    skos:definition "藩や幕府の役目としてではなく、農民、村の代表、商人、地主、浪人などが自分たちで計画した。"@ja ;
+    skos:inScheme whis:originTypeScheme ;
+    skos:prefLabel "local people"@en,
+        "地元の人"@ja ;
+    skos:topConceptOf whis:originTypeScheme .
+
+whis:origin-ruler a skos:Concept ;
+    skos:definition "天皇、国司、大名、領主とその家臣や役人、幕府、政府が始めた。"@ja ;
+    skos:inScheme whis:originTypeScheme ;
+    skos:prefLabel "rulers or government"@en,
+        "治める側"@ja ;
+    skos:topConceptOf whis:originTypeScheme .
+
 whis:role-plan a skos:Concept,
         prov:Role ;
     skos:definition "水を引くことを考え、計画をたてたり、願い出たりした。"@ja ;
@@ -4671,6 +5854,13 @@ whis:role-plan a skos:Concept,
     skos:prefLabel "planning"@en,
         "計画・提案"@ja ;
     skos:topConceptOf whis:builderRoleScheme .
+
+whis:care-farmers a skos:Concept ;
+    skos:definition "土地改良区や水利組合など、農家の団体が守っている。"@ja ;
+    skos:inScheme whis:caretakerTypeScheme ;
+    skos:prefLabel "farmers' organization"@en,
+        "農家の団体"@ja ;
+    skos:topConceptOf whis:caretakerTypeScheme .
 
 whis:type-canal a skos:Concept ;
     skos:closeMatch agrovoc:c_25340 ;
@@ -4700,6 +5890,7 @@ whis:role-construction a skos:Concept,
     dcterms:source <https://www.cgr.mlit.go.jp/okakawa/kouhou/hyakenkaitiku/history/pdf/tsuda_nagatada.pdf>,
         <https://www.city.hokuto.yamanashi.jp/fs/1/0/7/3/8/_/rokkamura_siryou2.pdf>,
         <https://www.city.hokuto.yamanashi.jp/fs/4/2/1/9/8/8/_/_2_______________.pdf>,
+        <https://www.city.kawachinagano.lg.jp/uploaded/attachment/24172.pdf>,
         <https://www.city.kobe.lg.jp/a83166/kanko/bunka/bunkazai/history/isan/ougososui.html>,
         <https://www.city.kumamoto.jp/kiji00319258/5_19258_313287_up_3YT166OX.pdf>,
         <https://www.city.kumamoto.jp/kiji00319258/index.html>,
@@ -4834,6 +6025,7 @@ whis:role-construction a skos:Concept,
         <https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/052/570/pamphlet.pdf>,
         <https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/085/031/09_0821nouchiseibi.pdf>,
         <https://www.pref.tochigi.lg.jp/g07/sekaikangaishisetuisan.html>,
+        <https://www.pref.yamagata.jp/documents/22595/14-15v40.pdf>,
         <https://www.pref.yamagata.jp/documents/3770/p10-p11sekaikanngaiisan.pdf>,
         <https://www.pref.yamagata.jp/documents/38328/07_01_kitadateoozeki.pdf>,
         <https://www.pref.yamanashi.jp/documents/63240/kouki3_p2-3.pdf>,

@@ -42,7 +42,7 @@
   "https://schema.org/description": [
    {
     "@language": "ja",
-    "@value": "鳴子遊佐家の7代"
+    "@value": "村役人をつとめた鳴子遊佐家の7代"
    }
   ],
   "https://schema.org/name": [
@@ -163,6 +163,11 @@
     "@value": "約380年前"
    }
   ],
+  "https://w3id.org/whis-lod/ontology#caretaking": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-052#care"
+   }
+  ],
   "https://w3id.org/whis-lod/ontology#contributor": [
    {
     "@id": "https://w3id.org/whis-lod/people#WHIS-P-069"
@@ -193,6 +198,11 @@
    {
     "@language": "ja",
     "@value": "南原穴堰水利組合"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#origin": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-052#origin"
    }
   ],
   "https://w3id.org/whis-lod/ontology#pointAddress": [
@@ -241,6 +251,46 @@
   ]
  },
  {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-052#care",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.pref.miyagi.jp/soshiki/nh-sgsin-ns/minamihara-mizumonogatari.html"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#comment": [
+   {
+    "@language": "ja",
+    "@value": "地元の住民が、土砂を流し出すなどの手入れをしている。"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "南原穴堰のいまの管理"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerEvidence": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerName": [
+   {
+    "@language": "ja",
+    "@value": "地元の住民"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#care-residents"
+   }
+  ]
+ },
+ {
   "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-052#geometry",
   "@type": [
    "http://www.opengis.net/ont/geosparql#Geometry"
@@ -259,13 +309,52 @@
   ]
  },
  {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-052#origin",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.pref.miyagi.jp/soshiki/nh-sgsin-ns/minamihara-history.html"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "南原穴堰の始まり"
+   }
+  ],
+  "http://www.w3.org/ns/prov#wasAssociatedWith": [
+   {
+    "@id": "https://w3id.org/whis-lod/people#WHIS-P-069"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#certainty": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originBasis": [
+   {
+    "@language": "ja",
+    "@value": "村役人をつとめる家の遊佐平左衛門宣次が、新しい田を開くことを藩に願い出て、工事を進めた。"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#origin-local"
+   }
+  ]
+ },
+ {
   "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-052#who-1",
   "@type": [
    "http://www.w3.org/ns/prov#Attribution"
   ],
   "http://purl.org/dc/terms/source": [
    {
-    "@id": "https://www.pref.miyagi.jp/soshiki/nh-sgsin-ns/minamihara-mizumonogatari.html"
+    "@id": "https://www.pref.miyagi.jp/soshiki/nh-sgsin-ns/minamihara-history.html"
    }
   ],
   "http://www.w3.org/2000/01/rdf-schema#label": [
@@ -282,6 +371,9 @@
   "http://www.w3.org/ns/prov#hadRole": [
    {
     "@id": "https://w3id.org/whis-lod/ontology#role-construction"
+   },
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#role-plan"
    }
   ],
   "https://w3id.org/whis-lod/ontology#certainty": [
@@ -293,7 +385,7 @@
   "https://w3id.org/whis-lod/ontology#contribution": [
    {
     "@language": "ja",
-    "@value": "指揮をとり、約1,330mのトンネルを含む水路を手掘りで完成させた。"
+    "@value": "新しい田を開くことを藩に願い出て、約1,330mのトンネルを含む水路の工事を進めた。"
    }
   ],
   "https://w3id.org/whis-lod/ontology#contributionPeriod": [

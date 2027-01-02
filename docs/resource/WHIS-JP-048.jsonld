@@ -74,6 +74,9 @@
     "@id": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-1.pdf"
    },
    {
+    "@id": "https://www.pref.yamagata.jp/documents/22595/14-15v40.pdf"
+   },
+   {
     "@id": "https://www.pref.yamagata.jp/documents/3770/p10-p11sekaikanngaiisan.pdf"
    }
   ],
@@ -155,6 +158,11 @@
     "@value": "山形五堰"
    }
   ],
+  "https://w3id.org/whis-lod/ontology#caretaking": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-048#care"
+   }
+  ],
   "https://w3id.org/whis-lod/ontology#contributor": [
    {
     "@id": "https://w3id.org/whis-lod/people#WHIS-P-066"
@@ -185,6 +193,17 @@
    {
     "@type": "http://www.w3.org/2001/XMLSchema#decimal",
     "@value": "2400.0"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#managedBy": [
+   {
+    "@language": "ja",
+    "@value": "最上川中流土地改良区（馬見ヶ崎川合口頭首工）"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#origin": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-048#origin"
    }
   ],
   "https://w3id.org/whis-lod/ontology#pointAddress": [
@@ -244,6 +263,46 @@
   ]
  },
  {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-048#care",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.pref.yamagata.jp/documents/22595/14-15v40.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#comment": [
+   {
+    "@language": "ja",
+    "@value": "いまの取水口（馬見ヶ崎川合口頭首工）の管理者。"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "山形五堰のいまの管理"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerEvidence": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerName": [
+   {
+    "@language": "ja",
+    "@value": "最上川中流土地改良区"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#care-farmers"
+   }
+  ]
+ },
+ {
   "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-048#geometry",
   "@type": [
    "http://www.opengis.net/ont/geosparql#Geometry"
@@ -258,6 +317,45 @@
    {
     "@language": "ja",
     "@value": "山形五堰の代表地点の座標"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-048#origin",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.pref.yamagata.jp/documents/17670/norari16hp-p14-p15.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "山形五堰の始まり"
+   }
+  ],
+  "http://www.w3.org/ns/prov#wasAssociatedWith": [
+   {
+    "@id": "https://w3id.org/whis-lod/people#WHIS-P-066"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#certainty": [
+   {
+    "@language": "ja",
+    "@value": "伝承"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originBasis": [
+   {
+    "@language": "ja",
+    "@value": "山形藩主の鳥居忠政が、取水の堰を5つ設けたのが始まりとされる。"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#origin-ruler"
    }
   ]
  },

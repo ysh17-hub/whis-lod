@@ -1,6 +1,7 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix res: <https://w3id.org/whis-lod/resource/> .
 @prefix schema: <https://schema.org/> .
@@ -29,11 +30,13 @@ res:WHIS-JP-028 a whis:HeritageIrrigationStructure ;
         wd:Q71699 ;
     schema:name "Doen Irrigation System"@en,
         "土淵堰"@ja ;
+    whis:caretaking <https://w3id.org/whis-lod/resource/WHIS-JP-028#care> ;
     whis:facilityCategory whis:type-canal ;
     whis:facilityType "水路"@ja ;
     whis:farmlandArea <https://lod.furrow.land/id/area/02202> ;
     whis:irrigatedArea 8300.0 ;
     whis:managedBy "西津軽土地改良区"@ja ;
+    whis:origin <https://w3id.org/whis-lod/resource/WHIS-JP-028#origin> ;
     whis:pointAddress "青森県弘前市大字中崎"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/青森県弘前市中崎> ;
     whis:pointElevation 15.6 ;
@@ -47,7 +50,21 @@ res:WHIS-JP-028 a whis:HeritageIrrigationStructure ;
 
 <https://lod.furrow.land/id/area/02202> rdfs:label "弘前市"@ja .
 
+<https://w3id.org/whis-lod/resource/WHIS-JP-028#care> a prov:Activity ;
+    rdfs:label "土淵堰のいまの管理"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-25.pdf> ;
+    rdfs:comment "藩の奉行の役目が、農民や行政の組織をへて、土地改良区に引き継がれた。"@ja ;
+    whis:caretakerEvidence "記載"@ja ;
+    whis:caretakerName "西津軽土地改良区"@ja ;
+    whis:caretakerType whis:care-farmers .
+
 <https://w3id.org/whis-lod/resource/WHIS-JP-028#geometry> a geo:Geometry ;
     rdfs:label "土淵堰の代表地点の座標"@ja ;
     geo:asWKT "POINT(140.46079 40.652053)"^^geo:wktLiteral .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-028#origin> a prov:Activity ;
+    rdfs:label "土淵堰の始まり"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-25.pdf> ;
+    whis:originBasis "津軽藩が役職を置いて管理したとあるが、最初にだれが造ったかは書かれていない。"@ja ;
+    whis:originType whis:origin-unknown .
 

@@ -38,6 +38,7 @@ res:WHIS-JP-010 a whis:HeritageIrrigationStructure ;
         "上江用水路"@ja ;
     whis:builtYear "1648"^^xsd:gYear ;
     whis:builtYearBasis "供用開始（新潟県資料）"@ja ;
+    whis:caretaking <https://w3id.org/whis-lod/resource/WHIS-JP-010#care> ;
     whis:contributor <https://w3id.org/whis-lod/people#WHIS-P-015>,
         <https://w3id.org/whis-lod/people#WHIS-P-016>,
         <https://w3id.org/whis-lod/people#WHIS-P-017> ;
@@ -47,6 +48,7 @@ res:WHIS-JP-010 a whis:HeritageIrrigationStructure ;
     whis:farmlandArea <https://lod.furrow.land/id/area/15217> ;
     whis:irrigatedArea 2600.0 ;
     whis:managedBy "関川水系土地改良区"@ja ;
+    whis:origin <https://w3id.org/whis-lod/resource/WHIS-JP-010#origin> ;
     whis:pointAddress "新潟県妙高市大字川上"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/新潟県妙高市川上> ;
     whis:pointElevation 176.7 ;
@@ -62,9 +64,24 @@ res:WHIS-JP-010 a whis:HeritageIrrigationStructure ;
 
 <https://w3id.org/jp-cos/8220243412000000> rdfs:label "地域の発展に尽くした先人は，様々な苦心や努力により当時の生活の向上に貢献したことを理解すること。"@ja .
 
+<https://w3id.org/whis-lod/resource/WHIS-JP-010#care> a prov:Activity ;
+    rdfs:label "上江用水路のいまの管理"@ja ;
+    dcterms:source <https://www.pref.niigata.lg.jp/sec/nochikanri/1356831544817.html> ;
+    whis:caretakerEvidence "記載"@ja ;
+    whis:caretakerName "関川水系土地改良区"@ja ;
+    whis:caretakerType whis:care-farmers .
+
 <https://w3id.org/whis-lod/resource/WHIS-JP-010#geometry> a geo:Geometry ;
     rdfs:label "上江用水路の代表地点の座標"@ja ;
     geo:asWKT "POINT(138.274596 37.00569)"^^geo:wktLiteral .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-010#origin> a prov:Activity ;
+    rdfs:label "上江用水路の始まり"@ja ;
+    dcterms:source <https://www.pref.niigata.lg.jp/sec/jouetsu_norin/1356862347206.html> ;
+    prov:wasAssociatedWith <https://w3id.org/whis-lod/people#WHIS-P-015> ;
+    whis:certainty "伝承"@ja ;
+    whis:originBasis "吉木村などの農民が領主に願い出て、自分たちで小さな水路を掘ったのが始まりといわれる。"@ja ;
+    whis:originType whis:origin-local .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-010#who-1> a prov:Attribution ;
     rdfs:label "上江用水路と富里久八郎"@ja ;
@@ -94,13 +111,6 @@ res:WHIS-JP-010 a whis:HeritageIrrigationStructure ;
     whis:contribution "祖父、父に続く3代目として掘り継ぎを完成させた。現場で指揮をとり、自分の田畑を売って工事の費用にあてた。"@ja ;
     whis:contributionPeriod "第3期"@ja .
 
-<https://w3id.org/whis-lod/people#WHIS-P-015> a schema:Person ;
-    rdfs:label "富里久八郎"@ja ;
-    dcterms:identifier "WHIS-P-015" ;
-    schema:alternateName "吉木村久八郎"@ja ;
-    schema:description "吉木村の農民"@ja ;
-    schema:name "富里久八郎"@ja .
-
 <https://w3id.org/whis-lod/people#WHIS-P-016> a schema:Person ;
     rdfs:label "清水又左衛門"@ja ;
     dcterms:identifier "WHIS-P-016" ;
@@ -112,4 +122,11 @@ res:WHIS-JP-010 a whis:HeritageIrrigationStructure ;
     dcterms:identifier "WHIS-P-017" ;
     schema:description "庄屋"@ja ;
     schema:name "下鳥冨次郎"@ja .
+
+<https://w3id.org/whis-lod/people#WHIS-P-015> a schema:Person ;
+    rdfs:label "富里久八郎"@ja ;
+    dcterms:identifier "WHIS-P-015" ;
+    schema:alternateName "吉木村久八郎"@ja ;
+    schema:description "吉木村の農民"@ja ;
+    schema:name "富里久八郎"@ja .
 

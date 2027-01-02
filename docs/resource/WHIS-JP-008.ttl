@@ -26,7 +26,8 @@ res:WHIS-JP-008 a whis:HeritageIrrigationStructure ;
     owl:sameAs wd:Q142328466 ;
     wgs84:lat 33.365371 ;
     wgs84:long 130.759267 ;
-    prov:qualifiedAttribution <https://w3id.org/whis-lod/resource/WHIS-JP-008#who-1> ;
+    prov:qualifiedAttribution <https://w3id.org/whis-lod/resource/WHIS-JP-008#who-1>,
+        <https://w3id.org/whis-lod/resource/WHIS-JP-008#who-2> ;
     schema:addressLocality "朝倉市"@ja ;
     schema:addressRegion "福岡県"@ja ;
     schema:containedInPlace <http://data.e-stat.go.jp/lod/sac/C40000-19700401>,
@@ -37,13 +38,16 @@ res:WHIS-JP-008 a whis:HeritageIrrigationStructure ;
         "山田堰、堀川用水、水車群"@ja ;
     whis:builtYear "1663"^^xsd:gYear ;
     whis:builtYearBasis "堀川用水開削"@ja ;
-    whis:contributor <https://w3id.org/whis-lod/people#WHIS-P-013> ;
+    whis:caretaking <https://w3id.org/whis-lod/resource/WHIS-JP-008#care> ;
+    whis:contributor <https://w3id.org/whis-lod/people#WHIS-P-013>,
+        <https://w3id.org/whis-lod/people#WHIS-P-077> ;
     whis:curriculumItem <https://w3id.org/jp-cos/8220243412000000> ;
     whis:facilityCategory whis:type-irrigation-system ;
     whis:facilityType "用水群"@ja ;
     whis:farmlandArea <https://lod.furrow.land/id/area/40228> ;
     whis:irrigatedArea 652.0 ;
     whis:managedBy "朝倉郡山田堰土地改良区（山田堰）"@ja ;
+    whis:origin <https://w3id.org/whis-lod/resource/WHIS-JP-008#origin> ;
     whis:pointAddress "福岡県朝倉市山田"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/福岡県朝倉市山田> ;
     whis:pointElevation 30.1 ;
@@ -66,9 +70,25 @@ res:WHIS-JP-008 a whis:HeritageIrrigationStructure ;
 
 <https://w3id.org/jp-cos/8220243412000000> rdfs:label "地域の発展に尽くした先人は，様々な苦心や努力により当時の生活の向上に貢献したことを理解すること。"@ja .
 
+<https://w3id.org/whis-lod/resource/WHIS-JP-008#care> a prov:Activity ;
+    rdfs:label "山田堰、堀川用水、水車群のいまの管理"@ja ;
+    dcterms:source <https://www.qsr.mlit.go.jp/chikugo/gaiyou/hashichisui/chhikugo/yamada.html> ;
+    rdfs:comment "山田堰の管理者。"@ja ;
+    whis:caretakerEvidence "記載"@ja ;
+    whis:caretakerName "朝倉郡山田堰土地改良区"@ja ;
+    whis:caretakerType whis:care-farmers .
+
 <https://w3id.org/whis-lod/resource/WHIS-JP-008#geometry> a geo:Geometry ;
     rdfs:label "山田堰、堀川用水、水車群の代表地点の座標"@ja ;
     geo:asWKT "POINT(130.759267 33.365371)"^^geo:wktLiteral .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-008#origin> a prov:Activity ;
+    rdfs:label "山田堰、堀川用水、水車群の始まり"@ja ;
+    dcterms:source <https://www.qsr.mlit.go.jp/chikugo/gaiyou/hashichisui/chhikugo/yamada.html> ;
+    prov:wasAssociatedWith <https://w3id.org/whis-lod/people#WHIS-P-077> ;
+    whis:certainty "記載"@ja ;
+    whis:originBasis "福岡藩が、新しい田を開くための用水として企画した。"@ja ;
+    whis:originType whis:origin-ruler .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-008#who-1> a prov:Attribution ;
     rdfs:label "山田堰、堀川用水、水車群と古賀百工"@ja ;
@@ -80,6 +100,16 @@ res:WHIS-JP-008 a whis:HeritageIrrigationStructure ;
     whis:contribution "提灯やたらいを使って土地の高低を測り、堀川用水の拡張を藩に願い出て実現させた。70歳のときに山田堰の大改修を計画した。"@ja ;
     whis:contributionPeriod "1790年に山田堰を大改修"@ja .
 
+<https://w3id.org/whis-lod/resource/WHIS-JP-008#who-2> a prov:Attribution ;
+    rdfs:label "山田堰、堀川用水、水車群と福岡藩"@ja ;
+    dcterms:source <https://www.qsr.mlit.go.jp/chikugo/gaiyou/hashichisui/chhikugo/yamada.html> ;
+    prov:agent <https://w3id.org/whis-lod/people#WHIS-P-077> ;
+    prov:hadRole whis:role-construction,
+        whis:role-plan ;
+    whis:certainty "記載"@ja ;
+    whis:contribution "新しい田を開くため、筑後川から水を引く堀川用水を藩の仕事として企画した。"@ja ;
+    whis:contributionPeriod "1663年に着工"@ja .
+
 <https://w3id.org/whis-lod/people#WHIS-P-013> a schema:Person ;
     rdfs:label "古賀百工"@ja ;
     dcterms:identifier "WHIS-P-013" ;
@@ -88,4 +118,10 @@ res:WHIS-JP-008 a whis:HeritageIrrigationStructure ;
     schema:deathDate "1798"^^xsd:gYear ;
     schema:description "下大庭村の庄屋"@ja ;
     schema:name "古賀百工"@ja .
+
+<https://w3id.org/whis-lod/people#WHIS-P-077> a schema:Organization ;
+    rdfs:label "福岡藩"@ja ;
+    dcterms:identifier "WHIS-P-077" ;
+    schema:description "筑前の藩"@ja ;
+    schema:name "福岡藩"@ja .
 

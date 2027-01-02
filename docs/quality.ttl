@@ -19,6 +19,12 @@ whis:metric-builder-coverage a dqv:Metric ;
     dqv:expectedDataType xsd:decimal ;
     dqv:inDimension whis:dimension-completeness .
 
+whis:metric-caretaker-coverage a dqv:Metric ;
+    skos:definition "いま守っている人や団体がわかる施設の数÷施設の数（問い合わせ先だけのものを含む）"@ja ;
+    skos:prefLabel "いま守っている側がわかる施設の割合"@ja ;
+    dqv:expectedDataType xsd:decimal ;
+    dqv:inDimension whis:dimension-completeness .
+
 whis:metric-completeness-built_year a dqv:Metric ;
     skos:definition "建設年の値がある施設の数÷施設の数（空欄は不明の意味）"@ja ;
     skos:prefLabel "建設年がある施設の割合"@ja ;
@@ -67,6 +73,12 @@ whis:metric-link-health a dqv:Metric ;
     dqv:expectedDataType xsd:decimal ;
     dqv:inDimension whis:dimension-accuracy .
 
+whis:metric-origin-coverage a dqv:Metric ;
+    skos:definition "だれが始めたかを、資料をもとに分けられた施設の数÷施設の数"@ja ;
+    skos:prefLabel "始めた側がわかる施設の割合"@ja ;
+    dqv:expectedDataType xsd:decimal ;
+    dqv:inDimension whis:dimension-completeness .
+
 whis:metric-own-uri-resolvable a dqv:Metric ;
     skos:definition "このデータで作った URI（施設・座標・人物・語彙など）のうち、公開しているページかファイルにつながるものの数÷URI の種類の数"@ja ;
     skos:prefLabel "このデータの URI がページかファイルにつながる割合"@ja ;
@@ -107,6 +119,12 @@ whis:metric-wikidata-same-coverage a dqv:Metric ;
     dcterms:date "2027-01-02"^^xsd:date ;
     dqv:computedOn <https://w3id.org/whis-lod/dataset> ;
     dqv:isMeasurementOf whis:metric-builder-coverage ;
+    dqv:value 0.8333 .
+
+<https://w3id.org/whis-lod/quality.ttl#caretaker-coverage> a dqv:QualityMeasurement ;
+    dcterms:date "2027-01-02"^^xsd:date ;
+    dqv:computedOn <https://w3id.org/whis-lod/dataset> ;
+    dqv:isMeasurementOf whis:metric-caretaker-coverage ;
     dqv:value 0.8167 .
 
 <https://w3id.org/whis-lod/quality.ttl#completeness-built_year> a dqv:QualityMeasurement ;
@@ -137,7 +155,7 @@ whis:metric-wikidata-same-coverage a dqv:Metric ;
     dcterms:date "2027-01-02"^^xsd:date ;
     dqv:computedOn <https://w3id.org/whis-lod/dataset> ;
     dqv:isMeasurementOf whis:metric-completeness-managing_org ;
-    dqv:value 0.6833 .
+    dqv:value 0.7167 .
 
 <https://w3id.org/whis-lod/quality.ttl#completeness-name_en> a dqv:QualityMeasurement ;
     dcterms:date "2027-01-02"^^xsd:date ;
@@ -156,6 +174,12 @@ whis:metric-wikidata-same-coverage a dqv:Metric ;
     dqv:computedOn <https://w3id.org/whis-lod/dataset> ;
     dqv:isMeasurementOf whis:metric-link-health ;
     dqv:value 0.9892 .
+
+<https://w3id.org/whis-lod/quality.ttl#origin-coverage> a dqv:QualityMeasurement ;
+    dcterms:date "2027-01-02"^^xsd:date ;
+    dqv:computedOn <https://w3id.org/whis-lod/dataset> ;
+    dqv:isMeasurementOf whis:metric-origin-coverage ;
+    dqv:value 0.7167 .
 
 <https://w3id.org/whis-lod/quality.ttl#own-uri-resolvable> a dqv:QualityMeasurement ;
     dcterms:date "2027-01-02"^^xsd:date ;
@@ -198,6 +222,7 @@ whis:dimension-completeness a dqv:Dimension ;
 
 <https://w3id.org/whis-lod/dataset> dqv:hasQualityMeasurement <https://w3id.org/whis-lod/quality.ttl#address-link-coverage>,
         <https://w3id.org/whis-lod/quality.ttl#builder-coverage>,
+        <https://w3id.org/whis-lod/quality.ttl#caretaker-coverage>,
         <https://w3id.org/whis-lod/quality.ttl#completeness-built_year>,
         <https://w3id.org/whis-lod/quality.ttl#completeness-built_year_or_period>,
         <https://w3id.org/whis-lod/quality.ttl#completeness-irrigated_area_ha>,
@@ -206,6 +231,7 @@ whis:dimension-completeness a dqv:Dimension ;
         <https://w3id.org/whis-lod/quality.ttl#completeness-name_en>,
         <https://w3id.org/whis-lod/quality.ttl#elevation-agreement>,
         <https://w3id.org/whis-lod/quality.ttl#link-health>,
+        <https://w3id.org/whis-lod/quality.ttl#origin-coverage>,
         <https://w3id.org/whis-lod/quality.ttl#own-uri-resolvable>,
         <https://w3id.org/whis-lod/quality.ttl#source-coverage>,
         <https://w3id.org/whis-lod/quality.ttl#wikidata-backlinks>,

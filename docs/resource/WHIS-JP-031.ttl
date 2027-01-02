@@ -35,6 +35,7 @@ res:WHIS-JP-031 a whis:HeritageIrrigationStructure ;
         "小田井用水路"@ja ;
     whis:builtYear "1707"^^xsd:gYear ;
     whis:builtYearBasis "開削（宝永4年）"@ja ;
+    whis:caretaking <https://w3id.org/whis-lod/resource/WHIS-JP-031#care> ;
     whis:contributor <https://w3id.org/whis-lod/people#WHIS-P-043>,
         <https://w3id.org/whis-lod/people#WHIS-P-044> ;
     whis:curriculumItem <https://w3id.org/jp-cos/8220243412000000> ;
@@ -43,6 +44,7 @@ res:WHIS-JP-031 a whis:HeritageIrrigationStructure ;
     whis:farmlandArea <https://lod.furrow.land/id/area/30341> ;
     whis:irrigatedArea 610.0 ;
     whis:managedBy "小田井土地改良区"@ja ;
+    whis:origin <https://w3id.org/whis-lod/resource/WHIS-JP-031#origin> ;
     whis:pointAddress "和歌山県かつらぎ町大字高田"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/和歌山県伊都郡かつらぎ町高田> ;
     whis:pointElevation 51.2 ;
@@ -58,9 +60,25 @@ res:WHIS-JP-031 a whis:HeritageIrrigationStructure ;
 
 <https://w3id.org/jp-cos/8220243412000000> rdfs:label "地域の発展に尽くした先人は，様々な苦心や努力により当時の生活の向上に貢献したことを理解すること。"@ja .
 
+<https://w3id.org/whis-lod/resource/WHIS-JP-031#care> a prov:Activity ;
+    rdfs:label "小田井用水路のいまの管理"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/sekkei/museum/m_bunka/yuukei7/index.html> ;
+    whis:caretakerEvidence "記載"@ja ;
+    whis:caretakerName "小田井土地改良区"@ja ;
+    whis:caretakerType whis:care-farmers .
+
 <https://w3id.org/whis-lod/resource/WHIS-JP-031#geometry> a geo:Geometry ;
     rdfs:label "小田井用水路の代表地点の座標"@ja ;
     geo:asWKT "POINT(135.448278 34.283105)"^^geo:wktLiteral .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-031#origin> a prov:Activity ;
+    rdfs:label "小田井用水路の始まり"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/sekkei/museum/m_bunka/yuukei7/index.html> ;
+    prov:wasAssociatedWith <https://w3id.org/whis-lod/people#WHIS-P-043>,
+        <https://w3id.org/whis-lod/people#WHIS-P-044> ;
+    whis:certainty "記載"@ja ;
+    whis:originBasis "紀州藩主の徳川吉宗が、役人の大畑才蔵に命じて開かせた。"@ja ;
+    whis:originType whis:origin-ruler .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-031#who-1> a prov:Attribution ;
     rdfs:label "小田井用水路と徳川吉宗"@ja ;

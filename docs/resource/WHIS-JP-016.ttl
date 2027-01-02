@@ -41,6 +41,7 @@ res:WHIS-JP-016 a whis:HeritageIrrigationStructure ;
         "安積疏水"@ja ;
     whis:builtYear "1879"^^xsd:gYear ;
     whis:builtYearBasis "着工（3年で完成）"@ja ;
+    whis:caretaking <https://w3id.org/whis-lod/resource/WHIS-JP-016#care> ;
     whis:contributor <https://w3id.org/whis-lod/people#WHIS-P-026>,
         <https://w3id.org/whis-lod/people#WHIS-P-027>,
         <https://w3id.org/whis-lod/people#WHIS-P-028> ;
@@ -50,6 +51,7 @@ res:WHIS-JP-016 a whis:HeritageIrrigationStructure ;
     whis:farmlandArea <https://lod.furrow.land/id/area/07408> ;
     whis:irrigatedArea 9570.0 ;
     whis:managedBy "安積疏水土地改良区"@ja ;
+    whis:origin <https://w3id.org/whis-lod/resource/WHIS-JP-016#origin> ;
     whis:pointAddress "福島県猪苗代町大字翁沢"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/福島県耶麻郡猪苗代町翁沢> ;
     whis:pointElevation 512.2 ;
@@ -79,9 +81,24 @@ res:WHIS-JP-016 a whis:HeritageIrrigationStructure ;
 
 <https://w3id.org/jp-cos/8220243412000000> rdfs:label "地域の発展に尽くした先人は，様々な苦心や努力により当時の生活の向上に貢献したことを理解すること。"@ja .
 
+<https://w3id.org/whis-lod/resource/WHIS-JP-016#care> a prov:Activity ;
+    rdfs:label "安積疏水のいまの管理"@ja ;
+    dcterms:source <https://www.maff.go.jp/tohoku/nouson/seibi/rekisi/6story06.html> ;
+    whis:caretakerEvidence "記載"@ja ;
+    whis:caretakerName "安積疏水土地改良区"@ja ;
+    whis:caretakerType whis:care-farmers .
+
 <https://w3id.org/whis-lod/resource/WHIS-JP-016#geometry> a geo:Geometry ;
     rdfs:label "安積疏水の代表地点の座標"@ja ;
     geo:asWKT "POINT(140.024396 37.521342)"^^geo:wktLiteral .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-016#origin> a prov:Activity ;
+    rdfs:label "安積疏水の始まり"@ja ;
+    dcterms:source <https://www.maff.go.jp/tohoku/nouson/seibi/rekisi/6story06.html> ;
+    prov:wasAssociatedWith <https://w3id.org/whis-lod/people#WHIS-P-026> ;
+    whis:certainty "記載"@ja ;
+    whis:originBasis "福島県の役人が国に求め、国の事業として造られた。"@ja ;
+    whis:originType whis:origin-ruler .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-016#who-1> a prov:Attribution ;
     rdfs:label "安積疏水と中條政恒"@ja ;
@@ -110,13 +127,6 @@ res:WHIS-JP-016 a whis:HeritageIrrigationStructure ;
     whis:contribution "湖の水量を調節する十六橋水門の実施設計をした。"@ja ;
     whis:contributionPeriod "1880年完成"@ja .
 
-<https://w3id.org/whis-lod/people#WHIS-P-026> a schema:Person ;
-    rdfs:label "中條政恒"@ja ;
-    dcterms:identifier "WHIS-P-026" ;
-    owl:sameAs wd:Q11366250 ;
-    schema:description "福島県の典事（課長職）"@ja ;
-    schema:name "中條政恒"@ja .
-
 <https://w3id.org/whis-lod/people#WHIS-P-027> a schema:Person ;
     rdfs:label "コルネリス・ヨハンネス・ファン・ドールン"@ja ;
     dcterms:identifier "WHIS-P-027" ;
@@ -132,4 +142,11 @@ res:WHIS-JP-016 a whis:HeritageIrrigationStructure ;
     rdfs:label "山田寅吉"@ja ;
     dcterms:identifier "WHIS-P-028" ;
     schema:name "山田寅吉"@ja .
+
+<https://w3id.org/whis-lod/people#WHIS-P-026> a schema:Person ;
+    rdfs:label "中條政恒"@ja ;
+    dcterms:identifier "WHIS-P-026" ;
+    owl:sameAs wd:Q11366250 ;
+    schema:description "福島県の典事（課長職）"@ja ;
+    schema:name "中條政恒"@ja .
 

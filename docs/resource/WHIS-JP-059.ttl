@@ -1,6 +1,7 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix res: <https://w3id.org/whis-lod/resource/> .
 @prefix schema: <https://schema.org/> .
@@ -29,9 +30,11 @@ res:WHIS-JP-059 a whis:HeritageIrrigationStructure ;
         wd:Q122723 ;
     schema:name "Irrigation Canal System of Hineno-sho Ogi"@en,
         "日根荘大木のかんがい用水群"@ja ;
+    whis:caretaking <https://w3id.org/whis-lod/resource/WHIS-JP-059#care> ;
     whis:facilityCategory whis:type-irrigation-system ;
     whis:facilityType "用水群"@ja ;
     whis:farmlandArea <https://lod.furrow.land/id/area/27213> ;
+    whis:origin <https://w3id.org/whis-lod/resource/WHIS-JP-059#origin> ;
     whis:pointAddress "大阪府泉佐野市大木"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/大阪府泉佐野市大木> ;
     whis:pointElevation 153.0 ;
@@ -43,7 +46,21 @@ res:WHIS-JP-059 a whis:HeritageIrrigationStructure ;
 
 <https://lod.furrow.land/id/area/27213> rdfs:label "泉佐野市"@ja .
 
+<https://w3id.org/whis-lod/resource/WHIS-JP-059#care> a prov:Activity ;
+    rdfs:label "日根荘大木のかんがい用水群のいまの管理"@ja ;
+    dcterms:source <https://www.city.izumisano.lg.jp/material/files/group/52/202608212.pdf> ;
+    rdfs:comment "土地改良区を中心に、町会や水の当番の単位で運営している。"@ja ;
+    whis:caretakerEvidence "記載"@ja ;
+    whis:caretakerName "土地改良区・町会"@ja ;
+    whis:caretakerType whis:care-shared .
+
 <https://w3id.org/whis-lod/resource/WHIS-JP-059#geometry> a geo:Geometry ;
     rdfs:label "日根荘大木のかんがい用水群の代表地点の座標"@ja ;
     geo:asWKT "POINT(135.37791 34.352746)"^^geo:wktLiteral .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-059#origin> a prov:Activity ;
+    rdfs:label "日根荘大木のかんがい用水群の始まり"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-59.pdf> ;
+    whis:originBasis "貴族の荘園の水路やため池で、だれが始めたかは書かれていない。"@ja ;
+    whis:originType whis:origin-unknown .
 

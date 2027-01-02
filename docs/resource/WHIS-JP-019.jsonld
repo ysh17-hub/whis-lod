@@ -27,10 +27,33 @@
     "@value": "WHIS-P-029"
    }
   ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.city.azumino.nagano.jp/site/yukari/2277.html"
+   }
+  ],
   "http://www.w3.org/2000/01/rdf-schema#label": [
    {
     "@language": "ja",
     "@value": "中島輪兵衛"
+   }
+  ],
+  "https://schema.org/birthDate": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#gYear",
+    "@value": "1752"
+   }
+  ],
+  "https://schema.org/deathDate": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#gYear",
+    "@value": "1838"
+   }
+  ],
+  "https://schema.org/description": [
+   {
+    "@language": "ja",
+    "@value": "柏原村の庄屋"
    }
   ],
   "https://schema.org/name": [
@@ -56,10 +79,62 @@
     "@value": "平倉六郎右衛門"
    }
   ],
+  "https://schema.org/description": [
+   {
+    "@language": "ja",
+    "@value": "下堀金村の庄屋"
+   }
+  ],
   "https://schema.org/name": [
    {
     "@language": "ja",
     "@value": "平倉六郎右衛門"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/people#WHIS-P-075",
+  "@type": [
+   "https://schema.org/Person"
+  ],
+  "http://purl.org/dc/terms/identifier": [
+   {
+    "@value": "WHIS-P-075"
+   }
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.city.azumino.nagano.jp/site/yukari/2296.html"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "等々力孫一郎"
+   }
+  ],
+  "https://schema.org/birthDate": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#gYear",
+    "@value": "1761"
+   }
+  ],
+  "https://schema.org/deathDate": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#gYear",
+    "@value": "1831"
+   }
+  ],
+  "https://schema.org/description": [
+   {
+    "@language": "ja",
+    "@value": "保高組の大庄屋の代理"
+   }
+  ],
+  "https://schema.org/name": [
+   {
+    "@language": "ja",
+    "@value": "等々力孫一郎"
    }
   ]
  },
@@ -141,6 +216,9 @@
    },
    {
     "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-019#who-2"
+   },
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-019#who-3"
    }
   ],
   "https://schema.org/addressLocality": [
@@ -185,12 +263,20 @@
     "@value": "開削"
    }
   ],
+  "https://w3id.org/whis-lod/ontology#caretaking": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-019#care"
+   }
+  ],
   "https://w3id.org/whis-lod/ontology#contributor": [
    {
     "@id": "https://w3id.org/whis-lod/people#WHIS-P-029"
    },
    {
     "@id": "https://w3id.org/whis-lod/people#WHIS-P-030"
+   },
+   {
+    "@id": "https://w3id.org/whis-lod/people#WHIS-P-075"
    }
   ],
   "https://w3id.org/whis-lod/ontology#curriculumItem": [
@@ -224,6 +310,11 @@
    {
     "@language": "ja",
     "@value": "長野県拾ケ堰土地改良区"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#origin": [
+   {
+    "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-019#origin"
    }
   ],
   "https://w3id.org/whis-lod/ontology#pointAddress": [
@@ -283,6 +374,40 @@
   ]
  },
  {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-019#care",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.pref.nagano.lg.jp/nochi/documents/20161109press.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "拾ヶ堰のいまの管理"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerEvidence": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerName": [
+   {
+    "@language": "ja",
+    "@value": "長野県拾ケ堰土地改良区"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#caretakerType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#care-farmers"
+   }
+  ]
+ },
+ {
   "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-019#geometry",
   "@type": [
    "http://www.opengis.net/ont/geosparql#Geometry"
@@ -301,13 +426,58 @@
   ]
  },
  {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-019#origin",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.pref.nagano.lg.jp/nochi/documents/20161109press.pdf"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "拾ヶ堰の始まり"
+   }
+  ],
+  "http://www.w3.org/ns/prov#wasAssociatedWith": [
+   {
+    "@id": "https://w3id.org/whis-lod/people#WHIS-P-029"
+   },
+   {
+    "@id": "https://w3id.org/whis-lod/people#WHIS-P-030"
+   },
+   {
+    "@id": "https://w3id.org/whis-lod/people#WHIS-P-075"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#certainty": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originBasis": [
+   {
+    "@language": "ja",
+    "@value": "水不足に苦しむ農民がみずから思い立ち、庄屋たちが藩に働きかけて造った。"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#originType": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#origin-local"
+   }
+  ]
+ },
+ {
   "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-019#who-1",
   "@type": [
    "http://www.w3.org/ns/prov#Attribution"
   ],
   "http://purl.org/dc/terms/source": [
    {
-    "@id": "https://www.pref.nagano.lg.jp/azumiken/jimusho/mamechishiki/rekishi.html"
+    "@id": "https://www.city.azumino.nagano.jp/site/yukari/2277.html"
    }
   ],
   "http://www.w3.org/2000/01/rdf-schema#label": [
@@ -324,6 +494,9 @@
   "http://www.w3.org/ns/prov#hadRole": [
    {
     "@id": "https://w3id.org/whis-lod/ontology#role-construction"
+   },
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#role-plan"
    }
   ],
   "https://w3id.org/whis-lod/ontology#certainty": [
@@ -335,7 +508,13 @@
   "https://w3id.org/whis-lod/ontology#contribution": [
    {
     "@language": "ja",
-    "@value": "簡単な水準器で土地の高さを測り、きわめてゆるやかな勾配の水路を開いた。"
+    "@value": "寛政年間から、奈良井川の水を引く考えをとなえ、藩に働きかけた。簡単な水準器で高さを測り、きわめてゆるやかな勾配の水路を開いた。"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#contributionPeriod": [
+   {
+    "@language": "ja",
+    "@value": "1816年完成"
    }
   ]
  },
@@ -375,6 +554,54 @@
    {
     "@language": "ja",
     "@value": "簡単な水準器で土地の高さを測り、きわめてゆるやかな勾配の水路を開いた。"
+   }
+  ]
+ },
+ {
+  "@id": "https://w3id.org/whis-lod/resource/WHIS-JP-019#who-3",
+  "@type": [
+   "http://www.w3.org/ns/prov#Attribution"
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://www.city.azumino.nagano.jp/site/yukari/2296.html"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@language": "ja",
+    "@value": "拾ヶ堰と等々力孫一郎"
+   }
+  ],
+  "http://www.w3.org/ns/prov#agent": [
+   {
+    "@id": "https://w3id.org/whis-lod/people#WHIS-P-075"
+   }
+  ],
+  "http://www.w3.org/ns/prov#hadRole": [
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#role-construction"
+   },
+   {
+    "@id": "https://w3id.org/whis-lod/ontology#role-plan"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#certainty": [
+   {
+    "@language": "ja",
+    "@value": "記載"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#contribution": [
+   {
+    "@language": "ja",
+    "@value": "中島輪兵衛、平倉六郎右衛門と集まって藩への働きかけを話し合い、工事では総指揮をとった。"
+   }
+  ],
+  "https://w3id.org/whis-lod/ontology#contributionPeriod": [
+   {
+    "@language": "ja",
+    "@value": "1816年完成"
    }
   ]
  }

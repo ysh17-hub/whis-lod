@@ -31,11 +31,13 @@ res:WHIS-JP-060 a whis:HeritageIrrigationStructure ;
     schema:name "Emperor Sujin Mausoleum Moat (Reservoir)"@en,
         "崇神天皇陵堀"@ja ;
     whis:builtPeriod "4世紀前半に築造"@ja ;
+    whis:caretaking <https://w3id.org/whis-lod/resource/WHIS-JP-060#care> ;
     whis:contributor <https://w3id.org/whis-lod/people#WHIS-P-074> ;
     whis:curriculumItem <https://w3id.org/jp-cos/8220243412000000> ;
     whis:facilityCategory whis:type-tameike ;
     whis:facilityType "ため池"@ja ;
     whis:farmlandArea <https://lod.furrow.land/id/area/29204> ;
+    whis:origin <https://w3id.org/whis-lod/resource/WHIS-JP-060#origin> ;
     whis:pointAddress "奈良県天理市柳本町"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/奈良県天理市柳本町> ;
     whis:pointElevation 97.0 ;
@@ -49,9 +51,21 @@ res:WHIS-JP-060 a whis:HeritageIrrigationStructure ;
 
 <https://w3id.org/jp-cos/8220243412000000> rdfs:label "地域の発展に尽くした先人は，様々な苦心や努力により当時の生活の向上に貢献したことを理解すること。"@ja .
 
+<https://w3id.org/whis-lod/resource/WHIS-JP-060#care> a prov:Activity ;
+    rdfs:label "崇神天皇陵堀のいまの管理"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-60.pdf> ;
+    rdfs:comment "問い合わせ先は市。守っている団体は、調べた資料ではわからない。"@ja ;
+    whis:caretakerType whis:care-unknown .
+
 <https://w3id.org/whis-lod/resource/WHIS-JP-060#geometry> a geo:Geometry ;
     rdfs:label "崇神天皇陵堀の代表地点の座標"@ja ;
     geo:asWKT "POINT(135.847645 34.557805)"^^geo:wktLiteral .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-060#origin> a prov:Activity ;
+    rdfs:label "崇神天皇陵堀の始まり"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-60.pdf> ;
+    whis:originBasis "もとは古墳の堀で、だれが農業用水に使い始めたかは書かれていない（いまの形に改修したのは柳本藩）。"@ja ;
+    whis:originType whis:origin-unknown .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-060#who-1> a prov:Attribution ;
     rdfs:label "崇神天皇陵堀と柳本藩"@ja ;

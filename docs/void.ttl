@@ -53,7 +53,7 @@
     void:linkPredicate <https://w3id.org/whis-lod/ontology#curriculumItem> ;
     void:objectsTarget <https://w3id.org/whis-lod/void.ttl#jpcos> ;
     void:subjectsTarget <https://w3id.org/whis-lod/void.ttl#dataset> ;
-    void:triples 49 .
+    void:triples 50 .
 
 <https://w3id.org/whis-lod/void.ttl#exactMatch-wikidata> a void:Linkset ;
     void:linkPredicate skos:exactMatch ;
@@ -216,7 +216,7 @@
         <https://w3id.org/whis-lod/void.ttl#seeAlso-ndl>,
         <https://w3id.org/whis-lod/void.ttl#seeAlso-osm>,
         <https://w3id.org/whis-lod/void.ttl#waterSource-wikidata> ;
-    void:triples 4388 ;
+    void:triples 5436 ;
     void:uriSpace "https://w3id.org/whis-lod/resource/" ;
     void:vocabulary dcterms:,
         geo:,

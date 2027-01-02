@@ -38,6 +38,7 @@ res:WHIS-JP-029 a whis:HeritageIrrigationStructure ;
         "那須疏水"@ja ;
     whis:builtYear "1885"^^xsd:gYear ;
     whis:builtYearBasis "完成"@ja ;
+    whis:caretaking <https://w3id.org/whis-lod/resource/WHIS-JP-029#care> ;
     whis:contributor <https://w3id.org/whis-lod/people#WHIS-P-041>,
         <https://w3id.org/whis-lod/people#WHIS-P-042> ;
     whis:curriculumItem <https://w3id.org/jp-cos/8220243412000000> ;
@@ -46,6 +47,7 @@ res:WHIS-JP-029 a whis:HeritageIrrigationStructure ;
     whis:farmlandArea <https://lod.furrow.land/id/area/09407> ;
     whis:irrigatedArea 2600.0 ;
     whis:managedBy "那須野ヶ原土地改良区連合"@ja ;
+    whis:origin <https://w3id.org/whis-lod/resource/WHIS-JP-029#origin> ;
     whis:pointAddress "栃木県那須町大字高久乙"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/栃木県那須郡那須町高久乙> ;
     whis:pointElevation 416.9 ;
@@ -61,9 +63,25 @@ res:WHIS-JP-029 a whis:HeritageIrrigationStructure ;
 
 <https://w3id.org/jp-cos/8220243412000000> rdfs:label "地域の発展に尽くした先人は，様々な苦心や努力により当時の生活の向上に貢献したことを理解すること。"@ja .
 
+<https://w3id.org/whis-lod/resource/WHIS-JP-029#care> a prov:Activity ;
+    rdfs:label "那須疏水のいまの管理"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/sekkei/museum/m_bunka/jyuuyou5/index.html> ;
+    whis:caretakerEvidence "記載"@ja ;
+    whis:caretakerName "那須野ヶ原土地改良区連合"@ja ;
+    whis:caretakerType whis:care-farmers .
+
 <https://w3id.org/whis-lod/resource/WHIS-JP-029#geometry> a geo:Geometry ;
     rdfs:label "那須疏水の代表地点の座標"@ja ;
     geo:asWKT "POINT(139.986289 37.038616)"^^geo:wktLiteral .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-029#origin> a prov:Activity ;
+    rdfs:label "那須疏水の始まり"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-5.pdf> ;
+    prov:wasAssociatedWith <https://w3id.org/whis-lod/people#WHIS-P-041>,
+        <https://w3id.org/whis-lod/people#WHIS-P-042> ;
+    whis:certainty "記載"@ja ;
+    whis:originBasis "村の有力者2人が、水を引く事業の実現に力をつくした。"@ja ;
+    whis:originType whis:origin-local .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-029#who-1> a prov:Attribution ;
     rdfs:label "那須疏水と印南丈作"@ja ;

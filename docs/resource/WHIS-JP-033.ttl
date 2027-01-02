@@ -33,11 +33,13 @@ res:WHIS-JP-033 a whis:HeritageIrrigationStructure ;
         <https://commons.wikimedia.org/wiki/File:Gorob%C4%93_Y%C5%8Dsui_01.jpg> ;
     schema:name "Gorobe Irrigation Canal"@en,
         "五郎兵衛用水"@ja ;
+    whis:caretaking <https://w3id.org/whis-lod/resource/WHIS-JP-033#care> ;
     whis:contributor <https://w3id.org/whis-lod/people#WHIS-P-046> ;
     whis:curriculumItem <https://w3id.org/jp-cos/8220243412000000> ;
     whis:facilityCategory whis:type-canal ;
     whis:facilityType "水路"@ja ;
     whis:farmlandArea <https://lod.furrow.land/id/area/20217> ;
+    whis:origin <https://w3id.org/whis-lod/resource/WHIS-JP-033#origin> ;
     whis:pointAddress "長野県佐久市春日"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/長野県佐久市春日> ;
     whis:pointElevation 739.4 ;
@@ -65,17 +67,33 @@ res:WHIS-JP-033 a whis:HeritageIrrigationStructure ;
 
 <https://w3id.org/jp-cos/8220243412000000> rdfs:label "地域の発展に尽くした先人は，様々な苦心や努力により当時の生活の向上に貢献したことを理解すること。"@ja .
 
+<https://w3id.org/whis-lod/resource/WHIS-JP-033#care> a prov:Activity ;
+    rdfs:label "五郎兵衛用水のいまの管理"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-35.pdf> ;
+    rdfs:comment "問い合わせ先は市の記念館。守っている団体は、調べた資料ではわからない。"@ja ;
+    whis:caretakerType whis:care-unknown .
+
 <https://w3id.org/whis-lod/resource/WHIS-JP-033#geometry> a geo:Geometry ;
     rdfs:label "五郎兵衛用水の代表地点の座標"@ja ;
     geo:asWKT "POINT(138.358437 36.228835)"^^geo:wktLiteral .
 
+<https://w3id.org/whis-lod/resource/WHIS-JP-033#origin> a prov:Activity ;
+    rdfs:label "五郎兵衛用水の始まり"@ja ;
+    dcterms:source <https://www.city.saku.nagano.jp/bunka/sakubun/gorobekinenkan/mamechisiki/mamechisiki27.files/WWWWWW.pdf> ;
+    prov:wasAssociatedWith <https://w3id.org/whis-lod/people#WHIS-P-046> ;
+    whis:certainty "記載"@ja ;
+    whis:originBasis "市川五郎兵衛が小諸藩の許可を得て、自分で用水を引いた。"@ja ;
+    whis:originType whis:origin-local .
+
 <https://w3id.org/whis-lod/resource/WHIS-JP-033#who-1> a prov:Attribution ;
     rdfs:label "五郎兵衛用水と市川五郎兵衛"@ja ;
-    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-35.pdf> ;
+    dcterms:source <https://www.city.saku.nagano.jp/bunka/sakubun/gorobekinenkan/mamechisiki/mamechisiki27.files/WWWWWW.pdf> ;
     prov:agent <https://w3id.org/whis-lod/people#WHIS-P-046> ;
-    prov:hadRole whis:role-construction ;
+    prov:hadRole whis:role-construction,
+        whis:role-plan ;
     whis:certainty "記載"@ja ;
-    whis:contribution "中心となって用水路を造り、荒れた土地を水田に変えた。"@ja .
+    whis:contribution "小諸藩の許可を得て、5年ほどかけて用水を引き、荒れた土地に新しい田と村を開いた。"@ja ;
+    whis:contributionPeriod "1626年に許可"@ja .
 
 <https://w3id.org/whis-lod/people#WHIS-P-046> a schema:Person ;
     rdfs:label "市川五郎兵衛"@ja ;

@@ -1,6 +1,7 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix res: <https://w3id.org/whis-lod/resource/> .
 @prefix schema: <https://schema.org/> .
@@ -23,6 +24,7 @@ res:WHIS-JP-030 a whis:HeritageIrrigationStructure ;
     owl:sameAs wd:Q142541608 ;
     wgs84:lat 34.875146 ;
     wgs84:long 137.474429 ;
+    prov:qualifiedAttribution <https://w3id.org/whis-lod/resource/WHIS-JP-030#who-1> ;
     schema:addressLocality "豊橋市他"@ja ;
     schema:addressRegion "愛知県"@ja ;
     schema:containedInPlace <http://data.e-stat.go.jp/lod/sac/C23000-19700401>,
@@ -32,10 +34,14 @@ res:WHIS-JP-030 a whis:HeritageIrrigationStructure ;
         "松原用水・牟呂用水"@ja ;
     whis:builtYear "1567"^^xsd:gYear ;
     whis:builtYearBasis "橋尾井堰の築造（松原用水の始まり。牟呂用水は1888年）"@ja ;
+    whis:caretaking <https://w3id.org/whis-lod/resource/WHIS-JP-030#care> ;
+    whis:contributor <https://w3id.org/whis-lod/people#WHIS-P-076> ;
+    whis:curriculumItem <https://w3id.org/jp-cos/8220243412000000> ;
     whis:facilityCategory whis:type-irrigation-system ;
     whis:facilityType "用水群"@ja ;
     whis:farmlandArea <https://lod.furrow.land/id/area/23221> ;
     whis:irrigatedArea 1612.0 ;
+    whis:origin <https://w3id.org/whis-lod/resource/WHIS-JP-030#origin> ;
     whis:pointAddress "愛知県新城市豊島"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/愛知県新城市豊島> ;
     whis:pointElevation 18.8 ;
@@ -49,7 +55,39 @@ res:WHIS-JP-030 a whis:HeritageIrrigationStructure ;
 
 <https://lod.furrow.land/id/area/23221> rdfs:label "新城市"@ja .
 
+<https://w3id.org/jp-cos/8220243412000000> rdfs:label "地域の発展に尽くした先人は，様々な苦心や努力により当時の生活の向上に貢献したことを理解すること。"@ja .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-030#care> a prov:Activity ;
+    rdfs:label "松原用水・牟呂用水のいまの管理"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-43.pdf> ;
+    whis:caretakerEvidence "問い合わせ先"@ja ;
+    whis:caretakerName "松原用水土地改良区・牟呂用水土地改良区"@ja ;
+    whis:caretakerType whis:care-farmers .
+
 <https://w3id.org/whis-lod/resource/WHIS-JP-030#geometry> a geo:Geometry ;
     rdfs:label "松原用水・牟呂用水の代表地点の座標"@ja ;
     geo:asWKT "POINT(137.474429 34.875146)"^^geo:wktLiteral .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-030#origin> a prov:Activity ;
+    rdfs:label "松原用水・牟呂用水の始まり"@ja ;
+    dcterms:source <https://www.pref.aichi.jp/site/toyogawabiyori/toyogawamidokoro2.html> ;
+    prov:wasAssociatedWith <https://w3id.org/whis-lod/people#WHIS-P-076> ;
+    whis:certainty "伝承"@ja ;
+    whis:originBasis "吉田城主の酒井忠次が、豊川に堰を築いたのが始まりとされる（松原用水）。"@ja ;
+    whis:originType whis:origin-ruler .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-030#who-1> a prov:Attribution ;
+    rdfs:label "松原用水・牟呂用水と酒井忠次"@ja ;
+    dcterms:source <https://www.pref.aichi.jp/site/toyogawabiyori/toyogawamidokoro2.html> ;
+    prov:agent <https://w3id.org/whis-lod/people#WHIS-P-076> ;
+    prov:hadRole whis:role-construction ;
+    whis:certainty "伝承"@ja ;
+    whis:contribution "大村の田を開くため、豊川に橋尾井堰を築いた。これが松原用水の始まりとされる。"@ja ;
+    whis:contributionPeriod "1567年"@ja .
+
+<https://w3id.org/whis-lod/people#WHIS-P-076> a schema:Person ;
+    rdfs:label "酒井忠次"@ja ;
+    dcterms:identifier "WHIS-P-076" ;
+    schema:description "徳川家康の家臣。吉田城主"@ja ;
+    schema:name "酒井忠次"@ja .
 

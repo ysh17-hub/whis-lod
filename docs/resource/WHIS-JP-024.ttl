@@ -1,6 +1,7 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix res: <https://w3id.org/whis-lod/resource/> .
 @prefix schema: <https://schema.org/> .
@@ -32,11 +33,13 @@ res:WHIS-JP-024 a whis:HeritageIrrigationStructure ;
         "南家城川口井水"@ja ;
     whis:builtYear "1190"^^xsd:gYear ;
     whis:builtYearBasis "開設"@ja ;
+    whis:caretaking <https://w3id.org/whis-lod/resource/WHIS-JP-024#care> ;
     whis:facilityCategory whis:type-canal ;
     whis:facilityType "水路"@ja ;
     whis:farmlandArea <https://lod.furrow.land/id/area/24201> ;
     whis:irrigatedArea 360.0 ;
     whis:managedBy "白山町土地改良区"@ja ;
+    whis:origin <https://w3id.org/whis-lod/resource/WHIS-JP-024#origin> ;
     whis:pointAddress "三重県津市白山町真見"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/三重県津市白山町真見> ;
     whis:pointElevation 70.1 ;
@@ -50,7 +53,21 @@ res:WHIS-JP-024 a whis:HeritageIrrigationStructure ;
 
 <https://lod.furrow.land/id/area/24201> rdfs:label "津市"@ja .
 
+<https://w3id.org/whis-lod/resource/WHIS-JP-024#care> a prov:Activity ;
+    rdfs:label "南家城川口井水のいまの管理"@ja ;
+    dcterms:source <https://www.pref.mie.lg.jp/TOPICS/m0023900007.htm> ;
+    rdfs:comment "農家だけでなく、集落の住民もいっしょに管理している。"@ja ;
+    whis:caretakerEvidence "記載"@ja ;
+    whis:caretakerName "農家と集落の住民"@ja ;
+    whis:caretakerType whis:care-shared .
+
 <https://w3id.org/whis-lod/resource/WHIS-JP-024#geometry> a geo:Geometry ;
     rdfs:label "南家城川口井水の代表地点の座標"@ja ;
     geo:asWKT "POINT(136.318668 34.614791)"^^geo:wktLiteral .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-024#origin> a prov:Activity ;
+    rdfs:label "南家城川口井水の始まり"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-45.pdf> ;
+    whis:originBasis "1190年に開かれたとあるが、だれが始めたかは書かれていない。"@ja ;
+    whis:originType whis:origin-unknown .
 

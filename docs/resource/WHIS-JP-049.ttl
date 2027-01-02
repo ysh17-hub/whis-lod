@@ -30,12 +30,14 @@ res:WHIS-JP-049 a whis:HeritageIrrigationStructure ;
         "本宿用水"@ja ;
     whis:builtYear "1603"^^xsd:gYear ;
     whis:builtYearBasis "完成"@ja ;
+    whis:caretaking <https://w3id.org/whis-lod/resource/WHIS-JP-049#care> ;
     whis:contributor <https://w3id.org/whis-lod/people#WHIS-P-067> ;
     whis:curriculumItem <https://w3id.org/jp-cos/8220243412000000> ;
     whis:facilityCategory whis:type-canal ;
     whis:facilityType "水路"@ja ;
     whis:farmlandArea <https://lod.furrow.land/id/area/22342> ;
     whis:managedBy "本宿共有財産管理委員会・本宿部農会"@ja ;
+    whis:origin <https://w3id.org/whis-lod/resource/WHIS-JP-049#origin> ;
     whis:pointAddress "静岡県長泉町下土狩"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/静岡県駿東郡長泉町下土狩> ;
     whis:pointElevation 36.6 ;
@@ -51,9 +53,24 @@ res:WHIS-JP-049 a whis:HeritageIrrigationStructure ;
 
 <https://w3id.org/jp-cos/8220243412000000> rdfs:label "地域の発展に尽くした先人は，様々な苦心や努力により当時の生活の向上に貢献したことを理解すること。"@ja .
 
+<https://w3id.org/whis-lod/resource/WHIS-JP-049#care> a prov:Activity ;
+    rdfs:label "本宿用水のいまの管理"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-10.pdf> ;
+    rdfs:comment "区の住民と協力して守っている。"@ja ;
+    whis:caretakerEvidence "記載"@ja ;
+    whis:caretakerName "本宿共有財産管理委員会・本宿部農会"@ja ;
+    whis:caretakerType whis:care-residents .
+
 <https://w3id.org/whis-lod/resource/WHIS-JP-049#geometry> a geo:Geometry ;
     rdfs:label "本宿用水の代表地点の座標"@ja ;
     geo:asWKT "POINT(138.892117 35.131599)"^^geo:wktLiteral .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-049#origin> a prov:Activity ;
+    rdfs:label "本宿用水の始まり"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-10.pdf> ;
+    whis:certainty "記載"@ja ;
+    whis:originBasis "本宿村の人たちが願い出て、城主の許しを得て、村で掘った。"@ja ;
+    whis:originType whis:origin-local .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-049#who-1> a prov:Attribution ;
     rdfs:label "本宿用水と天野三郎兵衛康景"@ja ;

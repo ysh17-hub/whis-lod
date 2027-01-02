@@ -33,12 +33,14 @@ res:WHIS-JP-052 a whis:HeritageIrrigationStructure ;
     schema:name "Minamihara-Anazeki Irrigation Canal"@en,
         "南原穴堰"@ja ;
     whis:builtPeriod "約380年前"@ja ;
+    whis:caretaking <https://w3id.org/whis-lod/resource/WHIS-JP-052#care> ;
     whis:contributor <https://w3id.org/whis-lod/people#WHIS-P-069> ;
     whis:curriculumItem <https://w3id.org/jp-cos/8220243412000000> ;
     whis:facilityCategory whis:type-canal ;
     whis:facilityType "水路"@ja ;
     whis:farmlandArea <https://lod.furrow.land/id/area/04215> ;
     whis:managedBy "南原穴堰水利組合"@ja ;
+    whis:origin <https://w3id.org/whis-lod/resource/WHIS-JP-052#origin> ;
     whis:pointAddress "宮城県大崎市鳴子温泉"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/宮城県大崎市鳴子温泉> ;
     whis:pointElevation 289.5 ;
@@ -52,23 +54,40 @@ res:WHIS-JP-052 a whis:HeritageIrrigationStructure ;
 
 <https://w3id.org/jp-cos/8220243412000000> rdfs:label "地域の発展に尽くした先人は，様々な苦心や努力により当時の生活の向上に貢献したことを理解すること。"@ja .
 
+<https://w3id.org/whis-lod/resource/WHIS-JP-052#care> a prov:Activity ;
+    rdfs:label "南原穴堰のいまの管理"@ja ;
+    dcterms:source <https://www.pref.miyagi.jp/soshiki/nh-sgsin-ns/minamihara-mizumonogatari.html> ;
+    rdfs:comment "地元の住民が、土砂を流し出すなどの手入れをしている。"@ja ;
+    whis:caretakerEvidence "記載"@ja ;
+    whis:caretakerName "地元の住民"@ja ;
+    whis:caretakerType whis:care-residents .
+
 <https://w3id.org/whis-lod/resource/WHIS-JP-052#geometry> a geo:Geometry ;
     rdfs:label "南原穴堰の代表地点の座標"@ja ;
     geo:asWKT "POINT(140.637317 38.725537)"^^geo:wktLiteral .
 
+<https://w3id.org/whis-lod/resource/WHIS-JP-052#origin> a prov:Activity ;
+    rdfs:label "南原穴堰の始まり"@ja ;
+    dcterms:source <https://www.pref.miyagi.jp/soshiki/nh-sgsin-ns/minamihara-history.html> ;
+    prov:wasAssociatedWith <https://w3id.org/whis-lod/people#WHIS-P-069> ;
+    whis:certainty "記載"@ja ;
+    whis:originBasis "村役人をつとめる家の遊佐平左衛門宣次が、新しい田を開くことを藩に願い出て、工事を進めた。"@ja ;
+    whis:originType whis:origin-local .
+
 <https://w3id.org/whis-lod/resource/WHIS-JP-052#who-1> a prov:Attribution ;
     rdfs:label "南原穴堰と遊佐平左衛門宣次"@ja ;
-    dcterms:source <https://www.pref.miyagi.jp/soshiki/nh-sgsin-ns/minamihara-mizumonogatari.html> ;
+    dcterms:source <https://www.pref.miyagi.jp/soshiki/nh-sgsin-ns/minamihara-history.html> ;
     prov:agent <https://w3id.org/whis-lod/people#WHIS-P-069> ;
-    prov:hadRole whis:role-construction ;
+    prov:hadRole whis:role-construction,
+        whis:role-plan ;
     whis:certainty "記載"@ja ;
-    whis:contribution "指揮をとり、約1,330mのトンネルを含む水路を手掘りで完成させた。"@ja ;
+    whis:contribution "新しい田を開くことを藩に願い出て、約1,330mのトンネルを含む水路の工事を進めた。"@ja ;
     whis:contributionPeriod "1640年代"@ja .
 
 <https://w3id.org/whis-lod/people#WHIS-P-069> a schema:Person ;
     rdfs:label "遊佐平左衛門宣次"@ja ;
     dcterms:identifier "WHIS-P-069" ;
     schema:alternateName "鳴子遊佐家7代平左衛門宣次"@ja ;
-    schema:description "鳴子遊佐家の7代"@ja ;
+    schema:description "村役人をつとめた鳴子遊佐家の7代"@ja ;
     schema:name "遊佐平左衛門宣次"@ja .
 

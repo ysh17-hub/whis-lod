@@ -34,6 +34,7 @@ res:WHIS-JP-020 a whis:HeritageIrrigationStructure ;
     schema:name "Takinoyusegi and Ohkawarasegi Irrigation System"@en,
         "滝之湯堰・大河原堰"@ja ;
     whis:builtPeriod "1700年代後期に開削"@ja ;
+    whis:caretaking <https://w3id.org/whis-lod/resource/WHIS-JP-020#care> ;
     whis:contributor <https://w3id.org/whis-lod/people#WHIS-P-031> ;
     whis:curriculumItem <https://w3id.org/jp-cos/8220243412000000> ;
     whis:facilityCategory whis:type-canal ;
@@ -41,6 +42,7 @@ res:WHIS-JP-020 a whis:HeritageIrrigationStructure ;
     whis:farmlandArea <https://lod.furrow.land/id/area/20214> ;
     whis:irrigatedArea 771.0 ;
     whis:managedBy "茅野市滝之湯堰土地改良区（滝之湯堰）・茅野市大河原堰土地改良区（大河原堰）"@ja ;
+    whis:origin <https://w3id.org/whis-lod/resource/WHIS-JP-020#origin> ;
     whis:pointAddress "長野県茅野市北山"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/長野県茅野市北山> ;
     whis:pointElevation 1217.9 ;
@@ -54,9 +56,24 @@ res:WHIS-JP-020 a whis:HeritageIrrigationStructure ;
 
 <https://w3id.org/jp-cos/8220243412000000> rdfs:label "地域の発展に尽くした先人は，様々な苦心や努力により当時の生活の向上に貢献したことを理解すること。"@ja .
 
+<https://w3id.org/whis-lod/resource/WHIS-JP-020#care> a prov:Activity ;
+    rdfs:label "滝之湯堰・大河原堰のいまの管理"@ja ;
+    dcterms:source <https://www.pref.nagano.lg.jp/nochi/documents/20161109press.pdf> ;
+    whis:caretakerEvidence "記載"@ja ;
+    whis:caretakerName "茅野市滝之湯堰土地改良区・茅野市大河原堰土地改良区"@ja ;
+    whis:caretakerType whis:care-farmers .
+
 <https://w3id.org/whis-lod/resource/WHIS-JP-020#geometry> a geo:Geometry ;
     rdfs:label "滝之湯堰・大河原堰の代表地点の座標"@ja ;
     geo:asWKT "POINT(138.271034 36.036036)"^^geo:wktLiteral .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-020#origin> a prov:Activity ;
+    rdfs:label "滝之湯堰・大河原堰の始まり"@ja ;
+    dcterms:source <https://www.pref.nagano.lg.jp/suwachi/suwachi-nochi/takinoyu.html> ;
+    prov:wasAssociatedWith <https://w3id.org/whis-lod/people#WHIS-P-031> ;
+    whis:certainty "記載"@ja ;
+    whis:originBasis "田沢村の名主が仕組みを考え、高島藩に何度も願い出て実現させた。"@ja ;
+    whis:originType whis:origin-local .
 
 <https://w3id.org/whis-lod/resource/WHIS-JP-020#who-1> a prov:Attribution ;
     rdfs:label "滝之湯堰・大河原堰と坂本養川"@ja ;
@@ -75,5 +92,6 @@ res:WHIS-JP-020 a whis:HeritageIrrigationStructure ;
     owl:sameAs wd:Q56348486 ;
     schema:birthDate "1736"^^xsd:gYear ;
     schema:deathDate "1809"^^xsd:gYear ;
+    schema:description "田沢村の名主"@ja ;
     schema:name "坂本養川"@ja .
 

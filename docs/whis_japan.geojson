@@ -220,7 +220,7 @@
     "built_period": "",
     "facility_type": "水路",
     "water_source_river": "淡河川、志染川（山田川）",
-    "managing_org": "兵庫県淡河川山田川土地改良区",
+    "managing_org": "東播用水土地改良区",
     "irrigated_area_ha": "",
     "representative_point": "御坂サイフォン橋",
     "point_address": "兵庫県三木市志染町御坂",
@@ -1408,7 +1408,7 @@
     "built_period": "",
     "facility_type": "ため池",
     "water_source_river": "石川",
-    "managing_org": "",
+    "managing_org": "連合井堰（3つの水利組合）",
     "irrigated_area_ha": "",
     "representative_point": "寺ケ池",
     "point_address": "大阪府河内長野市木戸町",
@@ -1416,7 +1416,7 @@
     "wikidata_related": "Q1018718",
     "water_source_river_qid": "Q11585622",
     "verified": "1",
-    "source_url": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html | https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-2.pdf",
+    "source_url": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html | https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-2.pdf | https://www.city.kawachinagano.lg.jp/uploaded/attachment/24172.pdf",
     "note": ""
    }
   },
@@ -1573,7 +1573,7 @@
     "built_period": "",
     "facility_type": "用水群",
     "water_source_river": "馬見ヶ崎川",
-    "managing_org": "",
+    "managing_org": "最上川中流土地改良区（馬見ヶ崎川合口頭首工）",
     "irrigated_area_ha": "2400",
     "representative_point": "馬見ヶ崎川合口頭首工（山形五堰へ水を取り込むための起点取水施設）",
     "point_address": "山形県山形市大字釈迦堂",
@@ -1581,7 +1581,7 @@
     "wikidata_related": "",
     "water_source_river_qid": "Q11668059",
     "verified": "1",
-    "source_url": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html|https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-1.pdf|https://www.pref.yamagata.jp/documents/3770/p10-p11sekaikanngaiisan.pdf",
+    "source_url": "https://www.maff.go.jp/j/nousin/kaigai/ICID/his/abstruct.html|https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-1.pdf|https://www.pref.yamagata.jp/documents/3770/p10-p11sekaikanngaiisan.pdf|https://www.pref.yamagata.jp/documents/22595/14-15v40.pdf",
     "note": "かんがい面積は農林水産省の施設概要の「約2,400haの水田を潤してきた」による（山形県の資料には「100ha以上の農地に水を供給」とある）"
    }
   },

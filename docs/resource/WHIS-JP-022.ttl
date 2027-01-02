@@ -1,6 +1,7 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix res: <https://w3id.org/whis-lod/resource/> .
 @prefix schema: <https://schema.org/> .
@@ -31,11 +32,13 @@ res:WHIS-JP-022 a whis:HeritageIrrigationStructure ;
     schema:name "Asuwagawa Irrigation Canal"@en,
         "足羽川用水"@ja ;
     whis:builtPeriod "江戸時代宝永年間（1710年頃）"@ja ;
+    whis:caretaking <https://w3id.org/whis-lod/resource/WHIS-JP-022#care> ;
     whis:facilityCategory whis:type-irrigation-system ;
     whis:facilityType "用水群"@ja ;
     whis:farmlandArea <https://lod.furrow.land/id/area/18201> ;
     whis:irrigatedArea 1997.0 ;
     whis:managedBy "足羽川堰堤土地改良区連合"@ja ;
+    whis:origin <https://w3id.org/whis-lod/resource/WHIS-JP-022#origin> ;
     whis:pointAddress "福井県福井市前波町"@ja ;
     whis:pointAddressArea <https://uedayou.net/loa/福井県福井市前波町> ;
     whis:pointElevation 21.8 ;
@@ -49,7 +52,20 @@ res:WHIS-JP-022 a whis:HeritageIrrigationStructure ;
 
 <https://lod.furrow.land/id/area/18201> rdfs:label "福井市"@ja .
 
+<https://w3id.org/whis-lod/resource/WHIS-JP-022#care> a prov:Activity ;
+    rdfs:label "足羽川用水のいまの管理"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-39.pdf> ;
+    whis:caretakerEvidence "問い合わせ先"@ja ;
+    whis:caretakerName "足羽川堰堤土地改良区連合"@ja ;
+    whis:caretakerType whis:care-farmers .
+
 <https://w3id.org/whis-lod/resource/WHIS-JP-022#geometry> a geo:Geometry ;
     rdfs:label "足羽川用水の代表地点の座標"@ja ;
     geo:asWKT "POINT(136.296509 36.020263)"^^geo:wktLiteral .
+
+<https://w3id.org/whis-lod/resource/WHIS-JP-022#origin> a prov:Activity ;
+    rdfs:label "足羽川用水の始まり"@ja ;
+    dcterms:source <https://www.maff.go.jp/j/nousin/kaigai/ICID/his/attach/pdf/abstruct-39.pdf> ;
+    whis:originBasis "江戸時代の1710年ごろに形が整ったとあるが、だれが始めたかは書かれていない。"@ja ;
+    whis:originType whis:origin-unknown .
 
