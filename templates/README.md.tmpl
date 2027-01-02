@@ -46,12 +46,15 @@
 | 写真 | %%N_PHOTO_FAC%% | つながっている Wikidata の項目に登録されている Wikimedia Commons の写真（%%N_PHOTO%%枚）。撮影者とライセンスを一緒に記録し、ページでは押すと大きく表示される |
 | ほかのデータベース・百科事典 | %%N_EXT_FAC%% | つながっている Wikidata の項目にある外部ID・記事（ウィキペディア日本語版、OpenStreetMap、GeoNames、国立国会図書館典拠、国指定文化財等データベース、文化遺産オンライン。%%N_EXT%%件） |
 | 造った人 | %%N_WHO_NAMED%% | 計画・設計・工事・命令・改修などで関わった人と組織（%%N_WHO_PERSONS%%人と%%N_WHO_ORGS%%組織、つながり%%N_WHO_LINKS%%件）。1件ごとに、役割、いつ、したこと、確かさ（資料が言い伝えとして書いているもの%%N_WHO_TRADITION%%件は「伝承」）、出典を記録した。名前が見つからなかった%%N_WHO_UNKNOWN%%施設も、資料に何が書かれているかを記録した（`data/builders_unknown.csv`）。%%N_WHO_WIKIDATA%%人は Wikidata の項目につないだ |
+| 始めた人 | %%N_O_ORIGIN_KNOWN%% | 最初に言い出したのが、治める側（領主・藩・幕府・国など。%%N_O_RULER%%施設）か、地元の人（%%N_O_LOCAL%%施設）か、僧（%%N_O_MONK%%施設）かを、根拠と出典つきで分けた。資料からわからない%%N_O_ORIGIN_UNKNOWN%%施設は「不明」と記録した。分けたのは作成者の判断 |
+| いま守っている人 | %%N_O_KEPT%%＋%%N_O_CONTACT%% | 農家や地元の団体が守っていると資料に書いてある%%N_O_KEPT%%施設と、問い合わせ先が農家の団体になっている%%N_O_CONTACT%%施設を、分けて記録した。ほかに県が管理する施設が1つ、わからない施設が%%N_O_CARE_UNKNOWN%%ある |
 | 学習指導要領とのつながり | %%N_WHO_NAMED%% | 造った人の名前がわかる施設を、学習指導要領LODの小学校4年社会「地域の発展に尽くした先人」の項目につないだ（つなぐ判断は作成者） |
 | 農地取引価格LODとのつながり | %%N_FARM%% | 代表地点がある市区町村の、農地取引価格LOD の項目。施設ページには農地の取引価格（%%N_FARM_PRICE%%施設）と、米の収量からみた値（%%N_FARM_RICE%%施設）を出典つきで表示。市区町村全体の値で、施設の受益地の値ではない |
 | 出典URL | %%N_ROWS%% | すべての施設に1つ以上。重複を除くと%%N_SOURCES%%の資料 |
 
 ### このデータでわかること（例）
 
+- **殿さまが始めた用水を、いまは地元が守っています。** 藩や幕府、国の側が始めた%%N_O_RULER%%施設のうち、少なくとも%%N_O_RULER_KEPT%%施設は、いま農家や地元の団体が守っていると資料に書いてあります。最初に言い出したのが地元の人だった施設も、わかる%%N_O_ORIGIN_KNOWN%%施設のうち%%N_O_LOCAL%%あります。数え方と、言えないことは[くらべたページ](%%BASE%%origins.html)に書きました。
 - **%%N_ROWS%%施設のうち%%N_WHO_NAMED%%施設で、造った人の名前が見つかりました。** 藩主や武士だけでなく、村の名主、商人、農民、僧、外国の技術者もいます。たとえば上江用水路（新潟県）の下鳥冨次郎は、祖父、父に続く3代目として、自分の田畑を売って工事の費用にあてました。
 - **いちばん多くの遺産に名前が出てくるのは%%WHO_TOP%%で、%%N_WHO_TOP_N%%施設**に関わっています（天狗岩用水、備前渠用水路、寺谷用水、北山用水、葛西用水）。
 - **利根川は4つの遺産の水源**です（見沼代用水・天狗岩用水・備前渠用水路・葛西用水）。水源を Wikidata の「利根川」の項目につないでいるので、[SPARQLのページ](%%BASE%%sparql.html)で同じ川の遺産をまとめて取り出せ、Wikidata にある川の長さや流域面積とも組み合わせられます。支流の烏川から水を引く長野堰用水を合わせると、**利根川水系の水を引く遺産は5つ**です（[水系でみる](%%BASE%%watersystems.html)）。
@@ -80,6 +83,7 @@
 | 代表地点の標高 | `whis:pointElevation`（m、`xsd:decimal`）、`whis:pointElevationSource`（DEM5A・DEM10B など） |
 | ほかのデータベース | `rdfs:seeAlso`（「同じ施設」の Wikidata 項目にある GeoNames・OpenStreetMap・国立国会図書館典拠などのURL。%%N_SEEALSO_FAC%%施設） |
 | 造った人 | `whis:contributor` → `schema:Person`・`schema:Organization`（%%BASE%%people#WHIS-P-001 の形）。役割・したこと・いつ・確かさ・出典は `prov:qualifiedAttribution` → `prov:Attribution`（`prov:agent`、`prov:hadRole`＝SKOS の概念、`whis:contribution`、`whis:contributionPeriod`、`whis:certainty`、`dcterms:source`）。人物だけを取り出したものは %%BASE%%people.ttl |
+| 始めた人・いま守っている人 | `whis:origin` → `prov:Activity`（`whis:originType`＝SKOS の概念、`whis:originBasis`、`whis:certainty`、`prov:wasAssociatedWith`、`dcterms:source`）、`whis:caretaking` → `prov:Activity`（`whis:caretakerType`＝SKOS の概念、`whis:caretakerName`、`whis:caretakerEvidence`、`dcterms:source`） |
 | 学習指導要領・農地 | `whis:curriculumItem`（学習指導要領LOD の IRI）、`whis:farmlandArea`（農地取引価格LOD の市区町村の IRI） |
 | データの品質と来歴 | W3C Data Quality Vocabulary（%%BASE%%quality.ttl。出典のある割合、項目ごとの値がある割合、標高の一致率、Wikidata との座標の一致率、リンクが開ける割合など）、PROV-O（`prov:wasDerivedFrom`・`prov:wasGeneratedBy`）、`dcat:version`。変更は [CHANGELOG.md](CHANGELOG.md) |
 | データセット全体の説明 | DCAT（`dcat:Dataset`、`dcat:Distribution`）、`dcterms:license`、`dcterms:creator`、`dcterms:modified`。ほかのデータとのつながりの数は VoID（%%BASE%%void.ttl、`void:Linkset`）で、地図のページには検索エンジン向けに schema.org の `Dataset` を埋め込んでいる |
@@ -180,6 +184,8 @@ data/wikidata_labels.csv   水源の川・湖の Wikidata の日本語名（取�
 data/people.csv            造った人（人物・組織。立場、生没年、Wikidata の項目）
 data/builders.csv          施設と造った人の関わり（役割、いつ、したこと、確かさ、世紀、出典）
 data/builders_unknown.csv  造った人の名前が見つからなかった施設と、資料に書かれていること
+data/origins.csv           だれが始めたか（治める側・地元・僧・不明。根拠、確かさ、出典）
+data/caretakers.csv        いまだれが守っているか（種類、名前、根拠の種類、出典）
 data/farmland_links.csv    代表地点がある市区町村の、農地取引価格LOD の IRI と値（取得日つき）
 data/curriculum_links.csv  学習指導要領LOD の項目
 docs/                      GitHub Pages で公開するもの（build_site.py が作る）
@@ -189,6 +195,7 @@ docs/                      GitHub Pages で公開するもの（build_site.py �
   resource/*.ttl, *.jsonld 施設ごとの機械可読ファイル
   ontology.html            独自語彙と施設の種類（SKOS）の説明
   people.html / people.ttl 水をひいた人びと（造った人のページと Turtle）
+  origins.html             60施設の、始めた人といま守っている人をくらべるページ
   whis_japan.ttl / .jsonld / .geojson / .csv
   void.ttl                 データセットとほかのデータとのつながりの説明（VoID）
   sparql.html              ブラウザの中で SPARQL を実行するページ（sparql/ に Oxigraph の WebAssembly 版）
@@ -200,6 +207,7 @@ scripts/
   terrain.py               代表地点の標高と昔の空中写真があるかを地理院タイルから求める（標準ライブラリだけで動く）
   build_site.py            docs/ を一式作る
   people_page.py           「水をひいた人びと」と、施設ページの「造った人」「いまの農地」を作る
+  origins_page.py          「始めた人と守る人」の検査・RDF・ページを作る
   farmland_links.py        農地取引価格LOD とのつながりを確かめる（毎月 GitHub Actions で実行）
   fetch_wikidata.py        都道府県の Wikidata 項目と、施設の Wikidata 候補を集める
   run_queries.py           SPARQL の例を実行する
