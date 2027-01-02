@@ -1,0 +1,57 @@
+{
+ "head": {
+  "vars": [
+   "area",
+   "name",
+   "price",
+   "count",
+   "ratio",
+   "year"
+  ]
+ },
+ "results": {
+  "bindings": [
+   {
+    "area": {
+     "type": "uri",
+     "value": "https://lod.furrow.land/id/area/02206"
+    },
+    "name": {
+     "type": "literal",
+     "xml:lang": "ja",
+     "value": "十和田市"
+    },
+    "price": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "147059"
+    },
+    "count": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "154"
+    },
+    "ratio": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+     "value": "6.7142"
+    },
+    "year": {
+     "type": "uri",
+     "value": "https://lod.furrow.land/code#p2025"
+    }
+   },
+   {
+    "area": {
+     "type": "uri",
+     "value": "https://lod.furrow.land/id/area/14382"
+    },
+    "name": {
+     "type": "literal",
+     "xml:lang": "ja",
+     "value": "箱根町"
+    }
+   }
+  ]
+ }
+}
