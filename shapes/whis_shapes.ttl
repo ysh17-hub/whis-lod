@@ -14,6 +14,7 @@
 @prefix dcat:    <http://www.w3.org/ns/dcat#> .
 @prefix geo:     <http://www.opengis.net/ont/geosparql#> .
 @prefix wgs84:   <http://www.w3.org/2003/01/geo/wgs84_pos#> .
+@prefix prov:    <http://www.w3.org/ns/prov#> .
 @prefix whisx:   <urn:whis-lod:shapes#> .
 
 whisx:StructureShape
@@ -73,7 +74,40 @@ whisx:StructureShape
           sh:message "代表地点の市区町村は統計LODの標準地域コードの IRI 1つ"@ja ] ,
         [ sh:path <REPLACE_BASE/ontology#pointElevation> ; sh:maxCount 1 ; sh:datatype xsd:decimal ;
           sh:minInclusive -10 ; sh:maxInclusive 3800 ;
-          sh:message "標高は1つの数値（m）で、日本の陸地としてありうる範囲"@ja ] .
+          sh:message "標高は1つの数値（m）で、日本の陸地としてありうる範囲"@ja ] ,
+        [ sh:path <REPLACE_BASE/ontology#contributor> ; sh:nodeKind sh:IRI ; sh:node whisx:PersonShape ;
+          sh:message "造った人は、このデータの人物・組織の項目"@ja ] ,
+        [ sh:path prov:qualifiedAttribution ; sh:nodeKind sh:IRI ; sh:node whisx:AttributionShape ;
+          sh:message "造った人との関わりには、人物・役割・したこと・確かさ・出典が必要"@ja ] ,
+        [ sh:path <REPLACE_BASE/ontology#farmlandArea> ; sh:maxCount 1 ; sh:nodeKind sh:IRI ;
+          sh:pattern "^https://lod\\.furrow\\.land/id/area/[0-9]{5}$" ;
+          sh:message "農地取引価格LOD の市区町村の IRI は1つまで"@ja ] ,
+        [ sh:path <REPLACE_BASE/ontology#curriculumItem> ; sh:nodeKind sh:IRI ;
+          sh:pattern "^https://w3id\\.org/jp-cos/[0-9A-Z]+$" ;
+          sh:message "学習指導要領の項目は、学習指導要領LOD の IRI"@ja ] .
+
+whisx:PersonShape
+    a sh:NodeShape ;
+    rdfs:label "造った人（人物・組織）1件の形"@ja ;
+    sh:property
+        [ sh:path dcterms:identifier ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^WHIS-P-[0-9]{3}$" ] ,
+        [ sh:path rdf:type ; sh:minCount 1 ; sh:in ( schema:Person schema:Organization ) ] ,
+        [ sh:path schema:name ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype rdf:langString ] ,
+        [ sh:path schema:birthDate ; sh:maxCount 1 ; sh:datatype xsd:gYear ] ,
+        [ sh:path schema:deathDate ; sh:maxCount 1 ; sh:datatype xsd:gYear ] ,
+        [ sh:path owl:sameAs ; sh:maxCount 1 ; sh:nodeKind sh:IRI ;
+          sh:pattern "^http://www\\.wikidata\\.org/entity/Q[0-9]+$" ] .
+
+whisx:AttributionShape
+    a sh:NodeShape ;
+    rdfs:label "施設と造った人との関わり1件の形"@ja ;
+    sh:class prov:Attribution ;
+    sh:property
+        [ sh:path prov:agent ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ,
+        [ sh:path prov:hadRole ; sh:minCount 1 ; sh:class skos:Concept ] ,
+        [ sh:path <REPLACE_BASE/ontology#contribution> ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype rdf:langString ] ,
+        [ sh:path <REPLACE_BASE/ontology#certainty> ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "記載"@ja "伝承"@ja ) ] ,
+        [ sh:path dcterms:source ; sh:minCount 1 ; sh:nodeKind sh:IRI ] .
 
 whisx:ImageShape
     a sh:NodeShape ;

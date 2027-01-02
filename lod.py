@@ -110,6 +110,18 @@ def counts(rows):
     c["N_LOA_TOWN"] = sum(1 for r in adr if r.get("loa_uri") and r.get("loa_level") != "市区町村")
     c["N_SAC"] = sum(1 for r in adr if r.get("sac_uri"))
     c["N_SAC_DISTINCT"] = len({r["sac_uri"] for r in adr if r.get("sac_uri")})
+    # 造った人（data/people.csv・data/builders.csv）と農地取引価格LOD（data/farmland_links.csv）
+    import csv_to_rdf
+    import people_page
+    ppl, bld, unk, fl = (csv_to_rdf.load_rows(str(ROOT / "data" / f"{n}.csv"))
+                         for n in ("people", "builders", "builders_unknown", "farmland_links"))
+    st = people_page.stats(ppl, bld, unk)
+    for k in ("persons", "orgs", "links", "named", "unknown", "wikidata", "tradition", "top_n"):
+        c["N_WHO_" + k.upper()] = st[k]
+    c["WHO_TOP"] = st["top"]["name_ja"]
+    c["N_FARM"] = len(fl)
+    c["N_FARM_PRICE"] = sum(1 for r in fl if r["median_price_yen_per_10a"])
+    c["N_FARM_RICE"] = sum(1 for r in fl if r["rice_people_ratio"])
     for k, col in [("N_AIR1945", "aerial_1945_1950"), ("N_AIR1961", "aerial_1961_1969"), ("N_AIR1974", "aerial_1974_1978")]:
         c[k] = sum(1 for r in ter if r.get(col) == "1")
     # 標高を、地理院地図の標高表示（標高API）と照合した結果。API は 1m・5m メッシュを 0.1m、10m メッシュを 1m 単位で返すので、同じ単位に丸めて比べる
@@ -282,7 +294,9 @@ def cmd_build():
     import build_site
     import csv_to_rdf
     _, rows = read_rows()
-    problems = csv_to_rdf.validate(rows)
+    d = ROOT / "data"
+    problems = csv_to_rdf.validate(rows) + csv_to_rdf.validate_builders(
+        rows, *(csv_to_rdf.load_rows(str(d / f"{n}.csv")) for n in ("people", "builders", "builders_unknown")))
     if problems:
         print("データに問題があります（直してから、もう一度 build してください）：")
         for p in problems:
@@ -300,9 +314,11 @@ def cmd_build():
             print(f"標高・空中写真：{n} 施設を新しく計算しました（data/point_terrain.csv）")
     except Exception as e:  # ネットにつながらないときなど。前の値のまま進める
         print(f"（標高・空中写真の計算はできませんでした：{e}。前の値を使います）")
-    build_site.main(["--base", base_url(cfg), "--creator", cfg["creator"], "--modified", today, "--doi", cfg.get("doi", ""),
+    rc = build_site.main(["--base", base_url(cfg), "--creator", cfg["creator"], "--modified", today, "--doi", cfg.get("doi", ""),
                      "--csv", str(DATA), "--prefqid", str(ROOT / "data" / "prefecture_qid.csv"),
                      "--docs", str(ROOT / "docs")])
+    if rc:
+        sys.exit(rc)
     conforms = run_shacl(ROOT / "docs", today)
     q = ROOT / "docs" / "quality.html"
     if q.exists():

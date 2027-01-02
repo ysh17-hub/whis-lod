@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Turtle を読み込んで、サンプル SPARQL（Q1〜Q3）をローカルで実行する確認用スクリプト。
+"""Turtle を読み込んで、サンプル SPARQL（Q1〜Q8）をローカルで実行する確認用スクリプト。
 使い方: python run_queries.py --ttl ../data/whis_japan.ttl --base https://YOUR_GITHUB_NAME.github.io/whis-lod/
 """
 import argparse
@@ -45,6 +45,11 @@ SELECT ?name ?by ?ry ((xsd:integer(STR(?ry)) - xsd:integer(STR(?by))) AS ?span) 
 SELECT ?type (COUNT(?s) AS ?n) WHERE {
   ?s a whis:HeritageIrrigationStructure ; whis:facilityType ?type .
 } GROUP BY ?type ORDER BY DESC(?n)""",
+        "Q8 2つ以上の遺産に関わった人": pre + """
+SELECT ?person (COUNT(DISTINCT ?s) AS ?n) (GROUP_CONCAT(DISTINCT ?name; separator="、") AS ?names) WHERE {
+  ?s whis:contributor ?p ; schema:name ?name . ?p schema:name ?person .
+  FILTER(LANG(?name) = "ja")
+} GROUP BY ?p ?person HAVING (COUNT(DISTINCT ?s) >= 2) ORDER BY DESC(?n)""",
         "Q3 座標もWikidataリンクも無い施設の数": pre + """
 SELECT (COUNT(?s) AS ?n) WHERE {
   ?s a whis:HeritageIrrigationStructure .

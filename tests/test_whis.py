@@ -27,6 +27,10 @@ def load_rows():
         return list(csv.DictReader(f))
 
 
+def load_builders():
+    return tuple(conv.load_rows(str(ROOT / "data" / f"{n}.csv")) for n in ("people", "builders", "builders_unknown"))
+
+
 def site_base():
     cfg = json.loads((ROOT / "site_config.json").read_text(encoding="utf-8"))
     return cfg.get("uri_base") or f"https://{cfg['github_user'].lower()}.github.io/{cfg['repo']}/"
@@ -113,6 +117,48 @@ class TestData(unittest.TestCase):
                     self.assertTrue(20 <= float(r["lat"]) <= 46 and 122 <= float(r["lon"]) <= 154)
 
 
+class TestBuilders(unittest.TestCase):
+    """造った人（data/people.csv・builders.csv・builders_unknown.csv）と、ほかのLODとのつながり。"""
+
+    def test_tables_have_no_problems(self):
+        # 役割・出典・確かさがそろっているか、全施設に「造った人」か「名前がない記録」のどちらかがあるか
+        self.assertEqual(conv.validate_builders(load_rows(), *load_builders()), [])
+
+    def test_validation_finds_mistakes(self):
+        # 確かめる仕組みそのものが、まちがいを見つけられるか
+        people, builders, unknown = load_builders()
+        bad = [dict(builders[0], role="build", source_url="")] + builders[1:]
+        text = "\n".join(conv.validate_builders(load_rows(), people, bad, unknown[1:]))
+        self.assertIn("role『build』", text)
+        self.assertIn("出典", text)
+        self.assertIn(unknown[0]["id"], text)
+
+    def test_wikidata_items_are_used_once(self):
+        q = [p["wikidata_qid"] for p in load_builders()[0] if p["wikidata_qid"]]
+        self.assertEqual(len(q), len(set(q)))
+
+    def test_life_years_are_in_order(self):
+        for p in load_builders()[0]:
+            if p["birth_year"] and p["death_year"]:
+                with self.subTest(person=p["name_ja"]):
+                    self.assertTrue(15 <= int(p["death_year"]) - int(p["birth_year"]) <= 100)
+
+    def test_farmland_links_match_municipality_codes(self):
+        code = {r["id"]: r["municipality_code"] for r in conv.load_rows(str(ROOT / "data" / "address_links.csv"))}
+        for r in conv.load_rows(str(ROOT / "data" / "farmland_links.csv")):
+            with self.subTest(id=r["id"]):
+                self.assertEqual(r["area_uri"], "https://lod.furrow.land/id/area/" + code[r["id"]])
+
+    def test_parse_farmland_response(self):
+        import farmland_links as f
+        # 2027-01-02 に農地取引価格LOD の SPARQL で実際に得た結果の一部
+        res = json.loads((ROOT / "tests" / "fixtures" / "farmland_20270102.json").read_text(encoding="utf-8"))
+        rows = f.parse(res, {"WHIS-JP-001": "02206", "WHIS-JP-003": "14382", "WHIS-JP-035": "43101"}, "2027-01-02")
+        self.assertEqual([r["id"] for r in rows], ["WHIS-JP-001", "WHIS-JP-003"])   # 相手に項目がない熊本市中央区は行を作らない
+        self.assertEqual(rows[0]["median_price_yen_per_10a"], "147059")
+        self.assertEqual(rows[1]["rice_people_ratio"], "")
+
+
 class TestWikidataSync(unittest.TestCase):
     """Wikidata 側の記録の読み取り（scripts/wikidata_sync.py）。ネットにはつながず、保存した結果で確かめる。"""
     PREFIXES = ["https://w3id.org/whis-lod/resource/", "https://ysh17-hub.github.io/whis-lod/resource/"]
@@ -152,6 +198,7 @@ class TestSite(unittest.TestCase):
     def setUpClass(cls):
         cls.rows = load_rows()
         cls.base = site_base()
+        cls.people, cls.builders, cls.unknown = load_builders()
 
     def test_shacl_conforms(self):
         import pyshacl
@@ -217,9 +264,43 @@ class TestSite(unittest.TestCase):
         text = (DOCS / "index.html").read_text(encoding="utf-8")
         nums = dict(re.findall(r'<span data-n="(\w+)">(\d+)</span>', text))
         self.assertEqual(nums["facilities"], str(len(self.rows)))
-        self.assertEqual(nums["sources"], str(len({u.strip() for r in self.rows for u in r["source_url"].split("|") if u.strip()})))
+        self.assertEqual(nums["sources"], str(len({u.strip() for r in self.rows for u in r["source_url"].split("|") if u.strip()}
+                                              | {b["source_url"] for b in self.builders + self.unknown})))
+        self.assertEqual(nums["named"], str(len({b["id"] for b in self.builders})))
+        self.assertEqual(nums["persons"], str(sum(1 for p in self.people if p["kind"] == "人")))
         self.assertIn("CC BY-SA 3.0", text)   # はじめの写真の撮影者とライセンスを必ず書く
         self.assertIn("masamic", text)
+
+    def test_every_own_uri_opens(self):
+        # このデータで作った URI（施設・座標・人物・語彙など）が、すべて公開するページかファイルにつながるか
+        import build_site
+        from rdflib import Graph
+        for name in ("whis_japan.ttl", "people.ttl", "void.ttl", "quality.ttl"):
+            with self.subTest(file=name):
+                n, problems = build_site.own_uri_problems(Graph().parse(DOCS / name, format="turtle"), self.base, DOCS)
+                self.assertGreater(n, 0)
+                self.assertEqual(problems, [])
+
+    def test_people_page_has_everyone(self):
+        text = (DOCS / "people.html").read_text(encoding="utf-8")
+        ids = re.findall(r'class="who" id="(WHIS-P-\d{3})"', text)
+        self.assertEqual(sorted(ids), sorted(p["person_id"] for p in self.people))
+        for u in self.unknown:
+            self.assertIn(u["note_ja"], text)
+        ld = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', text, re.S)[1])
+        self.assertEqual(len(ld["@graph"]), len(self.people))
+
+    def test_front_page_stories_match_data(self):
+        # はじめのページの人物の名前とリンク先が、データの名前と合っているか
+        text = (DOCS / "index.html").read_text(encoding="utf-8")
+        name = {p["person_id"]: p["name_ja"] for p in self.people}
+        links = re.findall(r'<a href="people\.html#(WHIS-P-\d{3})">([^<$]+)</a>', text)
+        self.assertGreaterEqual(len(links), 4)
+        for pid, label in links:
+            self.assertEqual(name[pid], label)
+        pairs = {(b["person_id"], b["id"]) for b in self.builders}
+        for pid, fid in re.findall(r'<h3><a href="people\.html#(WHIS-P-\d{3})">.*?</h3><p>.*?resource/(WHIS-JP-\d{3})\.html', text):
+            self.assertIn((pid, fid), pairs)
 
     def test_water_page_shows_every_facility(self):
         text = (DOCS / "watersystems.html").read_text(encoding="utf-8")
