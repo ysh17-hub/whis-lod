@@ -29,7 +29,7 @@ def collect():
     for name, col, kind in [("external_links.csv", "url", "外部リンク"), ("images.csv", "file_page", "写真"),
                             ("address_links.csv", "loa_uri", "住所LOD"), ("builders.csv", "source_url", "造った人の出典"),
                             ("builders_unknown.csv", "source_url", "造った人の出典"), ("origins.csv", "source_url", "始めた人の出典"),
-                            ("caretakers.csv", "source_url", "守る人の出典"), ("farmland_links.csv", "area_uri", "農地取引価格LOD"),
+                            ("caretakers.csv", "source_url", "守る人の出典"), ("facts.csv", "source_url", "数字の出典"), ("farmland_links.csv", "area_uri", "農地取引価格LOD"),
                             ("curriculum_links.csv", "uri", "学習指導要領LOD")]:
         p = ROOT / "data" / name
         if p.exists():
